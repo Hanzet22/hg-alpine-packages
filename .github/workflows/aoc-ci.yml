@@ -149,7 +149,7 @@ jobs:
             -v "$GITHUB_WORKSPACE/packages:/out" \
             -w /src/aports/testing/alpine-osint-collection \
             alpine:edge sh -ec '
-              apk add --no-cache alpine-sdk atools
+              apk add --no-cache alpine-sdk atools doas
               # abuild expects a signing key even for a local package build.
               # Generate an ephemeral CI-only key; it is not published or committed.
               abuild-keygen -a -i -n
