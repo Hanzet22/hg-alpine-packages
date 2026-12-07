@@ -30,12 +30,16 @@ AOC is a catalog and local search utility, not an automated people-search or sur
 
 ```sh
 osint catalog list
+osint catalog list --json
 osint catalog validate
-osint catalog search domain
+osint catalog search climate
+osint catalog search archive --category archives --limit 20
+osint catalog show internet-archive
+osint catalog show internet-archive --json
 osint version
 ```
 
-Search reads the local JSON catalog and does not make network requests. External services are opened or used separately by the operator.
+All catalog listing, detail, and validation commands read local JSON data. Search is delegated to the local Rust core. No command makes network requests; external services remain separate links for an operator to evaluate and open manually.
 
 ## Upstream attribution and licensing
 
