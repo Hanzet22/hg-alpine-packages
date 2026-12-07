@@ -8,7 +8,7 @@ Alpine OSINT Collection (AOC) is an online-capable registry of public-source res
 
 ## Ported catalog
 
-Version **0.6.0** contains **144 rewritten entries** adapted from the upstream collection across six categories:
+Version **0.7.0** contains **144 rewritten entries** adapted from the upstream collection across six categories:
 
 | Category | Entries |
 | --- | ---: |
@@ -42,9 +42,15 @@ osint catalog export --format txt
 osint catalog show internet-archive
 osint catalog show internet-archive --json
 osint version
+
+# Live OpenAQ v3 air-quality monitoring locations (requires OPENAQ_API_KEY)
+export OPENAQ_API_KEY='your-own-key'
+osint provider openaq locations --iso MY --limit 25
+# Or search around an explicit WGS84 coordinate pair:
+osint provider openaq locations --coordinates 3.75,101.25 --radius 10000 --limit 25
 ```
 
-Search uses deterministic relevance scoring over names, identifiers, categories, descriptions, and access metadata. Results sort by score and then name for stable output. JSON, CSV and readable TXT output can be written to stdout or a local file. Export supports the full catalog or one category. The registry identifies online-capable sources and provider requirements; it does not misrepresent a catalog record as a live connector. AOC's current CLI searches and exports its registry locally, while network retrieval is performed by the selected upstream provider or tool. Direct provider adapters must be implemented and marked separately before AOC can claim to invoke them.
+Search uses deterministic relevance scoring over names, identifiers, categories, descriptions, and access metadata. Results sort by score and then name for stable output. JSON, CSV and readable TXT output can be written to stdout or a local file. Export supports the full catalog or one category. The registry identifies online-capable sources and provider requirements; only entries marked `implemented` have a live AOC adapter. OpenAQ requests use the user's own `OPENAQ_API_KEY`, sent in the `X-API-Key` header; credentials are never stored in the catalog or printed. AOC's current CLI searches and exports its registry locally, while network retrieval is performed by the selected upstream provider or tool. AOC 0.7.0 includes one live provider adapter: OpenAQ API v3 location discovery. Other catalog entries remain reference-only until a real adapter is shipped for them.
 
 ## Provenance and licensing
 
@@ -55,6 +61,7 @@ The catalog retains upstream repository, commit, license, sync date, and curatio
 - Python CLI: `python/aoc`
 - Catalog: `data/catalog.json`
 - Rust search/export core: `rust-core`
+- Provider adapters: `python/aoc/providers` (OpenAQ v3 is the first live adapter)
 - Catalog tests: `tests`
 - Project logo: `assets/logo.png`
 
