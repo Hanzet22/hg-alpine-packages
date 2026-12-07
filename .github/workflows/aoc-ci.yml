@@ -113,8 +113,8 @@ jobs:
               export PYTHONPATH="$site_packages"
               export PATH="$stage/usr/bin:$PATH"
               export AOC_CATALOG="$stage/usr/share/aoc/catalog.json"
-              "$stage/usr/bin/osint" version | grep -Fx "aoc 0.6.0"
-              "$stage/usr/bin/osint-core" --version | grep -F "osint-core 0.6.0"
+              "$stage/usr/bin/osint" version | grep -Fx "aoc 0.7.0"
+              "$stage/usr/bin/osint-core" --version | grep -F "osint-core 0.7.0"
               "$stage/usr/bin/osint" catalog validate
               "$stage/usr/bin/osint" catalog search domain
               "$stage/usr/bin/osint" catalog search environment --category environment --limit 5 --json | python3 -m json.tool >/dev/null
