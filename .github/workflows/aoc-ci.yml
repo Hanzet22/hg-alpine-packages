@@ -35,6 +35,16 @@ jobs:
           python -m aoc.cli catalog validate
           python -m aoc.cli catalog list
 
+  source-snapshot-probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Calculate corrected immutable source archive checksum
+        run: |
+          set -eu
+          commit=0a45090860d8bff9a38b8de42e5291178420b62a
+          curl -fsSL "https://github.com/Hanzet22/hg-alpine-packages/archive/${commit}.tar.gz" -o /tmp/aoc-source.tar.gz
+          sha256sum /tmp/aoc-source.tar.gz
+
   cohere-connectivity:
     runs-on: ubuntu-latest
     steps:
