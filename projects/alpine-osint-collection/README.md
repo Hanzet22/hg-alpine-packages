@@ -8,19 +8,19 @@ Alpine OSINT Collection (AOC) is an online-capable registry of public-source res
 
 ## Ported catalog
 
-Version **0.7.0** contains **145 entries** adapted from the upstream collection across six categories:
+Version **0.7.0** contains **155 entries** across six categories, including the retained upstream-derived set and a new curated public-data extension:
 
 | Category | Entries |
 | --- | ---: |
 | Authorized domain and web assets | 2 |
 | Public web archives | 34 |
 | User-provided media and content analysis | 21 |
-| Open public datasets and research | 24 |
-| Environmental and scientific information | 57 |
-| Public-data visualization and web capture | 7 |
-| **Total** | **145** |
+| Open public datasets and research | 30 |
+| Environmental and scientific information | 60 |
+| Public-data visualization and web capture | 8 |
+| **Total** | **155** |
 
-The 144 existing IDs are retained exactly; one supplemental NWS API entry is added. Every record has been rewritten and classified by access mode, network requirement, authentication expectation, execution location, and current AOC integration status. The registry distinguishes provider-hosted web services and APIs from upstream CLI/libraries, browser extensions, desktop software, and local file-processing utilities. The catalog covers authorized web assets, public archives, user-provided media, environmental data, open research datasets, and visualization. Provider services remain online sources; their APIs, credentials, quotas, terms, and availability are controlled by each provider.
+The original 144 retained IDs remain unchanged; the NWS API and ten additional curated public-data entries are supplemental. Every record has been rewritten and classified by access mode, network requirement, authentication expectation, execution location, and current AOC integration status. The registry distinguishes provider-hosted web services and APIs from upstream CLI/libraries, browser extensions, desktop software, and local file-processing utilities. The catalog covers authorized web assets, public archives, user-provided media, environmental data, open research datasets, and visualization. The new curated extension adds earthquake event data, forest and protected-area datasets, country-level statistics, scholarly metadata, research repositories, and general-purpose map data. Provider services remain online sources; their APIs, credentials, quotas, terms, and availability are controlled by each provider.
 
 ## Safety and scope
 
@@ -64,6 +64,10 @@ osint provider openaq measurements 3917 --datetime-from 2026-01-01 --datetime-to
 ```
 
 Search uses deterministic relevance scoring over names, identifiers, categories, descriptions, and access metadata. Results sort by score and then name for stable output. JSON, CSV and readable TXT output can be written to stdout or a local file. Export supports the full catalog or one category. The registry identifies online-capable sources and provider requirements; only entries marked `implemented` have a live AOC adapter. OpenAQ requests use the user's own `OPENAQ_API_KEY`, sent in the `X-API-Key` header; credentials are never stored in the catalog or printed. AOC's current CLI searches and exports its registry locally, while network retrieval is performed by the selected upstream provider or tool. AOC 0.7.0 includes three live provider adapters: OpenAQ v3 location discovery and sensor measurements; NOAA NCEI CDO v2 dataset, station and observation queries; and NWS point forecasts, hourly forecasts and active alerts. NOAA CDO requires a user-supplied NOAA_CDO_TOKEN; NWS is public and requires no API key. The NWS API covers the United States only. Other catalog entries remain reference-only until a real adapter is shipped for them.
+
+## Additional directory references and safety
+
+The port also records three discovery references: [Cyber Detective's OSINT tools collection](https://github.com/cipher387/osint_stuff_tool_collection), [OSINT-Github-profiles](https://github.com/cipher387/OSINT-Github-profiles), and the [Worldwide OSINT tools map](https://cybdetective.com/osintmap/). They are not mirrored wholesale. The GitHub profiles list is retained only as a project-maintainer directory; AOC does not enumerate people or build personal dossiers. The map contains mixed resources, so only reviewed environmental, aggregate statistical, scholarly, and general geospatial sources are added. Personal phonebooks, passenger lists, identity lookups, face search, credential/leak searches, and individual-tracking workflows are excluded.
 
 ## Provenance and licensing
 
