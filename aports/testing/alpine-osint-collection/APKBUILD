@@ -1,4 +1,4 @@
-# Maintainer: Hanzet22 contributors
+# Maintainer: Hanzet22 <farhanzet4@gmail.com>
 pkgname=alpine-osint-collection
 pkgver=0.2.0
 pkgrel=0
@@ -10,11 +10,8 @@ depends="python3"
 makedepends="cargo py3-gpep517 py3-setuptools py3-wheel py3-installer python3-dev"
 checkdepends="py3-pytest"
 options="net"
-source="$pkgname-$pkgver.tar.gz::https://github.com/Hanzet22/hg-alpine-packages/archive/refs/tags/$pkgname-$pkgver.tar.gz"
-builddir="$srcdir/hg-alpine-packages-$pkgname-$pkgver/projects/alpine-osint-collection"
-
-# Release blockers: create the versioned source tag and generate sha512sums
-# from that exact archive, then verify abuild -r on both declared architectures.
+source="hg-alpine-packages-f056a0ebb9efa6024170d8297e98ebabacc85154.tar.gz::https://github.com/Hanzet22/hg-alpine-packages/archive/f056a0ebb9efa6024170d8297e98ebabacc85154.tar.gz"
+builddir="$srcdir/hg-alpine-packages-f056a0ebb9efa6024170d8297e98ebabacc85154/projects/alpine-osint-collection"
 
 prepare() {
     default_prepare
@@ -41,3 +38,7 @@ package() {
     install -Dm644 "$builddir/../../LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     install -Dm644 "$builddir/../../LICENSES/GPL-3.0.txt" "$pkgdir/usr/share/licenses/$pkgname/GPL-3.0.txt"
 }
+
+sha256sums="
+c2e26abf2407fc5c1430c87d4299caa46e67650a8622899c79ac02d19d219930  hg-alpine-packages-f056a0ebb9efa6024170d8297e98ebabacc85154.tar.gz
+"
