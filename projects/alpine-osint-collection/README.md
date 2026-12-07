@@ -8,7 +8,7 @@ Alpine OSINT Collection (AOC) is an online-capable registry of public-source res
 
 ## Ported catalog
 
-Version **0.7.0** contains **155 entries** across six categories, including the retained upstream-derived set and a new curated public-data extension:
+Version **0.8.0** contains **155 entries** across six categories, including the retained upstream-derived set and a new curated public-data extension:
 
 | Category | Entries |
 | --- | ---: |
@@ -27,6 +27,15 @@ The original 144 retained IDs remain unchanged; the NWS API and ten additional c
 AOC is a source registry and research utility, not an automated private-person search or surveillance suite. It excludes workflows for identifying or tracking private individuals, face recognition, credential discovery, leaked-data lookup, account access, and operational targeting. Domain research is limited to assets you own or are explicitly authorized to assess. Media analysis is limited to files supplied by the user or otherwise authorized media. Historical demographic sources are for aggregate archival research, not locating or profiling people. Respect source terms, privacy, sensitive-data restrictions, rate limits, and applicable law.
 
 ## Commands
+
+```sh
+# USGS public earthquake events (maximum 366-day window; GeoJSON)
+osint provider usgs-earthquake events --start-date 2026-01-01 --end-date 2026-01-31 --min-magnitude 4.5 --limit 100
+
+# World Bank aggregate country indicator (ISO-3 country code)
+osint provider world-bank indicator --country IDN --indicator SP.POP.TOTL --start-year 2020 --end-year 2024 --per-page 25
+```
+
 
 ```sh
 osint catalog list
@@ -63,7 +72,7 @@ osint provider openaq locations --coordinates 3.75,101.25 --radius 10000 --limit
 osint provider openaq measurements 3917 --datetime-from 2026-01-01 --datetime-to 2026-01-31 --limit 1000
 ```
 
-Search uses deterministic relevance scoring over names, identifiers, categories, descriptions, and access metadata. Results sort by score and then name for stable output. JSON, CSV and readable TXT output can be written to stdout or a local file. Export supports the full catalog or one category. The registry identifies online-capable sources and provider requirements; only entries marked `implemented` have a live AOC adapter. OpenAQ requests use the user's own `OPENAQ_API_KEY`, sent in the `X-API-Key` header; credentials are never stored in the catalog or printed. AOC's current CLI searches and exports its registry locally, while network retrieval is performed by the selected upstream provider or tool. AOC 0.7.0 includes three live provider adapters: OpenAQ v3 location discovery and sensor measurements; NOAA NCEI CDO v2 dataset, station and observation queries; and NWS point forecasts, hourly forecasts and active alerts. NOAA CDO requires a user-supplied NOAA_CDO_TOKEN; NWS is public and requires no API key. The NWS API covers the United States only. Other catalog entries remain reference-only until a real adapter is shipped for them.
+Search uses deterministic relevance scoring over names, identifiers, categories, descriptions, and access metadata. Results sort by score and then name for stable output. JSON, CSV and readable TXT output can be written to stdout or a local file. Export supports the full catalog or one category. The registry identifies online-capable sources and provider requirements; only entries marked `implemented` have a live AOC adapter. OpenAQ requests use the user's own `OPENAQ_API_KEY`, sent in the `X-API-Key` header; credentials are never stored in the catalog or printed. AOC's current CLI searches and exports its registry locally, while network retrieval is performed by the selected upstream provider or tool. AOC 0.8.0 includes five live provider adapters: OpenAQ v3 location discovery and sensor measurements; NOAA NCEI CDO v2 dataset, station and observation queries; NWS point forecasts, hourly forecasts and active alerts; USGS earthquake event GeoJSON queries; and World Bank country-indicator queries. NOAA CDO requires a user-supplied NOAA_CDO_TOKEN; NWS is public and requires no API key. The NWS API covers the United States only. Other catalog entries remain reference-only until a real adapter is shipped for them.
 
 ## Additional directory references and safety
 
@@ -78,11 +87,15 @@ The catalog retains upstream repository, commit, license, sync date, and curatio
 - Python CLI: `python/aoc`
 - Catalog: `data/catalog.json`
 - Rust search/export core: `rust-core`
-- Provider adapters: `python/aoc/providers` (OpenAQ v3, NOAA NCEI CDO v2 and US NWS)
+- Provider adapters: `python/aoc/providers` (OpenAQ v3, NOAA NCEI CDO v2, US NWS, USGS Earthquake Catalog and World Bank Indicators API v2)
 - Catalog tests: `tests`
 - Project logo: `assets/logo.png`
 
 Run Python checks with `python -m pytest tests`. Run Rust checks with `cargo fmt --check` and `cargo test --locked` from `rust-core`.
+
+## Community standards
+
+See the repository-level [Code of Conduct](../../CODE_OF_CONDUCT.md) for participation expectations and private reporting guidance.
 
 ## Alpine package status
 

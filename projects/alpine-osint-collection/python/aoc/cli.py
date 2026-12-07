@@ -245,6 +245,26 @@ def main() -> int:
     alerts = nws_sub.add_parser("alerts", help="Fetch active alerts for a US state or territory")
     alerts.add_argument("--area", required=True)
 
+
+    usgs = provider_sub.add_parser("usgs-earthquake", help="USGS public earthquake event catalog")
+    usgs_sub = usgs.add_subparsers(dest="provider_command", required=True)
+    events = usgs_sub.add_parser("events", help="Fetch bounded earthquake events as GeoJSON")
+    events.add_argument("--start-date", required=True, help="Start date (YYYY-MM-DD)")
+    events.add_argument("--end-date", required=True, help="End date (YYYY-MM-DD)")
+    events.add_argument("--min-magnitude", type=float, help="Minimum event magnitude")
+    events.add_argument("--limit", type=int, default=100, help="Maximum events (1-2000)")
+    events.add_argument("--offset", type=int, default=1, help="One-based result offset")
+
+    world_bank = provider_sub.add_parser("world-bank", help="World Bank public country indicators API v2")
+    world_bank_sub = world_bank.add_subparsers(dest="provider_command", required=True)
+    indicator = world_bank_sub.add_parser("indicator", help="Fetch one indicator for one ISO-3 country code")
+    indicator.add_argument("--country", required=True, help="Three-letter country code, e.g. IDN")
+    indicator.add_argument("--indicator", required=True, help="World Bank indicator code, e.g. SP.POP.TOTL")
+    indicator.add_argument("--start-year", required=True, type=int, help="First year (YYYY)")
+    indicator.add_argument("--end-year", required=True, type=int, help="Last year (YYYY)")
+    indicator.add_argument("--per-page", type=int, default=50, help="Rows per page (1-100)")
+    indicator.add_argument("--page", type=int, default=1, help="One-based result page")
+
     sub.add_parser("version", help="Show version")
     args = parser.parse_args()
 
@@ -285,6 +305,27 @@ def main() -> int:
                 return nws.print_result(nws.get_forecast, args.latitude, args.longitude, hourly=args.hourly)
             if args.provider_command == "alerts":
                 return nws.print_result(nws.get_alerts, args.area)
+        if args.provider_name == "usgs-earthquake" and args.provider_command == "events":
+            from aoc.providers import usgs_earthquake
+            return usgs_earthquake.print_result(
+                usgs_earthquake.get_events,
+                start_date=args.start_date,
+                end_date=args.end_date,
+                min_magnitude=args.min_magnitude,
+                limit=args.limit,
+                offset=args.offset,
+            )
+        if args.provider_name == "world-bank" and args.provider_command == "indicator":
+            from aoc.providers import world_bank
+            return world_bank.print_result(
+                world_bank.get_indicator,
+                country=args.country,
+                indicator=args.indicator,
+                start_year=args.start_year,
+                end_year=args.end_year,
+                per_page=args.per_page,
+                page=args.page,
+            )
         return 2
     if args.catalog_command == "list":
         return catalog_list(args.json)

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "catalog_name": "Alpine OSINT Collection",
-  "catalog_version": "0.7.0",
+  "catalog_version": "0.8.0",
   "catalog_policy": "Online-capable registry of public-source research services, documented APIs, upstream CLI/libraries, and local media or archive utilities. AOC records access modes and provider requirements; it does not claim external integrations are implemented unless explicitly marked. Use only public sources and assets you are authorized to assess; do not use the collection for private-person tracking, identity inference, credential discovery, or targeting.",
   "upstream": {
     "repository": "https://github.com/cipher387/osint_stuff_tool_collection",
@@ -2375,7 +2375,8 @@
         "network": true,
         "authentication": "public",
         "execution": "remote-provider",
-        "integration_status": "catalog-reference-only"
+        "integration_status": "implemented",
+        "adapter": "usgs-earthquake.events"
       }
     },
     {
@@ -2423,7 +2424,8 @@
         "network": true,
         "authentication": "public",
         "execution": "remote-provider",
-        "integration_status": "catalog-reference-only"
+        "integration_status": "implemented",
+        "adapter": "world-bank.indicator"
       }
     },
     {
@@ -2547,9 +2549,12 @@
       "https://api.crossref.org/",
       "https://zenodo.org/",
       "https://www.naturalearthdata.com/",
-      "https://www.openstreetmap.org/"
+      "https://www.openstreetmap.org/",
+      "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+      "https://datahelpdesk.worldbank.org/knowledgebase/articles/898581"
     ],
-    "entry_count": 17,
+    "entry_count": 20,
     "directory_references": [
       {
         "name": "Cyber Detective OSINT tools collection",
@@ -2580,7 +2585,7 @@
     "rewritten_entry_count": 144,
     "added_entries": 0,
     "removed_entries": 0,
-    "method": "Per-entry description rewrite plus explicit access and integration metadata; provider/API requirements are identified only where supported by source documentation.",
+    "method": "Per-entry description rewrite plus explicit access and integration metadata; provider/API requirements are identified only where supported by source documentation. Two bounded read-only public-data adapters were added for USGS earthquake events and World Bank country indicators.",
     "research_sources": [
       "https://docs.urlscan.io/pages/api-intro",
       "https://docs.urlscan.io/pages/api-rate-limits",

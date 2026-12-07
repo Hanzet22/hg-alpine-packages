@@ -24,7 +24,7 @@ def load_catalog():
 def test_catalog_schema_and_provenance():
     data = load_catalog()
     assert data["schema_version"] == 1
-    assert data["catalog_version"] == "0.7.0"
+    assert data["catalog_version"] == "0.8.0"
     assert data["upstream"]["license"] == "GPL-3.0-only"
     assert data["upstream"]["commit"] == "bc0d81924d678b4fb5347e5fed86947098d866e1"
     assert data["categories"] and data["entries"]
@@ -193,10 +193,10 @@ def test_rewrite_preserves_exact_entry_set_and_online_capabilities():
 def test_all_project_versions_are_aligned():
     project_root = Path(__file__).parents[1]
     catalog_version = load_catalog()["catalog_version"]
-    assert __version__ == catalog_version == "0.7.0"
-    assert 'version = "0.7.0"' in (project_root / "pyproject.toml").read_text(encoding="utf-8")
-    assert 'version = "0.7.0"' in (project_root / "rust-core" / "Cargo.toml").read_text(encoding="utf-8")
-    assert 'name = "aoc-core"\nversion = "0.7.0"' in (project_root / "rust-core" / "Cargo.lock").read_text(encoding="utf-8")
+    assert __version__ == catalog_version == "0.8.0"
+    assert 'version = "0.8.0"' in (project_root / "pyproject.toml").read_text(encoding="utf-8")
+    assert 'version = "0.8.0"' in (project_root / "rust-core" / "Cargo.toml").read_text(encoding="utf-8")
+    assert 'name = "aoc-core"\nversion = "0.8.0"' in (project_root / "rust-core" / "Cargo.lock").read_text(encoding="utf-8")
 
 
 def test_new_provider_adapters_are_registered():
@@ -214,3 +214,12 @@ def test_upstream_directory_references_are_safety_scoped():
     assert refs["OSINT GitHub profiles"]["import_mode"] == "reference-only"
     assert refs["Worldwide OSINT tools map"]["import_mode"] == "curated-metadata-only"
     assert "precise individual geolocation" in data["supplemental_sources"]["curation_policy"]
+
+
+
+def test_public_data_adapters_are_registered():
+    entries = {item["id"]: item for item in load_catalog()["entries"]}
+    assert entries["usgs-earthquake-catalog"]["access"]["integration_status"] == "implemented"
+    assert entries["usgs-earthquake-catalog"]["access"]["adapter"] == "usgs-earthquake.events"
+    assert entries["world-bank-open-data"]["access"]["integration_status"] == "implemented"
+    assert entries["world-bank-open-data"]["access"]["adapter"] == "world-bank.indicator"
