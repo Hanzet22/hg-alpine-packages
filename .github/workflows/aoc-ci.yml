@@ -147,7 +147,7 @@ jobs:
               "$stage/usr/bin/osint" catalog search environment --category environment --limit 5 --json | python3 -m json.tool >/dev/null
               "$stage/usr/bin/osint" catalog search climate --format csv | head -n 2 | grep -q "score,id,name"
               "$stage/usr/bin/osint" catalog export --category environment --format json | python3 -m json.tool >/dev/null
-              "$stage/usr/bin/osint" catalog export --format csv | head -n 2 | grep -q "score,id,name"
+              "$stage/usr/bin/osint" catalog export --format csv | head -n 2 | grep -q "id,name,category"
             '
 
   apkbuild-source-checksum:
@@ -157,8 +157,8 @@ jobs:
         run: |
           archive="$RUNNER_TEMP/aoc-source.tar.gz"
           curl --fail --location --retry 3 --output "$archive" \
-            "https://github.com/Hanzet22/hg-alpine-packages/archive/a2bc19526e2eea4db532542b34ca3054b131d59d.tar.gz"
-          echo "320f9d3cb891974d9422d30605ae2459ba4bc9d1e02e20d3a688f7e1549aeb52  $archive" | sha256sum --check
+            "https://github.com/Hanzet22/hg-alpine-packages/archive/2d2c25e9fa010c47bb44fa956565b22f75a6d7d6.tar.gz"
+          echo "634cc55c3c7405786ea1087015d40e2719eff66c9a2b303c699d39030e497a1c  $archive" | sha256sum --check
           current="$RUNNER_TEMP/aoc-current-source.tar.gz"
           curl --fail --location --retry 3 --output "$current" "https://github.com/Hanzet22/hg-alpine-packages/archive/$GITHUB_SHA.tar.gz"
           echo "CURRENT_SOURCE_SHA256=$(sha256sum "$current" | cut -d " " -f1)"
