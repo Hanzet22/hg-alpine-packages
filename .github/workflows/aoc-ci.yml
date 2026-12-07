@@ -99,10 +99,24 @@ jobs:
   apkbuild-source-checksum:
     runs-on: ubuntu-latest
     steps:
-      - name: Hash the immutable source archive
+      - name: Verify the pinned source archive SHA-256
         run: |
           archive="$RUNNER_TEMP/aoc-source.tar.gz"
           curl --fail --location --retry 3 --output "$archive" \
             "https://github.com/Hanzet22/hg-alpine-packages/archive/f056a0ebb9efa6024170d8297e98ebabacc85154.tar.gz"
-          echo "Pinned source archive SHA-256:"
-          sha256sum "$archive"
+          echo "c2e26abf2407fc5c1430c87d4299caa46e67650a8622899c79ac02d19d219930  $archive" | sha256sum --check
+
+  apkbuild-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate APKBUILD with Alpine tooling
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/src" \
+            -w /src/aports/testing/alpine-osint-collection \
+            alpine:edge sh -ec '
+              apk add --no-cache alpine-sdk atools
+              abuild -F validate
+              apkbuild-lint APKBUILD
+            '
