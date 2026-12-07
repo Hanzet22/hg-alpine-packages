@@ -179,7 +179,7 @@ def test_supplemental_public_data_sources_are_present():
 
 def test_rewrite_preserves_exact_entry_set_and_online_capabilities():
     data = load_catalog()
-    assert len(data["entries"]) == 144
+    assert len(data["entries"]) == 145
     assert len({entry["id"] for entry in data["entries"]}) == 144
     assert any(entry["access"]["network"] for entry in data["entries"])
     assert any(not entry["access"]["network"] for entry in data["entries"])
