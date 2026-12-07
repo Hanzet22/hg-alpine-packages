@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 from urllib.parse import urlparse
 
+from aoc import cli
+
 CATALOG_PATH = Path(__file__).parents[1] / "data" / "catalog.json"
 ALLOWED_SCOPES = {
     "authorized-domain-research",
@@ -65,3 +67,41 @@ def test_catalog_excludes_person_tracking_and_credential_categories():
     )
     searchable = json.dumps(data).lower()
     assert not any(term in searchable for term in blocked_terms)
+
+
+def test_catalog_list_includes_category_counts(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "CATALOG", CATALOG_PATH)
+    assert cli.catalog_list() == 0
+    output = capsys.readouterr().out
+    assert "archives" in output
+    assert "entries" in output
+
+
+def test_catalog_list_json_is_machine_readable(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "CATALOG", CATALOG_PATH)
+    assert cli.catalog_list(output_json=True) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result
+    assert all("entry_count" in item for item in result)
+
+
+def test_catalog_show_returns_known_entry(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "CATALOG", CATALOG_PATH)
+    entry_id = load_catalog()["entries"][0]["id"]
+    assert cli.catalog_show(entry_id) == 0
+    assert entry_id in capsys.readouterr().out
+
+
+def test_catalog_show_rejects_unknown_entry(monkeypatch, capsys):
+    monkeypatch.setattr(cli, "CATALOG", CATALOG_PATH)
+    assert cli.catalog_show("not-a-real-entry") == 1
+    assert "not found" in capsys.readouterr().err
+
+
+def test_search_rejects_empty_query():
+    assert cli.catalog_search("  ", None, 10, False) == 2
+
+
+def test_search_rejects_unknown_category(monkeypatch):
+    monkeypatch.setattr(cli, "CATALOG", CATALOG_PATH)
+    assert cli.catalog_search("archive", "not-a-category", 10, False) == 2
