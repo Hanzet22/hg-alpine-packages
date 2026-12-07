@@ -43,3 +43,19 @@ jobs:
           components: rustfmt
       - run: cargo fmt --manifest-path projects/alpine-osint-collection/rust-core/Cargo.toml -- --check
       - run: cargo test --manifest-path projects/alpine-osint-collection/rust-core/Cargo.toml
+
+  alpine-build-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Rust core and Python wheel on Alpine Linux
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/src" \
+            -w /src/projects/alpine-osint-collection \
+            alpine:edge sh -ec '
+              apk add --no-cache cargo python3 py3-pip py3-setuptools py3-wheel
+              cargo test --manifest-path rust-core/Cargo.toml
+              python3 -m pip wheel --no-deps --no-build-isolation --wheel-dir /tmp/aoc-wheel .
+              test -n "$(find /tmp/aoc-wheel -maxdepth 1 -name "*.whl" -print -quit)"
+            '

@@ -7,7 +7,7 @@ Custom Alpine Linux packages maintained by Hanzet22.
 | Package | Version | Description |
 |---|---|---|
 | hg-hello | 1.0.0-r0 | Hello-world utility |
-| alpine-osint-collection | 0.1.0-r0 | Python + Rust offline-first OSINT catalog CLI |
+| alpine-osint-collection | 0.2.0-r0 | Python + Rust offline-first OSINT catalog CLI |
 
 ## Build
 
