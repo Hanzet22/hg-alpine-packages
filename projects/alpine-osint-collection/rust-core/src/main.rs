@@ -264,21 +264,37 @@ fn render_entries(entries: &[&Entry], format: OutputFormat) -> Result<String, se
     }
 }
 
-fn render_csv<'a>(entries: impl Iterator<Item = (Option<u32>, &'a Entry)>) -> String {
-    let mut output = String::from("score,id,name,category,description,url,scope\n");
+fn render_csv<'a>(
+    entries: impl Iterator<Item = (Option<u32>, &'a Entry)>,
+    include_score: bool,
+) -> String {
+    let mut output = if include_score {
+        String::from("score,id,name,category,description,url,scope\n")
+    } else {
+        String::from("id,name,category,description,url,scope\n")
+    };
     for (score, entry) in entries {
         let score = score.map(|value| value.to_string()).unwrap_or_default();
-        let mut fields = vec![entry.id.clone(), entry.name.clone(), entry.category.clone(),
-            entry.description.clone(), entry.url.clone(), entry.scope.clone()];
-        if include_score { fields.insert(0, score); }
-        output.push_str(&fields.iter().map(|field| csv_escape(field)).collect::<Vec<_>>().join(","));
+        let mut fields = vec![
+            entry.id.clone(),
+            entry.name.clone(),
+            entry.category.clone(),
+            entry.description.clone(),
+            entry.url.clone(),
+            entry.scope.clone(),
+        ];
+        if include_score {
+            fields.insert(0, score);
+        }
+        output.push_str(
+            &fields.iter().map(|field| csv_escape(field)).collect::<Vec<_>>().join(","),
+        );
         output.push('\n');
     }
     output
 }
-
 fn csv_escape(value: &str) -> String {
-    if value.contains([',', '"', '\n', '\r']) {
+    if value.chars().any(|ch| matches!(ch, ',' | '"' | '\n' | '\r')) {
         format!("\"{}\"", value.replace('"', "\"\""))
     } else {
         value.to_string()
@@ -327,7 +343,8 @@ mod tests {
 
     #[test]
     fn exact_name_ranks_above_description_match() {
-        let results = matching_entries(&sample_catalog(), "archive", None, 50);
+        let catalog = sample_catalog();
+        let results = matching_entries(&catalog, "archive", None, 50);
         assert_eq!(results[0].entry.id, "archive-index");
         assert!(results[0].score > results[1].score);
     }
@@ -339,7 +356,8 @@ mod tests {
 
     #[test]
     fn result_limit_is_applied_after_ranking() {
-        let results = matching_entries(&sample_catalog(), "archive", None, 1);
+        let catalog = sample_catalog();
+        let results = matching_entries(&catalog, "archive", None, 1);
         assert_eq!(results.len(), 1);
         assert_eq!(results[0].entry.id, "archive-index");
     }
