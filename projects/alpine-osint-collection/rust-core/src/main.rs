@@ -314,7 +314,7 @@ fn render_ranked(
             let mut output = String::new();
             for item in entries {
                 output.push_str(&format!(
-                    "[score: {}] {} ({}) — {}\n  URL: {}\n  Scope: {}\n  {}\n\n",
+                    "[score: {}] {} ({}) — {}\n  URL: {}\n  Scope: {}\n  Access: {} (network: {}, auth: {})\n  Integration: {}\n  {}\n\n",
                     item.score,
                     item.entry.name,
                     item.entry.category,
@@ -369,9 +369,9 @@ fn render_csv<'a>(
     include_score: bool,
 ) -> String {
     let mut output = if include_score {
-        String::from("score,id,name,category,description,url,scope\n")
+        String::from("score,id,name,category,description,url,scope,access_mode,network,authentication,integration_status\n")
     } else {
-        String::from("id,name,category,description,url,scope\n")
+        String::from("id,name,category,description,url,scope,access_mode,network,authentication,integration_status\n")
     };
     for (score, entry) in entries {
         let score = score.map(|value| value.to_string()).unwrap_or_default();
@@ -456,6 +456,7 @@ mod tests {
                     description: "A directory of archived public resources".into(),
                     url: "https://example.org/archive".into(),
                     scope: "public-web-content".into(),
+                    access: Access { mode: "web".into(), network: true, authentication: "none-listed".into(), execution: "remote-provider".into(), integration_status: "catalog-reference-only".into() },
                 },
             ],
         }
