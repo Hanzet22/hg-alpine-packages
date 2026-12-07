@@ -1,42 +1,41 @@
 # Alpine OSINT Collection
 
-A modular, source-led OSINT catalog and workflow CLI for Alpine Linux.
+Alpine OSINT Collection (AOC) is an offline-first, curated directory of public research resources with a small Python CLI and Rust search core.
 
-- **Python:** orchestration, catalog management and metadata.
-- **Rust:** fast local catalog search and structured output.
-- **Data:** versioned JSON; offline-first, with no network calls by default.
-- **Targets:** Alpine Linux aarch64 and x86_64.
+## Current scope
 
-The initial release is catalog-first. It does not implement private-person
-tracking, credential attacks, account access or invasive personal-data lookups.
-Integrations must be authorized and respect source terms, rate limits and
-applicable law. Do not submit private or sensitive URLs to public scanning
-services.
+The catalog is intentionally limited to:
+- domain and web-asset research for assets you own or are authorized to assess;
+- historical public web content and archives;
+- metadata inspection of media supplied by the user;
+- open government, scientific, and environmental datasets.
+
+It is a catalog and local search utility, not an automated people-search or surveillance suite. It does not include workflows for identifying or tracking private individuals, face recognition, credential discovery, leaked-data lookup, or operational military tracking. Respect source terms, privacy, sensitive-data restrictions, and applicable law.
+
+## Upstream attribution
+
+The initial curated catalog is adapted from [Cyber Detective's OSINT tools collection](https://github.com/cipher387/osint_stuff_tool_collection), upstream commit `bc0d81924d678b4fb5347e5fed86947098d866e1`, licensed under GPL-3.0-only. The upstream license is preserved at [LICENSES/GPL-3.0.txt](../../LICENSES/GPL-3.0.txt). AOC entries are selected and rewritten; this is not a mirror of the upstream repository. Each external service retains its own terms and policies.
 
 ## Commands
 
 ```sh
-osint version
 osint catalog list
+osint catalog validate
 osint catalog search domain
+osint version
 ```
 
-Search reads the bundled local catalog through the Rust core. It does not
-perform network requests.
+Search reads the local JSON catalog and does not make network requests. External services are opened or used separately by the operator.
 
 ## Development
 
-```sh
-cargo build --release --manifest-path rust-core/Cargo.toml
-PYTHONPATH=python AOC_CATALOG=data/catalog.json python3 -m aoc.cli catalog list
-PATH="$PWD/rust-core/target/release:$PATH" PYTHONPATH=python AOC_CATALOG=data/catalog.json python3 -m aoc.cli catalog search domain
-python3 -m pytest tests
-```
+- Python package source: `python/aoc`
+- Catalog: `data/catalog.json`
+- Rust search core: `rust-core`
+- Catalog tests: `tests`
 
-## Alpine packaging status
+Run Python checks with `python -m pytest tests`. Run Rust checks with `cargo fmt --check` and `cargo test` from `rust-core`.
 
-The APKBUILD draft is at
-`aports/testing/alpine-osint-collection/APKBUILD`. The APK recipe is not yet
-release-ready: a versioned source archive, verified checksum, dependency
-vendoring and an actual `abuild` build are still required. No installable APK
-is published yet.
+## Alpine package status
+
+The APKBUILD remains a packaging draft. A versioned source tag, generated SHA-512 checksum, committed Cargo lockfile, and real `abuild -r` builds for the declared architectures are still required before publishing an installable APK. No APK artifact is published by this branch yet.

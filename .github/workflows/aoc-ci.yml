@@ -7,11 +7,13 @@ on:
       - "projects/alpine-osint-collection/**"
       - "aports/testing/alpine-osint-collection/**"
       - ".github/workflows/aoc-ci.yml"
+      - "LICENSES/**"
   pull_request:
     paths:
       - "projects/alpine-osint-collection/**"
       - "aports/testing/alpine-osint-collection/**"
       - ".github/workflows/aoc-ci.yml"
+      - "LICENSES/**"
 
 jobs:
   python-catalog:
@@ -23,6 +25,13 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install pytest
       - run: python -m pytest projects/alpine-osint-collection/tests
+      - name: Validate CLI
+        env:
+          PYTHONPATH: projects/alpine-osint-collection/python
+          AOC_CATALOG: projects/alpine-osint-collection/data/catalog.json
+        run: |
+          python -m aoc.cli catalog validate
+          python -m aoc.cli catalog list
 
   rust-core:
     runs-on: ubuntu-latest
@@ -32,4 +41,4 @@ jobs:
         with:
           components: rustfmt
       - run: cargo fmt --manifest-path projects/alpine-osint-collection/rust-core/Cargo.toml -- --check
-      - run: cargo check --manifest-path projects/alpine-osint-collection/rust-core/Cargo.toml
+      - run: cargo test --manifest-path projects/alpine-osint-collection/rust-core/Cargo.toml

@@ -1,68 +1,145 @@
 {
   "schema_version": 1,
   "catalog_name": "Alpine OSINT Collection",
+  "catalog_version": "0.2.0",
+  "catalog_policy": "Curated public-source directory for authorized asset research, public web archives, user-provided media, and open environmental/scientific datasets. It does not provide person-finding, credential, leak, face-recognition, or operational tracking workflows.",
+  "upstream": {
+    "repository": "https://github.com/cipher387/osint_stuff_tool_collection",
+    "commit": "bc0d81924d678b4fb5347e5fed86947098d866e1",
+    "license": "GPL-3.0-only",
+    "license_file": "../../LICENSES/GPL-3.0.txt",
+    "attribution": "Curated and adapted entries from Cyber Detective's OSINT tools collection. Individual service names, URLs, descriptions, and terms remain attributable to their respective providers."
+  },
   "categories": [
     {
-      "id": "domain",
-      "name": "Domain and website research"
+      "id": "authorized-assets",
+      "name": "Authorized domain and web assets"
     },
     {
-      "id": "network",
-      "name": "Public network information"
-    },
-    {
-      "id": "archive",
+      "id": "archives",
       "name": "Public web archives"
     },
     {
       "id": "media",
-      "name": "Media metadata and verification"
+      "name": "User-provided media metadata"
     },
     {
-      "id": "science",
-      "name": "Scientific and public datasets"
+      "id": "public-data",
+      "name": "Open public datasets"
+    },
+    {
+      "id": "environment",
+      "name": "Environmental and scientific information"
     }
   ],
   "entries": [
     {
       "id": "crtsh",
       "name": "Certificate Transparency Search",
-      "category": "domain",
-      "description": "Public certificate records for domains you own or are authorized to assess.",
+      "category": "authorized-assets",
+      "description": "Review public certificate records for domains you own or are explicitly authorized to assess.",
       "url": "https://crt.sh/",
-      "scope": "authorized-domain-research"
-    },
-    {
-      "id": "internet-archive",
-      "name": "Internet Archive",
-      "category": "archive",
-      "description": "Historical snapshots of publicly available webpages.",
-      "url": "https://web.archive.org/",
-      "scope": "public-web-content"
+      "scope": "authorized-domain-research",
+      "upstream_section": "Domain/IP/Links"
     },
     {
       "id": "urlscan",
       "name": "urlscan.io",
-      "category": "network",
-      "description": "Public website scan results; submit only URLs you are authorized to disclose.",
+      "category": "authorized-assets",
+      "description": "Review public website scan results; submit only URLs you own or are authorized to disclose.",
       "url": "https://urlscan.io/",
-      "scope": "authorized-web-assets"
+      "scope": "authorized-web-assets",
+      "upstream_section": "Domain/IP/Links"
+    },
+    {
+      "id": "internet-archive",
+      "name": "Internet Archive",
+      "category": "archives",
+      "description": "Explore historical snapshots of publicly available webpages and archived public materials.",
+      "url": "https://web.archive.org/",
+      "scope": "public-web-content",
+      "upstream_section": "Archives"
     },
     {
       "id": "exiftool",
       "name": "ExifTool",
       "category": "media",
-      "description": "Local metadata inspection for media files you own or have permission to analyze.",
+      "description": "Inspect metadata in media files that you own or have permission to analyze; avoid using metadata to locate or profile people.",
       "url": "https://exiftool.org/",
-      "scope": "user-provided-media"
+      "scope": "user-provided-media",
+      "upstream_section": "Exif Analyze and editing"
     },
     {
       "id": "data-gov",
       "name": "Data.gov",
-      "category": "science",
-      "description": "Public government datasets for research and analysis.",
+      "category": "public-data",
+      "description": "Discover open United States government datasets for research and analysis.",
       "url": "https://data.gov/",
-      "scope": "public-datasets"
+      "scope": "public-datasets",
+      "upstream_section": "Datasets"
+    },
+    {
+      "id": "ngmdb",
+      "name": "National Geologic Map Database",
+      "category": "environment",
+      "description": "Explore public geological maps and scientific publications from the USGS database.",
+      "url": "https://ngmdb.usgs.gov/mapview/",
+      "scope": "public-environment-data",
+      "upstream_section": "Nature"
+    },
+    {
+      "id": "waqi",
+      "name": "World Air Quality Index",
+      "category": "environment",
+      "description": "View public air-quality information for environmental awareness and research.",
+      "url": "https://waqi.info/",
+      "scope": "public-environment-data",
+      "upstream_section": "Nature"
+    },
+    {
+      "id": "ncei-hazards",
+      "name": "NOAA Natural Hazards Viewer",
+      "category": "environment",
+      "description": "Explore public natural-hazard and environmental map information.",
+      "url": "https://www.ncei.noaa.gov/maps/hazards/",
+      "scope": "public-environment-data",
+      "upstream_section": "Nature"
+    },
+    {
+      "id": "macrostrat",
+      "name": "Macrostrat",
+      "category": "environment",
+      "description": "Explore an integrated public database of geological maps, units, and scientific information.",
+      "url": "https://macrostrat.org/",
+      "scope": "public-environment-data",
+      "upstream_section": "Nature"
+    },
+    {
+      "id": "gbif",
+      "name": "Global Biodiversity Information Facility",
+      "category": "environment",
+      "description": "Explore public biodiversity occurrence datasets; respect sensitive-species data restrictions and provider access conditions.",
+      "url": "https://www.gbif.org/",
+      "scope": "public-datasets",
+      "upstream_section": "Nature"
+    },
+    {
+      "id": "global-flood-database",
+      "name": "Global Flood Database",
+      "category": "environment",
+      "description": "Explore public historical flood-event data for environmental and climate research.",
+      "url": "https://global-flood-database.cloudtostreet.ai/",
+      "scope": "public-environment-data",
+      "upstream_section": "Nature"
+    },
+    {
+      "id": "light-pollution-map",
+      "name": "Light Pollution Map",
+      "category": "environment",
+      "description": "Explore public light-pollution measurements and map layers for environmental research.",
+      "url": "https://www.lightpollutionmap.info/",
+      "scope": "public-environment-data",
+      "upstream_section": "Nature"
     }
   ]
 }
