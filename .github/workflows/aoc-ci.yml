@@ -142,16 +142,8 @@ jobs:
         run: |
           archive="$RUNNER_TEMP/aoc-source.tar.gz"
           curl --fail --location --retry 3 --output "$archive" \
-            "https://github.com/Hanzet22/hg-alpine-packages/archive/f056a0ebb9efa6024170d8297e98ebabacc85154.tar.gz"
-          echo "c2e26abf2407fc5c1430c87d4299caa46e67650a8622899c79ac02d19d219930  $archive" | sha256sum --check
-      - name: Calculate current source archive SHA-256 for APKBUILD refresh
-        env:
-          SOURCE_SHA: ${{ github.sha }}
-        run: |
-          archive="$RUNNER_TEMP/aoc-current-source.tar.gz"
-          curl --fail --location --retry 3 --output "$archive" \
-            "https://github.com/Hanzet22/hg-alpine-packages/archive/$SOURCE_SHA.tar.gz"
-          sha256sum "$archive"
+            "https://github.com/Hanzet22/hg-alpine-packages/archive/a2bc19526e2eea4db532542b34ca3054b131d59d.tar.gz"
+          echo "320f9d3cb891974d9422d30605ae2459ba4bc9d1e02e20d3a688f7e1549aeb52  $archive" | sha256sum --check
 
   apkbuild-validation:
     runs-on: ubuntu-latest
