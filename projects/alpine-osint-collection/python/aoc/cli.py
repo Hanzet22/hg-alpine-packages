@@ -48,7 +48,7 @@ def validate_catalog() -> int:
     if len(entry_ids) != len(set(entry_ids)):
         errors.append("entry IDs must be unique")
 
-    required = ("id", "name", "category", "description", "url", "scope")
+    required = ("id", "name", "category", "description", "url", "scope", "access")
     for entry in entries:
         if any(not entry.get(key) for key in required):
             errors.append(f"{entry.get('id', '<unknown>')}: missing required metadata")
@@ -60,6 +60,11 @@ def validate_catalog() -> int:
             errors.append(f"{entry['id']}: URL must be an HTTPS URL")
         if entry["scope"] not in ALLOWED_SCOPES:
             errors.append(f"{entry['id']}: unsupported scope {entry['scope']}")
+        access = entry.get("access", {})
+        if not all(access.get(key) is not None for key in ("mode", "network", "authentication", "execution", "integration_status")):
+            errors.append(f"{entry['id']}: incomplete access metadata")
+        if access.get("integration_status") != "catalog-reference-only":
+            errors.append(f"{entry['id']}: unsupported AOC integration status")
 
     if errors:
         for error in errors:
@@ -102,6 +107,7 @@ def catalog_show(entry_id: str, output_json: bool = False) -> int:
     else:
         for key in ("name", "id", "category", "description", "url", "scope"):
             print(f"{key}: {entry.get(key, '')}")
+        print(f"access: {json.dumps(entry.get('access', {}), ensure_ascii=False)}")
     return 0
 
 
@@ -155,7 +161,7 @@ def catalog_export(category: str | None, output_format: str, output: str | None)
 def main() -> int:
     parser = argparse.ArgumentParser(
         prog="osint",
-        description="Offline-first Alpine OSINT Collection catalog",
+        description="Online-capable Alpine OSINT Collection registry",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 

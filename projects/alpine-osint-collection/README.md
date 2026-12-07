@@ -4,11 +4,11 @@
 
 # Alpine OSINT Collection
 
-Alpine OSINT Collection (AOC) is an offline-first public-source research directory with a Python CLI and Rust search core, packaged for Alpine Linux.
+Alpine OSINT Collection (AOC) is an online-capable registry of public-source research services, APIs, upstream CLI tools, and local processing utilities, packaged for Alpine Linux. Python provides the user-facing CLI and Rust provides the catalog/search core.
 
 ## Ported catalog
 
-Version **0.5.0** contains **144 curated entries** adapted from the upstream collection across six categories:
+Version **0.6.0** contains **144 rewritten entries** adapted from the upstream collection across six categories:
 
 | Category | Entries |
 | --- | ---: |
@@ -20,11 +20,11 @@ Version **0.5.0** contains **144 curated entries** adapted from the upstream col
 | Public-data visualization and web capture | 7 |
 | **Total** | **144** |
 
-The upstream import is based on the complete README at commit `bc0d81924d678b4fb5347e5fed86947098d866e1`. Version 0.5.0 also adds six independently reviewed public-data references: Microsoft Planetary Computer, Copernicus Data Space, NASA Earthdata, NOAA NCEI, OpenAQ, and Open Geospatial Data Catalogs. GBIF was already present in the original catalog. These supplemental references are recorded separately in the catalog metadata. It imports public environmental/scientific resources, open datasets, archives, user-provided media analysis, and public visualization/capture resources. The source list is much larger than a single executable application; external services remain external links and are not bundled or automatically invoked.
+The 144 existing IDs are retained exactly; this revision adds and removes zero entries. Every record has been rewritten and classified by access mode, network requirement, authentication expectation, execution location, and current AOC integration status. The registry distinguishes provider-hosted web services and APIs from upstream CLI/libraries, browser extensions, desktop software, and local file-processing utilities. The catalog covers authorized web assets, public archives, user-provided media, environmental data, open research datasets, and visualization. Provider services remain online sources; their APIs, credentials, quotas, terms, and availability are controlled by each provider.
 
 ## Safety and scope
 
-AOC is a catalog and local search utility, not an automated people-search or surveillance suite. It excludes workflows for identifying or tracking private individuals, face recognition, credential discovery, leaked-data lookup, account access, and operational military tracking. Domain research is limited to assets you own or are explicitly authorized to assess. Media analysis is limited to files supplied by the user. Respect source terms, privacy, sensitive-data restrictions, and applicable law.
+AOC is a source registry and research utility, not an automated private-person search or surveillance suite. It excludes workflows for identifying or tracking private individuals, face recognition, credential discovery, leaked-data lookup, account access, and operational targeting. Domain research is limited to assets you own or are explicitly authorized to assess. Media analysis is limited to files supplied by the user or otherwise authorized media. Historical demographic sources are for aggregate archival research, not locating or profiling people. Respect source terms, privacy, sensitive-data restrictions, rate limits, and applicable law.
 
 ## Commands
 
@@ -44,9 +44,7 @@ osint catalog show internet-archive --json
 osint version
 ```
 
-Search uses deterministic local relevance scoring: exact identifiers and names rank above category and description matches, with token matches used as tie-breaking signal. Results sort by score and then name for stable output. JSON, CSV and readable TXT output can be written to stdout or a local file. Export supports the full catalog or one category.
-
-All catalog listing, detail, export, and validation commands read local JSON data. Search and export are delegated to the local Rust core. No command makes network requests; external services remain separate links for an operator to evaluate and open manually.
+Search uses deterministic relevance scoring over names, identifiers, categories, descriptions, and access metadata. Results sort by score and then name for stable output. JSON, CSV and readable TXT output can be written to stdout or a local file. Export supports the full catalog or one category. The registry identifies online-capable sources and provider requirements; it does not misrepresent a catalog record as a live connector. AOC's current CLI searches and exports its registry locally, while network retrieval is performed by the selected upstream provider or tool. Direct provider adapters must be implemented and marked separately before AOC can claim to invoke them.
 
 ## Provenance and licensing
 

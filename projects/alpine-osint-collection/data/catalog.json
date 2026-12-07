@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "catalog_name": "Alpine OSINT Collection",
-  "catalog_version": "0.5.0",
-  "catalog_policy": "Curated public-source directory for authorized asset research, public web archives, user-provided media, and open environmental/scientific datasets. It does not provide person-finding, credential, leak, face-recognition, or operational tracking workflows.",
+  "catalog_version": "0.6.0",
+  "catalog_policy": "Online-capable registry of public-source research services, documented APIs, upstream CLI/libraries, and local media or archive utilities. AOC records access modes and provider requirements; it does not claim external integrations are implemented unless explicitly marked. Use only public sources and assets you are authorized to assess; do not use the collection for private-person tracking, identity inference, credential discovery, or targeting.",
   "upstream": {
     "repository": "https://github.com/cipher387/osint_stuff_tool_collection",
     "commit": "bc0d81924d678b4fb5347e5fed86947098d866e1",
@@ -10,7 +10,7 @@
     "license_file": "../../LICENSES/GPL-3.0.txt",
     "attribution": "Curated and adapted entries from Cyber Detective's OSINT tools collection. Individual service names, URLs, descriptions, and terms remain attributable to their respective providers.",
     "last_synced": "2026-12-07",
-    "sync_policy": "Reviewed the complete upstream README; imported the public research, archives, media, environmental, science and visualization sections. Excluded invasive personal-data, credential, social-account, face-recognition, military-tracking and other high-risk categories."
+    "sync_policy": "All 144 retained entries have been rewritten and classified by access mode, network requirement, authentication expectations, execution location, and AOC integration status. No entries were added or removed. Provider availability, API terms, quotas, and licensing remain subject to each source."
   },
   "categories": [
     {
@@ -43,1297 +43,2305 @@
       "id": "crtsh",
       "name": "Certificate Transparency Search",
       "category": "authorized-assets",
-      "description": "Review public certificate records for domains you own or are explicitly authorized to assess.",
+      "description": "For domains and web properties you own or are explicitly authorized to assess, use Certificate Transparency Search to review public certificate records for domains you own or are explicitly authorized to assess. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://crt.sh/",
       "scope": "authorized-domain-research",
-      "upstream_section": "Domain/IP/Links"
+      "upstream_section": "Domain/IP/Links",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "urlscan",
       "name": "urlscan.io",
       "category": "authorized-assets",
-      "description": "Review public website scan results; submit only URLs you own or are authorized to disclose.",
+      "description": "For domains and web properties you own or are explicitly authorized to assess, use urlscan.io to review public website scan results; submit only URLs you own or are authorized to disclose. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://urlscan.io/",
       "scope": "authorized-web-assets",
-      "upstream_section": "Domain/IP/Links"
+      "upstream_section": "Domain/IP/Links",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "account-or-api-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "internet-archive",
       "name": "Internet Archive",
       "category": "archives",
-      "description": "Explore historical snapshots of publicly available webpages and archived public materials.",
+      "description": "For publicly accessible historical web material, use Internet Archive to explore historical snapshots of publicly available webpages and archived public materials. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://web.archive.org/",
       "scope": "public-web-content",
-      "upstream_section": "Archives"
+      "upstream_section": "Archives",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "exiftool",
       "name": "ExifTool",
       "category": "media",
-      "description": "Inspect metadata in media files that you own or have permission to analyze; avoid using metadata to locate or profile people.",
+      "description": "For user-supplied or otherwise authorized media and content, use ExifTool to inspect metadata in media files that you own or have permission to analyze; avoid using metadata to locate or profile people. The upstream utility performs local processing; install and run the upstream project separately, and provide only files you are authorized to process.",
       "url": "https://exiftool.org/",
       "scope": "user-provided-media",
-      "upstream_section": "Exif Analyze and editing"
+      "upstream_section": "Exif Analyze and editing",
+      "access": {
+        "mode": "local-tool",
+        "network": false,
+        "authentication": "not-applicable",
+        "execution": "local-client",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "data-gov",
       "name": "Data.gov",
       "category": "public-data",
-      "description": "Discover open United States government datasets for research and analysis.",
+      "description": "For open scholarly or public-dataset research, use Data.gov to discover open United States government datasets for research and analysis. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://data.gov/",
       "scope": "public-datasets",
-      "upstream_section": "Datasets"
+      "upstream_section": "Datasets",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "ngmdb",
       "name": "National Geologic Map Database",
       "category": "environment",
-      "description": "Explore public geological maps and scientific publications from the USGS database.",
+      "description": "For public environmental and Earth-science research, use National Geologic Map Database to explore public geological maps and scientific publications from the USGS database. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://ngmdb.usgs.gov/mapview/",
       "scope": "public-environment-data",
-      "upstream_section": "Nature"
+      "upstream_section": "Nature",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "waqi",
       "name": "World Air Quality Index",
       "category": "environment",
-      "description": "View public air-quality information for environmental awareness and research.",
+      "description": "For public environmental and Earth-science research, use World Air Quality Index to view public air-quality information for environmental awareness and research. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://waqi.info/",
       "scope": "public-environment-data",
-      "upstream_section": "Nature"
+      "upstream_section": "Nature",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "ncei-hazards",
       "name": "NOAA Natural Hazards Viewer",
       "category": "environment",
-      "description": "Explore public natural-hazard and environmental map information.",
+      "description": "For public environmental and Earth-science research, use NOAA Natural Hazards Viewer to explore public natural-hazard and environmental map information. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.ncei.noaa.gov/maps/hazards/",
       "scope": "public-environment-data",
-      "upstream_section": "Nature"
+      "upstream_section": "Nature",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "macrostrat",
       "name": "Macrostrat",
       "category": "environment",
-      "description": "Explore an integrated public database of geological maps, units, and scientific information.",
+      "description": "For public environmental and Earth-science research, use Macrostrat to explore an integrated public database of geological maps, units, and scientific information. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://macrostrat.org/",
       "scope": "public-environment-data",
-      "upstream_section": "Nature"
+      "upstream_section": "Nature",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "gbif",
       "name": "Global Biodiversity Information Facility",
       "category": "environment",
-      "description": "Explore public biodiversity occurrence datasets; respect sensitive-species data restrictions and provider access conditions.",
+      "description": "For public environmental and Earth-science research, use Global Biodiversity Information Facility to explore public biodiversity occurrence datasets; respect sensitive-species data restrictions and provider access conditions. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.gbif.org/",
       "scope": "public-datasets",
-      "upstream_section": "Nature"
+      "upstream_section": "Nature",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "global-flood-database",
       "name": "Global Flood Database",
       "category": "environment",
-      "description": "Explore public historical flood-event data for environmental and climate research.",
+      "description": "For public environmental and Earth-science research, use Global Flood Database to explore public historical flood-event data for environmental and climate research. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://global-flood-database.cloudtostreet.ai/",
       "scope": "public-environment-data",
-      "upstream_section": "Nature"
+      "upstream_section": "Nature",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "light-pollution-map",
       "name": "Light Pollution Map",
       "category": "environment",
-      "description": "Explore public light-pollution measurements and map layers for environmental research.",
+      "description": "For public environmental and Earth-science research, use Light Pollution Map to explore public light-pollution measurements and map layers for environmental research. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.lightpollutionmap.info/",
       "scope": "public-environment-data",
-      "upstream_section": "Nature"
+      "upstream_section": "Nature",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "map-view-ngmdb",
       "name": "Map View NGMDB",
       "category": "environment",
-      "description": "Map for exploring some geologic maps and articles from the NGMDB (National Geologic Map Database).",
+      "description": "For public environmental and Earth-science research, use Map View NGMDB to map for exploring some geologic maps and articles from the NGMDB (National Geologic Map Database). The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://ngmdb.usgs.gov/mapview/?center=-97,39.6&zoom=4",
       "scope": "public-environment-data",
-      "upstream_section": "Nature"
+      "upstream_section": "Nature",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "lightingmaps",
       "name": "Lightingmaps",
       "category": "environment",
-      "description": "Lightning strikes in real time and also data on thunderstorms that ended months or years ago.",
+      "description": "For public environmental and Earth-science research, use Lightingmaps to lightning strikes in real time and also data on thunderstorms that ended months or years ago. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.lightningmaps.org/",
       "scope": "public-environment-data",
-      "upstream_section": "Nature"
+      "upstream_section": "Nature",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "fire-map-nasa",
       "name": "Fire MAP NASA",
       "category": "environment",
-      "description": "Online map of fire hotspots around the world (data from VIIRS and MODIS satellites, last 24 hours).",
+      "description": "For public environmental and Earth-science research, use Fire MAP NASA to online map of fire hotspots around the world (data from VIIRS and MODIS satellites, last 24 hours). The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://firms.modaps.eosdis.nasa.gov/map/",
       "scope": "public-environment-data",
-      "upstream_section": "Nature"
+      "upstream_section": "Nature",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "mindat-org",
       "name": "Mindat.org",
       "category": "environment",
-      "description": "Mineral maps for different countries.",
+      "description": "For public environmental and Earth-science research, use Mindat.org to mineral maps for different countries. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.mindat.org/countrylist.php",
       "scope": "public-environment-data",
-      "upstream_section": "Nature"
+      "upstream_section": "Nature",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "soar-earth",
       "name": "Soar.earth",
       "category": "environment",
-      "description": "Big collection satellite, drone and ecological maps.",
+      "description": "For public environmental and Earth-science research, use Soar.earth to big collection satellite, drone and ecological maps. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://soar.earth/",
       "scope": "public-environment-data",
-      "upstream_section": "Nature"
+      "upstream_section": "Nature",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "global-biodiversity-information-facility",
       "name": "Global Biodiversity Information Facility",
       "category": "environment",
-      "description": "Enter the name of an animal, bird or plant to see a map of where it has been spotted.",
+      "description": "For public environmental and Earth-science research, use Global Biodiversity Information Facility to enter the name of an animal, bird or plant to see a map of where it has been spotted. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.gbif.org/occurrence/map?q=cobra",
       "scope": "public-environment-data",
-      "upstream_section": "Nature"
+      "upstream_section": "Nature",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "natural-hazards-map-worldwide",
       "name": "Natural Hazards Map (worldwide)",
       "category": "environment",
-      "description": "Enter location and assess the risk of flooding, earthquakes and hail in this place on the map.",
+      "description": "For public environmental and Earth-science research, use Natural Hazards Map (worldwide) to enter location and assess the risk of flooding, earthquakes and hail in this place on the map. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.fmglobal.com/research-and-resources/nathaz-toolkit/flood-map",
       "scope": "public-environment-data",
-      "upstream_section": "Nature"
+      "upstream_section": "Nature",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "gaisma",
       "name": "Gaisma",
       "category": "environment",
-      "description": "A site for those who verify the location of a photo by the position of the sun. It is very much inferior in functionality to http://timeanddate.com, but its interface is much simpler.",
+      "description": "For public environmental and Earth-science research, use Gaisma to a site for those who verify the location of a photo by the position of the sun. It is very much inferior in functionality to http://timeanddate.com, but its interface is much simpler. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.gaisma.com/en/",
       "scope": "public-environment-data",
-      "upstream_section": "Nature"
+      "upstream_section": "Nature",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "globalfishingmap",
       "name": "GlobalFishingMap",
       "category": "environment",
-      "description": "Click on a point on the map and get the data on the current fishing effort at that location.",
+      "description": "Explore public fishing-activity indicators for fisheries research and conservation; interpret coverage and update intervals using provider metadata.",
       "url": "https://globalfishingwatch.org/map/",
       "scope": "public-environment-data",
-      "upstream_section": "Hydrology"
+      "upstream_section": "Hydrology",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "global-wetlands-map",
       "name": "Global Wetlands Map",
       "category": "environment",
-      "description": "Interactive map of open waters, mangroves, swamps, fens, riverines, floodswamps, marshs, wet meadows and floodplains (unfortunately, there are not all countries in the world).",
+      "description": "For public environmental and Earth-science research, use Global Wetlands Map to interactive map of open waters, mangroves, swamps, fens, riverines, floodswamps, marshs, wet meadows and floodplains (unfortunately, there are not all countries in the world). The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www2.cifor.org/global-wetlands/",
       "scope": "public-environment-data",
-      "upstream_section": "Hydrology"
+      "upstream_section": "Hydrology",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "ocearch-shark-tracker",
       "name": "Ocearch Shark Tracker",
       "category": "environment",
-      "description": "Click on a shark on the world map and find out its name, size and travel log.",
+      "description": "Explore published animal-tag observations for conservation and marine-science context; respect provider delays and wildlife-protection restrictions.",
       "url": "https://www.ocearch.org/tracker/",
       "scope": "public-environment-data",
-      "upstream_section": "Hydrology"
+      "upstream_section": "Hydrology",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "surging-seas-risk-zone-map",
       "name": "Surging Seas: Risk Zone Map",
       "category": "environment",
-      "description": "Map of points where there is a risk of significant sea level rise in the event of melting glaciers.",
+      "description": "For public environmental and Earth-science research, use Surging Seas: Risk Zone Map to map of points where there is a risk of significant sea level rise in the event of melting glaciers. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://ss2.climatecentral.org/#12/40.7298/-74.0070?show=satellite&projections=0-K14_RCP85-SLR&level=5&unit=feet&pois=hide",
       "scope": "public-environment-data",
-      "upstream_section": "Hydrology"
+      "upstream_section": "Hydrology",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "usa-fishermap",
       "name": "USA Fishermap",
       "category": "environment",
-      "description": "When you click on a freshwater body of water, its detailed map opens, on which the depth at different points is marked.",
+      "description": "For public environmental and Earth-science research, use USA Fishermap to when you click on a freshwater body of water, its detailed map opens, on which the depth at different points is marked. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://usa.fishermap.org/depth-map/",
       "scope": "public-environment-data",
-      "upstream_section": "Hydrology"
+      "upstream_section": "Hydrology",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "ngdc-bathymetry-map",
       "name": "NGDC Bathymetry map",
       "category": "environment",
-      "description": "Worldwide detailed interactive bathymetry map.",
+      "description": "For public environmental and Earth-science research, use NGDC Bathymetry map to worldwide detailed interactive bathymetry map. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://maps.ngdc.noaa.gov/viewers/bathymetry/",
       "scope": "public-environment-data",
-      "upstream_section": "Hydrology"
+      "upstream_section": "Hydrology",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "rivermap",
       "name": "Rivermap",
       "category": "environment",
-      "description": "Online map with the most detailed information on Europe's rivers (mostly central for the time being, but the data is being updated): direction and speed, water temperature, depth, slope angle, etc.",
+      "description": "For public environmental and Earth-science research, use Rivermap to online map with the most detailed information on Europe's rivers (mostly central for the time being, but the data is being updated): direction and speed, water temperature, depth, slope angle, etc. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://rivermap.org/map/#sprache=en",
       "scope": "public-environment-data",
-      "upstream_section": "Hydrology"
+      "upstream_section": "Hydrology",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "river-runner-global",
       "name": "River Runner Global",
       "category": "environment",
-      "description": "Click on any point on the map and trace the path that a drop of rainwater takes from current location to the world's oceans.",
+      "description": "For public environmental and Earth-science research, use River Runner Global to click on any point on the map and trace the path that a drop of rainwater takes from current location to the world's oceans. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://river-runner-global.samlearner.com/",
       "scope": "public-environment-data",
-      "upstream_section": "Hydrology"
+      "upstream_section": "Hydrology",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "my-ocean-pro",
       "name": "My Ocean Pro",
       "category": "environment",
-      "description": "An online map tool for exploring seas and oceans, with more than 277 datasets, including temperature, salinity, wave height, sea ice, acidity, and oxygen concentration.",
+      "description": "For public environmental and Earth-science research, use My Ocean Pro to an online map tool for exploring seas and oceans, with more than 277 datasets, including temperature, salinity, wave height, sea ice, acidity, and oxygen concentration. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://data.marine.copernicus.eu/viewer/expert",
       "scope": "public-environment-data",
-      "upstream_section": "Hydrology"
+      "upstream_section": "Hydrology",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "arcgis-experience",
       "name": "Arcgis experience",
       "category": "environment",
-      "description": "World Reef Map (with video)",
+      "description": "For public environmental and Earth-science research, use Arcgis experience to world Reef Map (with video) The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://experience.arcgis.com/experience/094f432801904cdeb1fe78495a0b4305#data_s=id%3AdataSource_2-19be67fb632-layer-36-19be67fbe2a-layer-113%3A17547%2Cid%3AdataSource_2-19bd8480022-layer-95%3A9%2Cid%3AdataSource_2-19be2132059-layer-9%3A68",
       "scope": "public-environment-data",
-      "upstream_section": "Seafloor"
+      "upstream_section": "Seafloor",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "international-hydrographic-organization",
       "name": "International Hydrographic Organization",
       "category": "environment",
-      "description": "Bathymetric Data Viewer (worldwide map)",
+      "description": "For public environmental and Earth-science research, use International Hydrographic Organization to bathymetric Data Viewer (worldwide map) The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.ncei.noaa.gov/maps/iho_dcdb/",
       "scope": "public-environment-data",
-      "upstream_section": "Seafloor"
+      "upstream_section": "Seafloor",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "gbplates-portal",
       "name": "GBPlates portal",
       "category": "environment",
-      "description": "Seabed Lithology Map",
+      "description": "For public environmental and Earth-science research, use GBPlates portal to seabed Lithology Map The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://portal.gplates.org/cesium/?view=seabed",
       "scope": "public-environment-data",
-      "upstream_section": "Seafloor"
+      "upstream_section": "Seafloor",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "arcgis-living-atlas",
       "name": "Arcgis Living Atlas",
       "category": "environment",
-      "description": "Ecological Marine Unit Explorer",
+      "description": "For public environmental and Earth-science research, use Arcgis Living Atlas to ecological Marine Unit Explorer The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://livingatlas.arcgis.com/emu/#viewpoint=358,1934667,102100,-6700760.335,5209373.047,-6.883&camera=2,50,102100,-6720824.116,4607338.592,371299.140",
       "scope": "public-environment-data",
-      "upstream_section": "Seafloor"
+      "upstream_section": "Seafloor",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "ventusky-com",
       "name": "Ventusky.com",
       "category": "environment",
-      "description": "Collection of weather map (wind, rain, temperature, air pressure, humidity, waves etc).",
+      "description": "For public environmental and Earth-science research, use Ventusky.com to collection of weather map (wind, rain, temperature, air pressure, humidity, waves etc). The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.ventusky.com/",
       "scope": "public-environment-data",
-      "upstream_section": "Weather"
+      "upstream_section": "Weather",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "wunderground",
       "name": "Wunderground",
       "category": "environment",
-      "description": "Weather history data.",
+      "description": "For public environmental and Earth-science research, use Wunderground to weather history data. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.wunderground.com/history",
       "scope": "public-environment-data",
-      "upstream_section": "Weather"
+      "upstream_section": "Weather",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "cyclocane",
       "name": "Cyclocane",
       "category": "environment",
-      "description": "Click on the hurricane on the map and get detailed information about it",
+      "description": "For public environmental and Earth-science research, use Cyclocane to click on the hurricane on the map and get detailed information about it The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://cyclocane.com",
       "scope": "public-environment-data",
-      "upstream_section": "Weather"
+      "upstream_section": "Weather",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "meteoblue",
       "name": "MeteoBlue",
       "category": "environment",
-      "description": "Weather stats data.",
+      "description": "For public environmental and Earth-science research, use MeteoBlue to weather stats data. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.meteoblue.com/",
       "scope": "public-environment-data",
-      "upstream_section": "Weather"
+      "upstream_section": "Weather",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "pastclimate",
       "name": "PastClimate",
       "category": "environment",
-      "description": "Weather on a past date and month-by-month climate for tens of thousands of cities (ERA5 reanalysis, hourly records from 2016).",
+      "description": "For public environmental and Earth-science research, use PastClimate to weather on a past date and month-by-month climate for tens of thousands of cities (ERA5 reanalysis, hourly records from 2016). The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.pastclimate.com/",
       "scope": "public-environment-data",
-      "upstream_section": "Weather"
+      "upstream_section": "Weather",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "zoom-earth",
       "name": "Zoom.earth",
       "category": "environment",
-      "description": "Worldwide map of rains, storms, fires, heats, winds and others natural phenomenas.",
+      "description": "For public environmental and Earth-science research, use Zoom.earth to worldwide map of rains, storms, fires, heats, winds and others natural phenomenas. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://zoom.earth/",
       "scope": "public-environment-data",
-      "upstream_section": "Weather"
+      "upstream_section": "Weather",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "google-earth",
       "name": "Google Earth",
       "category": "environment",
-      "description": "3D representation of Earth based primarily on satellite imagery",
+      "description": "For public environmental and Earth-science research, use Google Earth to 3D representation of Earth based primarily on satellite imagery The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.google.com/earth/",
       "scope": "public-environment-data",
-      "upstream_section": "Satellite/aerial imagery"
+      "upstream_section": "Satellite/aerial imagery",
+      "access": {
+        "mode": "web+download",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "historical-satellite",
       "name": "Historical satellite",
       "category": "environment",
-      "description": "A free online tool for comparing satellite images from different time periods and sources: Google Earth, Bing Single, ESRI Wayback, EOX Sentinel and 2NASA HLS.",
+      "description": "For public environmental and Earth-science research, use Historical satellite to a free online tool for comparing satellite images from different time periods and sources: Google Earth, Bing Single, ESRI Wayback, EOX Sentinel and 2NASA HLS. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://historical-satellite.iconem.com",
       "scope": "public-environment-data",
-      "upstream_section": "Satellite/aerial imagery"
+      "upstream_section": "Satellite/aerial imagery",
+      "access": {
+        "mode": "web+download",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "usgs-earth-explorer",
       "name": "USGS Earth Explorer",
       "category": "environment",
-      "description": "more than 40 years old collection of satellite imagery",
+      "description": "For public environmental and Earth-science research, use USGS Earth Explorer to more than 40 years old collection of satellite imagery The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://earthexplorer.usgs.gov/",
       "scope": "public-environment-data",
-      "upstream_section": "Satellite/aerial imagery"
+      "upstream_section": "Satellite/aerial imagery",
+      "access": {
+        "mode": "web+download",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "landviewer",
       "name": "Landviewer",
       "category": "environment",
-      "description": "satellite observation imagery tool that allows for on-the-fly searching, processing and getting valuable insights from satellite data to tackle real business issues",
+      "description": "For public environmental and Earth-science research, use Landviewer to satellite observation imagery tool that allows for on-the-fly searching, processing and getting valuable insights from satellite data to tackle real business issues The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://eos.com/products/landviewer/",
       "scope": "public-environment-data",
-      "upstream_section": "Satellite/aerial imagery"
+      "upstream_section": "Satellite/aerial imagery",
+      "access": {
+        "mode": "web+download",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "copernicus-open-access-hub",
       "name": "Copernicus Open Access Hub",
       "category": "environment",
-      "description": "ESA's open access portal to Sentinel data",
+      "description": "For public environmental and Earth-science research, use Copernicus Open Access Hub to eSA's open access portal to Sentinel data The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://scihub.copernicus.eu/",
       "scope": "public-environment-data",
-      "upstream_section": "Satellite/aerial imagery"
+      "upstream_section": "Satellite/aerial imagery",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "sentinel-hub-eo-browser",
       "name": "Sentinel Hub EO Browser",
       "category": "environment",
-      "description": "complete archive of Sentinel-1, Sentinel-2, Sentinel-3, Sentinel-5P, ESA's archive of Landsat 5, 7 and 8, global coverage of Landsat 8, Envisat Meris, MODIS, Proba-V and GIBS products in one place.",
+      "description": "For public environmental and Earth-science research, use Sentinel Hub EO Browser to complete archive of Sentinel-1, Sentinel-2, Sentinel-3, Sentinel-5P, ESA's archive of Landsat 5, 7 and 8, global coverage of Landsat 8, Envisat Meris, MODIS, Proba-V and GIBS products in one place. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://apps.sentinel-hub.com/eo-browser/",
       "scope": "public-environment-data",
-      "upstream_section": "Satellite/aerial imagery"
+      "upstream_section": "Satellite/aerial imagery",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "sentinel-hub-playground",
       "name": "Sentinel Hub Playground",
       "category": "environment",
-      "description": "tool for viewing satellite images with different effects and rendering.",
+      "description": "For public environmental and Earth-science research, use Sentinel Hub Playground to tool for viewing satellite images with different effects and rendering. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://apps.sentinel-hub.com/sentinel-playground/",
       "scope": "public-environment-data",
-      "upstream_section": "Satellite/aerial imagery"
+      "upstream_section": "Satellite/aerial imagery",
+      "access": {
+        "mode": "web+download",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "nasa-earthdata-search",
       "name": "NASA Earthdata Search",
       "category": "environment",
-      "description": "search in 8555+ collection and photos.",
+      "description": "For public environmental and Earth-science research, use NASA Earthdata Search to search in 8555+ collection and photos. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://search.earthdata.nasa.gov/",
       "scope": "public-environment-data",
-      "upstream_section": "Satellite/aerial imagery"
+      "upstream_section": "Satellite/aerial imagery",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "noaa-data-access-viewer",
       "name": "NOAA Data Access Viewer",
       "category": "environment",
-      "description": "satellite images of the coastal U.S.(discover, customize, and download authoritative land cover, imagery, and lidar data.)",
+      "description": "For public environmental and Earth-science research, use NOAA Data Access Viewer to satellite images of the coastal U.S.(discover, customize, and download authoritative land cover, imagery, and lidar data.) The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://coast.noaa.gov/dataviewer/#/",
       "scope": "public-environment-data",
-      "upstream_section": "Satellite/aerial imagery"
+      "upstream_section": "Satellite/aerial imagery",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "nasa-worldview",
       "name": "NASA WorldView",
       "category": "environment",
-      "description": "high resolution and high quality satellite images.",
+      "description": "For public environmental and Earth-science research, use NASA WorldView to high resolution and high quality satellite images. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://worldview.earthdata.nasa.gov/",
       "scope": "public-environment-data",
-      "upstream_section": "Satellite/aerial imagery"
+      "upstream_section": "Satellite/aerial imagery",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "alos",
       "name": "ALOS",
       "category": "environment",
-      "description": "\"Advanced land Observer Satellite\" images collection (Japan)",
+      "description": "For public environmental and Earth-science research, use ALOS to advanced land Observer Satellite\" images collection (Japan) The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.eorc.jaxa.jp/ALOS/jp/alos-4/a4_about_j.htm",
       "scope": "public-environment-data",
-      "upstream_section": "Satellite/aerial imagery"
+      "upstream_section": "Satellite/aerial imagery",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "bhuvan",
       "name": "Bhuvan",
       "category": "environment",
-      "description": "Indian Geo-platfrom of ISRO.",
+      "description": "For public environmental and Earth-science research, use Bhuvan to indian Geo-platfrom of ISRO. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://bhuvan.nrsc.gov.in/home/index.php",
       "scope": "public-environment-data",
-      "upstream_section": "Satellite/aerial imagery"
+      "upstream_section": "Satellite/aerial imagery",
+      "access": {
+        "mode": "web+download",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "openaerialmap",
       "name": "OpenAerialMap",
       "category": "environment",
-      "description": "set of tools for searching, sharing, and using openly licensed satellite and unmanned aerial vehicle (UAV) imagery",
+      "description": "For public environmental and Earth-science research, use OpenAerialMap to set of tools for searching, sharing, and using openly licensed satellite and unmanned aerial vehicle (UAV) imagery The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://map.openaerialmap.org/#/-90.098876953125,33.8430453147447,6?_k=huaxo6",
       "scope": "public-environment-data",
-      "upstream_section": "Satellite/aerial imagery"
+      "upstream_section": "Satellite/aerial imagery",
+      "access": {
+        "mode": "web+download",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "openaerialmap-2",
       "name": "OpenAerialMap",
       "category": "environment",
-      "description": "Select an area on the map and get a list of freely available aerial images for that area. For some locations available images are many times superior in quality to conventional satellite images.",
+      "description": "For public environmental and Earth-science research, use OpenAerialMap to select an area on the map and get a list of freely available aerial images for that area. For some locations available images are many times superior in quality to conventional satellite images. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://map.openaerialmap.org/#/-18.632,18.47900000000001,3?_k=3za5b4",
       "scope": "public-environment-data",
-      "upstream_section": "Satellite/aerial imagery"
+      "upstream_section": "Satellite/aerial imagery",
+      "access": {
+        "mode": "web+download",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "apollomapping-image-hunter",
       "name": "ApolloMapping Image Hunter",
       "category": "environment",
-      "description": "Select an area on the map using a special tool (square and polygon) and get a list of dozens of images obtained from satellites or by aerial photography (from the early 2000s as well as those taken a couple of days ago).",
+      "description": "For public environmental and Earth-science research, use ApolloMapping Image Hunter to select an area on the map using a special tool (square and polygon) and get a list of dozens of images obtained from satellites or by aerial photography (from the early 2000s as well as those taken a couple of days ago). The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://imagehunter.apollomapping.com/",
       "scope": "public-environment-data",
-      "upstream_section": "Satellite/aerial imagery"
+      "upstream_section": "Satellite/aerial imagery",
+      "access": {
+        "mode": "web+download",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "keyhole-engelsjk",
       "name": "keyhole engelsjk",
       "category": "environment",
-      "description": "Experimental visualization tool for 1.3 million+ declassified spy satellite imagery (1960 to 1984 years).",
+      "description": "For public environmental and Earth-science research, use keyhole engelsjk to experimental visualization tool for 1.3 million+ declassified spy satellite imagery (1960 to 1984 years). The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://keyhole.engelsjk.com/",
       "scope": "public-environment-data",
-      "upstream_section": "Satellite/aerial imagery"
+      "upstream_section": "Satellite/aerial imagery",
+      "access": {
+        "mode": "web-map-or-data-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "maxar",
       "name": "Maxar",
       "category": "environment",
-      "description": "Highlight an area on the world map and get dozens of satellite images of that area taken at different times (mostly 2021-2023)",
+      "description": "For public environmental and Earth-science research, use Maxar to highlight an area on the world map and get dozens of satellite images of that area taken at different times (mostly 2021-2023) The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://discover.maxar.com/",
       "scope": "public-environment-data",
-      "upstream_section": "Satellite/aerial imagery"
+      "upstream_section": "Satellite/aerial imagery",
+      "access": {
+        "mode": "web+download",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "headlines-sharethrough-com",
       "name": "Headlines.Sharethrough.com",
       "category": "media",
-      "description": "analyzes headlines according to four indicators (strenghts, suggestions, engagement, impression) and gives a score from 1 to 100",
+      "description": "For user-supplied or otherwise authorized media and content, use Headlines.Sharethrough.com to analyzes headlines according to four indicators (strenghts, suggestions, engagement, impression) and gives a score from 1 to 100 The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://headlines.sharethrough.com/",
       "scope": "user-provided-media",
-      "upstream_section": "Text Analyze"
+      "upstream_section": "Text Analyze",
+      "access": {
+        "mode": "browser-service",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "wordtune-com",
       "name": "Wordtune.com",
       "category": "media",
-      "description": "Provide a link to the text of the article or upload a PDF document. In response, the service will give a brief retelling of the main ideas of the text.",
+      "description": "For user-supplied or otherwise authorized media and content, use Wordtune.com to provide a link to the text of the article or upload a PDF document. In response, the service will give a brief retelling of the main ideas of the text. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://wordtune.com/read",
       "scope": "user-provided-media",
-      "upstream_section": "Text Analyze"
+      "upstream_section": "Text Analyze",
+      "access": {
+        "mode": "browser-service",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "assetfeed-ai-detector",
       "name": "AssetFeed AI Detector",
       "category": "media",
-      "description": "Estimates how much of an English text reads as AI-written, with per-segment scores. Free check in the browser.",
+      "description": "For user-supplied or otherwise authorized media and content, use AssetFeed AI Detector to estimates how much of an English text reads as AI-written, with per-segment scores. Free check in the browser. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://assetfeed.com/ai-content-detector",
       "scope": "user-provided-media",
-      "upstream_section": "Text Analyze"
+      "upstream_section": "Text Analyze",
+      "access": {
+        "mode": "browser-service",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "online-loudness-meter",
       "name": "Online Loudness Meter",
       "category": "media",
-      "description": "allows to estimate the volume of noises in the room or to analyze the volume of sounds in a recording file.",
+      "description": "For user-supplied or otherwise authorized media and content, use Online Loudness Meter to allows to estimate the volume of noises in the room or to analyze the volume of sounds in a recording file. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://youlean.co/online-loudness-meter/",
       "scope": "user-provided-media",
-      "upstream_section": "Sound indefication and analyze"
+      "upstream_section": "Sound indefication and analyze",
+      "access": {
+        "mode": "browser-service",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "voice-stress-test",
       "name": "Voice Stress Test",
       "category": "media",
-      "description": "tool analyzes the voice and determines a person s stress level.",
+      "description": "Use the provider's audio demonstration for general audio feedback only; voice-derived stress estimates are not reliable psychological or medical assessments.",
       "url": "https://www.cignaglobal.com/stress-care/individuals/voice-tool",
       "scope": "user-provided-media",
-      "upstream_section": "Sound indefication and analyze"
+      "upstream_section": "Sound indefication and analyze",
+      "access": {
+        "mode": "browser-service",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "aha-music",
       "name": "AHA Music",
       "category": "media",
-      "description": "A very simple tool that helps you determine what track is playing in the current browser tab. What I like best about it is that it works when the sound is turned OFF (albeit with a slight delay)",
+      "description": "For user-supplied or otherwise authorized media and content, use AHA Music to a very simple tool that helps you determine what track is playing in the current browser tab. What I like best about it is that it works when the sound is turned OFF (albeit with a slight delay) The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://chrome.google.com/webstore/detail/aha-music-song-finder-for/dpacanjfikmhoddligfbehkpomnbgblf/related",
       "scope": "user-provided-media",
-      "upstream_section": "Sound indefication and analyze"
+      "upstream_section": "Sound indefication and analyze",
+      "access": {
+        "mode": "browser-extension",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "browser",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "soundeffectssearch-com",
       "name": "soundeffectssearch.com",
       "category": "media",
-      "description": "find a sound library",
+      "description": "For user-supplied or otherwise authorized media and content, use soundeffectssearch.com to find a sound library The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.soundeffectssearch.com/find-a-sound-library/",
       "scope": "user-provided-media",
-      "upstream_section": "Sound search and analyze"
+      "upstream_section": "Sound search and analyze",
+      "access": {
+        "mode": "browser-service",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "vocal-remover",
       "name": "Vocal Remover",
       "category": "media",
-      "description": "An AI-based service that removes vocals from a song, leaving only the music. It works amazingly well.",
+      "description": "For user-supplied or otherwise authorized media and content, use Vocal Remover to an AI-based service that removes vocals from a song, leaving only the music. It works amazingly well. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://vocalremover.org/",
       "scope": "user-provided-media",
-      "upstream_section": "Sound search and analyze"
+      "upstream_section": "Sound search and analyze",
+      "access": {
+        "mode": "browser-service",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "audioforges",
       "name": "AudioForges",
       "category": "media",
-      "description": "Free browser tools to clean up noisy recordings (noise/echo removal), separate vocals from music, and transcribe audio with timestamps. No signup.",
+      "description": "For user-supplied or otherwise authorized media and content, use AudioForges to free browser tools to clean up noisy recordings (noise/echo removal), separate vocals from music, and transcribe audio with timestamps. No signup. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.audioforges.com/voice-clean",
       "scope": "user-provided-media",
-      "upstream_section": "Sound search and analyze"
+      "upstream_section": "Sound search and analyze",
+      "access": {
+        "mode": "browser-service",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "theinpaint",
       "name": "Theinpaint",
       "category": "media",
-      "description": "One of the best (and free) online photo object removal tools I've ever seen. Just highlight red on the photo and press Erase. Then do it again, and again, and again (until you get the perfect result).",
+      "description": "Use object-removal editing only on media you own or are authorized to alter; retain an unmodified source when the image is evidence.",
       "url": "https://theinpaint.com/",
       "scope": "user-provided-media",
-      "upstream_section": "Image editing tools"
+      "upstream_section": "Image editing tools",
+      "access": {
+        "mode": "browser-service",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "gfpgan",
       "name": "GFPGAN",
       "category": "media",
-      "description": "Blind face restoration algorithm towards real-world face images. Restores blurry, blurred and damaged faces in photos.",
+      "description": "Apply the upstream image-restoration model to media you own or are authorized to edit; enhancement is not identity verification and must not be used to identify people.",
       "url": "https://replicate.com/tencentarc/gfpgan",
       "scope": "user-provided-media",
-      "upstream_section": "Image editing tools"
+      "upstream_section": "Image editing tools",
+      "access": {
+        "mode": "browser-service",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "remini-ai-photo-enhancer",
       "name": "Remini AI Photo Enhancer",
       "category": "media",
-      "description": "Tool allows to restore blurry faces to photos.",
+      "description": "Use the hosted enhancement service only on media you own or are authorized to edit; restored details are generated estimates, not verified facts.",
       "url": "https://app.remini.ai/",
       "scope": "user-provided-media",
-      "upstream_section": "Image editing tools"
+      "upstream_section": "Image editing tools",
+      "access": {
+        "mode": "browser-service",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "letsenhance",
       "name": "Letsenhance",
       "category": "media",
-      "description": "Online #AI tool to increase image resolution (x2, x4, x8) without quality loss. 100% automatic. Very fast.",
+      "description": "For user-supplied or otherwise authorized media and content, use Letsenhance to online AI tool to increase image resolution (x2, x4, x8) without quality loss. 100% automatic. Very fast. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://letsenhance.io/",
       "scope": "user-provided-media",
-      "upstream_section": "Image editing tools"
+      "upstream_section": "Image editing tools",
+      "access": {
+        "mode": "browser-service",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "media-io-watermark-remover",
       "name": "Media IO Watermark Remover",
       "category": "media",
-      "description": "Select the area and mark the time frame in which you want to remove the object. Works for barely visible watermarks as well as for bright and large objects.",
+      "description": "Edit only media for which you hold the necessary rights or permission; preserve attribution and original evidence copies where relevant.",
       "url": "https://www.media.io/app/removeWatermark",
       "scope": "user-provided-media",
-      "upstream_section": "Image editing tools"
+      "upstream_section": "Image editing tools",
+      "access": {
+        "mode": "browser-service",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "remove-bg",
       "name": "Remove.bg",
       "category": "media",
-      "description": "Remove background from image with AI",
+      "description": "For user-supplied or otherwise authorized media and content, use Remove.bg to remove background from image with AI The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.remove.bg/",
       "scope": "user-provided-media",
-      "upstream_section": "Image editing tools"
+      "upstream_section": "Image editing tools",
+      "access": {
+        "mode": "browser-service",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "watermarkremover",
       "name": "Watermarkremover",
       "category": "media",
-      "description": "Remove watermark from image with AI",
+      "description": "Use only on images you own or are authorized to modify; do not remove attribution or rights notices from third-party work.",
       "url": "https://www.watermarkremover.io/",
       "scope": "user-provided-media",
-      "upstream_section": "Image editing tools"
+      "upstream_section": "Image editing tools",
+      "access": {
+        "mode": "browser-service",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "instruct-pix2pix",
       "name": "Instruct Pix2pix",
       "category": "media",
-      "description": "Image editing with prompt",
+      "description": "For user-supplied or otherwise authorized media and content, use Instruct Pix2pix to image editing with prompt The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://huggingface.co/spaces/timbrooks/instruct-pix2pix",
       "scope": "user-provided-media",
-      "upstream_section": "Image editing tools"
+      "upstream_section": "Image editing tools",
+      "access": {
+        "mode": "browser-service",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "bulkpictools",
       "name": "BulkPicTools",
       "category": "media",
-      "description": "Free browser-based bulk image toolkit with local AI. Batch face blur (WebGPU/WASM, no upload), EXIF data removal, background removal, format conversion, and image compression — all processed locally on your device. Files never leave your browser. No account required, works offline.",
+      "description": "For user-supplied or otherwise authorized media and content, use BulkPicTools to free browser-based bulk image toolkit with local AI. Batch face blur (WebGPU/WASM, no upload), EXIF data removal, background removal, format conversion, and image compression — all processed locally on your device. Files never leave your browser. No account required, works offline. The upstream utility performs local processing; install and run the upstream project separately, and provide only files you are authorized to process.",
       "url": "https://bulkpictools.com",
       "scope": "user-provided-media",
-      "upstream_section": "Image editing tools"
+      "upstream_section": "Image editing tools",
+      "access": {
+        "mode": "local-tool",
+        "network": false,
+        "authentication": "not-applicable",
+        "execution": "local-client",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "pic2vector",
       "name": "Pic2Vector",
       "category": "media",
-      "description": "Free browser-based PNG/JPG/WebP to layered SVG converter. Classical spline tracing (vtracer) runs locally in WebAssembly; images are never uploaded. No account required.",
+      "description": "For user-supplied or otherwise authorized media and content, use Pic2Vector to free browser-based PNG/JPG/WebP to layered SVG converter. Classical spline tracing (vtracer) runs locally in WebAssembly; images are never uploaded. No account required. The upstream utility performs local processing; install and run the upstream project separately, and provide only files you are authorized to process.",
       "url": "https://pic2vector.com/",
       "scope": "user-provided-media",
-      "upstream_section": "Image editing tools"
+      "upstream_section": "Image editing tools",
+      "access": {
+        "mode": "local-tool",
+        "network": false,
+        "authentication": "not-applicable",
+        "execution": "local-client",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "image-upscaler-apify",
       "name": "Image Upscaler (Apify)",
       "category": "media",
-      "description": "Upscales photos 2x, 3x or 4x with Real-ESRGAN running on CPU. Paid on Apify per image and per output megapixel.",
+      "description": "For user-supplied or otherwise authorized media and content, use Image Upscaler (Apify) to upscales photos 2x, 3x or 4x with Real-ESRGAN running on CPU. Paid on Apify per image and per output megapixel. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://apify.com/plainrecordlabs/image-upscaler",
       "scope": "user-provided-media",
-      "upstream_section": "Image editing tools"
+      "upstream_section": "Image editing tools",
+      "access": {
+        "mode": "hosted-api",
+        "network": true,
+        "authentication": "account-and-paid-usage",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "quick-cache-and-archive-search",
       "name": "Quick Cache and Archive search",
       "category": "archives",
-      "description": "quick search website old versions in different search engines and archives (21 source)",
+      "description": "For publicly accessible historical web material, use Quick Cache and Archive search to quick search website old versions in different search engines and archives (21 source) The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://quickcacheandarchivesearch.onrender.com/",
       "scope": "public-web-content",
-      "upstream_section": "Archives"
+      "upstream_section": "Archives",
+      "access": {
+        "mode": "archive-web-service",
+        "network": true,
+        "authentication": "public-or-provider-account",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "vandal",
       "name": "Vandal",
       "category": "archives",
-      "description": "extension that makes working with http://archive.org faster, more comfortable, and more efficient.",
+      "description": "For publicly accessible historical web material, use Vandal to extension that makes working with http://archive.org faster, more comfortable, and more efficient. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://chrome.google.com/webstore/detail/vandal/knoccgahmcfhngbjhdbcodajdioedgdo/related",
       "scope": "public-web-content",
-      "upstream_section": "Archives"
+      "upstream_section": "Archives",
+      "access": {
+        "mode": "browser-extension",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "browser",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "arquivo-pt",
       "name": "Arquivo.pt",
       "category": "archives",
-      "description": "Portuguese web archive",
+      "description": "For publicly accessible historical web material, use Arquivo.pt to portuguese web archive The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://arquivo.pt/",
       "scope": "public-web-content",
-      "upstream_section": "Archives"
+      "upstream_section": "Archives",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "archive-ph-archive-today",
       "name": "Archive.ph/archive.today",
       "category": "archives",
-      "description": "(backup for archive.md)",
+      "description": "For publicly accessible historical web material, use Archive.ph/archive.today to (backup for archive.md) The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://archive.ph/",
       "scope": "public-web-content",
-      "upstream_section": "Archives"
+      "upstream_section": "Archives",
+      "access": {
+        "mode": "archive-web-service",
+        "network": true,
+        "authentication": "public-or-provider-account",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "ukwa",
       "name": "UKWA",
       "category": "archives",
-      "description": "archive of more than half a billion saved English-language web pages (data from 2013)",
+      "description": "For publicly accessible historical web material, use UKWA to archive of more than half a billion saved English-language web pages (data from 2013) The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.webarchive.org.uk/",
       "scope": "public-web-content",
-      "upstream_section": "Archives"
+      "upstream_section": "Archives",
+      "access": {
+        "mode": "archive-web-service",
+        "network": true,
+        "authentication": "public-or-provider-account",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "ghostarchive",
       "name": "Ghostarchive",
       "category": "archives",
-      "description": "Free web archive that uses ReplayWeb.page for viewing archived sites",
+      "description": "For publicly accessible historical web material, use Ghostarchive to free web archive that uses ReplayWeb.page for viewing archived sites The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://ghostarchive.org/",
       "scope": "public-web-content",
-      "upstream_section": "Archives"
+      "upstream_section": "Archives",
+      "access": {
+        "mode": "archive-web-service",
+        "network": true,
+        "authentication": "public-or-provider-account",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "common-crawl-archive",
       "name": "Common Crawl Archive",
       "category": "archives",
-      "description": "Common Crawl Archive (https://commoncrawl.org) allows to get a saved copy of most pages on the internet for every week since October 2014 + less regular data since 2008.",
+      "description": "For publicly accessible historical web material, use Common Crawl Archive to common Crawl Archive (https://commoncrawl.org) allows to get a saved copy of most pages on the internet for every week since October 2014 + less regular data since 2008. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://commoncrawl.org",
       "scope": "public-web-content",
-      "upstream_section": "Archives"
+      "upstream_section": "Archives",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "the-time-machine",
       "name": "The Time Machine",
       "category": "archives",
-      "description": "Tool for gathering domain info from WayBackMachine: - fetches subdomains from waybackurl; - search for /api/JSON/Configuration endpoints and many more (view pic)",
+      "description": "For publicly accessible historical web material, use The Time Machine to tool for gathering domain info from WayBackMachine: - fetches subdomains from waybackurl; - search for /api/JSON/Configuration endpoints and many more (view pic) The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://github.com/anmolksachan/TheTimeMachine",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with web archives"
+      "upstream_section": "Tools for working with web archives",
+      "access": {
+        "mode": "cli-or-library",
+        "network": true,
+        "authentication": "provider-dependent",
+        "execution": "local-client",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "web-archives",
       "name": "Web Archives",
       "category": "archives",
-      "description": "extension for viewing cached web page version in 18 search engines and services",
+      "description": "For publicly accessible historical web material, use Web Archives to extension for viewing cached web page version in 18 search engines and services The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://chrome.google.com/webstore/detail/web-archives/hkligngkgcpcolhcnkgccglchdafcnao/related",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with web archives"
+      "upstream_section": "Tools for working with web archives",
+      "access": {
+        "mode": "browser-extension",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "browser",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "easycache",
       "name": "EasyCache",
       "category": "archives",
-      "description": "quick search website old versions in different search engines and archives",
+      "description": "For publicly accessible historical web material, use EasyCache to quick search website old versions in different search engines and archives The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://gaetanlhf.github.io/EasyCache/",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with web archives"
+      "upstream_section": "Tools for working with web archives",
+      "access": {
+        "mode": "archive-web-service",
+        "network": true,
+        "authentication": "public-or-provider-account",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "cachedview-b4your-com",
       "name": "cachedview.b4your.com",
       "category": "archives",
-      "description": "quick search website old versions in different search engines and archives",
+      "description": "For publicly accessible historical web material, use cachedview.b4your.com to quick search website old versions in different search engines and archives The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://cachedview.b4your.com/en/",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with web archives"
+      "upstream_section": "Tools for working with web archives",
+      "access": {
+        "mode": "archive-web-service",
+        "network": true,
+        "authentication": "public-or-provider-account",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "internet-archive-wayback-machine-link-ripper",
       "name": "Internet Archive Wayback Machine Link Ripper",
       "category": "archives",
-      "description": "Enter a host or URL to retrieve the links to the URL's archived versions at http://wayback.archive.org. A text file is produced which lists the archive URLs.",
+      "description": "For publicly accessible historical web material, use Internet Archive Wayback Machine Link Ripper to enter a host or URL to retrieve the links to the URL's archived versions at http://wayback.archive.org. A text file is produced which lists the archive URLs. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://tools.digitalmethods.net/beta/internetArchiveWaybackMachineLinkRipper/#",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with web archives"
+      "upstream_section": "Tools for working with web archives",
+      "access": {
+        "mode": "archive-web-service",
+        "network": true,
+        "authentication": "public-or-provider-account",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "waybackpack",
       "name": "Waybackpack",
       "category": "archives",
-      "description": "download the entire #WaybackMachine archive for a given URL. You can only download versions for a certain date range (date format YYYYMMDDhhss)",
+      "description": "For publicly accessible historical web material, use Waybackpack to download the entire #WaybackMachine archive for a given URL. You can only download versions for a certain date range (date format YYYYMMDDhhss) The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://github.com/jsvine/waybackpack",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with web archives"
+      "upstream_section": "Tools for working with web archives",
+      "access": {
+        "mode": "cli-or-library",
+        "network": true,
+        "authentication": "provider-dependent",
+        "execution": "local-client",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "waybackpy",
       "name": "Waybackpy",
       "category": "archives",
-      "description": "If you want to write your own script to work with http://archive.org, check out the #python library Wayback Machine API. You can use it to quickly automate the extraction of all sorts of website data from the webarchive.",
+      "description": "For publicly accessible historical web material, use Waybackpy to if you want to write your own script to work with http://archive.org, check out the Python library Wayback Machine API. You can use it to quickly automate the extraction of all sorts of website data from the webarchive. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://github.com/akamhy/waybackpy",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with web archives"
+      "upstream_section": "Tools for working with web archives",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "account-or-api-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "archivebox",
       "name": "Archivebox",
       "category": "archives",
-      "description": "Create your own self-hosted web archive. Save pages from browser history, bookmarks, Pocket etc. Save html, js, css, media, pdf and other files",
+      "description": "For publicly accessible historical web material, use Archivebox to create your own self-hosted web archive. Save pages from browser history, bookmarks, Pocket etc. Save html, js, css, media, pdf and other files The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://archivebox.io",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with web archives"
+      "upstream_section": "Tools for working with web archives",
+      "access": {
+        "mode": "self-hosted-web",
+        "network": true,
+        "authentication": "deployment-dependent",
+        "execution": "self-hosted-or-hosted-service",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "waybackpdf",
       "name": "WaybackPDF",
       "category": "archives",
-      "description": "Collects a list of saved PDFs for the given domain from http://archive.org and downloads them into a folder.",
+      "description": "For publicly accessible historical web material, use WaybackPDF to collects a list of saved PDFs for the given domain from http://archive.org and downloads them into a folder. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://github.com/Haax9/WaybackPDF",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with web archives"
+      "upstream_section": "Tools for working with web archives",
+      "access": {
+        "mode": "cli-or-library",
+        "network": true,
+        "authentication": "provider-dependent",
+        "execution": "local-client",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "archive-org-downloader",
       "name": "Archive-org-Downloader",
       "category": "archives",
-      "description": "A simple #python script for downloading books from http://archive.org in PDF format. You can adjust image resolution to optimize file size and work with link lists.",
+      "description": "For publicly accessible historical web material, use Archive-org-Downloader to a simple Python script for downloading books from http://archive.org in PDF format. You can adjust image resolution to optimize file size and work with link lists. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://github.com/MiniGlome/Archive.org-Downloader",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with web archives"
+      "upstream_section": "Tools for working with web archives",
+      "access": {
+        "mode": "cli-or-library",
+        "network": true,
+        "authentication": "provider-dependent",
+        "execution": "local-client",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "waymore",
       "name": "WayMore",
       "category": "archives",
-      "description": "Search archived links to domain in Wayback Machine and Common Crawl (+ Urlscan and Alien Vault OTX).",
+      "description": "For publicly accessible historical web material, use WayMore to search archived links to domain in Wayback Machine and Common Crawl (+ Urlscan and Alien Vault OTX). The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://github.com/xnl-h4ck3r/waymore",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with web archives"
+      "upstream_section": "Tools for working with web archives",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "wayback-keywords-search",
       "name": "Wayback Keywords Search",
       "category": "archives",
-      "description": "A tool that allows you to download all the pages of a particular domain from http://archive.org for a particular month or day, and quickly do a keyword search on those pages.",
+      "description": "For publicly accessible historical web material, use Wayback Keywords Search to a tool that allows you to download all the pages of a particular domain from http://archive.org for a particular month or day, and quickly do a keyword search on those pages. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://github.com/lorenzoromani1983/wayback-keyword-search",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with web archives"
+      "upstream_section": "Tools for working with web archives",
+      "access": {
+        "mode": "cli-or-library",
+        "network": true,
+        "authentication": "provider-dependent",
+        "execution": "local-client",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "web-archive-google-chrome-extension",
       "name": "Web Archive Google Chrome Extension",
       "category": "archives",
-      "description": "Simple Chrome Extensions for getting information about current URL using http://archive.org CDX API",
+      "description": "For publicly accessible historical web material, use Web Archive Google Chrome Extension to simple Chrome Extensions for getting information about current URL using http://archive.org CDX API The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://github.com/husseinphp/web-archive",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with web archives"
+      "upstream_section": "Tools for working with web archives",
+      "access": {
+        "mode": "browser-extension",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "browser",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "wayback-google-analytics",
       "name": "WAYBACK GOOGLE ANALYTICS",
       "category": "archives",
-      "description": "A tool that finds all Google Analytics ID in URL (including old ones from Web Archive).",
+      "description": "For publicly accessible historical web material, use WAYBACK GOOGLE ANALYTICS to a tool that finds all Google Analytics ID in URL (including old ones from Web Archive). The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://github.com/bellingcat/wayback-google-analytics",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with web archives"
+      "upstream_section": "Tools for working with web archives",
+      "access": {
+        "mode": "cli-or-library",
+        "network": true,
+        "authentication": "provider-dependent",
+        "execution": "local-client",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "gau",
       "name": "GAU",
       "category": "archives",
-      "description": "Simple #golang tool to fetch all known website URLs from: WayBackMachine, AlienVault's Open Threat Exchange, Common Crawl, URLScan",
+      "description": "For publicly accessible historical web material, use GAU to simple Go tool to fetch all known website URLs from: WayBackMachine, AlienVault's Open Threat Exchange, Common Crawl, URLScan The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://github.com/lc/gau",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with web archives"
+      "upstream_section": "Tools for working with web archives",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "wayback-archive",
       "name": "Wayback-Archive",
       "category": "archives",
-      "description": "Download complete websites from the Wayback Machine with full asset preservation for offline viewing. #python",
+      "description": "For publicly accessible historical web material, use Wayback-Archive to download complete websites from the Wayback Machine with full asset preservation for offline viewing. Python The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://github.com/GeiserX/Wayback-Archive",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with web archives"
+      "upstream_section": "Tools for working with web archives",
+      "access": {
+        "mode": "cli-or-library",
+        "network": true,
+        "authentication": "provider-dependent",
+        "execution": "local-client",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "pagewitness",
       "name": "PageWitness",
       "category": "archives",
-      "description": "Paid. Captures a web page or social media post in an isolated browser as an evidence pack (screenshot, WARC, HAR, PDF and media) with SHA-256 hashes, an Ed25519 signature and two RFC 3161 timestamps. Packs can be checked offline with an open-source #python verifier.",
+      "description": "For publicly accessible historical web material, use PageWitness to paid. Captures a web page or social media post in an isolated browser as an evidence pack (screenshot, WARC, HAR, PDF and media) with SHA-256 hashes, an Ed25519 signature and two RFC 3161 timestamps. Packs can be checked offline with an open-source Python verifier. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://sentinelforensic.app/",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with web archives"
+      "upstream_section": "Tools for working with web archives",
+      "access": {
+        "mode": "archive-web-service",
+        "network": true,
+        "authentication": "public-or-provider-account",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "warcat",
       "name": "Warcat",
       "category": "archives",
-      "description": "My favorite (because it's the easiest) tool for working with WARC files. It allows you to see the list of files in the archive (command \"list\") and unpack it (command \"extract\").",
+      "description": "For publicly accessible historical web material, use Warcat to my favorite (because it's the easiest) tool for working with WARC files. It allows you to see the list of files in the archive (command \"list\") and unpack it (command \"extract\"). The upstream utility performs local processing; install and run the upstream project separately, and provide only files you are authorized to process.",
       "url": "https://github.com/chfoo/warcat",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files"
+      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files",
+      "access": {
+        "mode": "local-tool",
+        "network": false,
+        "authentication": "not-applicable",
+        "execution": "local-client",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "browsertrix",
       "name": "Browsertrix",
       "category": "archives",
-      "description": "Browser-based crawling service that saves websites as WACZ files (containing WARCs). Hosed as SaaS by Webrecorder but can alternatively be self-deployed on your own infrastructure",
+      "description": "For publicly accessible historical web material, use Browsertrix to browser-based crawling service that saves websites as WACZ files (containing WARCs). Hosed as SaaS by Webrecorder but can alternatively be self-deployed on your own infrastructure The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://webrecorder.net/browsertrix/",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files"
+      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files",
+      "access": {
+        "mode": "self-hosted-web",
+        "network": true,
+        "authentication": "deployment-dependent",
+        "execution": "self-hosted-or-hosted-service",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "archiveweb-page",
       "name": "ArchiveWeb.page",
       "category": "archives",
-      "description": "Create WARC and WACZ files interactively as you navigate sites in your web browser. Good for saving high-fidelity",
+      "description": "For publicly accessible historical web material, use ArchiveWeb.page to create WARC and WACZ files interactively as you navigate sites in your web browser. Good for saving high-fidelity The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://webrecorder.net/archivewebpage/",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files"
+      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files",
+      "access": {
+        "mode": "archive-web-service",
+        "network": true,
+        "authentication": "public-or-provider-account",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "replayweb-page",
       "name": "ReplayWeb.page",
       "category": "archives",
-      "description": "If the WARC file is small, you can view its contents with this extremely simple online tool / desktop app. WACZ files of any size will load much faster due to their built-in index. Also it's possible to deploy ReplayWeb.page on your own server",
+      "description": "For publicly accessible historical web material, use ReplayWeb.page to if the WARC file is small, you can view its contents with this extremely simple online tool / desktop app. WACZ files of any size will load much faster due to their built-in index. Also it's possible to deploy ReplayWeb.page on your own server The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://webrecorder.net/replaywebpage/",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files"
+      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files",
+      "access": {
+        "mode": "archive-web-service",
+        "network": true,
+        "authentication": "public-or-provider-account",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "metawarc",
       "name": "Metawarc",
       "category": "archives",
-      "description": "Allows you to quickly analyze the structure of the WARC file and collect metadata from all the files in the archive",
+      "description": "For publicly accessible historical web material, use Metawarc to allows you to quickly analyze the structure of the WARC file and collect metadata from all the files in the archive The upstream utility performs local processing; install and run the upstream project separately, and provide only files you are authorized to process.",
       "url": "https://github.com/datacoon/metawarc",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files"
+      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files",
+      "access": {
+        "mode": "local-tool",
+        "network": false,
+        "authentication": "not-applicable",
+        "execution": "local-client",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "warcit",
       "name": "warcit",
       "category": "archives",
-      "description": "Command line utility to convert a local directory containing website files into a WARC file",
+      "description": "For publicly accessible historical web material, use warcit to command line utility to convert a local directory containing website files into a WARC file The upstream utility performs local processing; install and run the upstream project separately, and provide only files you are authorized to process.",
       "url": "https://github.com/webrecorder/warcit",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files"
+      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files",
+      "access": {
+        "mode": "local-tool",
+        "network": false,
+        "authentication": "not-applicable",
+        "execution": "local-client",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "unwarcit",
       "name": "unwarcit",
       "category": "archives",
-      "description": "Command line utility to convert a WARC or WACZ file to a local directory containing website files",
+      "description": "For publicly accessible historical web material, use unwarcit to command line utility to convert a WARC or WACZ file to a local directory containing website files The upstream utility performs local processing; install and run the upstream project separately, and provide only files you are authorized to process.",
       "url": "https://github.com/emmadickson/unwarcit",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files"
+      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files",
+      "access": {
+        "mode": "local-tool",
+        "network": false,
+        "authentication": "not-applicable",
+        "execution": "local-client",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "grab-site",
       "name": "GRAB SITE",
       "category": "archives",
-      "description": "Af you need to make a WARC archive out of a huge site with a lot of different content, then it is better to use this #python script with dozens of different settings that will optimize the process as much as possible.",
+      "description": "For publicly accessible historical web material, use GRAB SITE to af you need to make a WARC archive out of a huge site with a lot of different content, then it is better to use this Python script with dozens of different settings that will optimize the process as much as possible. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://github.com/ArchiveTeam/grab-site",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files"
+      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files",
+      "access": {
+        "mode": "cli-or-library",
+        "network": true,
+        "authentication": "provider-dependent",
+        "execution": "local-client",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "har2warc",
       "name": "har2warc",
       "category": "archives",
-      "description": "Convert HTTP Archive (HAR) → Web Archive (WARC) format",
+      "description": "For publicly accessible historical web material, use har2warc to convert HTTP Archive (HAR) → Web Archive (WARC) format The upstream utility performs local processing; install and run the upstream project separately, and provide only files you are authorized to process.",
       "url": "https://github.com/webrecorder/har2warc",
       "scope": "public-web-content",
-      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files"
+      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files",
+      "access": {
+        "mode": "local-tool",
+        "network": false,
+        "authentication": "not-applicable",
+        "execution": "local-client",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "feat-factcheck-explorer-analysis-tool",
       "name": "FEAT (Factcheck Explorer Analysis Tool)",
       "category": "public-data",
-      "description": "Analyzes information across a wide variety of queries, including tag/source volume, claim timelines, fact-check details, and statistics.",
+      "description": "For open scholarly or public-dataset research, use FEAT (Factcheck Explorer Analysis Tool) to analyzes information across a wide variety of queries, including tag/source volume, claim timelines, fact-check details, and statistics. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://feat.onrender.com",
       "scope": "public-datasets",
-      "upstream_section": "Factchecking"
+      "upstream_section": "Factchecking",
+      "access": {
+        "mode": "research-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "google-fact-check-explorer",
       "name": "Google Fact Check Explorer",
       "category": "public-data",
-      "description": "Upload an image or paste its link to check which articles it was used in and how factually accurate those articles are.",
+      "description": "For open scholarly or public-dataset research, use Google Fact Check Explorer to upload an image or paste its link to check which articles it was used in and how factually accurate those articles are. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://toolbox.google.com/factcheck/",
       "scope": "public-datasets",
-      "upstream_section": "Factchecking"
+      "upstream_section": "Factchecking",
+      "access": {
+        "mode": "research-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "connectedpapers",
       "name": "ConnectedPapers",
       "category": "public-data",
-      "description": "A tool for gathering information about academic papers. It shows a large graph of references to other articles that are present in the text and clearly see the connections between different authors.",
+      "description": "For open scholarly or public-dataset research, use ConnectedPapers to a tool for gathering information about academic papers. It shows a large graph of references to other articles that are present in the text and clearly see the connections between different authors. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.connectedpapers.com/",
       "scope": "public-datasets",
-      "upstream_section": "Science"
+      "upstream_section": "Science",
+      "access": {
+        "mode": "research-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "academictree",
       "name": "AcademicTree",
       "category": "public-data",
-      "description": "A tool for finding links between scientists (including little-known ones). 150000+ people in database (in all sections combined). Select a field of science. Enter a person's name. See a tree of their teachers and students",
+      "description": "For open scholarly or public-dataset research, use AcademicTree to a tool for finding links between scientists (including little-known ones). 150000+ people in database (in all sections combined). Select a field of science. Enter a person's name. See a tree of their teachers and students The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://academictree.org/",
       "scope": "public-datasets",
-      "upstream_section": "Science"
+      "upstream_section": "Science",
+      "access": {
+        "mode": "research-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "clinicaltrials-gov",
       "name": "clinicaltrials.gov",
       "category": "public-data",
-      "description": "433,207 research studies in 221 countries. For people who have a difficult-to-treat disease, this registry will help them learn about recently developed drugs and treatments and get contacts of organizations that are researching a particular disease.",
+      "description": "For open scholarly or public-dataset research, use clinicaltrials.gov to 433,207 research studies in 221 countries. For people who have a difficult-to-treat disease, this registry will help them learn about recently developed drugs and treatments and get contacts of organizations that are researching a particular disease. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://clinicaltrials.gov/",
       "scope": "public-datasets",
-      "upstream_section": "Science"
+      "upstream_section": "Science",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "elicit",
       "name": "Elicit",
       "category": "public-data",
-      "description": "AI research assistant. Find answers to any question from 175 million papers. The results show a list of papers with summaries + Summary of the 4 most relevant papers.",
+      "description": "For open scholarly or public-dataset research, use Elicit to aI research assistant. Find answers to any question from 175 million papers. The results show a list of papers with summaries + Summary of the 4 most relevant papers. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://elicit.org/",
       "scope": "public-datasets",
-      "upstream_section": "Science"
+      "upstream_section": "Science",
+      "access": {
+        "mode": "research-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "explainpaper",
       "name": "ExplainPaper",
       "category": "public-data",
-      "description": "AI is a tool to make reading scientific articles easier. Highlight a phrase, sentence or whole paragraph to get its simple and detailed explanation with #AI.",
+      "description": "For open scholarly or public-dataset research, use ExplainPaper to aI is a tool to make reading scientific articles easier. Highlight a phrase, sentence or whole paragraph to get its simple and detailed explanation with AI. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.explainpaper.com/",
       "scope": "public-datasets",
-      "upstream_section": "Science"
+      "upstream_section": "Science",
+      "access": {
+        "mode": "research-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "bielefeld-academic-search-engine",
       "name": "Bielefeld Academic Search Engine",
       "category": "public-data",
-      "description": "Search across 311 million 481 thousands documents (most of them with free access). Search by email, domain, first/last name, part of address or keywords.",
+      "description": "For open scholarly or public-dataset research, use Bielefeld Academic Search Engine to search across 311 million 481 thousands documents (most of them with free access). Search by email, domain, first/last name, part of address or keywords. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.base-search.net/",
       "scope": "public-datasets",
-      "upstream_section": "Science"
+      "upstream_section": "Science",
+      "access": {
+        "mode": "research-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "scite-ai",
       "name": "Scite.ai",
       "category": "public-data",
-      "description": "Enter the article title or DOI to get a list of publications that cite it. Results can be filtered by type (book, review, article), year, author, journal and other parameters.",
+      "description": "For open scholarly or public-dataset research, use Scite.ai to enter the article title or DOI to get a list of publications that cite it. Results can be filtered by type (book, review, article), year, author, journal and other parameters. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://scite.ai/",
       "scope": "public-datasets",
-      "upstream_section": "Science"
+      "upstream_section": "Science",
+      "access": {
+        "mode": "research-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "scholarcy",
       "name": "Scholarcy",
       "category": "public-data",
-      "description": "AI papers summarizer. Upload the file or copy the access URL to the article to get: Key concepts; Abstract; Synopsis; Highlights; Summary; Links to download tables from paper in Excel.",
+      "description": "For open scholarly or public-dataset research, use Scholarcy to aI papers summarizer. Upload the file or copy the access URL to the article to get: Key concepts; Abstract; Synopsis; Highlights; Summary; Links to download tables from paper in Excel. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://article-summarizer.scholarcy.com/",
       "scope": "public-datasets",
-      "upstream_section": "Science"
+      "upstream_section": "Science",
+      "access": {
+        "mode": "research-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "research-rabbit",
       "name": "Research Rabbit",
       "category": "public-data",
-      "description": "Find articles and view its connections - similar works, references, citations and more",
+      "description": "For open scholarly or public-dataset research, use Research Rabbit to find articles and view its connections - similar works, references, citations and more The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://researchrabbitapp.com/home",
       "scope": "public-datasets",
-      "upstream_section": "Science"
+      "upstream_section": "Science",
+      "access": {
+        "mode": "research-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "zendy-io",
       "name": "Zendy.io",
       "category": "public-data",
-      "description": "Discover academic journals, articles, & books on one seamless platform. Search keyword, authors, titles ISBN, ISSN etc",
+      "description": "For open scholarly or public-dataset research, use Zendy.io to discover academic journals, articles, & books on one seamless platform. Search keyword, authors, titles ISBN, ISSN etc The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://zendy.io",
       "scope": "public-datasets",
-      "upstream_section": "Science"
+      "upstream_section": "Science",
+      "access": {
+        "mode": "research-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "scinapse-io",
       "name": "Scinapse.io",
       "category": "public-data",
-      "description": "Academic Search Engine. Search by 48000 journals",
+      "description": "For open scholarly or public-dataset research, use Scinapse.io to academic Search Engine. Search by 48000 journals The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://scinapse.io",
       "scope": "public-datasets",
-      "upstream_section": "Science"
+      "upstream_section": "Science",
+      "access": {
+        "mode": "research-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "argo-scholar",
       "name": "Argo Scholar",
       "category": "public-data",
-      "description": "A tool for analysing connections between research articles",
+      "description": "For open scholarly or public-dataset research, use Argo Scholar to a tool for analysing connections between research articles The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://poloclub.github.io/argo-scholar/",
       "scope": "public-datasets",
-      "upstream_section": "Science"
+      "upstream_section": "Science",
+      "access": {
+        "mode": "research-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "inciteful",
       "name": "INCITEFUL",
       "category": "public-data",
-      "description": "Enter paper title, DOI, PubMed URl, arXiv URL to build a graph of links between the research article and other publications (who it cites and who cites it)",
+      "description": "For open scholarly or public-dataset research, use INCITEFUL to enter paper title, DOI, PubMed URl, arXiv URL to build a graph of links between the research article and other publications (who it cites and who cites it) The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://inciteful.xyz/",
       "scope": "public-datasets",
-      "upstream_section": "Science"
+      "upstream_section": "Science",
+      "access": {
+        "mode": "research-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "paperpanda",
       "name": "PaperPanda",
       "category": "public-data",
-      "description": "In recent years it has become increasingly difficult to find scientific articles. To download their full versions, websites require registration or payment. This extension finds freely available PDF versions of articles in one click.",
+      "description": "For open scholarly or public-dataset research, use PaperPanda to in recent years it has become increasingly difficult to find scientific articles. To download their full versions, websites require registration or payment. This extension finds freely available PDF versions of articles in one click. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://chrome.google.com/webstore/detail/paperpanda-%E2%80%94-get-millions/ggjlkinaanncojaippgbndimlhcdlohf/related?utm_source=web",
       "scope": "public-datasets",
-      "upstream_section": "Science"
+      "upstream_section": "Science",
+      "access": {
+        "mode": "research-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "afrobarometer",
       "name": "Afrobarometer",
       "category": "public-data",
-      "description": "huge database of the results of sociological surveys conducted in African countries over the last 20 years",
+      "description": "For open scholarly or public-dataset research, use Afrobarometer to huge database of the results of sociological surveys conducted in African countries over the last 20 years The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://afrobarometer.org/online-data-analysis/analyse-online",
       "scope": "public-datasets",
-      "upstream_section": "Datasets"
+      "upstream_section": "Datasets",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "arabbarometer",
       "name": "Arabbarometer",
       "category": "public-data",
-      "description": "database of the results of sociological surveys conducted in the Arab countries of Africa and the Middle East in 2007-2018",
+      "description": "For open scholarly or public-dataset research, use Arabbarometer to database of the results of sociological surveys conducted in the Arab countries of Africa and the Middle East in 2007-2018 The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.arabbarometer.org/survey-data/data-analysis-tool/",
       "scope": "public-datasets",
-      "upstream_section": "Datasets"
+      "upstream_section": "Datasets",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "dataset-domainsproject-org",
       "name": "dataset.domainsproject.org",
       "category": "public-data",
-      "description": "dataset of 616 millions domains (16GB!)",
+      "description": "Use the published domain dataset for aggregate domain-level research and reproducible analysis; do not repurpose it for personal-data enrichment.",
       "url": "https://dataset.domainsproject.org/",
       "scope": "public-datasets",
-      "upstream_section": "Datasets"
+      "upstream_section": "Datasets",
+      "access": {
+        "mode": "research-portal",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "stevemorse-org",
       "name": "Stevemorse.org",
       "category": "public-data",
-      "description": "Searching the Social Security Death Index",
+      "description": "Consult historical public-record indexes for aggregate archival or demographic research; do not use them to locate, identify, or profile private individuals.",
       "url": "https://stevemorse.org/ssdi/ssdi.html",
       "scope": "public-datasets",
-      "upstream_section": "Datasets"
+      "upstream_section": "Datasets",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "provider-defined; aggregate archival research only",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "uk-census-online",
       "name": "UK Census Online",
       "category": "public-data",
-      "description": "Database of deaths, births, and marriages. From 1841 to the beginning of the 21st century. Only the first and last names can be searched.",
+      "description": "Use historical civil-registration and census material for lawful archival research; do not use it to locate or profile living private individuals.",
       "url": "https://ukcensusonline.com/search/",
       "scope": "public-datasets",
-      "upstream_section": "Datasets"
+      "upstream_section": "Datasets",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "provider-defined; aggregate archival research only",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "ipums-variable-search",
       "name": "IPUMS Variable Search",
       "category": "public-data",
-      "description": "A service for finding variables in data from sociological surveys in 157 countries from 1960 to 2022. You can find completely rare and surprising things there, like a survey to count the number of bananaboat owners in Zambia.",
+      "description": "For open scholarly or public-dataset research, use IPUMS Variable Search to a service for finding variables in data from sociological surveys in 157 countries from 1960 to 2022. You can find completely rare and surprising things there, like a survey to count the number of bananaboat owners in Zambia. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://variable-search.ipums.org/#/",
       "scope": "public-datasets",
-      "upstream_section": "Datasets"
+      "upstream_section": "Datasets",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "jsoncrack",
       "name": "Jsoncrack",
       "category": "visualization",
-      "description": "Online tool for visualizing, editing and searching for text in JSON files. With the ability to save, export and share results via a link.",
+      "description": "For public-data inspection and presentation, use Jsoncrack to online tool for visualizing, editing and searching for text in JSON files. With the ability to save, export and share results via a link. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://jsoncrack.com/",
       "scope": "public-web-content",
-      "upstream_section": "Visualization tools"
+      "upstream_section": "Visualization tools",
+      "access": {
+        "mode": "web-visualizer",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "jsonvisio",
       "name": "Jsonvisio",
       "category": "visualization",
-      "description": "Well-made JSON file renderer. Allows you to quickly understand the structure of even the most complex #JSON files.",
+      "description": "For public-data inspection and presentation, use Jsonvisio to well-made JSON file renderer. Allows you to quickly understand the structure of even the most complex JSON files. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://jsonvisio.com/",
       "scope": "public-web-content",
-      "upstream_section": "Visualization tools"
+      "upstream_section": "Visualization tools",
+      "access": {
+        "mode": "web-visualizer",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "time-graphics",
       "name": "Time graphics",
       "category": "visualization",
-      "description": "Powerful tool for analytics of time-based events: a large number of settings for the visualization of time periods, integration with Google Drive, YouTube, Google Maps, 12 ways to export results (PNG, JSON, PPTX etc.)",
+      "description": "For public-data inspection and presentation, use Time graphics to powerful tool for analytics of time-based events: a large number of settings for the visualization of time periods, integration with Google Drive, YouTube, Google Maps, 12 ways to export results (PNG, JSON, PPTX etc.) The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://time.graphics/",
       "scope": "public-web-content",
-      "upstream_section": "Visualization tools"
+      "upstream_section": "Visualization tools",
+      "access": {
+        "mode": "web-visualizer",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "gephi",
       "name": "Gephi",
       "category": "visualization",
-      "description": "fast and easy to learn graph analytics tool with a lot of modules (plugins)",
+      "description": "For public-data inspection and presentation, use Gephi to fast and easy to learn graph analytics tool with a lot of modules (plugins) The upstream utility performs local processing; install and run the upstream project separately, and provide only files you are authorized to process.",
       "url": "https://github.com/gephi/gephi",
       "scope": "public-web-content",
-      "upstream_section": "Visualization tools"
+      "upstream_section": "Visualization tools",
+      "access": {
+        "mode": "local-tool",
+        "network": false,
+        "authentication": "not-applicable",
+        "execution": "local-client",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "tobloef-com",
       "name": "Tobloef.com",
       "category": "visualization",
-      "description": "text to mind map",
+      "description": "For public-data inspection and presentation, use Tobloef.com to text to mind map The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://tobloef.com/text2mindmap/",
       "scope": "public-web-content",
-      "upstream_section": "Visualization tools"
+      "upstream_section": "Visualization tools",
+      "access": {
+        "mode": "web-visualizer",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "jsonhero",
       "name": "JSONHero",
       "category": "visualization",
-      "description": "Free online tool for visualizing data in JSON format. With tree structure display, syntax highlighting, link preview, pictures, colors and many other interesting features.",
+      "description": "For public-data inspection and presentation, use JSONHero to free online tool for visualizing data in JSON format. With tree structure display, syntax highlighting, link preview, pictures, colors and many other interesting features. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://jsonhero.io/",
       "scope": "public-web-content",
-      "upstream_section": "Visualization tools"
+      "upstream_section": "Visualization tools",
+      "access": {
+        "mode": "web-visualizer",
+        "network": true,
+        "authentication": "provider-defined",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "tracez",
       "name": "TRACEZ",
       "category": "visualization",
-      "description": "OSINT investigation platform: 32 open sources feed an entity graph you can expand with AI, monitors keep watching for changes, and evidence is signed with Ed25519 so anyone can verify it without an account. Free plan, paid plans from 19 EUR/month.",
+      "description": "For public-data inspection and presentation, use TRACEZ to oSINT investigation platform: 32 open sources feed an entity graph you can expand with AI, monitors keep watching for changes, and evidence is signed with Ed25519 so anyone can verify it without an account. Free plan, paid plans from 19 EUR/month. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://tracez.no-do.dev/",
       "scope": "public-web-content",
-      "upstream_section": "Visualization tools"
+      "upstream_section": "Visualization tools",
+      "access": {
+        "mode": "self-hosted-web",
+        "network": true,
+        "authentication": "deployment-dependent",
+        "execution": "self-hosted-or-hosted-service",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "microsoft-planetary-computer",
       "name": "Microsoft Planetary Computer",
       "category": "environment",
-      "description": "Open environmental and Earth-science data catalog with public STAC discovery APIs and cloud-hosted datasets; access conditions vary by collection.",
+      "description": "For public environmental and Earth-science research, use Microsoft Planetary Computer to open environmental and Earth-science data catalog with public STAC discovery APIs and cloud-hosted datasets; access conditions vary by collection. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://planetarycomputer.microsoft.com/catalog",
       "scope": "public-environment-data",
-      "upstream_section": "Supplemental public environmental sources"
+      "upstream_section": "Supplemental public environmental sources",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "copernicus-data-space",
       "name": "Copernicus Data Space Ecosystem",
       "category": "environment",
-      "description": "European Union Earth-observation data and services for land, oceans, atmosphere and climate, including browser-based discovery and STAC/openEO APIs.",
+      "description": "For public environmental and Earth-science research, use Copernicus Data Space Ecosystem to european Union Earth-observation data and services for land, oceans, atmosphere and climate, including browser-based discovery and STAC/openEO APIs. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://dataspace.copernicus.eu/",
       "scope": "public-environment-data",
-      "upstream_section": "Supplemental public environmental sources"
+      "upstream_section": "Supplemental public environmental sources",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "nasa-earthdata",
       "name": "NASA Earthdata",
       "category": "environment",
-      "description": "NASA gateway for discovering and accessing Earth-science observations covering atmosphere, biosphere, climate, land, oceans and solid Earth; some downloads require Earthdata Login.",
+      "description": "For public environmental and Earth-science research, use NASA Earthdata to nASA gateway for discovering and accessing Earth-science observations covering atmosphere, biosphere, climate, land, oceans and solid Earth; some downloads require Earthdata Login. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.earthdata.nasa.gov/",
       "scope": "public-environment-data",
-      "upstream_section": "Supplemental public environmental sources"
+      "upstream_section": "Supplemental public environmental sources",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "account-or-api-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "noaa-ncei-climate-data",
       "name": "NOAA NCEI Climate Data Online",
       "category": "environment",
-      "description": "Public access to historical weather and climate observations, including temperature, precipitation, wind and climate normals; API access may require a token.",
+      "description": "For public environmental and Earth-science research, use NOAA NCEI Climate Data Online to public access to historical weather and climate observations, including temperature, precipitation, wind and climate normals; API access may require a token. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://www.ncei.noaa.gov/cdo-web/",
       "scope": "public-environment-data",
-      "upstream_section": "Supplemental public environmental sources"
+      "upstream_section": "Supplemental public environmental sources",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "account-or-api-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "openaq",
       "name": "OpenAQ",
       "category": "environment",
-      "description": "Aggregated global air-quality measurements from public monitoring sources, with API and bulk archive access; data licenses vary by provider.",
+      "description": "For public environmental and Earth-science research, use OpenAQ to aggregated global air-quality measurements from public monitoring sources, with API and bulk archive access; data licenses vary by provider. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://openaq.org/",
       "scope": "public-environment-data",
-      "upstream_section": "Supplemental public environmental sources"
+      "upstream_section": "Supplemental public environmental sources",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "account-or-api-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     },
     {
       "id": "opengeos-geospatial-data-catalogs",
       "name": "Open Geospatial Data Catalogs",
       "category": "public-data",
-      "description": "Community-maintained index of public geospatial datasets across AWS Open Data, Earth Engine, Microsoft Planetary Computer, NASA CMR and STAC catalogs; repository licensed MIT.",
+      "description": "For open scholarly or public-dataset research, use Open Geospatial Data Catalogs to community-maintained index of public geospatial datasets across AWS Open Data, Earth Engine, Microsoft Planetary Computer, NASA CMR and STAC catalogs; repository licensed MIT. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
       "url": "https://github.com/opengeos/geospatial-data-catalogs",
       "scope": "public-datasets",
-      "upstream_section": "Supplemental public data indexes"
+      "upstream_section": "Supplemental public data indexes",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-provider-key",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     }
   ],
   "supplemental_sources": {
@@ -1346,6 +2354,23 @@
       "https://www.ncei.noaa.gov/cdo-web/",
       "https://docs.openaq.org/",
       "https://github.com/opengeos/geospatial-data-catalogs"
+    ]
+  },
+  "rewrite_metadata": {
+    "reviewed_on": "2026-12-07",
+    "rewritten_entry_count": 144,
+    "added_entries": 0,
+    "removed_entries": 0,
+    "method": "Per-entry description rewrite plus explicit access and integration metadata; provider/API requirements are identified only where supported by source documentation.",
+    "research_sources": [
+      "https://docs.urlscan.io/pages/api-intro",
+      "https://docs.urlscan.io/pages/api-rate-limits",
+      "https://index.commoncrawl.org/",
+      "https://commoncrawl.org/cdxj-index",
+      "https://www.earthdata.nasa.gov/",
+      "https://docs.openaq.org/",
+      "https://dataspace.copernicus.eu/",
+      "https://planetarycomputer.microsoft.com/docs/overview/about"
     ]
   }
 }

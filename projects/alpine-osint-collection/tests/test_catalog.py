@@ -24,7 +24,7 @@ def load_catalog():
 def test_catalog_schema_and_provenance():
     data = load_catalog()
     assert data["schema_version"] == 1
-    assert data["catalog_version"] == "0.5.0"
+    assert data["catalog_version"] == "0.6.0"
     assert data["upstream"]["license"] == "GPL-3.0-only"
     assert data["upstream"]["commit"] == "bc0d81924d678b4fb5347e5fed86947098d866e1"
     assert data["categories"] and data["entries"]
@@ -32,7 +32,7 @@ def test_catalog_schema_and_provenance():
 
 def test_full_safe_port_has_broad_catalog_coverage():
     data = load_catalog()
-    assert len(data["entries"]) >= 100
+    assert len(data["entries"]) == 144
     assert {item["id"] for item in data["categories"]} >= {
         "authorized-assets", "archives", "media", "public-data",
         "environment", "visualization",
@@ -59,6 +59,13 @@ def test_catalog_scopes_are_explicit_and_safe():
     data = load_catalog()
     for entry in data["entries"]:
         assert entry["scope"] in ALLOWED_SCOPES
+        access = entry["access"]
+        assert access["mode"]
+        assert isinstance(access["network"], bool)
+        assert access["authentication"]
+        assert access["execution"]
+        assert access["integration_status"] == "catalog-reference-only"
+        assert "offline-first" not in entry["description"].lower()
 
 
 def test_catalog_excludes_person_tracking_and_credential_categories():
@@ -166,3 +173,14 @@ def test_supplemental_public_data_sources_are_present():
         "opengeos-geospatial-data-catalogs",
     } <= ids
     assert data["supplemental_sources"]["references"]
+
+
+def test_rewrite_preserves_exact_entry_set_and_online_capabilities():
+    data = load_catalog()
+    assert len(data["entries"]) == 144
+    assert len({entry["id"] for entry in data["entries"]}) == 144
+    assert any(entry["access"]["network"] for entry in data["entries"])
+    assert any(not entry["access"]["network"] for entry in data["entries"])
+    assert data["rewrite_metadata"]["rewritten_entry_count"] == 144
+    assert data["rewrite_metadata"]["added_entries"] == 0
+    assert data["rewrite_metadata"]["removed_entries"] == 0

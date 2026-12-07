@@ -60,6 +60,16 @@ struct Entry {
     description: String,
     url: String,
     scope: String,
+    access: Access,
+}
+
+#[derive(Deserialize, Serialize)]
+struct Access {
+    mode: String,
+    network: bool,
+    authentication: String,
+    execution: String,
+    integration_status: String,
 }
 
 #[derive(Serialize)]
@@ -311,6 +321,10 @@ fn render_ranked(
                     item.entry.id,
                     item.entry.url,
                     item.entry.scope,
+                    item.entry.access.mode,
+                    item.entry.access.network,
+                    item.entry.access.authentication,
+                    item.entry.access.integration_status,
                     item.entry.description
                 ));
             }
@@ -333,7 +347,7 @@ fn render_entries(entries: &[&Entry], format: OutputFormat) -> Result<String, se
             for entry in entries {
                 output.push_str(&format!(
                     "{} ({}) — {}\n  URL: {}\n  Scope: {}\n  {}\n\n",
-                    entry.name, entry.category, entry.id, entry.url, entry.scope, entry.description
+                    entry.name, entry.category, entry.id, entry.url, entry.scope, entry.access.mode, entry.access.network, entry.access.authentication, entry.access.integration_status, entry.description
                 ));
             }
             Ok(output)
@@ -359,6 +373,10 @@ fn render_csv<'a>(
             entry.description.clone(),
             entry.url.clone(),
             entry.scope.clone(),
+            entry.access.mode.clone(),
+            entry.access.network.to_string(),
+            entry.access.authentication.clone(),
+            entry.access.integration_status.clone(),
         ];
         if include_score {
             fields.insert(0, score);
@@ -399,6 +417,7 @@ mod tests {
                     description: "Historical public webpages".into(),
                     url: "https://web.archive.org/".into(),
                     scope: "public-web-content".into(),
+                    access: Access { mode: "web".into(), network: true, authentication: "none-listed".into(), execution: "remote-provider".into(), integration_status: "catalog-reference-only".into() },
                 },
                 Entry {
                     id: "climate-data".into(),
@@ -407,6 +426,7 @@ mod tests {
                     description: "Public climate datasets".into(),
                     url: "https://example.org/climate".into(),
                     scope: "public-environment-data".into(),
+                    access: Access { mode: "web".into(), network: true, authentication: "none-listed".into(), execution: "remote-provider".into(), integration_status: "catalog-reference-only".into() },
                 },
                 Entry {
                     id: "archive-index".into(),
