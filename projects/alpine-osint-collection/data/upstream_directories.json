@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "name": "AOC upstream directory references",
+  "reviewed_on": "2026-12-08",
+  "sources": [
+    {
+      "id": "cyber-detective-tools",
+      "name": "Cyber Detective OSINT tools collection",
+      "url": "https://github.com/cipher387/osint_stuff_tool_collection",
+      "license": "GPL-3.0",
+      "mode": "curated-metadata-only",
+      "status": "reference",
+      "notes": "Do not mirror wholesale; only reviewed public datasets and non-person-targeting tools may be curated."
+    },
+    {
+      "id": "osint-github-profiles",
+      "name": "OSINT GitHub profiles",
+      "url": "https://github.com/cipher387/OSINT-Github-profiles",
+      "license": "not-confirmed",
+      "mode": "reference-only",
+      "status": "reference",
+      "notes": "Public project-maintainer directory only. No profile enumeration, identity correlation, or dossiers."
+    },
+    {
+      "id": "cybdetective-osint-map",
+      "name": "Worldwide OSINT tools map",
+      "url": "https://cybdetective.com/osintmap/",
+      "license": "website-terms-not-reviewed",
+      "mode": "curated-metadata-only",
+      "status": "reference",
+      "notes": "Mixed resource map. Exclude people-search, phonebooks, passenger lists, identity checks, and personal-record lookup."
+    }
+  ],
+  "allow_categories": [
+    "environmental-data",
+    "scientific-data",
+    "aggregate-statistics",
+    "scholarly-metadata",
+    "general-geospatial-data"
+  ],
+  "deny_categories": [
+    "private-person-search",
+    "social-profile-enumeration",
+    "phone-email-address-lookup",
+    "passenger-lists",
+    "identity-records",
+    "face-recognition",
+    "credential-or-leak-search",
+    "individual-tracking",
+    "targeting"
+  ]
+}
