@@ -11,7 +11,7 @@ import urllib.request
 from typing import Any
 
 API_URL = "https://earthquake.usgs.gov/fdsnws/event/1/query"
-USER_AGENT = "Alpine-OSINT-Collection/0.8.0 (+https://github.com/Hanzet22/hg-alpine-packages)"
+USER_AGENT = "Alpine-OSINT-Collection/0.7.0 (+https://github.com/Hanzet22/hg-alpine-packages)"
 DEFAULT_TIMEOUT = 25
 
 
@@ -44,6 +44,7 @@ def get_events(*, start_date: str, end_date: str, min_magnitude: float | None = 
         "limit": limit,
         "offset": offset,
         "orderby": "time",
+        "nodata": 204,
     }
     if min_magnitude is not None:
         params["minmagnitude"] = min_magnitude
@@ -55,9 +56,12 @@ def get_events(*, start_date: str, end_date: str, min_magnitude: float | None = 
     )
     try:
         with urllib.request.urlopen(request, timeout=DEFAULT_TIMEOUT) as response:
-            if response.status != 200:
+            if response.status == 204:
+                payload = {"type": "FeatureCollection", "metadata": {"count": 0}, "features": []}
+            elif response.status == 200:
+                payload = json.loads(response.read().decode("utf-8"))
+            else:
                 raise ProviderError(f"USGS returned HTTP {response.status}")
-            payload = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as error:
         if error.code == 429:
             raise ProviderError("USGS rate limit reached; wait before retrying") from None

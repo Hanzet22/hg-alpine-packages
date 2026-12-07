@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "catalog_name": "Alpine OSINT Collection",
-  "catalog_version": "0.8.0",
+  "catalog_version": "0.7.0",
   "catalog_policy": "Online-capable registry of public-source research services, documented APIs, upstream CLI/libraries, and local media or archive utilities. AOC records access modes and provider requirements; it does not claim external integrations are implemented unless explicitly marked. Use only public sources and assets you are authorized to assess; do not use the collection for private-person tracking, identity inference, credential discovery, or targeting.",
   "upstream": {
     "repository": "https://github.com/cipher387/osint_stuff_tool_collection",
@@ -2554,7 +2554,7 @@
       "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
       "https://datahelpdesk.worldbank.org/knowledgebase/articles/898581"
     ],
-    "entry_count": 20,
+    "entry_count": 17,
     "directory_references": [
       {
         "name": "Cyber Detective OSINT tools collection",

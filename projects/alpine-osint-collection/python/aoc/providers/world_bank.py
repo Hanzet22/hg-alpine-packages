@@ -11,7 +11,7 @@ import urllib.request
 from typing import Any
 
 API_BASE = "https://api.worldbank.org/v2"
-USER_AGENT = "Alpine-OSINT-Collection/0.8.0 (+https://github.com/Hanzet22/hg-alpine-packages)"
+USER_AGENT = "Alpine-OSINT-Collection/0.7.0 (+https://github.com/Hanzet22/hg-alpine-packages)"
 DEFAULT_TIMEOUT = 25
 COUNTRY_RE = re.compile(r"^[A-Za-z]{3}$")
 INDICATOR_RE = re.compile(r"^[A-Za-z0-9_.-]{1,32}$")
