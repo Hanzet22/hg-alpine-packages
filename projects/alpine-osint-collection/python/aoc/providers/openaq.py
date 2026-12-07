@@ -53,6 +53,10 @@ def _request_json(path: str, params: dict[str, str | int], timeout: int = DEFAUL
             raise ProviderError("OpenAQ denied this request (HTTP 403). Check API access and terms.") from None
         if error.code == 404:
             raise ProviderError("OpenAQ endpoint or resource was not found (HTTP 404).") from None
+        if error.code == 408:
+            raise ProviderError("OpenAQ timed out processing this query (HTTP 408). Narrow the date range and retry.") from None
+        if error.code == 422:
+            raise ProviderError("OpenAQ rejected the query parameters (HTTP 422). Check the sensor ID and date range.") from None
         if error.code == 429:
             reset = error.headers.get("x-ratelimit-reset", "")
             remaining = error.headers.get("x-ratelimit-remaining", "")
@@ -201,6 +205,137 @@ def get_locations(
 def print_locations(**kwargs: Any) -> int:
     try:
         result = get_locations(**kwargs)
+    except ProviderError as error:
+        print(f"provider error: {error}", file=sys.stderr)
+        return 2
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
+def _parse_datetime_filter(value: str | None, option: str) -> tuple[str | None, Any]:
+    """Validate an OpenAQ date or ISO-8601 datetime and preserve its input form."""
+    if value is None:
+        return None, None
+    value = value.strip()
+    if not value:
+        raise ProviderError(f"{option} must not be empty")
+    from datetime import date, datetime, time
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        try:
+            parsed = datetime.combine(date.fromisoformat(value), time.min)
+        except ValueError:
+            raise ProviderError(f"{option} must be a valid ISO date or ISO-8601 datetime") from None
+        return value, parsed
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        raise ProviderError(f"{option} must be a valid ISO date or ISO-8601 datetime") from None
+    if parsed.tzinfo is not None:
+        parsed = parsed.replace(tzinfo=None)
+    return value, parsed
+
+
+def _normalize_measurement(item: dict[str, Any], sensor_id: int) -> dict[str, Any]:
+    parameter = item.get("parameter") if isinstance(item.get("parameter"), dict) else {}
+    flag_info = item.get("flagInfo") if isinstance(item.get("flagInfo"), dict) else {}
+    period = item.get("period") if isinstance(item.get("period"), dict) else {}
+    coordinates = item.get("coordinates") if isinstance(item.get("coordinates"), dict) else None
+    coverage = item.get("coverage") if isinstance(item.get("coverage"), dict) else None
+
+    def datetime_pair(value: Any) -> dict[str, Any] | None:
+        if not isinstance(value, dict):
+            return None
+        return {"utc": value.get("utc"), "local": value.get("local")}
+
+    return {
+        "value": item.get("value"),
+        "flag_info": {"has_flags": flag_info.get("hasFlags")},
+        "parameter": {
+            "id": parameter.get("id"),
+            "name": parameter.get("name"),
+            "units": parameter.get("units"),
+            "display_name": parameter.get("displayName"),
+        },
+        "period": {
+            "label": period.get("label"),
+            "interval": period.get("interval"),
+            "datetime_from": datetime_pair(period.get("datetimeFrom")),
+            "datetime_to": datetime_pair(period.get("datetimeTo")),
+        } if period else None,
+        "coordinates": {
+            "latitude": coordinates.get("latitude"),
+            "longitude": coordinates.get("longitude"),
+        } if coordinates else None,
+        "summary": item.get("summary"),
+        "coverage": {
+            "expected_count": coverage.get("expectedCount"),
+            "expected_interval": coverage.get("expectedInterval"),
+            "observed_count": coverage.get("observedCount"),
+            "observed_interval": coverage.get("observedInterval"),
+            "percent_complete": coverage.get("percentComplete"),
+            "percent_coverage": coverage.get("percentCoverage"),
+            "datetime_from": datetime_pair(coverage.get("datetimeFrom")),
+            "datetime_to": datetime_pair(coverage.get("datetimeTo")),
+        } if coverage else None,
+        "source_url": f"{API_BASE}/sensors/{sensor_id}/measurements",
+    }
+
+
+def get_measurements(
+    sensor_id: int,
+    *,
+    datetime_from: str | None = None,
+    datetime_to: str | None = None,
+    limit: int = 100,
+    page: int = 1,
+) -> dict[str, Any]:
+    """Fetch original public measurements for one OpenAQ sensor."""
+    if isinstance(sensor_id, bool) or not isinstance(sensor_id, int) or sensor_id < 1:
+        raise ProviderError("sensor_id must be a positive integer")
+    if not 1 <= limit <= 1000:
+        raise ProviderError("--limit must be between 1 and 1000")
+    if page < 1:
+        raise ProviderError("--page must be at least 1")
+
+    from_value, from_parsed = _parse_datetime_filter(datetime_from, "--datetime-from")
+    to_value, to_parsed = _parse_datetime_filter(datetime_to, "--datetime-to")
+    if from_parsed is not None and to_parsed is not None and from_parsed >= to_parsed:
+        raise ProviderError("--datetime-from must be earlier than --datetime-to")
+
+    params: dict[str, str | int] = {"limit": limit, "page": page}
+    if from_value is not None:
+        params["datetime_from"] = from_value
+    if to_value is not None:
+        params["datetime_to"] = to_value
+
+    endpoint = f"/sensors/{sensor_id}/measurements"
+    payload = _request_json(endpoint, params)
+    meta = payload.get("meta") or {}
+    return {
+        "provider": "OpenAQ",
+        "api_version": "v3",
+        "sensor_id": sensor_id,
+        "retrieved_from": f"{API_BASE}{endpoint}",
+        "attribution_notice": (
+            "Attribute OpenAQ. Retain upstream provider/owner and licence attribution "
+            "from the sensor's parent location metadata."
+        ),
+        "meta": {
+            "page": meta.get("page", page),
+            "limit": meta.get("limit", limit),
+            "found": meta.get("found"),
+        },
+        "results": [
+            _normalize_measurement(item, sensor_id)
+            for item in payload["results"]
+            if isinstance(item, dict)
+        ],
+    }
+
+
+def print_measurements(sensor_id: int, **kwargs: Any) -> int:
+    try:
+        result = get_measurements(sensor_id, **kwargs)
     except ProviderError as error:
         print(f"provider error: {error}", file=sys.stderr)
         return 2

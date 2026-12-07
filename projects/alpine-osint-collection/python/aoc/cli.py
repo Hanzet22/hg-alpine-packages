@@ -205,6 +205,12 @@ def main() -> int:
     locations.add_argument("--radius", type=int, default=1000, help="Search radius in metres (1-25000)")
     locations.add_argument("--limit", type=int, default=100, help="Results per page (1-1000)")
     locations.add_argument("--page", type=int, default=1, help="One-based result page")
+    measurements = openaq_sub.add_parser("measurements", help="Fetch original measurements for one sensor")
+    measurements.add_argument("sensor_id", type=int, help="OpenAQ sensor ID")
+    measurements.add_argument("--datetime-from", help="Start date or ISO-8601 datetime")
+    measurements.add_argument("--datetime-to", help="End date or ISO-8601 datetime")
+    measurements.add_argument("--limit", type=int, default=100, help="Results per page (1-1000)")
+    measurements.add_argument("--page", type=int, default=1, help="One-based result page")
 
     sub.add_parser("version", help="Show version")
     args = parser.parse_args()
@@ -220,6 +226,15 @@ def main() -> int:
                 iso=args.iso,
                 coordinates=args.coordinates,
                 radius=args.radius,
+                limit=args.limit,
+                page=args.page,
+            )
+        if args.provider_name == "openaq" and args.provider_command == "measurements":
+            from aoc.providers.openaq import print_measurements
+            return print_measurements(
+                args.sensor_id,
+                datetime_from=args.datetime_from,
+                datetime_to=args.datetime_to,
                 limit=args.limit,
                 page=args.page,
             )

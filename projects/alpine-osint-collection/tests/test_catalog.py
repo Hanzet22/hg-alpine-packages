@@ -67,7 +67,7 @@ def test_catalog_scopes_are_explicit_and_safe():
         assert access["integration_status"] in {"catalog-reference-only", "implemented"}
         if access["integration_status"] == "implemented":
             assert entry["id"] == "openaq"
-            assert access["adapter"] == "openaq.locations"
+            assert access["adapter"] == "openaq.locations+measurements"
         assert "offline-first" not in entry["description"].lower()
 
 

@@ -116,6 +116,7 @@ jobs:
               "$stage/usr/bin/osint" version | grep -Fx "aoc 0.7.0"
               "$stage/usr/bin/osint-core" --version | grep -F "osint-core 0.7.0"
               "$stage/usr/bin/osint" catalog validate
+              "$stage/usr/bin/osint" provider openaq measurements --help >/dev/null
               "$stage/usr/bin/osint" catalog search domain
               "$stage/usr/bin/osint" catalog search environment --category environment --limit 5 --json | python3 -m json.tool >/dev/null
               "$stage/usr/bin/osint" catalog search climate --format csv | head -n 2 | grep -q "score,id,name"
@@ -127,6 +128,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Calculate the current source snapshot checksum for the APKBUILD pin update
+        run: |
+          curl -fsSL "https://github.com/${GITHUB_REPOSITORY}/archive/${GITHUB_SHA}.tar.gz" -o /tmp/aoc-source.tar.gz
+          sha256sum /tmp/aoc-source.tar.gz
       - name: Fetch and verify the exact source declared by APKBUILD
         run: |
           docker run --rm \

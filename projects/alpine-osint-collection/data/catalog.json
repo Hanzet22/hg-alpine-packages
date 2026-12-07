@@ -2325,7 +2325,7 @@
         "authentication": "account-or-api-key",
         "execution": "remote-provider",
         "integration_status": "implemented",
-        "adapter": "openaq.locations"
+        "adapter": "openaq.locations+measurements"
       }
     },
     {
