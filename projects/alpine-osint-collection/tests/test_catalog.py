@@ -24,7 +24,7 @@ def load_catalog():
 def test_catalog_schema_and_provenance():
     data = load_catalog()
     assert data["schema_version"] == 1
-    assert data["catalog_version"] == "0.6.0"
+    assert data["catalog_version"] == "0.7.0"
     assert data["upstream"]["license"] == "GPL-3.0-only"
     assert data["upstream"]["commit"] == "bc0d81924d678b4fb5347e5fed86947098d866e1"
     assert data["categories"] and data["entries"]
