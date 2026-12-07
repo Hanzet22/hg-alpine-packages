@@ -62,8 +62,7 @@ fn search(path: PathBuf, query: String) -> ExitCode {
         }
     };
 
-    let needle = query.to_lowercase();
-    let matches = matching_entries(&data, &needle);
+    let matches = matching_entries(&data, &query);
     if matches.is_empty() {
         println!("No catalog entries matched: {query}");
         return ExitCode::SUCCESS;
@@ -80,6 +79,7 @@ fn search(path: PathBuf, query: String) -> ExitCode {
 }
 
 fn matching_entries<'a>(catalog: &'a Catalog, needle: &str) -> Vec<&'a Entry> {
+    let needle = needle.to_lowercase();
     catalog
         .entries
         .iter()
