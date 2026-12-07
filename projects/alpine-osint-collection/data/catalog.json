@@ -10,7 +10,7 @@
     "license_file": "../../LICENSES/GPL-3.0.txt",
     "attribution": "Curated and adapted entries from Cyber Detective's OSINT tools collection. Individual service names, URLs, descriptions, and terms remain attributable to their respective providers.",
     "last_synced": "2026-12-07",
-    "sync_policy": "All 144 retained entries have been rewritten and classified by access mode, network requirement, authentication expectations, execution location, and AOC integration status. No entries were added or removed. Provider availability, API terms, quotas, and licensing remain subject to each source."
+    "sync_policy": "All 144 retained entries have been rewritten and classified by access mode, network requirement, authentication expectations, execution location, and AOC integration status. No entries were added or removed. Provider availability, API terms, quotas, and licensing remain subject to each source. The three supplied directory projects are tracked as reference sources; only reviewed non-person-targeting resources are added. No individual-profile lists or personal-search services are imported."
   },
   "categories": [
     {
@@ -2361,6 +2361,166 @@
         "integration_status": "implemented",
         "adapter": "nws.forecast+hourly+active-alerts"
       }
+    },
+    {
+      "id": "usgs-earthquake-catalog",
+      "name": "USGS Earthquake Catalog API",
+      "category": "environment",
+      "description": "Public earthquake event catalog and GeoJSON feeds for scientific research, hazard awareness, and aggregate event analysis. Use the official feed and respect service limits; this source does not provide individual-person intelligence.",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "scope": "public-environment-data",
+      "upstream_section": "OSINT Map — public environmental and geospatial data",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
+    },
+    {
+      "id": "global-forest-watch",
+      "name": "Global Forest Watch",
+      "category": "environment",
+      "description": "Public forest monitoring maps and datasets for environmental research, land-cover change analysis, and conservation reporting. Use aggregate environmental information, not to identify or track private individuals.",
+      "url": "https://www.globalforestwatch.org/",
+      "scope": "public-environment-data",
+      "upstream_section": "OSINT Map — environmental datasets",
+      "access": {
+        "mode": "web+data",
+        "network": true,
+        "authentication": "public-or-account",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
+    },
+    {
+      "id": "protected-planet",
+      "name": "Protected Planet",
+      "category": "environment",
+      "description": "Global database and map of protected and conserved areas for biodiversity and conservation research using public area-level records.",
+      "url": "https://www.protectedplanet.net/",
+      "scope": "public-environment-data",
+      "upstream_section": "OSINT Map — environmental datasets",
+      "access": {
+        "mode": "web+data",
+        "network": true,
+        "authentication": "public-or-provider-account",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
+    },
+    {
+      "id": "world-bank-open-data",
+      "name": "World Bank Open Data",
+      "category": "public-data",
+      "description": "Public country- and region-level development indicators for statistical research, reproducible analysis, and policy context. Prefer aggregate indicators over individual-level inference.",
+      "url": "https://data.worldbank.org/",
+      "scope": "public-datasets",
+      "upstream_section": "Curated public-data references",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
+    },
+    {
+      "id": "undata",
+      "name": "UNData",
+      "category": "public-data",
+      "description": "United Nations statistical databases covering population, economy, environment, and social indicators for aggregate research and cross-country comparison.",
+      "url": "https://data.un.org/",
+      "scope": "public-datasets",
+      "upstream_section": "Curated public-data references",
+      "access": {
+        "mode": "web+data",
+        "network": true,
+        "authentication": "public",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
+    },
+    {
+      "id": "openalex",
+      "name": "OpenAlex",
+      "category": "public-data",
+      "description": "Open scholarly metadata graph for literature discovery, research-output analysis, and bibliometric studies. Use research and institution-level analysis rather than profiling private individuals.",
+      "url": "https://openalex.org/",
+      "scope": "public-datasets",
+      "upstream_section": "Curated public-data references",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
+    },
+    {
+      "id": "crossref-api",
+      "name": "Crossref REST API",
+      "category": "public-data",
+      "description": "Public scholarly metadata API for DOI records, publication discovery, and citation metadata. Follow documented polite-pool and rate-limit guidance.",
+      "url": "https://api.crossref.org/",
+      "scope": "public-datasets",
+      "upstream_section": "Curated public-data references",
+      "access": {
+        "mode": "api",
+        "network": true,
+        "authentication": "public",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
+    },
+    {
+      "id": "zenodo",
+      "name": "Zenodo Research Repository",
+      "category": "public-data",
+      "description": "Open research repository for datasets, software, publications, and other research outputs with persistent identifiers and record metadata.",
+      "url": "https://zenodo.org/",
+      "scope": "public-datasets",
+      "upstream_section": "Curated public-data references",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-or-account",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
+    },
+    {
+      "id": "natural-earth",
+      "name": "Natural Earth Data",
+      "category": "visualization",
+      "description": "Public-domain vector and raster map datasets for cartography, geographic visualization, and regional analysis at global and country scales.",
+      "url": "https://www.naturalearthdata.com/",
+      "scope": "public-datasets",
+      "upstream_section": "OSINT Map — public geospatial datasets",
+      "access": {
+        "mode": "web+download",
+        "network": true,
+        "authentication": "public",
+        "execution": "local-file-processing",
+        "integration_status": "catalog-reference-only"
+      }
+    },
+    {
+      "id": "openstreetmap",
+      "name": "OpenStreetMap",
+      "category": "visualization",
+      "description": "Collaborative open geographic database and map for general-purpose cartography and geographic context. Follow the OpenStreetMap Foundation usage policies and attribution requirements.",
+      "url": "https://www.openstreetmap.org/",
+      "scope": "public-datasets",
+      "upstream_section": "OSINT Map — public geospatial references",
+      "access": {
+        "mode": "web+data",
+        "network": true,
+        "authentication": "public",
+        "execution": "remote-provider",
+        "integration_status": "catalog-reference-only"
+      }
     }
   ],
   "supplemental_sources": {
@@ -2374,9 +2534,46 @@
       "https://docs.openaq.org/",
       "https://github.com/opengeos/geospatial-data-catalogs",
       "https://www.weather.gov/documentation/services-web-api",
-      "https://api.weather.gov/openapi.json"
+      "https://api.weather.gov/openapi.json",
+      "https://github.com/cipher387/osint_stuff_tool_collection",
+      "https://github.com/cipher387/OSINT-Github-profiles",
+      "https://cybdetective.com/osintmap/",
+      "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "https://www.globalforestwatch.org/",
+      "https://www.protectedplanet.net/",
+      "https://data.worldbank.org/",
+      "https://data.un.org/",
+      "https://openalex.org/",
+      "https://api.crossref.org/",
+      "https://zenodo.org/",
+      "https://www.naturalearthdata.com/",
+      "https://www.openstreetmap.org/"
     ],
-    "entry_count": 7
+    "entry_count": 17,
+    "directory_references": [
+      {
+        "name": "Cyber Detective OSINT tools collection",
+        "url": "https://github.com/cipher387/osint_stuff_tool_collection",
+        "license": "GPL-3.0",
+        "import_mode": "curated-metadata-only",
+        "notes": "Do not mirror the full list. Import only reviewed public datasets and non-person-targeting resources."
+      },
+      {
+        "name": "OSINT GitHub profiles",
+        "url": "https://github.com/cipher387/OSINT-Github-profiles",
+        "license": "not-confirmed",
+        "import_mode": "reference-only",
+        "notes": "Maintainer/project directory only; no profile enumeration or personal dossier features."
+      },
+      {
+        "name": "Worldwide OSINT tools map",
+        "url": "https://cybdetective.com/osintmap/",
+        "license": "website-terms-not-reviewed",
+        "import_mode": "curated-metadata-only",
+        "notes": "Mixed directory. Exclude people-search, phonebook, passenger-list, identity, cadastral-personal, and sensitive-location workflows."
+      }
+    ],
+    "curation_policy": "Allow public environmental, scientific, aggregate statistical, scholarly, and general geospatial datasets. Treat directory pages as discovery references only. Exclude private-person lookup, face recognition, account enumeration, contact discovery, credential/leak search, passenger lists, personal records, precise individual geolocation, and targeting workflows."
   },
   "rewrite_metadata": {
     "reviewed_on": "2026-12-08",
