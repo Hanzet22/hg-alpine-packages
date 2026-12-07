@@ -128,10 +128,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Calculate the current source snapshot checksum for the APKBUILD pin update
-        run: |
-          curl -fsSL "https://github.com/${GITHUB_REPOSITORY}/archive/${GITHUB_SHA}.tar.gz" -o /tmp/aoc-source.tar.gz
-          sha256sum /tmp/aoc-source.tar.gz
       - name: Fetch and verify the exact source declared by APKBUILD
         run: |
           docker run --rm \
