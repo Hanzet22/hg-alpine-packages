@@ -1,0 +1,29 @@
+# Maintainer: Hanzet22 contributors
+pkgname=alpine-osint-collection
+pkgver=0.1.0
+pkgrel=0
+pkgdesc="Offline-first OSINT catalog and workflow CLI"
+url="https://github.com/Hanzet22/hg-alpine-packages"
+arch="aarch64 x86_64"
+license="AGPL-3.0-only"
+depends="python3"
+makedepends="cargo"
+source="$pkgname-$pkgver.tar.gz::https://github.com/Hanzet22/hg-alpine-packages/archive/refs/tags/$pkgname-$pkgver.tar.gz"
+builddir="$srcdir/hg-alpine-packages-$pkgname-$pkgver/projects/alpine-osint-collection"
+
+build() {
+    cargo build --release --manifest-path "$builddir/rust-core/Cargo.toml"
+}
+
+package() {
+    install -Dm755 "$builddir/rust-core/target/release/osint-core" "$pkgdir/usr/bin/osint-core"
+    install -d "$pkgdir/usr/lib/aoc"
+    cp -R "$builddir/python/aoc" "$pkgdir/usr/lib/aoc/"
+    install -Dm644 "$builddir/data/catalog.json" "$pkgdir/usr/share/aoc/catalog.json"
+    install -Dm755 /dev/stdin "$pkgdir/usr/bin/osint" <<'SCRIPT'
+#!/bin/sh
+export PYTHONPATH=/usr/lib/aoc
+export AOC_CATALOG=/usr/share/aoc/catalog.json
+exec python3 -m aoc.cli "$@"
+SCRIPT
+}
