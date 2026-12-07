@@ -89,7 +89,7 @@ fn matching_entries<'a>(catalog: &'a Catalog, needle: &str) -> Vec<&'a Entry> {
                 entry.name, entry.category, entry.description, entry.id
             )
             .to_lowercase();
-            haystack.contains(needle)
+            haystack.contains(&needle)
         })
         .collect()
 }
