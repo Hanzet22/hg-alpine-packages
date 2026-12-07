@@ -46,7 +46,7 @@ dependencies = ["anstyle", "once_cell_polyfill", "windows-sys"]
 
 [[package]]
 name = "aoc-core"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = ["clap", "serde", "serde_json"]
 
 [[package]]

@@ -105,7 +105,29 @@ def catalog_show(entry_id: str, output_json: bool = False) -> int:
     return 0
 
 
-def catalog_search(query: str, category: str | None, limit: int, output_json: bool) -> int:
+def _run_core(action: str, category: str | None, output_format: str, output: str | None,
+              query: str | None = None, limit: int = 50, legacy_json: bool = False) -> int:
+    binary = shutil.which("osint-core")
+    if not binary:
+        print("osint-core is not installed or not on PATH.", file=sys.stderr)
+        return 2
+    command = [
+        binary, action, "--catalog", str(CATALOG),
+        "--format", output_format,
+    ]
+    if category:
+        command.extend(["--category", category])
+    if output:
+        command.extend(["--output", output])
+    if query is not None:
+        command.extend(["--query", query, "--limit", str(limit)])
+    if legacy_json:
+        command.append("--json")
+    return subprocess.run(command, check=False).returncode
+
+
+def catalog_search(query: str, category: str | None, limit: int, output_json: bool,
+                   output_format: str | None = None, output: str | None = None) -> int:
     if not query.strip():
         print("search query must not be empty", file=sys.stderr)
         return 2
@@ -117,20 +139,17 @@ def catalog_search(query: str, category: str | None, limit: int, output_json: bo
         if category not in known:
             print(f"unknown category: {category}", file=sys.stderr)
             return 2
+    selected_format = "json" if output_json else (output_format or "txt")
+    return _run_core("search", category, selected_format, output, query, limit)
 
-    binary = shutil.which("osint-core")
-    if not binary:
-        print("osint-core is not installed or not on PATH.", file=sys.stderr)
-        return 2
-    command = [
-        binary, "search", "--catalog", str(CATALOG),
-        "--query", query.strip(), "--limit", str(limit),
-    ]
+
+def catalog_export(category: str | None, output_format: str, output: str | None) -> int:
     if category:
-        command.extend(["--category", category])
-    if output_json:
-        command.append("--json")
-    return subprocess.run(command, check=False).returncode
+        known = {item["id"] for item in load_catalog().get("categories", [])}
+        if category not in known:
+            print(f"unknown category: {category}", file=sys.stderr)
+            return 2
+    return _run_core("export", category, output_format, output)
 
 
 def main() -> int:
@@ -153,7 +172,14 @@ def main() -> int:
     search.add_argument("query", help="Search term")
     search.add_argument("--category", help="Restrict results to a category ID")
     search.add_argument("--limit", type=int, default=50, help="Maximum results (default: 50)")
-    search.add_argument("--json", action="store_true", help="Print structured JSON results")
+    search.add_argument("--format", choices=("txt", "csv", "json"), default="txt")
+    search.add_argument("--json", action="store_true", help="Compatibility alias for --format json")
+    search.add_argument("--output", help="Write results to a local file instead of stdout")
+
+    export = catalog_sub.add_parser("export", help="Export the local catalog")
+    export.add_argument("--category", help="Restrict export to a category ID")
+    export.add_argument("--format", choices=("txt", "csv", "json"), default="json")
+    export.add_argument("--output", help="Write export to a local file instead of stdout")
 
     show = catalog_sub.add_parser("show", help="Show one catalog entry by ID")
     show.add_argument("entry_id", help="Exact catalog entry ID")
@@ -170,11 +196,12 @@ def main() -> int:
         return catalog_list(args.json)
     if args.catalog_command == "validate":
         result = validate_catalog()
-        if args.quiet and result == 0:
-            return 0
-        return result
+        return 0 if args.quiet and result == 0 else result
     if args.catalog_command == "search":
-        return catalog_search(args.query, args.category, args.limit, args.json)
+        return catalog_search(args.query, args.category, args.limit, args.json,
+                              args.format, args.output)
+    if args.catalog_command == "export":
+        return catalog_export(args.category, args.format, args.output)
     if args.catalog_command == "show":
         return catalog_show(args.entry_id, args.json)
     return 1

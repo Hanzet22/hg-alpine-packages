@@ -24,7 +24,7 @@ def load_catalog():
 def test_catalog_schema_and_provenance():
     data = load_catalog()
     assert data["schema_version"] == 1
-    assert data["catalog_version"] == "0.3.0"
+    assert data["catalog_version"] == "0.4.0"
     assert data["upstream"]["license"] == "GPL-3.0-only"
     assert data["upstream"]["commit"] == "bc0d81924d678b4fb5347e5fed86947098d866e1"
     assert data["categories"] and data["entries"]
@@ -107,3 +107,51 @@ def test_search_rejects_empty_query():
 def test_search_rejects_unknown_category(monkeypatch):
     monkeypatch.setattr(cli, "CATALOG", CATALOG_PATH)
     assert cli.catalog_search("archive", "not-a-category", 10, False) == 2
+
+
+def test_search_rejects_zero_limit():
+    assert cli.catalog_search("archive", None, 0, False) == 2
+
+
+def test_search_dispatches_format_and_output(monkeypatch):
+    monkeypatch.setattr(cli, "CATALOG", CATALOG_PATH)
+    monkeypatch.setattr(cli.shutil, "which", lambda _: "/usr/bin/osint-core")
+    captured = {}
+
+    class Result:
+        returncode = 0
+
+    def fake_run(command, check):
+        captured["command"] = command
+        return Result()
+
+    monkeypatch.setattr(cli.subprocess, "run", fake_run)
+    assert cli.catalog_search("climate", "environment", 7, False, "csv", "out.csv") == 0
+    command = captured["command"]
+    assert command[1] == "search"
+    assert "--format" in command and command[command.index("--format") + 1] == "csv"
+    assert "--output" in command and command[command.index("--output") + 1] == "out.csv"
+    assert "--category" in command and "environment" in command
+
+
+def test_export_dispatches_to_local_core(monkeypatch):
+    monkeypatch.setattr(cli, "CATALOG", CATALOG_PATH)
+    monkeypatch.setattr(cli.shutil, "which", lambda _: "/usr/bin/osint-core")
+    captured = {}
+
+    class Result:
+        returncode = 0
+
+    def fake_run(command, check):
+        captured["command"] = command
+        return Result()
+
+    monkeypatch.setattr(cli.subprocess, "run", fake_run)
+    assert cli.catalog_export("archives", "json", "archive.json") == 0
+    assert captured["command"][1] == "export"
+    assert "--output" in captured["command"]
+
+
+def test_export_rejects_unknown_category(monkeypatch):
+    monkeypatch.setattr(cli, "CATALOG", CATALOG_PATH)
+    assert cli.catalog_export("unknown", "csv", None) == 2

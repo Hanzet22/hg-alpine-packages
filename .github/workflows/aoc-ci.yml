@@ -33,6 +33,7 @@ jobs:
         run: |
           python -m aoc.cli catalog validate
           python -m aoc.cli catalog list
+          python -m aoc.cli catalog export --format json | python -m json.tool >/dev/null
 
   cohere-connectivity:
     runs-on: ubuntu-latest
@@ -133,6 +134,9 @@ jobs:
               "$stage/usr/bin/osint" catalog validate
               "$stage/usr/bin/osint" catalog search domain
               "$stage/usr/bin/osint" catalog search environment --category environment --limit 5 --json | python3 -m json.tool >/dev/null
+              "$stage/usr/bin/osint" catalog search climate --format csv | head -n 2 | grep -q "score,id,name"
+              "$stage/usr/bin/osint" catalog export --category environment --format json | python3 -m json.tool >/dev/null
+              "$stage/usr/bin/osint" catalog export --format csv | head -n 2 | grep -q "score,id,name"
             '
 
   apkbuild-source-checksum:
@@ -144,6 +148,9 @@ jobs:
           curl --fail --location --retry 3 --output "$archive" \
             "https://github.com/Hanzet22/hg-alpine-packages/archive/a2bc19526e2eea4db532542b34ca3054b131d59d.tar.gz"
           echo "320f9d3cb891974d9422d30605ae2459ba4bc9d1e02e20d3a688f7e1549aeb52  $archive" | sha256sum --check
+          current="$RUNNER_TEMP/aoc-current-source.tar.gz"
+          curl --fail --location --retry 3 --output "$current" "https://github.com/Hanzet22/hg-alpine-packages/archive/$GITHUB_SHA.tar.gz"
+          echo "CURRENT_SOURCE_SHA256=$(sha256sum "$current" | cut -d " " -f1)"
 
   apkbuild-validation:
     runs-on: ubuntu-latest

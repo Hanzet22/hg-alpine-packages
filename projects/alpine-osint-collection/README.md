@@ -8,7 +8,7 @@ Alpine OSINT Collection (AOC) is an offline-first public-source research directo
 
 ## Ported catalog
 
-Version **0.3.0** contains **138 curated entries** adapted from the upstream collection across six categories:
+Version **0.4.0** contains **138 curated entries** adapted from the upstream collection across six categories:
 
 | Category | Entries |
 | --- | ---: |
@@ -34,22 +34,29 @@ osint catalog list --json
 osint catalog validate
 osint catalog search climate
 osint catalog search archive --category archives --limit 20
+osint catalog search climate --format json
+osint catalog search climate --format csv --output climate-results.csv
+osint catalog export --format json --output catalog.json
+osint catalog export --category environment --format csv --output environment.csv
+osint catalog export --format txt
 osint catalog show internet-archive
 osint catalog show internet-archive --json
 osint version
 ```
 
-All catalog listing, detail, and validation commands read local JSON data. Search is delegated to the local Rust core. No command makes network requests; external services remain separate links for an operator to evaluate and open manually.
+Search uses deterministic local relevance scoring: exact identifiers and names rank above category and description matches, with token matches used as tie-breaking signal. Results sort by score and then name for stable output. JSON, CSV and readable TXT output can be written to stdout or a local file. Export supports the full catalog or one category.
 
-## Upstream attribution and licensing
+All catalog listing, detail, export, and validation commands read local JSON data. Search and export are delegated to the local Rust core. No command makes network requests; external services remain separate links for an operator to evaluate and open manually.
 
-The catalog is adapted from [Cyber Detective's OSINT tools collection](https://github.com/cipher387/osint_stuff_tool_collection), licensed under GPL-3.0. The upstream license is preserved at [LICENSES/GPL-3.0.txt](../../LICENSES/GPL-3.0.txt). Names, URLs, descriptions, trademarks, and service terms remain attributable to their respective providers. This is a curated port, not an upstream mirror.
+## Provenance and licensing
+
+The catalog retains upstream repository, commit, license, sync date, and curation-policy metadata in `data/catalog.json`. It is adapted from [Cyber Detective's OSINT tools collection](https://github.com/cipher387/osint_stuff_tool_collection), licensed under GPL-3.0. The upstream license is preserved at [LICENSES/GPL-3.0.txt](../../LICENSES/GPL-3.0.txt). Names, URLs, descriptions, trademarks, and service terms remain attributable to their respective providers. This is a curated port, not an upstream mirror.
 
 ## Development
 
-- Python package source: `python/aoc`
+- Python CLI: `python/aoc`
 - Catalog: `data/catalog.json`
-- Rust search core: `rust-core`
+- Rust search/export core: `rust-core`
 - Catalog tests: `tests`
 - Project logo: `assets/logo.png`
 

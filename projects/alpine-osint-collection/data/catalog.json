@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "catalog_name": "Alpine OSINT Collection",
-  "catalog_version": "0.3.0",
+  "catalog_version": "0.4.0",
   "catalog_policy": "Curated public-source directory for authorized asset research, public web archives, user-provided media, and open environmental/scientific datasets. It does not provide person-finding, credential, leak, face-recognition, or operational tracking workflows.",
   "upstream": {
     "repository": "https://github.com/cipher387/osint_stuff_tool_collection",
