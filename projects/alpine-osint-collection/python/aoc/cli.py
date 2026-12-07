@@ -212,6 +212,39 @@ def main() -> int:
     measurements.add_argument("--limit", type=int, default=100, help="Results per page (1-1000)")
     measurements.add_argument("--page", type=int, default=1, help="One-based result page")
 
+    noaa = provider_sub.add_parser("noaa-cdo", help="NOAA NCEI Climate Data Online API v2")
+    noaa_sub = noaa.add_subparsers(dest="provider_command", required=True)
+    datasets = noaa_sub.add_parser("datasets", help="List available climate datasets")
+    datasets.add_argument("--limit", type=int, default=100)
+    datasets.add_argument("--offset", type=int, default=0)
+    datasets.add_argument("--start-date")
+    datasets.add_argument("--end-date")
+    stations = noaa_sub.add_parser("stations", help="List stations for a dataset")
+    stations.add_argument("--datasetid", required=True)
+    stations.add_argument("--locationid")
+    stations.add_argument("--start-date")
+    stations.add_argument("--end-date")
+    stations.add_argument("--limit", type=int, default=100)
+    stations.add_argument("--offset", type=int, default=0)
+    climate_data = noaa_sub.add_parser("data", help="Fetch historical climate observations")
+    climate_data.add_argument("--datasetid", required=True)
+    climate_data.add_argument("--start-date", required=True)
+    climate_data.add_argument("--end-date", required=True)
+    climate_data.add_argument("--stationid")
+    climate_data.add_argument("--locationid")
+    climate_data.add_argument("--datatypeid")
+    climate_data.add_argument("--limit", type=int, default=100)
+    climate_data.add_argument("--offset", type=int, default=0)
+
+    nws = provider_sub.add_parser("nws", help="US National Weather Service public API")
+    nws_sub = nws.add_subparsers(dest="provider_command", required=True)
+    forecast = nws_sub.add_parser("forecast", help="Fetch point forecast for WGS84 coordinates")
+    forecast.add_argument("latitude", type=float)
+    forecast.add_argument("longitude", type=float)
+    forecast.add_argument("--hourly", action="store_true")
+    alerts = nws_sub.add_parser("alerts", help="Fetch active alerts for a US state or territory")
+    alerts.add_argument("--area", required=True)
+
     sub.add_parser("version", help="Show version")
     args = parser.parse_args()
 
@@ -238,6 +271,20 @@ def main() -> int:
                 limit=args.limit,
                 page=args.page,
             )
+        if args.provider_name == "noaa-cdo":
+            from aoc.providers import noaa_cdo
+            if args.provider_command == "datasets":
+                return noaa_cdo.print_result(noaa_cdo.get_datasets, limit=args.limit, offset=args.offset, start_date=args.start_date, end_date=args.end_date)
+            if args.provider_command == "stations":
+                return noaa_cdo.print_result(noaa_cdo.get_stations, datasetid=args.datasetid, locationid=args.locationid, start_date=args.start_date, end_date=args.end_date, limit=args.limit, offset=args.offset)
+            if args.provider_command == "data":
+                return noaa_cdo.print_result(noaa_cdo.get_data, datasetid=args.datasetid, start_date=args.start_date, end_date=args.end_date, stationid=args.stationid, locationid=args.locationid, datatypeid=args.datatypeid, limit=args.limit, offset=args.offset)
+        if args.provider_name == "nws":
+            from aoc.providers import nws
+            if args.provider_command == "forecast":
+                return nws.print_result(nws.get_forecast, args.latitude, args.longitude, hourly=args.hourly)
+            if args.provider_command == "alerts":
+                return nws.print_result(nws.get_alerts, args.area)
         return 2
     if args.catalog_command == "list":
         return catalog_list(args.json)

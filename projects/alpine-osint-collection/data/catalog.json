@@ -2308,7 +2308,8 @@
         "network": true,
         "authentication": "account-or-api-key",
         "execution": "remote-provider",
-        "integration_status": "catalog-reference-only"
+        "integration_status": "implemented",
+        "adapter": "noaa-cdo.datasets+stations+data"
       }
     },
     {
@@ -2343,24 +2344,43 @@
         "execution": "remote-provider",
         "integration_status": "catalog-reference-only"
       }
+    },
+    {
+      "id": "nws-api",
+      "name": "National Weather Service API",
+      "category": "environment",
+      "description": "Public US weather forecasts, hourly forecasts, and active weather alerts through the National Weather Service API; point forecasts are resolved through the points endpoint and alerts are area-scoped.",
+      "url": "https://www.weather.gov/documentation/services-web-api",
+      "scope": "public-environment-data",
+      "upstream_section": "Supplemental public environmental sources",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-no-key",
+        "execution": "remote-provider",
+        "integration_status": "implemented",
+        "adapter": "nws.forecast+hourly+active-alerts"
+      }
     }
   ],
   "supplemental_sources": {
     "note": "Additional entries independently curated from official public-data portals and project documentation; they are not part of the pinned upstream README import.",
-    "reviewed_on": "2026-12-07",
+    "reviewed_on": "2026-12-08",
     "references": [
       "https://planetarycomputer.microsoft.com/docs/overview/about",
       "https://dataspace.copernicus.eu/",
       "https://www.earthdata.nasa.gov/",
       "https://www.ncei.noaa.gov/cdo-web/",
       "https://docs.openaq.org/",
-      "https://github.com/opengeos/geospatial-data-catalogs"
+      "https://github.com/opengeos/geospatial-data-catalogs",
+      "https://www.weather.gov/documentation/services-web-api",
+      "https://api.weather.gov/openapi.json"
     ]
   },
   "rewrite_metadata": {
-    "reviewed_on": "2026-12-07",
+    "reviewed_on": "2026-12-08",
     "rewritten_entry_count": 144,
-    "added_entries": 0,
+    "added_entries": 1,
     "removed_entries": 0,
     "method": "Per-entry description rewrite plus explicit access and integration metadata; provider/API requirements are identified only where supported by source documentation.",
     "research_sources": [

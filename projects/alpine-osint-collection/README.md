@@ -8,7 +8,7 @@ Alpine OSINT Collection (AOC) is an online-capable registry of public-source res
 
 ## Ported catalog
 
-Version **0.7.0** contains **144 rewritten entries** adapted from the upstream collection across six categories:
+Version **0.7.0** contains **145 entries** adapted from the upstream collection across six categories:
 
 | Category | Entries |
 | --- | ---: |
@@ -16,11 +16,11 @@ Version **0.7.0** contains **144 rewritten entries** adapted from the upstream c
 | Public web archives | 34 |
 | User-provided media and content analysis | 21 |
 | Open public datasets and research | 24 |
-| Environmental and scientific information | 56 |
+| Environmental and scientific information | 57 |
 | Public-data visualization and web capture | 7 |
-| **Total** | **144** |
+| **Total** | **145** |
 
-The 144 existing IDs are retained exactly; this revision adds and removes zero entries. Every record has been rewritten and classified by access mode, network requirement, authentication expectation, execution location, and current AOC integration status. The registry distinguishes provider-hosted web services and APIs from upstream CLI/libraries, browser extensions, desktop software, and local file-processing utilities. The catalog covers authorized web assets, public archives, user-provided media, environmental data, open research datasets, and visualization. Provider services remain online sources; their APIs, credentials, quotas, terms, and availability are controlled by each provider.
+The 144 existing IDs are retained exactly; one supplemental NWS API entry is added. Every record has been rewritten and classified by access mode, network requirement, authentication expectation, execution location, and current AOC integration status. The registry distinguishes provider-hosted web services and APIs from upstream CLI/libraries, browser extensions, desktop software, and local file-processing utilities. The catalog covers authorized web assets, public archives, user-provided media, environmental data, open research datasets, and visualization. Provider services remain online sources; their APIs, credentials, quotas, terms, and availability are controlled by each provider.
 
 ## Safety and scope
 
@@ -43,6 +43,17 @@ osint catalog show internet-archive
 osint catalog show internet-archive --json
 osint version
 
+# NOAA NCEI Climate Data Online v2 (requires NOAA_CDO_TOKEN)
+export NOAA_CDO_TOKEN='your-own-token'
+osint provider noaa-cdo datasets --limit 25
+osint provider noaa-cdo stations --datasetid GHCND --limit 25
+osint provider noaa-cdo data --datasetid GHCND --start-date 2025-01-01 --end-date 2025-01-31 --limit 100
+
+# US National Weather Service public API (no API key; US coverage)
+osint provider nws forecast 38.8894 -77.0352
+osint provider nws forecast 38.8894 -77.0352 --hourly
+osint provider nws alerts --area VA
+
 # Live OpenAQ v3 air-quality monitoring locations (requires OPENAQ_API_KEY)
 export OPENAQ_API_KEY='your-own-key'
 osint provider openaq locations --iso MY --limit 25
@@ -52,7 +63,7 @@ osint provider openaq locations --coordinates 3.75,101.25 --radius 10000 --limit
 osint provider openaq measurements 3917 --datetime-from 2026-01-01 --datetime-to 2026-01-31 --limit 1000
 ```
 
-Search uses deterministic relevance scoring over names, identifiers, categories, descriptions, and access metadata. Results sort by score and then name for stable output. JSON, CSV and readable TXT output can be written to stdout or a local file. Export supports the full catalog or one category. The registry identifies online-capable sources and provider requirements; only entries marked `implemented` have a live AOC adapter. OpenAQ requests use the user's own `OPENAQ_API_KEY`, sent in the `X-API-Key` header; credentials are never stored in the catalog or printed. AOC's current CLI searches and exports its registry locally, while network retrieval is performed by the selected upstream provider or tool. AOC 0.7.0 includes one live provider adapter for two OpenAQ API v3 operations: location discovery and original sensor measurements. Other catalog entries remain reference-only until a real adapter is shipped for them.
+Search uses deterministic relevance scoring over names, identifiers, categories, descriptions, and access metadata. Results sort by score and then name for stable output. JSON, CSV and readable TXT output can be written to stdout or a local file. Export supports the full catalog or one category. The registry identifies online-capable sources and provider requirements; only entries marked `implemented` have a live AOC adapter. OpenAQ requests use the user's own `OPENAQ_API_KEY`, sent in the `X-API-Key` header; credentials are never stored in the catalog or printed. AOC's current CLI searches and exports its registry locally, while network retrieval is performed by the selected upstream provider or tool. AOC 0.7.0 includes three live provider adapters: OpenAQ v3 location discovery and sensor measurements; NOAA NCEI CDO v2 dataset, station and observation queries; and NWS point forecasts, hourly forecasts and active alerts. NOAA CDO requires a user-supplied NOAA_CDO_TOKEN; NWS is public and requires no API key. The NWS API covers the United States only. Other catalog entries remain reference-only until a real adapter is shipped for them.
 
 ## Provenance and licensing
 
@@ -63,7 +74,7 @@ The catalog retains upstream repository, commit, license, sync date, and curatio
 - Python CLI: `python/aoc`
 - Catalog: `data/catalog.json`
 - Rust search/export core: `rust-core`
-- Provider adapters: `python/aoc/providers` (OpenAQ v3 is the first live adapter)
+- Provider adapters: `python/aoc/providers` (OpenAQ v3, NOAA NCEI CDO v2 and US NWS)
 - Catalog tests: `tests`
 - Project logo: `assets/logo.png`
 

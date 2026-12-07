@@ -32,7 +32,7 @@ def test_catalog_schema_and_provenance():
 
 def test_full_safe_port_has_broad_catalog_coverage():
     data = load_catalog()
-    assert len(data["entries"]) == 144
+    assert len(data["entries"]) == 145
     assert {item["id"] for item in data["categories"]} >= {
         "authorized-assets", "archives", "media", "public-data",
         "environment", "visualization",
@@ -66,8 +66,7 @@ def test_catalog_scopes_are_explicit_and_safe():
         assert access["execution"]
         assert access["integration_status"] in {"catalog-reference-only", "implemented"}
         if access["integration_status"] == "implemented":
-            assert entry["id"] == "openaq"
-            assert access["adapter"] == "openaq.locations+measurements"
+            assert access["adapter"]
         assert "offline-first" not in entry["description"].lower()
 
 
@@ -172,7 +171,7 @@ def test_supplemental_public_data_sources_are_present():
     ids = {entry["id"] for entry in data["entries"]}
     assert {
         "microsoft-planetary-computer", "copernicus-data-space",
-        "nasa-earthdata", "noaa-ncei-climate-data", "openaq",
+        "nasa-earthdata", "noaa-ncei-climate-data", "openaq", "nws-api",
         "opengeos-geospatial-data-catalogs",
     } <= ids
     assert data["supplemental_sources"]["references"]
@@ -196,3 +195,10 @@ def test_all_project_versions_are_aligned():
     assert 'version = "0.7.0"' in (project_root / "pyproject.toml").read_text(encoding="utf-8")
     assert 'version = "0.7.0"' in (project_root / "rust-core" / "Cargo.toml").read_text(encoding="utf-8")
     assert 'name = "aoc-core"\nversion = "0.7.0"' in (project_root / "rust-core" / "Cargo.lock").read_text(encoding="utf-8")
+
+
+def test_new_provider_adapters_are_registered():
+    data = load_catalog()
+    entries = {item["id"]: item for item in data["entries"]}
+    assert entries["noaa-ncei-climate-data"]["access"]["adapter"] == "noaa-cdo.datasets+stations+data"
+    assert entries["nws-api"]["access"]["adapter"] == "nws.forecast+hourly+active-alerts"
