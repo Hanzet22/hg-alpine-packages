@@ -95,7 +95,6 @@ jobs:
               "$stage/usr/bin/osint" catalog search domain
             '
 
-
   apkbuild-source-checksum:
     runs-on: ubuntu-latest
     steps:
@@ -120,3 +119,45 @@ jobs:
               abuild -F validate
               apkbuild-lint APKBUILD
             '
+
+  apk-package-build:
+    name: Build APK (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+            docker_platform: linux/amd64
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+            docker_platform: linux/arm64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build actual Alpine package
+        env:
+          TARGET_ARCH: ${{ matrix.arch }}
+          DOCKER_PLATFORM: ${{ matrix.docker_platform }}
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/packages"
+          docker run --rm \
+            --platform "$DOCKER_PLATFORM" \
+            -e PACKAGER="Alpine OSINT Collection CI <ci@example.invalid>" \
+            -e REPODEST=/out \
+            -v "$GITHUB_WORKSPACE:/src" \
+            -v "$GITHUB_WORKSPACE/packages:/out" \
+            -w /src/aports/testing/alpine-osint-collection \
+            alpine:edge sh -ec '
+              apk add --no-cache alpine-sdk atools
+              abuild -F -r
+              find /out -type f -name "*.apk" -print
+              test -n "$(find /out -type f -name "*.apk" -print -quit)"
+            '
+      - name: Upload built APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: alpine-osint-collection-${{ matrix.arch }}
+          path: packages/**/*.apk
+          if-no-files-found: error
+          retention-days: 14
