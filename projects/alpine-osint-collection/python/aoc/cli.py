@@ -9,7 +9,9 @@ import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
-DEFAULT_CATALOG = Path(__file__).resolve().parents[2] / "data" / "catalog.json"
+DEVELOPMENT_CATALOG = Path(__file__).resolve().parents[2] / "data" / "catalog.json"
+SYSTEM_CATALOG = Path("/usr/share/aoc/catalog.json")
+DEFAULT_CATALOG = SYSTEM_CATALOG if SYSTEM_CATALOG.is_file() else DEVELOPMENT_CATALOG
 CATALOG = Path(os.environ.get("AOC_CATALOG", DEFAULT_CATALOG))
 ALLOWED_SCOPES = {
     "authorized-domain-research",
