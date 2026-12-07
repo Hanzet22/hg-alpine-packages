@@ -346,7 +346,7 @@ fn render_entries(entries: &[&Entry], format: OutputFormat) -> Result<String, se
             let mut output = String::new();
             for entry in entries {
                 output.push_str(&format!(
-                    "{} ({}) — {}\n  URL: {}\n  Scope: {}\n  {}\n\n",
+                    "{} ({}) — {}\n  URL: {}\n  Scope: {}\n  Access: {} (network: {}, auth: {})\n  Integration: {}\n  {}\n\n",
                     entry.name,
                     entry.category,
                     entry.id,
