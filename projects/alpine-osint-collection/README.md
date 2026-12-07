@@ -8,19 +8,19 @@ Alpine OSINT Collection (AOC) is an offline-first public-source research directo
 
 ## Ported catalog
 
-Version **0.4.0** contains **138 curated entries** adapted from the upstream collection across six categories:
+Version **0.5.0** contains **144 curated entries** adapted from the upstream collection across six categories:
 
 | Category | Entries |
 | --- | ---: |
 | Authorized domain and web assets | 2 |
 | Public web archives | 34 |
 | User-provided media and content analysis | 21 |
-| Open public datasets and research | 23 |
-| Environmental and scientific information | 51 |
+| Open public datasets and research | 24 |
+| Environmental and scientific information | 56 |
 | Public-data visualization and web capture | 7 |
-| **Total** | **138** |
+| **Total** | **144** |
 
-The port is based on the complete upstream README at commit `bc0d81924d678b4fb5347e5fed86947098d866e1`. It imports public environmental/scientific resources, open datasets, archives, user-provided media analysis, and public visualization/capture resources. The source list is much larger than a single executable application; external services remain external links and are not bundled or automatically invoked.
+The upstream import is based on the complete README at commit `bc0d81924d678b4fb5347e5fed86947098d866e1`. Version 0.5.0 also adds six independently reviewed public-data references: Microsoft Planetary Computer, Copernicus Data Space, NASA Earthdata, NOAA NCEI, OpenAQ, and Open Geospatial Data Catalogs. GBIF was already present in the original catalog. These supplemental references are recorded separately in the catalog metadata. It imports public environmental/scientific resources, open datasets, archives, user-provided media analysis, and public visualization/capture resources. The source list is much larger than a single executable application; external services remain external links and are not bundled or automatically invoked.
 
 ## Safety and scope
 

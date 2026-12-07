@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "catalog_name": "Alpine OSINT Collection",
-  "catalog_version": "0.4.0",
+  "catalog_version": "0.5.0",
   "catalog_policy": "Curated public-source directory for authorized asset research, public web archives, user-provided media, and open environmental/scientific datasets. It does not provide person-finding, credential, leak, face-recognition, or operational tracking workflows.",
   "upstream": {
     "repository": "https://github.com/cipher387/osint_stuff_tool_collection",
@@ -1280,6 +1280,72 @@
       "url": "https://tracez.no-do.dev/",
       "scope": "public-web-content",
       "upstream_section": "Visualization tools"
+    },
+    {
+      "id": "microsoft-planetary-computer",
+      "name": "Microsoft Planetary Computer",
+      "category": "environment",
+      "description": "Open environmental and Earth-science data catalog with public STAC discovery APIs and cloud-hosted datasets; access conditions vary by collection.",
+      "url": "https://planetarycomputer.microsoft.com/catalog",
+      "scope": "public-environment-data",
+      "upstream_section": "Supplemental public environmental sources"
+    },
+    {
+      "id": "copernicus-data-space",
+      "name": "Copernicus Data Space Ecosystem",
+      "category": "environment",
+      "description": "European Union Earth-observation data and services for land, oceans, atmosphere and climate, including browser-based discovery and STAC/openEO APIs.",
+      "url": "https://dataspace.copernicus.eu/",
+      "scope": "public-environment-data",
+      "upstream_section": "Supplemental public environmental sources"
+    },
+    {
+      "id": "nasa-earthdata",
+      "name": "NASA Earthdata",
+      "category": "environment",
+      "description": "NASA gateway for discovering and accessing Earth-science observations covering atmosphere, biosphere, climate, land, oceans and solid Earth; some downloads require Earthdata Login.",
+      "url": "https://www.earthdata.nasa.gov/",
+      "scope": "public-environment-data",
+      "upstream_section": "Supplemental public environmental sources"
+    },
+    {
+      "id": "noaa-ncei-climate-data",
+      "name": "NOAA NCEI Climate Data Online",
+      "category": "environment",
+      "description": "Public access to historical weather and climate observations, including temperature, precipitation, wind and climate normals; API access may require a token.",
+      "url": "https://www.ncei.noaa.gov/cdo-web/",
+      "scope": "public-environment-data",
+      "upstream_section": "Supplemental public environmental sources"
+    },
+    {
+      "id": "openaq",
+      "name": "OpenAQ",
+      "category": "environment",
+      "description": "Aggregated global air-quality measurements from public monitoring sources, with API and bulk archive access; data licenses vary by provider.",
+      "url": "https://openaq.org/",
+      "scope": "public-environment-data",
+      "upstream_section": "Supplemental public environmental sources"
+    },
+    {
+      "id": "opengeos-geospatial-data-catalogs",
+      "name": "Open Geospatial Data Catalogs",
+      "category": "public-data",
+      "description": "Community-maintained index of public geospatial datasets across AWS Open Data, Earth Engine, Microsoft Planetary Computer, NASA CMR and STAC catalogs; repository licensed MIT.",
+      "url": "https://github.com/opengeos/geospatial-data-catalogs",
+      "scope": "public-datasets",
+      "upstream_section": "Supplemental public data indexes"
     }
-  ]
+  ],
+  "supplemental_sources": {
+    "note": "Additional entries independently curated from official public-data portals and project documentation; they are not part of the pinned upstream README import.",
+    "reviewed_on": "2026-12-07",
+    "references": [
+      "https://planetarycomputer.microsoft.com/docs/overview/about",
+      "https://dataspace.copernicus.eu/",
+      "https://www.earthdata.nasa.gov/",
+      "https://www.ncei.noaa.gov/cdo-web/",
+      "https://docs.openaq.org/",
+      "https://github.com/opengeos/geospatial-data-catalogs"
+    ]
+  }
 }

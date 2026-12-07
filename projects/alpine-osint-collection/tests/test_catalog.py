@@ -24,7 +24,7 @@ def load_catalog():
 def test_catalog_schema_and_provenance():
     data = load_catalog()
     assert data["schema_version"] == 1
-    assert data["catalog_version"] == "0.4.0"
+    assert data["catalog_version"] == "0.5.0"
     assert data["upstream"]["license"] == "GPL-3.0-only"
     assert data["upstream"]["commit"] == "bc0d81924d678b4fb5347e5fed86947098d866e1"
     assert data["categories"] and data["entries"]
@@ -155,3 +155,14 @@ def test_export_dispatches_to_local_core(monkeypatch):
 def test_export_rejects_unknown_category(monkeypatch):
     monkeypatch.setattr(cli, "CATALOG", CATALOG_PATH)
     assert cli.catalog_export("unknown", "csv", None) == 2
+
+
+def test_supplemental_public_data_sources_are_present():
+    data = load_catalog()
+    ids = {entry["id"] for entry in data["entries"]}
+    assert {
+        "microsoft-planetary-computer", "copernicus-data-space",
+        "nasa-earthdata", "noaa-ncei-climate-data", "openaq",
+        "opengeos-geospatial-data-catalogs",
+    } <= ids
+    assert data["supplemental_sources"]["references"]
