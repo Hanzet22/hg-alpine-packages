@@ -36,7 +36,6 @@ jobs:
 
   cohere-connectivity:
     runs-on: ubuntu-latest
-    if: ${{ github.event_name != 'pull_request' && secrets.COHERE_API_KEY != '' }}
     steps:
       - name: Verify Cohere API key without exposing it
         env:
@@ -51,7 +50,8 @@ jobs:
 
           key = os.environ.get("COHERE_API_KEY", "")
           if not key:
-              raise SystemExit("COHERE_API_KEY is not configured")
+              print("Cohere API check: skipped (COHERE_API_KEY secret is empty or unavailable)")
+              raise SystemExit(0)
           request = urllib.request.Request(
               "https://api.cohere.com/v1/check-api-key",
               headers={"Authorization": f"Bearer {key}", "Accept": "application/json"},
