@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "catalog_name": "Alpine OSINT Collection",
-  "catalog_version": "0.6.0",
+  "catalog_version": "0.7.0",
   "catalog_policy": "Online-capable registry of public-source research services, documented APIs, upstream CLI/libraries, and local media or archive utilities. AOC records access modes and provider requirements; it does not claim external integrations are implemented unless explicitly marked. Use only public sources and assets you are authorized to assess; do not use the collection for private-person tracking, identity inference, credential discovery, or targeting.",
   "upstream": {
     "repository": "https://github.com/cipher387/osint_stuff_tool_collection",
@@ -2324,7 +2324,8 @@
         "network": true,
         "authentication": "account-or-api-key",
         "execution": "remote-provider",
-        "integration_status": "catalog-reference-only"
+        "integration_status": "implemented",
+        "adapter": "openaq.locations"
       }
     },
     {
