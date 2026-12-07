@@ -191,6 +191,18 @@ def main() -> int:
     show.add_argument("entry_id", help="Exact catalog entry ID")
     show.add_argument("--json", action="store_true", help="Print structured JSON")
 
+    provider = sub.add_parser("provider", help="Fetch live public data from an implemented provider")
+    provider_sub = provider.add_subparsers(dest="provider_name", required=True)
+    openaq = provider_sub.add_parser("openaq", help="OpenAQ public air-quality API v3")
+    openaq_sub = openaq.add_subparsers(dest="provider_command", required=True)
+    locations = openaq_sub.add_parser("locations", help="Fetch live air-quality monitoring locations")
+    location_filter = locations.add_mutually_exclusive_group(required=True)
+    location_filter.add_argument("--iso", help="Two-letter country code, e.g. MY or US")
+    location_filter.add_argument("--coordinates", help="Latitude,longitude in WGS84")
+    locations.add_argument("--radius", type=int, default=1000, help="Search radius in metres (1-25000)")
+    locations.add_argument("--limit", type=int, default=100, help="Results per page (1-1000)")
+    locations.add_argument("--page", type=int, default=1, help="One-based result page")
+
     sub.add_parser("version", help="Show version")
     args = parser.parse_args()
 
@@ -198,6 +210,17 @@ def main() -> int:
         from aoc import __version__
         print(f"aoc {__version__}")
         return 0
+    if args.command == "provider":
+        if args.provider_name == "openaq" and args.provider_command == "locations":
+            from aoc.providers.openaq import print_locations
+            return print_locations(
+                iso=args.iso,
+                coordinates=args.coordinates,
+                radius=args.radius,
+                limit=args.limit,
+                page=args.page,
+            )
+        return 2
     if args.catalog_command == "list":
         return catalog_list(args.json)
     if args.catalog_command == "validate":
