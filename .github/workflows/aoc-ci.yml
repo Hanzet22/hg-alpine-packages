@@ -68,15 +68,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build Rust core and Python wheel on Alpine Linux
+      - name: Build and exercise the installed CLI on Alpine Linux
         run: |
           docker run --rm \
             -v "$GITHUB_WORKSPACE:/src" \
             -w /src/projects/alpine-osint-collection \
             alpine:edge sh -ec '
-              apk add --no-cache cargo python3 py3-pip py3-setuptools py3-wheel
-              cargo generate-lockfile --manifest-path rust-core/Cargo.toml
+              apk add --no-cache cargo python3 py3-gpep517 py3-setuptools py3-wheel py3-installer py3-pytest
+              cargo fetch --manifest-path rust-core/Cargo.toml --locked
               cargo test --locked --manifest-path rust-core/Cargo.toml
-              python3 -m pip wheel --no-deps --no-build-isolation --wheel-dir /tmp/aoc-wheel .
-              test -n "$(find /tmp/aoc-wheel -maxdepth 1 -name "*.whl" -print -quit)"
+              cargo build --release --frozen --manifest-path rust-core/Cargo.toml
+              gpep517 build-wheel --wheel-dir .dist --output-fd 3 3>&1
+              stage="$(mktemp -d)"
+              wheel="$(find .dist -maxdepth 1 -name "*.whl" -print -quit)"
+              test -n "$wheel"
+              python3 -m installer -d "$stage" "$wheel"
+              install -Dm755 rust-core/target/release/osint-core "$stage/usr/bin/osint-core"
+              install -Dm644 data/catalog.json "$stage/usr/share/aoc/catalog.json"
+              site_packages="$(find "$stage/usr/lib" -type d -name site-packages -print -quit)"
+              test -n "$site_packages"
+              export PYTHONPATH="$site_packages"
+              export PATH="$stage/usr/bin:$PATH"
+              export AOC_CATALOG="$stage/usr/share/aoc/catalog.json"
+              "$stage/usr/bin/osint" version
+              "$stage/usr/bin/osint" catalog validate
+              "$stage/usr/bin/osint" catalog search domain
             '
