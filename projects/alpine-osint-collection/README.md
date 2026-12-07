@@ -15,9 +15,9 @@ Version **0.7.0** contains **155 entries** across six categories, including the 
 | Authorized domain and web assets | 2 |
 | Public web archives | 34 |
 | User-provided media and content analysis | 21 |
-| Open public datasets and research | 30 |
+| Open public datasets and research | 29 |
 | Environmental and scientific information | 60 |
-| Public-data visualization and web capture | 8 |
+| Public-data visualization and web capture | 9 |
 | **Total** | **155** |
 
 The original 144 retained IDs remain unchanged; the NWS API and ten additional curated public-data entries are supplemental. Every record has been rewritten and classified by access mode, network requirement, authentication expectation, execution location, and current AOC integration status. The registry distinguishes provider-hosted web services and APIs from upstream CLI/libraries, browser extensions, desktop software, and local file-processing utilities. The catalog covers authorized web assets, public archives, user-provided media, environmental data, open research datasets, and visualization. The new curated extension adds earthquake event data, forest and protected-area datasets, country-level statistics, scholarly metadata, research repositories, and general-purpose map data. Provider services remain online sources; their APIs, credentials, quotas, terms, and availability are controlled by each provider.
