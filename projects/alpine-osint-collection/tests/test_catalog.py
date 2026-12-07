@@ -213,4 +213,4 @@ def test_upstream_directory_references_are_safety_scoped():
     assert refs["Cyber Detective OSINT tools collection"]["license"] == "GPL-3.0"
     assert refs["OSINT GitHub profiles"]["import_mode"] == "reference-only"
     assert refs["Worldwide OSINT tools map"]["import_mode"] == "curated-metadata-only"
-    assert "individual-tracking" in data["supplemental_sources"]["curation_policy"]
+    assert "precise individual geolocation" in data["supplemental_sources"]["curation_policy"]
