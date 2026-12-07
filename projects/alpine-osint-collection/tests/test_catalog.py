@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "python"))
-from aoc import cli
+from aoc import __version__, cli
 
 CATALOG_PATH = Path(__file__).parents[1] / "data" / "catalog.json"
 ALLOWED_SCOPES = {
@@ -184,3 +184,12 @@ def test_rewrite_preserves_exact_entry_set_and_online_capabilities():
     assert data["rewrite_metadata"]["rewritten_entry_count"] == 144
     assert data["rewrite_metadata"]["added_entries"] == 0
     assert data["rewrite_metadata"]["removed_entries"] == 0
+
+
+def test_all_project_versions_are_aligned():
+    project_root = Path(__file__).parents[1]
+    catalog_version = load_catalog()["catalog_version"]
+    assert __version__ == catalog_version == "0.6.0"
+    assert 'version = "0.6.0"' in (project_root / "pyproject.toml").read_text(encoding="utf-8")
+    assert 'version = "0.6.0"' in (project_root / "rust-core" / "Cargo.toml").read_text(encoding="utf-8")
+    assert 'name = "aoc-core"\nversion = "0.6.0"' in (project_root / "rust-core" / "Cargo.lock").read_text(encoding="utf-8")
