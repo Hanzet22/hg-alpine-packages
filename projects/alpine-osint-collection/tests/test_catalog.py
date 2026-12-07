@@ -194,5 +194,5 @@ def test_all_project_versions_are_aligned():
     catalog_version = load_catalog()["catalog_version"]
     assert __version__ == catalog_version == "0.7.0"
     assert 'version = "0.7.0"' in (project_root / "pyproject.toml").read_text(encoding="utf-8")
-    assert 'version = "0.6.0"' in (project_root / "rust-core" / "Cargo.toml").read_text(encoding="utf-8")
+    assert 'version = "0.7.0"' in (project_root / "rust-core" / "Cargo.toml").read_text(encoding="utf-8")
     assert 'name = "aoc-core"\nversion = "0.7.0"' in (project_root / "rust-core" / "Cargo.lock").read_text(encoding="utf-8")
