@@ -129,9 +129,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Calculate candidate source snapshot checksum
         run: |
-          curl -fsSL --retry 2 \\
-            "https://github.com/Hanzet22/hg-alpine-packages/archive/78e55753b42852edb028ca478381d6ef592f2e57.tar.gz" \\
-            -o /tmp/aoc-source-0.6.0.tar.gz
+          curl -fsSL --retry 2 "https://github.com/Hanzet22/hg-alpine-packages/archive/78e55753b42852edb028ca478381d6ef592f2e57.tar.gz" -o /tmp/aoc-source-0.6.0.tar.gz
           sha256sum /tmp/aoc-source-0.6.0.tar.gz
       - name: Fetch and verify the exact source declared by APKBUILD
         run: |
