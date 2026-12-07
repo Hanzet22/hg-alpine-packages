@@ -127,6 +127,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Calculate pinned AOC 0.7.0 source archive checksum
+        run: |
+          curl -fsSL "https://github.com/Hanzet22/hg-alpine-packages/archive/a28f71cb88f0c86485e279720872fa1f9930ad69.tar.gz" -o /tmp/aoc-source.tar.gz
+          sha256sum /tmp/aoc-source.tar.gz
       - name: Fetch and verify the exact source declared by APKBUILD
         run: |
           docker run --rm \
