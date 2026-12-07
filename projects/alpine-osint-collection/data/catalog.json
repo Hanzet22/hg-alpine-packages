@@ -2375,12 +2375,13 @@
       "https://github.com/opengeos/geospatial-data-catalogs",
       "https://www.weather.gov/documentation/services-web-api",
       "https://api.weather.gov/openapi.json"
-    ]
+    ],
+    "entry_count": 7
   },
   "rewrite_metadata": {
     "reviewed_on": "2026-12-08",
     "rewritten_entry_count": 144,
-    "added_entries": 1,
+    "added_entries": 0,
     "removed_entries": 0,
     "method": "Per-entry description rewrite plus explicit access and integration metadata; provider/API requirements are identified only where supported by source documentation.",
     "research_sources": [
