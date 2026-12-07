@@ -41,6 +41,7 @@ jobs:
         env:
           COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
           AOC_DEBUG: ${{ secrets.DEBUG }}
+          ACTIONS_STEP_DEBUG: ${{ secrets.ACTIONS_STEP_DEBUG }}
         run: |
           python - <<'PY'
           import json
@@ -54,7 +55,9 @@ jobs:
               raise SystemExit(0)
           request = urllib.request.Request(
               "https://api.cohere.com/v1/check-api-key",
-              headers={"Authorization": f"Bearer {key}", "Accept": "application/json"},
+              data=b"{}",
+              headers={"Authorization": f"Bearer {key}", "Accept": "application/json", "Content-Type": "application/json"},
+              method="POST",
           )
           try:
               with urllib.request.urlopen(request, timeout=20) as response:
@@ -66,7 +69,8 @@ jobs:
               raise SystemExit(f"Cohere API authentication failed (HTTP {error.code})")
           except urllib.error.URLError as error:
               raise SystemExit(f"Cohere API connection failed: {error.reason}")
-          print("AOC_DEBUG secret: " + ("present" if os.environ.get("AOC_DEBUG") else "not set"))
+          print("DEBUG secret: " + ("present" if os.environ.get("AOC_DEBUG") else "not set"))
+          print("ACTIONS_STEP_DEBUG: " + ("enabled" if os.environ.get("ACTIONS_STEP_DEBUG", "").lower() == "true" else "not enabled"))
           PY
 
   rust-core:
