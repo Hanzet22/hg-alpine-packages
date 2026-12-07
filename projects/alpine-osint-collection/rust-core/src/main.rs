@@ -22,7 +22,7 @@ enum Commands {
         limit: usize,
         #[arg(long, value_enum, default_value_t = OutputFormat::Txt)]
         format: OutputFormat,
-        #[arg(long, conflicts_with = "format")]
+        #[arg(long)]
         json: bool,
         #[arg(long)]
         output: Option<PathBuf>,
@@ -235,7 +235,7 @@ fn relevance_score(entry: &Entry, query: &str, tokens: &[&str]) -> u32 {
 fn render_ranked(entries: &[RankedEntry<'_>], format: OutputFormat) -> Result<String, serde_json::Error> {
     match format {
         OutputFormat::Json => serde_json::to_string_pretty(entries).map(|value| format!("{value}\n")),
-        OutputFormat::Csv => Ok(render_csv(entries.iter().map(|item| (Some(item.score), item.entry)))),
+        OutputFormat::Csv => Ok(render_csv(entries.iter().map(|item| (Some(item.score), item.entry)), true)),
         OutputFormat::Txt => {
             if entries.is_empty() { return Ok("No catalog entries matched.\n".into()); }
             let mut output = String::new();
@@ -252,7 +252,7 @@ fn render_ranked(entries: &[RankedEntry<'_>], format: OutputFormat) -> Result<St
 fn render_entries(entries: &[&Entry], format: OutputFormat) -> Result<String, serde_json::Error> {
     match format {
         OutputFormat::Json => serde_json::to_string_pretty(entries).map(|value| format!("{value}\n")),
-        OutputFormat::Csv => Ok(render_csv(entries.iter().map(|entry| (None, *entry)))),
+        OutputFormat::Csv => Ok(render_csv(entries.iter().map(|entry| (None, *entry)), false)),
         OutputFormat::Txt => {
             let mut output = String::new();
             for entry in entries {
@@ -268,8 +268,9 @@ fn render_csv<'a>(entries: impl Iterator<Item = (Option<u32>, &'a Entry)>) -> St
     let mut output = String::from("score,id,name,category,description,url,scope\n");
     for (score, entry) in entries {
         let score = score.map(|value| value.to_string()).unwrap_or_default();
-        let fields = [score, entry.id.clone(), entry.name.clone(), entry.category.clone(),
+        let mut fields = vec![entry.id.clone(), entry.name.clone(), entry.category.clone(),
             entry.description.clone(), entry.url.clone(), entry.scope.clone()];
+        if include_score { fields.insert(0, score); }
         output.push_str(&fields.iter().map(|field| csv_escape(field)).collect::<Vec<_>>().join(","));
         output.push('\n');
     }
