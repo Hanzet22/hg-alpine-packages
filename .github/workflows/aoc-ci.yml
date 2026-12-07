@@ -47,7 +47,10 @@ jobs:
           components: rustfmt
       - name: Generate Cargo lockfile when missing
         working-directory: projects/alpine-osint-collection/rust-core
-        run: cargo generate-lockfile
+        run: |
+          if [ ! -f Cargo.lock ]; then
+            cargo generate-lockfile
+          fi
       - name: Commit generated lockfile on branch pushes
         if: github.event_name == 'push'
         run: |

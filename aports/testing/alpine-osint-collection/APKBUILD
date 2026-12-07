@@ -23,19 +23,19 @@ prepare() {
 
 build() {
     cargo build --release --frozen --manifest-path "$builddir/rust-core/Cargo.toml"
-    gpep517 build-wheel --wheel-dir .dist --output-fd 3 3>&1
+    gpep517 build-wheel --wheel-dir "$builddir/.dist" --output-fd 3 3>&1
 }
 
 check() {
     cargo test --frozen --manifest-path "$builddir/rust-core/Cargo.toml"
-    python3 -m venv --clear --system-site-packages testenv
-    testenv/bin/python3 -m installer .dist/*.whl
-    AOC_CATALOG="$builddir/data/catalog.json" testenv/bin/python3 -m pytest "$builddir/tests"
+    python3 -m venv --clear --system-site-packages "$builddir/.testenv"
+    $builddir/.testenv/bin/python3 -m installer "$builddir"/.dist/*.whl
+    AOC_CATALOG="$builddir/data/catalog.json" "$builddir/.testenv/bin/python3" -m pytest "$builddir/tests"
 }
 
 package() {
     install -Dm755 "$builddir/rust-core/target/release/osint-core" "$pkgdir/usr/bin/osint-core"
-    python3 -m installer -d "$pkgdir" .dist/*.whl
+    python3 -m installer -d "$pkgdir" "$builddir"/.dist/*.whl
     install -Dm644 "$builddir/data/catalog.json" "$pkgdir/usr/share/aoc/catalog.json"
     install -Dm644 "$builddir/assets/logo.png" "$pkgdir/usr/share/aoc/logo.png"
     install -Dm644 "$builddir/../../LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
