@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "catalog_name": "Alpine OSINT Collection",
+  "categories": [
+    {
+      "id": "domain",
+      "name": "Domain and website research"
+    },
+    {
+      "id": "network",
+      "name": "Public network information"
+    },
+    {
+      "id": "archive",
+      "name": "Public web archives"
+    },
+    {
+      "id": "media",
+      "name": "Media metadata and verification"
+    },
+    {
+      "id": "science",
+      "name": "Scientific and public datasets"
+    }
+  ],
+  "entries": [
+    {
+      "id": "crtsh",
+      "name": "Certificate Transparency Search",
+      "category": "domain",
+      "description": "Public certificate records for domains you own or are authorized to assess.",
+      "url": "https://crt.sh/",
+      "scope": "authorized-domain-research"
+    },
+    {
+      "id": "internet-archive",
+      "name": "Internet Archive",
+      "category": "archive",
+      "description": "Historical snapshots of publicly available webpages.",
+      "url": "https://web.archive.org/",
+      "scope": "public-web-content"
+    },
+    {
+      "id": "urlscan",
+      "name": "urlscan.io",
+      "category": "network",
+      "description": "Public website scan results; submit only URLs you are authorized to disclose.",
+      "url": "https://urlscan.io/",
+      "scope": "authorized-web-assets"
+    },
+    {
+      "id": "exiftool",
+      "name": "ExifTool",
+      "category": "media",
+      "description": "Local metadata inspection for media files you own or have permission to analyze.",
+      "url": "https://exiftool.org/",
+      "scope": "user-provided-media"
+    },
+    {
+      "id": "data-gov",
+      "name": "Data.gov",
+      "category": "science",
+      "description": "Public government datasets for research and analysis.",
+      "url": "https://data.gov/",
+      "scope": "public-datasets"
+    }
+  ]
+}
