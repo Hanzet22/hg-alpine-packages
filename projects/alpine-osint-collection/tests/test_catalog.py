@@ -64,7 +64,10 @@ def test_catalog_scopes_are_explicit_and_safe():
         assert isinstance(access["network"], bool)
         assert access["authentication"]
         assert access["execution"]
-        assert access["integration_status"] == "catalog-reference-only"
+        assert access["integration_status"] in {"catalog-reference-only", "implemented"}
+        if access["integration_status"] == "implemented":
+            assert entry["id"] == "openaq"
+            assert access["adapter"] == "openaq.locations"
         assert "offline-first" not in entry["description"].lower()
 
 
@@ -189,7 +192,7 @@ def test_rewrite_preserves_exact_entry_set_and_online_capabilities():
 def test_all_project_versions_are_aligned():
     project_root = Path(__file__).parents[1]
     catalog_version = load_catalog()["catalog_version"]
-    assert __version__ == catalog_version == "0.6.0"
-    assert 'version = "0.6.0"' in (project_root / "pyproject.toml").read_text(encoding="utf-8")
+    assert __version__ == catalog_version == "0.7.0"
+    assert 'version = "0.7.0"' in (project_root / "pyproject.toml").read_text(encoding="utf-8")
     assert 'version = "0.6.0"' in (project_root / "rust-core" / "Cargo.toml").read_text(encoding="utf-8")
-    assert 'name = "aoc-core"\nversion = "0.6.0"' in (project_root / "rust-core" / "Cargo.lock").read_text(encoding="utf-8")
+    assert 'name = "aoc-core"\nversion = "0.7.0"' in (project_root / "rust-core" / "Cargo.lock").read_text(encoding="utf-8")
