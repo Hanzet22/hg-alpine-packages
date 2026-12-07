@@ -1,7 +1,9 @@
 import json
+import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
+sys.path.insert(0, str(Path(__file__).parents[1] / "python"))
 from aoc import cli
 
 CATALOG_PATH = Path(__file__).parents[1] / "data" / "catalog.json"
