@@ -63,8 +63,11 @@ def validate_catalog() -> int:
         access = entry.get("access", {})
         if not all(access.get(key) is not None for key in ("mode", "network", "authentication", "execution", "integration_status")):
             errors.append(f"{entry['id']}: incomplete access metadata")
-        if access.get("integration_status") != "catalog-reference-only":
+        status = access.get("integration_status")
+        if status not in {"catalog-reference-only", "implemented"}:
             errors.append(f"{entry['id']}: unsupported AOC integration status")
+        if status == "implemented" and not access.get("adapter"):
+            errors.append(f"{entry['id']}: implemented provider is missing adapter metadata")
 
     if errors:
         for error in errors:
