@@ -32,7 +32,7 @@ def test_catalog_schema_and_provenance():
 
 def test_full_safe_port_has_broad_catalog_coverage():
     data = load_catalog()
-    assert len(data["entries"]) == 145
+    assert len(data["entries"]) == 155
     assert {item["id"] for item in data["categories"]} >= {
         "authorized-assets", "archives", "media", "public-data",
         "environment", "visualization",
@@ -175,6 +175,8 @@ def test_supplemental_public_data_sources_are_present():
         "opengeos-geospatial-data-catalogs",
     } <= ids
     assert data["supplemental_sources"]["references"]
+    assert data["supplemental_sources"]["entry_count"] == 17
+    assert {"usgs-earthquake-catalog", "global-forest-watch", "protected-planet", "world-bank-open-data", "undata", "openalex", "crossref-api", "zenodo", "natural-earth", "openstreetmap"} <= ids
 
 
 def test_rewrite_preserves_exact_entry_set_and_online_capabilities():
@@ -202,3 +204,13 @@ def test_new_provider_adapters_are_registered():
     entries = {item["id"]: item for item in data["entries"]}
     assert entries["noaa-ncei-climate-data"]["access"]["adapter"] == "noaa-cdo.datasets+stations+data"
     assert entries["nws-api"]["access"]["adapter"] == "nws.forecast+hourly+active-alerts"
+
+
+def test_upstream_directory_references_are_safety_scoped():
+    data = load_catalog()
+    refs = {item["name"]: item for item in data["supplemental_sources"]["directory_references"]}
+    assert set(refs) == {"Cyber Detective OSINT tools collection", "OSINT GitHub profiles", "Worldwide OSINT tools map"}
+    assert refs["Cyber Detective OSINT tools collection"]["license"] == "GPL-3.0"
+    assert refs["OSINT GitHub profiles"]["import_mode"] == "reference-only"
+    assert refs["Worldwide OSINT tools map"]["import_mode"] == "curated-metadata-only"
+    assert "individual-tracking" in data["supplemental_sources"]["curation_policy"]
