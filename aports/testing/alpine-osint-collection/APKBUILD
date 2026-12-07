@@ -10,8 +10,8 @@ depends="python3"
 makedepends="cargo py3-gpep517 py3-setuptools py3-wheel py3-installer python3-dev"
 checkdepends="py3-pytest"
 options="net"
-source="hg-alpine-packages-f056a0ebb9efa6024170d8297e98ebabacc85154.tar.gz::https://github.com/Hanzet22/hg-alpine-packages/archive/f056a0ebb9efa6024170d8297e98ebabacc85154.tar.gz"
-builddir="$srcdir/hg-alpine-packages-f056a0ebb9efa6024170d8297e98ebabacc85154/projects/alpine-osint-collection"
+source="hg-alpine-packages-a2bc19526e2eea4db532542b34ca3054b131d59d.tar.gz::https://github.com/Hanzet22/hg-alpine-packages/archive/a2bc19526e2eea4db532542b34ca3054b131d59d.tar.gz"
+builddir="$srcdir/hg-alpine-packages-a2bc19526e2eea4db532542b34ca3054b131d59d/projects/alpine-osint-collection"
 
 prepare() {
 	default_prepare
@@ -40,5 +40,5 @@ package() {
 }
 
 sha256sums="
-c2e26abf2407fc5c1430c87d4299caa46e67650a8622899c79ac02d19d219930  hg-alpine-packages-f056a0ebb9efa6024170d8297e98ebabacc85154.tar.gz
+320f9d3cb891974d9422d30605ae2459ba4bc9d1e02e20d3a688f7e1549aeb52  hg-alpine-packages-a2bc19526e2eea4db532542b34ca3054b131d59d.tar.gz
 "
