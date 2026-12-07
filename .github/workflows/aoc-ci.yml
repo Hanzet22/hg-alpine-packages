@@ -1,6 +1,7 @@
 name: Alpine OSINT Collection CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [main, "feature/**"]
     paths:
