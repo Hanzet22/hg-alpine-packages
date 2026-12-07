@@ -70,18 +70,62 @@ def validate_catalog() -> int:
     return 0
 
 
-def catalog_list() -> int:
-    for category in load_catalog().get("categories", []):
-        print(f"{category['id']}\t{category['name']}")
+def catalog_list(output_json: bool = False) -> int:
+    data = load_catalog()
+    categories = data.get("categories", [])
+    counts: dict[str, int] = {}
+    for entry in data.get("entries", []):
+        counts[entry["category"]] = counts.get(entry["category"], 0) + 1
+
+    result = [
+        {**category, "entry_count": counts.get(category["id"], 0)}
+        for category in categories
+    ]
+    if output_json:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+    else:
+        for category in result:
+            print(f"{category['id']}\t{category['name']}\t{category['entry_count']} entries")
+    return 0
+
+
+def catalog_show(entry_id: str, output_json: bool = False) -> int:
+    entry = next(
+        (item for item in load_catalog().get("entries", []) if item.get("id") == entry_id),
+        None,
+    )
+    if entry is None:
+        print(f"catalog entry not found: {entry_id}", file=sys.stderr)
+        return 1
+    if output_json:
+        print(json.dumps(entry, ensure_ascii=False, indent=2))
+    else:
+        for key in ("name", "id", "category", "description", "url", "scope"):
+            print(f"{key}: {entry.get(key, '')}")
     return 0
 
 
 def catalog_search(query: str, category: str | None, limit: int, output_json: bool) -> int:
+    if not query.strip():
+        print("search query must not be empty", file=sys.stderr)
+        return 2
+    if limit < 1:
+        print("--limit must be greater than zero", file=sys.stderr)
+        return 2
+    if category:
+        known = {item["id"] for item in load_catalog().get("categories", [])}
+        if category not in known:
+            print(f"unknown category: {category}", file=sys.stderr)
+            return 2
+
     binary = shutil.which("osint-core")
     if not binary:
         print("osint-core is not installed or not on PATH.", file=sys.stderr)
         return 2
-    command = [binary, "search", "--catalog", str(CATALOG), "--query", query, "--limit", str(limit)]
+    command = [
+        binary, "search", "--catalog", str(CATALOG),
+        "--query", query.strip(), "--limit", str(limit),
+    ]
     if category:
         command.extend(["--category", category])
     if output_json:
@@ -90,17 +134,31 @@ def catalog_search(query: str, category: str | None, limit: int, output_json: bo
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(prog="osint", description="Alpine OSINT Collection")
+    parser = argparse.ArgumentParser(
+        prog="osint",
+        description="Offline-first Alpine OSINT Collection catalog",
+    )
     sub = parser.add_subparsers(dest="command", required=True)
+
     catalog = sub.add_parser("catalog", help="Browse the local source catalog")
     catalog_sub = catalog.add_subparsers(dest="catalog_command", required=True)
-    catalog_sub.add_parser("list", help="List catalog categories")
-    catalog_sub.add_parser("validate", help="Validate local catalog metadata")
+
+    listing = catalog_sub.add_parser("list", help="List catalog categories")
+    listing.add_argument("--json", action="store_true", help="Print structured JSON")
+
+    validation = catalog_sub.add_parser("validate", help="Validate local catalog metadata")
+    validation.add_argument("--quiet", action="store_true", help="Suppress success output")
+
     search = catalog_sub.add_parser("search", help="Search catalog metadata")
     search.add_argument("query", help="Search term")
     search.add_argument("--category", help="Restrict results to a category ID")
     search.add_argument("--limit", type=int, default=50, help="Maximum results (default: 50)")
     search.add_argument("--json", action="store_true", help="Print structured JSON results")
+
+    show = catalog_sub.add_parser("show", help="Show one catalog entry by ID")
+    show.add_argument("entry_id", help="Exact catalog entry ID")
+    show.add_argument("--json", action="store_true", help="Print structured JSON")
+
     sub.add_parser("version", help="Show version")
     args = parser.parse_args()
 
@@ -109,13 +167,16 @@ def main() -> int:
         print(f"aoc {__version__}")
         return 0
     if args.catalog_command == "list":
-        return catalog_list()
+        return catalog_list(args.json)
     if args.catalog_command == "validate":
-        return validate_catalog()
+        result = validate_catalog()
+        if args.quiet and result == 0:
+            return 0
+        return result
     if args.catalog_command == "search":
-        if args.limit < 1:
-            parser.error("--limit must be greater than zero")
         return catalog_search(args.query, args.category, args.limit, args.json)
+    if args.catalog_command == "show":
+        return catalog_show(args.entry_id, args.json)
     return 1
 
 
