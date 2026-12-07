@@ -76,22 +76,21 @@ def catalog_list() -> int:
     return 0
 
 
-def catalog_search(query: str) -> int:
+def catalog_search(query: str, category: str | None, limit: int, output_json: bool) -> int:
     binary = shutil.which("osint-core")
     if not binary:
         print("osint-core is not installed or not on PATH.", file=sys.stderr)
         return 2
-    return subprocess.run(
-        [binary, "search", "--catalog", str(CATALOG), "--query", query],
-        check=False,
-    ).returncode
+    command = [binary, "search", "--catalog", str(CATALOG), "--query", query, "--limit", str(limit)]
+    if category:
+        command.extend(["--category", category])
+    if output_json:
+        command.append("--json")
+    return subprocess.run(command, check=False).returncode
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(
-        prog="osint",
-        description="Alpine OSINT Collection",
-    )
+    parser = argparse.ArgumentParser(prog="osint", description="Alpine OSINT Collection")
     sub = parser.add_subparsers(dest="command", required=True)
     catalog = sub.add_parser("catalog", help="Browse the local source catalog")
     catalog_sub = catalog.add_subparsers(dest="catalog_command", required=True)
@@ -99,6 +98,9 @@ def main() -> int:
     catalog_sub.add_parser("validate", help="Validate local catalog metadata")
     search = catalog_sub.add_parser("search", help="Search catalog metadata")
     search.add_argument("query", help="Search term")
+    search.add_argument("--category", help="Restrict results to a category ID")
+    search.add_argument("--limit", type=int, default=50, help="Maximum results (default: 50)")
+    search.add_argument("--json", action="store_true", help="Print structured JSON results")
     sub.add_parser("version", help="Show version")
     args = parser.parse_args()
 
@@ -111,7 +113,9 @@ def main() -> int:
     if args.catalog_command == "validate":
         return validate_catalog()
     if args.catalog_command == "search":
-        return catalog_search(args.query)
+        if args.limit < 1:
+            parser.error("--limit must be greater than zero")
+        return catalog_search(args.query, args.category, args.limit, args.json)
     return 1
 
 
