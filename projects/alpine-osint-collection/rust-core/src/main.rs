@@ -456,7 +456,13 @@ mod tests {
                     description: "A directory of archived public resources".into(),
                     url: "https://example.org/archive".into(),
                     scope: "public-web-content".into(),
-                    access: Access { mode: "web".into(), network: true, authentication: "none-listed".into(), execution: "remote-provider".into(), integration_status: "catalog-reference-only".into() },
+                    access: Access {
+                        mode: "web".into(),
+                        network: true,
+                        authentication: "none-listed".into(),
+                        execution: "remote-provider".into(),
+                        integration_status: "catalog-reference-only".into(),
+                    },
                 },
             ],
         }
