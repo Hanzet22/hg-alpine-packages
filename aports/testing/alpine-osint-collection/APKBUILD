@@ -13,22 +13,21 @@ options="net"
 source="$pkgname-$pkgver.tar.gz::https://github.com/Hanzet22/hg-alpine-packages/archive/refs/tags/$pkgname-$pkgver.tar.gz"
 builddir="$srcdir/hg-alpine-packages-$pkgname-$pkgver/projects/alpine-osint-collection"
 
-# Release blockers: create the versioned source tag, commit Cargo.lock,
-# generate sha512sums from the exact source archive, then verify abuild -r.
-# This recipe is not release-ready until those steps and architecture builds pass.
+# Release blockers: create the versioned source tag and generate sha512sums
+# from that exact archive, then verify abuild -r on both declared architectures.
 
 prepare() {
     default_prepare
-    cargo fetch --manifest-path "$builddir/rust-core/Cargo.toml"
+    cargo fetch --manifest-path "$builddir/rust-core/Cargo.toml" --target="$CHOST" --locked
 }
 
 build() {
-    cargo build --release --offline --manifest-path "$builddir/rust-core/Cargo.toml"
+    cargo build --release --frozen --manifest-path "$builddir/rust-core/Cargo.toml"
     gpep517 build-wheel --wheel-dir .dist --output-fd 3 3>&1
 }
 
 check() {
-    cargo test --offline --manifest-path "$builddir/rust-core/Cargo.toml"
+    cargo test --frozen --manifest-path "$builddir/rust-core/Cargo.toml"
     python3 -m venv --clear --system-site-packages testenv
     testenv/bin/python3 -m installer .dist/*.whl
     AOC_CATALOG="$builddir/data/catalog.json" testenv/bin/python3 -m pytest "$builddir/tests"
@@ -38,6 +37,7 @@ package() {
     install -Dm755 "$builddir/rust-core/target/release/osint-core" "$pkgdir/usr/bin/osint-core"
     python3 -m installer -d "$pkgdir" .dist/*.whl
     install -Dm644 "$builddir/data/catalog.json" "$pkgdir/usr/share/aoc/catalog.json"
+    install -Dm644 "$builddir/assets/logo.png" "$pkgdir/usr/share/aoc/logo.png"
     install -Dm644 "$builddir/../../LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     install -Dm644 "$builddir/../../LICENSES/GPL-3.0.txt" "$pkgdir/usr/share/licenses/$pkgname/GPL-3.0.txt"
 }

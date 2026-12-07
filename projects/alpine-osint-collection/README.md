@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="Alpine OSINT Collection logo" width="280">
+</p>
+
 # Alpine OSINT Collection
 
 Alpine OSINT Collection (AOC) is an offline-first, curated directory of public research resources with a small Python CLI and Rust search core.
@@ -33,9 +37,10 @@ Search reads the local JSON catalog and does not make network requests. External
 - Catalog: `data/catalog.json`
 - Rust search core: `rust-core`
 - Catalog tests: `tests`
+- Project logo: `assets/logo.png`
 
-Run Python checks with `python -m pytest tests`. Run Rust checks with `cargo fmt --check` and `cargo test` from `rust-core`.
+Run Python checks with `python -m pytest tests`. Run Rust checks with `cargo fmt --check` and `cargo test --locked` from `rust-core`.
 
 ## Alpine package status
 
-The APKBUILD remains a packaging draft. A versioned source tag, generated SHA-512 checksum, committed Cargo lockfile, and real `abuild -r` builds for the declared architectures are still required before publishing an installable APK. No APK artifact is published by this branch yet.
+The APKBUILD is a packaging candidate, not yet a published APK. The CI pipeline generates and commits the Cargo lockfile on branch pushes. A versioned source tag, generated SHA-512 checksum, and real `abuild -r` builds for both declared architectures are still required before publishing an installable APK. No APK artifact is published by this branch yet.
