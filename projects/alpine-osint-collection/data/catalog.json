@@ -2573,7 +2573,7 @@
         "notes": "Mixed directory. Exclude people-search, phonebook, passenger-list, identity, cadastral-personal, and sensitive-location workflows."
       }
     ],
-    "curation_policy": "Allow public environmental, scientific, aggregate statistical, scholarly, and general geospatial datasets. Treat directory pages as discovery references only. Exclude private-person lookup, face recognition, account enumeration, contact discovery, credential/leak search, passenger lists, personal records, precise individual geolocation, and targeting workflows."
+    "curation_policy": "Allow public environmental, scientific, aggregate statistical, scholarly, and general geospatial datasets. Treat directory pages as discovery references only. Exclude private-person lookup, biometric identification, account enumeration, contact-detail discovery, exposed-secret searches, passenger lists, personal records, precise individual geolocation, and targeting workflows."
   },
   "rewrite_metadata": {
     "reviewed_on": "2026-12-08",
