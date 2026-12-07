@@ -7,17 +7,22 @@ Custom Alpine Linux packages maintained by Hanzet22.
 | Package | Version | Description |
 |---|---|---|
 | hg-hello | 1.0.0-r0 | Hello-world utility |
-| alpine-osint-collection | 0.2.0-r0 | Python + Rust offline-first OSINT catalog CLI |
+| alpine-osint-collection | 0.6.0-r0 | Python + Rust public-source registry and research CLI |
 
-## Build
+## Alpine OSINT Collection
 
-Package recipes are stored in `aports/`.
-Project sources for Alpine OSINT Collection are maintained in
-`projects/alpine-osint-collection/`.
+Alpine OSINT Collection (AOC) is an online-capable registry of 144 curated public-source research services, documented APIs, upstream CLI tools, and local processing utilities. Its Python CLI and Rust core currently provide local catalog validation, search, display, and export; direct provider adapters are not yet implemented.
 
-Build packages in an Alpine Linux environment with `abuild`.
-The AOC recipe targets aarch64 and x86_64; package build validation is pending.
+The catalog distinguishes remote services from local tools and records access, network, authentication, execution, and integration status. Use only public sources and assets you own or are explicitly authorized to assess. AOC is not intended for private-person tracking, identity inference, credential discovery, leaked-data lookup, or targeting.
+
+Project documentation and source code are maintained in `projects/alpine-osint-collection/`; the Alpine package recipe is in `aports/testing/alpine-osint-collection/`.
+
+## Build and CI
+
+The AOC package recipe targets `aarch64` and `x86_64`. GitHub Actions validates the catalog, Python CLI, Rust core, APKBUILD metadata, pinned source checksum, Alpine smoke behavior, and package builds for both architectures. CI artifacts are temporary workflow outputs, not a published APK repository or release.
+
+Build the package in an Alpine Linux environment with `abuild`.
 
 ## License
 
-See [LICENSE](LICENSE) for the project's license.
+See [LICENSE](LICENSE) for the repository license and the AOC project directory for upstream attribution and license details.
