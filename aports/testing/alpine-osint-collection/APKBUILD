@@ -40,5 +40,5 @@ package() {
 }
 
 sha256sums="
-REPLACE_SOURCE_SHA256  hg-alpine-packages-81955f8c115988d15b94d2ae96ac6358481d33a1.tar.gz
+bb08a1afef223499e596c76b460f4a9c726538eeb57d72efd1fc6130abacc416  hg-alpine-packages-81955f8c115988d15b94d2ae96ac6358481d33a1.tar.gz
 "
