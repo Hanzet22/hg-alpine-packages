@@ -347,7 +347,16 @@ fn render_entries(entries: &[&Entry], format: OutputFormat) -> Result<String, se
             for entry in entries {
                 output.push_str(&format!(
                     "{} ({}) — {}\n  URL: {}\n  Scope: {}\n  {}\n\n",
-                    entry.name, entry.category, entry.id, entry.url, entry.scope, entry.access.mode, entry.access.network, entry.access.authentication, entry.access.integration_status, entry.description
+                    entry.name,
+                    entry.category,
+                    entry.id,
+                    entry.url,
+                    entry.scope,
+                    entry.access.mode,
+                    entry.access.network,
+                    entry.access.authentication,
+                    entry.access.integration_status,
+                    entry.description
                 ));
             }
             Ok(output)
@@ -417,7 +426,13 @@ mod tests {
                     description: "Historical public webpages".into(),
                     url: "https://web.archive.org/".into(),
                     scope: "public-web-content".into(),
-                    access: Access { mode: "web".into(), network: true, authentication: "none-listed".into(), execution: "remote-provider".into(), integration_status: "catalog-reference-only".into() },
+                    access: Access {
+                        mode: "web".into(),
+                        network: true,
+                        authentication: "none-listed".into(),
+                        execution: "remote-provider".into(),
+                        integration_status: "catalog-reference-only".into(),
+                    },
                 },
                 Entry {
                     id: "climate-data".into(),
@@ -426,7 +441,13 @@ mod tests {
                     description: "Public climate datasets".into(),
                     url: "https://example.org/climate".into(),
                     scope: "public-environment-data".into(),
-                    access: Access { mode: "web".into(), network: true, authentication: "none-listed".into(), execution: "remote-provider".into(), integration_status: "catalog-reference-only".into() },
+                    access: Access {
+                        mode: "web".into(),
+                        network: true,
+                        authentication: "none-listed".into(),
+                        execution: "remote-provider".into(),
+                        integration_status: "catalog-reference-only".into(),
+                    },
                 },
                 Entry {
                     id: "archive-index".into(),
