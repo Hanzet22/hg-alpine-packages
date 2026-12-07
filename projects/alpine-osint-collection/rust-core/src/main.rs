@@ -71,13 +71,24 @@ struct RankedEntry<'a> {
 
 fn main() -> ExitCode {
     match Cli::parse().command {
-        Commands::Search { catalog, query, category, limit, format, json, output } => {
+        Commands::Search {
+            catalog,
+            query,
+            category,
+            limit,
+            format,
+            json,
+            output,
+        } => {
             let format = if json { OutputFormat::Json } else { format };
             search(catalog, query, category, limit, format, output)
         }
-        Commands::Export { catalog, category, format, output } => {
-            export(catalog, category, format, output)
-        }
+        Commands::Export {
+            catalog,
+            category,
+            format,
+            output,
+        } => export(catalog, category, format, output),
     }
 }
 
@@ -140,10 +151,15 @@ fn export(
         Ok(value) => value,
         Err(code) => return code,
     };
-    let entries: Vec<&Entry> = data.entries.iter()
-        .filter(|entry| category.as_deref()
-            .map(|value| entry.category.eq_ignore_ascii_case(value))
-            .unwrap_or(true))
+    let entries: Vec<&Entry> = data
+        .entries
+        .iter()
+        .filter(|entry| {
+            category
+                .as_deref()
+                .map(|value| entry.category.eq_ignore_ascii_case(value))
+                .unwrap_or(true)
+        })
         .collect();
     let rendered = match render_entries(&entries, format) {
         Ok(value) => value,
@@ -181,10 +197,14 @@ fn matching_entries<'a>(
 ) -> Vec<RankedEntry<'a>> {
     let query = needle.trim().to_lowercase();
     let tokens: Vec<&str> = query.split_whitespace().collect();
-    let mut matches: Vec<RankedEntry<'a>> = catalog.entries.iter()
-        .filter(|entry| category
-            .map(|value| entry.category.eq_ignore_ascii_case(value))
-            .unwrap_or(true))
+    let mut matches: Vec<RankedEntry<'a>> = catalog
+        .entries
+        .iter()
+        .filter(|entry| {
+            category
+                .map(|value| entry.category.eq_ignore_ascii_case(value))
+                .unwrap_or(true)
+        })
         .filter_map(|entry| {
             let score = relevance_score(entry, &query, &tokens);
             (score > 0).then_some(RankedEntry { score, entry })
@@ -192,8 +212,15 @@ fn matching_entries<'a>(
         .collect();
 
     matches.sort_by(|left, right| {
-        right.score.cmp(&left.score)
-            .then_with(|| left.entry.name.to_lowercase().cmp(&right.entry.name.to_lowercase()))
+        right
+            .score
+            .cmp(&left.score)
+            .then_with(|| {
+                left.entry
+                    .name
+                    .to_lowercase()
+                    .cmp(&right.entry.name.to_lowercase())
+            })
             .then_with(|| left.entry.id.cmp(&right.entry.id))
     });
     matches.truncate(limit);
@@ -207,42 +234,85 @@ fn relevance_score(entry: &Entry, query: &str, tokens: &[&str]) -> u32 {
     let description = entry.description.to_lowercase();
     let mut score = 0;
 
-    if name == query { score += 150; }
-    else if name.starts_with(query) { score += 100; }
-    else if name.contains(query) { score += 70; }
+    if name == query {
+        score += 150;
+    } else if name.starts_with(query) {
+        score += 100;
+    } else if name.contains(query) {
+        score += 70;
+    }
 
-    if id == query { score += 140; }
-    else if id.contains(query) { score += 60; }
+    if id == query {
+        score += 140;
+    } else if id.contains(query) {
+        score += 60;
+    }
 
-    if category == query { score += 40; }
-    else if category.contains(query) { score += 25; }
+    if category == query {
+        score += 40;
+    } else if category.contains(query) {
+        score += 25;
+    }
 
-    if description.contains(query) { score += 20; }
+    if description.contains(query) {
+        score += 20;
+    }
 
     let mut all_tokens_found = !tokens.is_empty();
     for token in tokens {
         let mut found = false;
-        if name.contains(token) { score += 12; found = true; }
-        if id.contains(token) { score += 10; found = true; }
-        if category.contains(token) { score += 8; found = true; }
-        if description.contains(token) { score += 3; found = true; }
+        if name.contains(token) {
+            score += 12;
+            found = true;
+        }
+        if id.contains(token) {
+            score += 10;
+            found = true;
+        }
+        if category.contains(token) {
+            score += 8;
+            found = true;
+        }
+        if description.contains(token) {
+            score += 3;
+            found = true;
+        }
         all_tokens_found &= found;
     }
-    if all_tokens_found { score += 10; }
+    if all_tokens_found {
+        score += 10;
+    }
     score
 }
 
-fn render_ranked(entries: &[RankedEntry<'_>], format: OutputFormat) -> Result<String, serde_json::Error> {
+fn render_ranked(
+    entries: &[RankedEntry<'_>],
+    format: OutputFormat,
+) -> Result<String, serde_json::Error> {
     match format {
-        OutputFormat::Json => serde_json::to_string_pretty(entries).map(|value| format!("{value}\n")),
-        OutputFormat::Csv => Ok(render_csv(entries.iter().map(|item| (Some(item.score), item.entry)), true)),
+        OutputFormat::Json => {
+            serde_json::to_string_pretty(entries).map(|value| format!("{value}\n"))
+        }
+        OutputFormat::Csv => Ok(render_csv(
+            entries.iter().map(|item| (Some(item.score), item.entry)),
+            true,
+        )),
         OutputFormat::Txt => {
-            if entries.is_empty() { return Ok("No catalog entries matched.\n".into()); }
+            if entries.is_empty() {
+                return Ok("No catalog entries matched.\n".into());
+            }
             let mut output = String::new();
             for item in entries {
-                output.push_str(&format!("[score: {}] {} ({}) — {}\n  URL: {}\n  Scope: {}\n  {}\n\n",
-                    item.score, item.entry.name, item.entry.category, item.entry.id,
-                    item.entry.url, item.entry.scope, item.entry.description));
+                output.push_str(&format!(
+                    "[score: {}] {} ({}) — {}\n  URL: {}\n  Scope: {}\n  {}\n\n",
+                    item.score,
+                    item.entry.name,
+                    item.entry.category,
+                    item.entry.id,
+                    item.entry.url,
+                    item.entry.scope,
+                    item.entry.description
+                ));
             }
             Ok(output)
         }
@@ -251,13 +321,20 @@ fn render_ranked(entries: &[RankedEntry<'_>], format: OutputFormat) -> Result<St
 
 fn render_entries(entries: &[&Entry], format: OutputFormat) -> Result<String, serde_json::Error> {
     match format {
-        OutputFormat::Json => serde_json::to_string_pretty(entries).map(|value| format!("{value}\n")),
-        OutputFormat::Csv => Ok(render_csv(entries.iter().map(|entry| (None, *entry)), false)),
+        OutputFormat::Json => {
+            serde_json::to_string_pretty(entries).map(|value| format!("{value}\n"))
+        }
+        OutputFormat::Csv => Ok(render_csv(
+            entries.iter().map(|entry| (None, *entry)),
+            false,
+        )),
         OutputFormat::Txt => {
             let mut output = String::new();
             for entry in entries {
-                output.push_str(&format!("{} ({}) — {}\n  URL: {}\n  Scope: {}\n  {}\n\n",
-                    entry.name, entry.category, entry.id, entry.url, entry.scope, entry.description));
+                output.push_str(&format!(
+                    "{} ({}) — {}\n  URL: {}\n  Scope: {}\n  {}\n\n",
+                    entry.name, entry.category, entry.id, entry.url, entry.scope, entry.description
+                ));
             }
             Ok(output)
         }
@@ -287,14 +364,21 @@ fn render_csv<'a>(
             fields.insert(0, score);
         }
         output.push_str(
-            &fields.iter().map(|field| csv_escape(field)).collect::<Vec<_>>().join(","),
+            &fields
+                .iter()
+                .map(|field| csv_escape(field))
+                .collect::<Vec<_>>()
+                .join(","),
         );
         output.push('\n');
     }
     output
 }
 fn csv_escape(value: &str) -> String {
-    if value.chars().any(|ch| matches!(ch, ',' | '"' | '\n' | '\r')) {
+    if value
+        .chars()
+        .any(|ch| matches!(ch, ',' | '"' | '\n' | '\r'))
+    {
         format!("\"{}\"", value.replace('"', "\"\""))
     } else {
         value.to_string()
@@ -338,7 +422,10 @@ mod tests {
 
     #[test]
     fn search_is_case_insensitive() {
-        assert_eq!(matching_entries(&sample_catalog(), "INTERNET", None, 50).len(), 1);
+        assert_eq!(
+            matching_entries(&sample_catalog(), "INTERNET", None, 50).len(),
+            1
+        );
     }
 
     #[test]
@@ -351,7 +438,10 @@ mod tests {
 
     #[test]
     fn category_filter_is_exact_and_case_insensitive() {
-        assert_eq!(matching_entries(&sample_catalog(), "data", Some("ENVIRONMENT"), 50).len(), 1);
+        assert_eq!(
+            matching_entries(&sample_catalog(), "data", Some("ENVIRONMENT"), 50).len(),
+            1
+        );
     }
 
     #[test]
