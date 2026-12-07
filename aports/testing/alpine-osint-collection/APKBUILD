@@ -14,12 +14,12 @@ source="$pkgname-$pkgver.tar.gz::https://github.com/Hanzet22/hg-alpine-packages/
 builddir="$srcdir/hg-alpine-packages-$pkgname-$pkgver/projects/alpine-osint-collection"
 
 # Release blockers: create the versioned source tag, commit Cargo.lock,
-# run abuild checksum to generate sha512sums, then verify abuild -r.
-# Do not publish this APKBUILD as release-ready before those steps succeed.
+# generate sha512sums from the exact source archive, then verify abuild -r.
+# This recipe is not release-ready until those steps and architecture builds pass.
 
 prepare() {
     default_prepare
-    cargo fetch --manifest-path "$builddir/rust-core/Cargo.toml" --target "$CHOST"
+    cargo fetch --manifest-path "$builddir/rust-core/Cargo.toml"
 }
 
 build() {
