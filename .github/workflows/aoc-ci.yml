@@ -153,15 +153,172 @@ jobs:
   apkbuild-source-checksum:
     runs-on: ubuntu-latest
     steps:
-      - name: Verify the pinned source archive SHA-256
+      - uses: actions/checkout@v4
+      - name: Verify the exact source declared by APKBUILD
         run: |
-          archive="$RUNNER_TEMP/aoc-source.tar.gz"
-          curl --fail --location --retry 3 --output "$archive" \
-            "https://github.com/Hanzet22/hg-alpine-packages/archive/2d2c25e9fa010c47bb44fa956565b22f75a6d7d6.tar.gz"
-          echo "634cc55c3c7405786ea1087015d40e2719eff66c9a2b303c699d39030e497a1c  $archive" | sha256sum --check
-          current="$RUNNER_TEMP/aoc-current-source.tar.gz"
-          curl --fail --location --retry 3 --output "$current" "https://github.com/Hanzet22/hg-alpine-packages/archive/$GITHUB_SHA.tar.gz"
-          echo "CURRENT_SOURCE_SHA256=$(sha256sum "$current" | cut -d " " -f1)"
+          python - <<'PY'
+          import hashlib
+          import re
+          import shlex
+          from urllib.request import urlopen
+          from pathlib import Path
+
+          recipe = Path("aports/testing/alpine-osint-collection/APKBUILD").read_text(encoding="utf-8")
+          source_match = re.search(r'^source="(.*?)"\s*
+  apkbuild-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate APKBUILD with Alpine tooling
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/src" \
+            -w /src/aports/testing/alpine-osint-collection \
+            alpine:edge sh -ec '
+              apk add --no-cache alpine-sdk atools
+              abuild -F validate
+              apkbuild-lint APKBUILD
+            '
+
+  apk-package-build:
+    name: Build APK (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+            docker_platform: linux/amd64
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+            docker_platform: linux/arm64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build actual Alpine package
+        env:
+          TARGET_ARCH: ${{ matrix.arch }}
+          DOCKER_PLATFORM: ${{ matrix.docker_platform }}
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/packages"
+          docker run --rm \
+            --platform "$DOCKER_PLATFORM" \
+            -e PACKAGER="Alpine OSINT Collection CI <ci@example.invalid>" \
+            -e REPODEST=/out \
+            -v "$GITHUB_WORKSPACE:/src" \
+            -v "$GITHUB_WORKSPACE/packages:/out" \
+            -w /src/aports/testing/alpine-osint-collection \
+            alpine:edge sh -ec '
+              apk add --no-cache alpine-sdk atools
+              abuild-keygen -a -n
+              install -m 0644 /root/.config/abuild/*.rsa.pub /etc/apk/keys/
+              abuild -F -r
+              find /out -type f -name "*.apk" -print
+              test -n "$(find /out -type f -name "*.apk" -print -quit)"
+            '
+      - name: Upload built APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: alpine-osint-collection-${{ matrix.arch }}
+          path: packages/**/*.apk
+          if-no-files-found: error
+          retention-days: 14
+, recipe, re.MULTILINE)
+          checksum_match = re.search(r'^(sha256sums|sha512sums)="(.*?)"\s*
+  apkbuild-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate APKBUILD with Alpine tooling
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/src" \
+            -w /src/aports/testing/alpine-osint-collection \
+            alpine:edge sh -ec '
+              apk add --no-cache alpine-sdk atools
+              abuild -F validate
+              apkbuild-lint APKBUILD
+            '
+
+  apk-package-build:
+    name: Build APK (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+            docker_platform: linux/amd64
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+            docker_platform: linux/arm64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build actual Alpine package
+        env:
+          TARGET_ARCH: ${{ matrix.arch }}
+          DOCKER_PLATFORM: ${{ matrix.docker_platform }}
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/packages"
+          docker run --rm \
+            --platform "$DOCKER_PLATFORM" \
+            -e PACKAGER="Alpine OSINT Collection CI <ci@example.invalid>" \
+            -e REPODEST=/out \
+            -v "$GITHUB_WORKSPACE:/src" \
+            -v "$GITHUB_WORKSPACE/packages:/out" \
+            -w /src/aports/testing/alpine-osint-collection \
+            alpine:edge sh -ec '
+              apk add --no-cache alpine-sdk atools
+              abuild-keygen -a -n
+              install -m 0644 /root/.config/abuild/*.rsa.pub /etc/apk/keys/
+              abuild -F -r
+              find /out -type f -name "*.apk" -print
+              test -n "$(find /out -type f -name "*.apk" -print -quit)"
+            '
+      - name: Upload built APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: alpine-osint-collection-${{ matrix.arch }}
+          path: packages/**/*.apk
+          if-no-files-found: error
+          retention-days: 14
+, recipe, re.MULTILINE | re.DOTALL)
+          if not source_match or not checksum_match:
+              raise SystemExit("APKBUILD must declare source and sha256sums/sha512sums")
+
+          source_items = shlex.split(source_match.group(1))
+          checksum_name, checksum_body = checksum_match.groups()
+          algorithm = checksum_name.removesuffix("sums")
+          expected_by_file = {}
+          for line in checksum_body.splitlines():
+              fields = line.split()
+              if fields:
+                  if len(fields) != 2:
+                      raise SystemExit(f"Malformed checksum line: {line!r}")
+                  expected_by_file[fields[1]] = fields[0]
+
+          if not source_items:
+              raise SystemExit("APKBUILD source list is empty")
+
+          for source_item in source_items:
+              filename, separator, url = source_item.partition("::")
+              if not separator:
+                  filename, url = source_item.rsplit("/", 1)[-1], source_item
+              expected = expected_by_file.get(filename)
+              if not expected:
+                  raise SystemExit(f"No checksum declared for source: {filename}")
+              if not url.startswith(("https://", "http://")):
+                  raise SystemExit(f"Unsupported non-HTTP source in CI: {url}")
+              digest = hashlib.new(algorithm)
+              with urlopen(url, timeout=90) as response:
+                  while chunk := response.read(1024 * 1024):
+                      digest.update(chunk)
+              actual = digest.hexdigest()
+              if actual != expected:
+                  raise SystemExit(f"Checksum mismatch for {filename}: expected {expected}, got {actual}")
+              print(f"Verified APKBUILD source: {filename} ({algorithm})")
+          PY
 
   apkbuild-validation:
     runs-on: ubuntu-latest
