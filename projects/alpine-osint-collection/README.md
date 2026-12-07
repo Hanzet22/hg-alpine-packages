@@ -4,21 +4,27 @@
 
 # Alpine OSINT Collection
 
-Alpine OSINT Collection (AOC) is an offline-first, curated directory of public research resources with a small Python CLI and Rust search core.
+Alpine OSINT Collection (AOC) is an offline-first public-source research directory with a Python CLI and Rust search core, packaged for Alpine Linux.
 
-## Current scope
+## Ported catalog
 
-The catalog is intentionally limited to:
-- domain and web-asset research for assets you own or are authorized to assess;
-- historical public web content and archives;
-- metadata inspection of media supplied by the user;
-- open government, scientific, and environmental datasets.
+Version **0.3.0** contains **138 curated entries** adapted from the upstream collection across six categories:
 
-It is a catalog and local search utility, not an automated people-search or surveillance suite. It does not include workflows for identifying or tracking private individuals, face recognition, credential discovery, leaked-data lookup, or operational military tracking. Respect source terms, privacy, sensitive-data restrictions, and applicable law.
+| Category | Entries |
+| --- | ---: |
+| Authorized domain and web assets | 2 |
+| Public web archives | 34 |
+| User-provided media and content analysis | 21 |
+| Open public datasets and research | 23 |
+| Environmental and scientific information | 51 |
+| Public-data visualization and web capture | 7 |
+| **Total** | **138** |
 
-## Upstream attribution
+The port is based on the complete upstream README at commit `bc0d81924d678b4fb5347e5fed86947098d866e1`. It imports public environmental/scientific resources, open datasets, archives, user-provided media analysis, and public visualization/capture resources. The source list is much larger than a single executable application; external services remain external links and are not bundled or automatically invoked.
 
-The initial curated catalog is adapted from [Cyber Detective's OSINT tools collection](https://github.com/cipher387/osint_stuff_tool_collection), upstream commit `bc0d81924d678b4fb5347e5fed86947098d866e1`, licensed under GPL-3.0-only. The upstream license is preserved at [LICENSES/GPL-3.0.txt](../../LICENSES/GPL-3.0.txt). AOC entries are selected and rewritten; this is not a mirror of the upstream repository. Each external service retains its own terms and policies.
+## Safety and scope
+
+AOC is a catalog and local search utility, not an automated people-search or surveillance suite. It excludes workflows for identifying or tracking private individuals, face recognition, credential discovery, leaked-data lookup, account access, and operational military tracking. Domain research is limited to assets you own or are explicitly authorized to assess. Media analysis is limited to files supplied by the user. Respect source terms, privacy, sensitive-data restrictions, and applicable law.
 
 ## Commands
 
@@ -30,6 +36,10 @@ osint version
 ```
 
 Search reads the local JSON catalog and does not make network requests. External services are opened or used separately by the operator.
+
+## Upstream attribution and licensing
+
+The catalog is adapted from [Cyber Detective's OSINT tools collection](https://github.com/cipher387/osint_stuff_tool_collection), licensed under GPL-3.0. The upstream license is preserved at [LICENSES/GPL-3.0.txt](../../LICENSES/GPL-3.0.txt). Names, URLs, descriptions, trademarks, and service terms remain attributable to their respective providers. This is a curated port, not an upstream mirror.
 
 ## Development
 
@@ -43,4 +53,4 @@ Run Python checks with `python -m pytest tests`. Run Rust checks with `cargo fmt
 
 ## Alpine package status
 
-The APKBUILD is a packaging candidate, not yet a published APK. The CI pipeline generates and commits the Cargo lockfile on branch pushes. A versioned source tag, generated SHA-512 checksum, and real `abuild -r` builds for both declared architectures are still required before publishing an installable APK. No APK artifact is published by this branch yet.
+The APKBUILD is a packaging candidate. CI builds for aarch64 and x86_64; no public APK repository or release is created by this branch.

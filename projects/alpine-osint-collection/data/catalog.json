@@ -1,14 +1,16 @@
 {
   "schema_version": 1,
   "catalog_name": "Alpine OSINT Collection",
-  "catalog_version": "0.2.0",
+  "catalog_version": "0.3.0",
   "catalog_policy": "Curated public-source directory for authorized asset research, public web archives, user-provided media, and open environmental/scientific datasets. It does not provide person-finding, credential, leak, face-recognition, or operational tracking workflows.",
   "upstream": {
     "repository": "https://github.com/cipher387/osint_stuff_tool_collection",
     "commit": "bc0d81924d678b4fb5347e5fed86947098d866e1",
     "license": "GPL-3.0-only",
     "license_file": "../../LICENSES/GPL-3.0.txt",
-    "attribution": "Curated and adapted entries from Cyber Detective's OSINT tools collection. Individual service names, URLs, descriptions, and terms remain attributable to their respective providers."
+    "attribution": "Curated and adapted entries from Cyber Detective's OSINT tools collection. Individual service names, URLs, descriptions, and terms remain attributable to their respective providers.",
+    "last_synced": "2026-12-07",
+    "sync_policy": "Reviewed the complete upstream README; imported the public research, archives, media, environmental, science and visualization sections. Excluded invasive personal-data, credential, social-account, face-recognition, military-tracking and other high-risk categories."
   },
   "categories": [
     {
@@ -21,15 +23,19 @@
     },
     {
       "id": "media",
-      "name": "User-provided media metadata"
+      "name": "User-provided media and content analysis"
     },
     {
       "id": "public-data",
-      "name": "Open public datasets"
+      "name": "Open public datasets and research"
     },
     {
       "id": "environment",
       "name": "Environmental and scientific information"
+    },
+    {
+      "id": "visualization",
+      "name": "Public-data visualization and web capture"
     }
   ],
   "entries": [
@@ -140,6 +146,1140 @@
       "url": "https://www.lightpollutionmap.info/",
       "scope": "public-environment-data",
       "upstream_section": "Nature"
+    },
+    {
+      "id": "map-view-ngmdb",
+      "name": "Map View NGMDB",
+      "category": "environment",
+      "description": "Map for exploring some geologic maps and articles from the NGMDB (National Geologic Map Database).",
+      "url": "https://ngmdb.usgs.gov/mapview/?center=-97,39.6&zoom=4",
+      "scope": "public-environment-data",
+      "upstream_section": "Nature"
+    },
+    {
+      "id": "lightingmaps",
+      "name": "Lightingmaps",
+      "category": "environment",
+      "description": "Lightning strikes in real time and also data on thunderstorms that ended months or years ago.",
+      "url": "https://www.lightningmaps.org/",
+      "scope": "public-environment-data",
+      "upstream_section": "Nature"
+    },
+    {
+      "id": "fire-map-nasa",
+      "name": "Fire MAP NASA",
+      "category": "environment",
+      "description": "Online map of fire hotspots around the world (data from VIIRS and MODIS satellites, last 24 hours).",
+      "url": "https://firms.modaps.eosdis.nasa.gov/map/",
+      "scope": "public-environment-data",
+      "upstream_section": "Nature"
+    },
+    {
+      "id": "mindat-org",
+      "name": "Mindat.org",
+      "category": "environment",
+      "description": "Mineral maps for different countries.",
+      "url": "https://www.mindat.org/countrylist.php",
+      "scope": "public-environment-data",
+      "upstream_section": "Nature"
+    },
+    {
+      "id": "soar-earth",
+      "name": "Soar.earth",
+      "category": "environment",
+      "description": "Big collection satellite, drone and ecological maps.",
+      "url": "https://soar.earth/",
+      "scope": "public-environment-data",
+      "upstream_section": "Nature"
+    },
+    {
+      "id": "global-biodiversity-information-facility",
+      "name": "Global Biodiversity Information Facility",
+      "category": "environment",
+      "description": "Enter the name of an animal, bird or plant to see a map of where it has been spotted.",
+      "url": "https://www.gbif.org/occurrence/map?q=cobra",
+      "scope": "public-environment-data",
+      "upstream_section": "Nature"
+    },
+    {
+      "id": "natural-hazards-map-worldwide",
+      "name": "Natural Hazards Map (worldwide)",
+      "category": "environment",
+      "description": "Enter location and assess the risk of flooding, earthquakes and hail in this place on the map.",
+      "url": "https://www.fmglobal.com/research-and-resources/nathaz-toolkit/flood-map",
+      "scope": "public-environment-data",
+      "upstream_section": "Nature"
+    },
+    {
+      "id": "gaisma",
+      "name": "Gaisma",
+      "category": "environment",
+      "description": "A site for those who verify the location of a photo by the position of the sun. It is very much inferior in functionality to http://timeanddate.com, but its interface is much simpler.",
+      "url": "https://www.gaisma.com/en/",
+      "scope": "public-environment-data",
+      "upstream_section": "Nature"
+    },
+    {
+      "id": "globalfishingmap",
+      "name": "GlobalFishingMap",
+      "category": "environment",
+      "description": "Click on a point on the map and get the data on the current fishing effort at that location.",
+      "url": "https://globalfishingwatch.org/map/",
+      "scope": "public-environment-data",
+      "upstream_section": "Hydrology"
+    },
+    {
+      "id": "global-wetlands-map",
+      "name": "Global Wetlands Map",
+      "category": "environment",
+      "description": "Interactive map of open waters, mangroves, swamps, fens, riverines, floodswamps, marshs, wet meadows and floodplains (unfortunately, there are not all countries in the world).",
+      "url": "https://www2.cifor.org/global-wetlands/",
+      "scope": "public-environment-data",
+      "upstream_section": "Hydrology"
+    },
+    {
+      "id": "ocearch-shark-tracker",
+      "name": "Ocearch Shark Tracker",
+      "category": "environment",
+      "description": "Click on a shark on the world map and find out its name, size and travel log.",
+      "url": "https://www.ocearch.org/tracker/",
+      "scope": "public-environment-data",
+      "upstream_section": "Hydrology"
+    },
+    {
+      "id": "surging-seas-risk-zone-map",
+      "name": "Surging Seas: Risk Zone Map",
+      "category": "environment",
+      "description": "Map of points where there is a risk of significant sea level rise in the event of melting glaciers.",
+      "url": "https://ss2.climatecentral.org/#12/40.7298/-74.0070?show=satellite&projections=0-K14_RCP85-SLR&level=5&unit=feet&pois=hide",
+      "scope": "public-environment-data",
+      "upstream_section": "Hydrology"
+    },
+    {
+      "id": "usa-fishermap",
+      "name": "USA Fishermap",
+      "category": "environment",
+      "description": "When you click on a freshwater body of water, its detailed map opens, on which the depth at different points is marked.",
+      "url": "https://usa.fishermap.org/depth-map/",
+      "scope": "public-environment-data",
+      "upstream_section": "Hydrology"
+    },
+    {
+      "id": "ngdc-bathymetry-map",
+      "name": "NGDC Bathymetry map",
+      "category": "environment",
+      "description": "Worldwide detailed interactive bathymetry map.",
+      "url": "https://maps.ngdc.noaa.gov/viewers/bathymetry/",
+      "scope": "public-environment-data",
+      "upstream_section": "Hydrology"
+    },
+    {
+      "id": "rivermap",
+      "name": "Rivermap",
+      "category": "environment",
+      "description": "Online map with the most detailed information on Europe's rivers (mostly central for the time being, but the data is being updated): direction and speed, water temperature, depth, slope angle, etc.",
+      "url": "https://rivermap.org/map/#sprache=en",
+      "scope": "public-environment-data",
+      "upstream_section": "Hydrology"
+    },
+    {
+      "id": "river-runner-global",
+      "name": "River Runner Global",
+      "category": "environment",
+      "description": "Click on any point on the map and trace the path that a drop of rainwater takes from current location to the world's oceans.",
+      "url": "https://river-runner-global.samlearner.com/",
+      "scope": "public-environment-data",
+      "upstream_section": "Hydrology"
+    },
+    {
+      "id": "my-ocean-pro",
+      "name": "My Ocean Pro",
+      "category": "environment",
+      "description": "An online map tool for exploring seas and oceans, with more than 277 datasets, including temperature, salinity, wave height, sea ice, acidity, and oxygen concentration.",
+      "url": "https://data.marine.copernicus.eu/viewer/expert",
+      "scope": "public-environment-data",
+      "upstream_section": "Hydrology"
+    },
+    {
+      "id": "arcgis-experience",
+      "name": "Arcgis experience",
+      "category": "environment",
+      "description": "World Reef Map (with video)",
+      "url": "https://experience.arcgis.com/experience/094f432801904cdeb1fe78495a0b4305#data_s=id%3AdataSource_2-19be67fb632-layer-36-19be67fbe2a-layer-113%3A17547%2Cid%3AdataSource_2-19bd8480022-layer-95%3A9%2Cid%3AdataSource_2-19be2132059-layer-9%3A68",
+      "scope": "public-environment-data",
+      "upstream_section": "Seafloor"
+    },
+    {
+      "id": "international-hydrographic-organization",
+      "name": "International Hydrographic Organization",
+      "category": "environment",
+      "description": "Bathymetric Data Viewer (worldwide map)",
+      "url": "https://www.ncei.noaa.gov/maps/iho_dcdb/",
+      "scope": "public-environment-data",
+      "upstream_section": "Seafloor"
+    },
+    {
+      "id": "gbplates-portal",
+      "name": "GBPlates portal",
+      "category": "environment",
+      "description": "Seabed Lithology Map",
+      "url": "https://portal.gplates.org/cesium/?view=seabed",
+      "scope": "public-environment-data",
+      "upstream_section": "Seafloor"
+    },
+    {
+      "id": "arcgis-living-atlas",
+      "name": "Arcgis Living Atlas",
+      "category": "environment",
+      "description": "Ecological Marine Unit Explorer",
+      "url": "https://livingatlas.arcgis.com/emu/#viewpoint=358,1934667,102100,-6700760.335,5209373.047,-6.883&camera=2,50,102100,-6720824.116,4607338.592,371299.140",
+      "scope": "public-environment-data",
+      "upstream_section": "Seafloor"
+    },
+    {
+      "id": "ventusky-com",
+      "name": "Ventusky.com",
+      "category": "environment",
+      "description": "Collection of weather map (wind, rain, temperature, air pressure, humidity, waves etc).",
+      "url": "https://www.ventusky.com/",
+      "scope": "public-environment-data",
+      "upstream_section": "Weather"
+    },
+    {
+      "id": "wunderground",
+      "name": "Wunderground",
+      "category": "environment",
+      "description": "Weather history data.",
+      "url": "https://www.wunderground.com/history",
+      "scope": "public-environment-data",
+      "upstream_section": "Weather"
+    },
+    {
+      "id": "cyclocane",
+      "name": "Cyclocane",
+      "category": "environment",
+      "description": "Click on the hurricane on the map and get detailed information about it",
+      "url": "https://cyclocane.com",
+      "scope": "public-environment-data",
+      "upstream_section": "Weather"
+    },
+    {
+      "id": "meteoblue",
+      "name": "MeteoBlue",
+      "category": "environment",
+      "description": "Weather stats data.",
+      "url": "https://www.meteoblue.com/",
+      "scope": "public-environment-data",
+      "upstream_section": "Weather"
+    },
+    {
+      "id": "pastclimate",
+      "name": "PastClimate",
+      "category": "environment",
+      "description": "Weather on a past date and month-by-month climate for tens of thousands of cities (ERA5 reanalysis, hourly records from 2016).",
+      "url": "https://www.pastclimate.com/",
+      "scope": "public-environment-data",
+      "upstream_section": "Weather"
+    },
+    {
+      "id": "zoom-earth",
+      "name": "Zoom.earth",
+      "category": "environment",
+      "description": "Worldwide map of rains, storms, fires, heats, winds and others natural phenomenas.",
+      "url": "https://zoom.earth/",
+      "scope": "public-environment-data",
+      "upstream_section": "Weather"
+    },
+    {
+      "id": "google-earth",
+      "name": "Google Earth",
+      "category": "environment",
+      "description": "3D representation of Earth based primarily on satellite imagery",
+      "url": "https://www.google.com/earth/",
+      "scope": "public-environment-data",
+      "upstream_section": "Satellite/aerial imagery"
+    },
+    {
+      "id": "historical-satellite",
+      "name": "Historical satellite",
+      "category": "environment",
+      "description": "A free online tool for comparing satellite images from different time periods and sources: Google Earth, Bing Single, ESRI Wayback, EOX Sentinel and 2NASA HLS.",
+      "url": "https://historical-satellite.iconem.com",
+      "scope": "public-environment-data",
+      "upstream_section": "Satellite/aerial imagery"
+    },
+    {
+      "id": "usgs-earth-explorer",
+      "name": "USGS Earth Explorer",
+      "category": "environment",
+      "description": "more than 40 years old collection of satellite imagery",
+      "url": "https://earthexplorer.usgs.gov/",
+      "scope": "public-environment-data",
+      "upstream_section": "Satellite/aerial imagery"
+    },
+    {
+      "id": "landviewer",
+      "name": "Landviewer",
+      "category": "environment",
+      "description": "satellite observation imagery tool that allows for on-the-fly searching, processing and getting valuable insights from satellite data to tackle real business issues",
+      "url": "https://eos.com/products/landviewer/",
+      "scope": "public-environment-data",
+      "upstream_section": "Satellite/aerial imagery"
+    },
+    {
+      "id": "copernicus-open-access-hub",
+      "name": "Copernicus Open Access Hub",
+      "category": "environment",
+      "description": "ESA's open access portal to Sentinel data",
+      "url": "https://scihub.copernicus.eu/",
+      "scope": "public-environment-data",
+      "upstream_section": "Satellite/aerial imagery"
+    },
+    {
+      "id": "sentinel-hub-eo-browser",
+      "name": "Sentinel Hub EO Browser",
+      "category": "environment",
+      "description": "complete archive of Sentinel-1, Sentinel-2, Sentinel-3, Sentinel-5P, ESA's archive of Landsat 5, 7 and 8, global coverage of Landsat 8, Envisat Meris, MODIS, Proba-V and GIBS products in one place.",
+      "url": "https://apps.sentinel-hub.com/eo-browser/",
+      "scope": "public-environment-data",
+      "upstream_section": "Satellite/aerial imagery"
+    },
+    {
+      "id": "sentinel-hub-playground",
+      "name": "Sentinel Hub Playground",
+      "category": "environment",
+      "description": "tool for viewing satellite images with different effects and rendering.",
+      "url": "https://apps.sentinel-hub.com/sentinel-playground/",
+      "scope": "public-environment-data",
+      "upstream_section": "Satellite/aerial imagery"
+    },
+    {
+      "id": "nasa-earthdata-search",
+      "name": "NASA Earthdata Search",
+      "category": "environment",
+      "description": "search in 8555+ collection and photos.",
+      "url": "https://search.earthdata.nasa.gov/",
+      "scope": "public-environment-data",
+      "upstream_section": "Satellite/aerial imagery"
+    },
+    {
+      "id": "noaa-data-access-viewer",
+      "name": "NOAA Data Access Viewer",
+      "category": "environment",
+      "description": "satellite images of the coastal U.S.(discover, customize, and download authoritative land cover, imagery, and lidar data.)",
+      "url": "https://coast.noaa.gov/dataviewer/#/",
+      "scope": "public-environment-data",
+      "upstream_section": "Satellite/aerial imagery"
+    },
+    {
+      "id": "nasa-worldview",
+      "name": "NASA WorldView",
+      "category": "environment",
+      "description": "high resolution and high quality satellite images.",
+      "url": "https://worldview.earthdata.nasa.gov/",
+      "scope": "public-environment-data",
+      "upstream_section": "Satellite/aerial imagery"
+    },
+    {
+      "id": "alos",
+      "name": "ALOS",
+      "category": "environment",
+      "description": "\"Advanced land Observer Satellite\" images collection (Japan)",
+      "url": "https://www.eorc.jaxa.jp/ALOS/jp/alos-4/a4_about_j.htm",
+      "scope": "public-environment-data",
+      "upstream_section": "Satellite/aerial imagery"
+    },
+    {
+      "id": "bhuvan",
+      "name": "Bhuvan",
+      "category": "environment",
+      "description": "Indian Geo-platfrom of ISRO.",
+      "url": "https://bhuvan.nrsc.gov.in/home/index.php",
+      "scope": "public-environment-data",
+      "upstream_section": "Satellite/aerial imagery"
+    },
+    {
+      "id": "openaerialmap",
+      "name": "OpenAerialMap",
+      "category": "environment",
+      "description": "set of tools for searching, sharing, and using openly licensed satellite and unmanned aerial vehicle (UAV) imagery",
+      "url": "https://map.openaerialmap.org/#/-90.098876953125,33.8430453147447,6?_k=huaxo6",
+      "scope": "public-environment-data",
+      "upstream_section": "Satellite/aerial imagery"
+    },
+    {
+      "id": "openaerialmap-2",
+      "name": "OpenAerialMap",
+      "category": "environment",
+      "description": "Select an area on the map and get a list of freely available aerial images for that area. For some locations available images are many times superior in quality to conventional satellite images.",
+      "url": "https://map.openaerialmap.org/#/-18.632,18.47900000000001,3?_k=3za5b4",
+      "scope": "public-environment-data",
+      "upstream_section": "Satellite/aerial imagery"
+    },
+    {
+      "id": "apollomapping-image-hunter",
+      "name": "ApolloMapping Image Hunter",
+      "category": "environment",
+      "description": "Select an area on the map using a special tool (square and polygon) and get a list of dozens of images obtained from satellites or by aerial photography (from the early 2000s as well as those taken a couple of days ago).",
+      "url": "https://imagehunter.apollomapping.com/",
+      "scope": "public-environment-data",
+      "upstream_section": "Satellite/aerial imagery"
+    },
+    {
+      "id": "keyhole-engelsjk",
+      "name": "keyhole engelsjk",
+      "category": "environment",
+      "description": "Experimental visualization tool for 1.3 million+ declassified spy satellite imagery (1960 to 1984 years).",
+      "url": "https://keyhole.engelsjk.com/",
+      "scope": "public-environment-data",
+      "upstream_section": "Satellite/aerial imagery"
+    },
+    {
+      "id": "maxar",
+      "name": "Maxar",
+      "category": "environment",
+      "description": "Highlight an area on the world map and get dozens of satellite images of that area taken at different times (mostly 2021-2023)",
+      "url": "https://discover.maxar.com/",
+      "scope": "public-environment-data",
+      "upstream_section": "Satellite/aerial imagery"
+    },
+    {
+      "id": "headlines-sharethrough-com",
+      "name": "Headlines.Sharethrough.com",
+      "category": "media",
+      "description": "analyzes headlines according to four indicators (strenghts, suggestions, engagement, impression) and gives a score from 1 to 100",
+      "url": "https://headlines.sharethrough.com/",
+      "scope": "user-provided-media",
+      "upstream_section": "Text Analyze"
+    },
+    {
+      "id": "wordtune-com",
+      "name": "Wordtune.com",
+      "category": "media",
+      "description": "Provide a link to the text of the article or upload a PDF document. In response, the service will give a brief retelling of the main ideas of the text.",
+      "url": "https://wordtune.com/read",
+      "scope": "user-provided-media",
+      "upstream_section": "Text Analyze"
+    },
+    {
+      "id": "assetfeed-ai-detector",
+      "name": "AssetFeed AI Detector",
+      "category": "media",
+      "description": "Estimates how much of an English text reads as AI-written, with per-segment scores. Free check in the browser.",
+      "url": "https://assetfeed.com/ai-content-detector",
+      "scope": "user-provided-media",
+      "upstream_section": "Text Analyze"
+    },
+    {
+      "id": "online-loudness-meter",
+      "name": "Online Loudness Meter",
+      "category": "media",
+      "description": "allows to estimate the volume of noises in the room or to analyze the volume of sounds in a recording file.",
+      "url": "https://youlean.co/online-loudness-meter/",
+      "scope": "user-provided-media",
+      "upstream_section": "Sound indefication and analyze"
+    },
+    {
+      "id": "voice-stress-test",
+      "name": "Voice Stress Test",
+      "category": "media",
+      "description": "tool analyzes the voice and determines a person s stress level.",
+      "url": "https://www.cignaglobal.com/stress-care/individuals/voice-tool",
+      "scope": "user-provided-media",
+      "upstream_section": "Sound indefication and analyze"
+    },
+    {
+      "id": "aha-music",
+      "name": "AHA Music",
+      "category": "media",
+      "description": "A very simple tool that helps you determine what track is playing in the current browser tab. What I like best about it is that it works when the sound is turned OFF (albeit with a slight delay)",
+      "url": "https://chrome.google.com/webstore/detail/aha-music-song-finder-for/dpacanjfikmhoddligfbehkpomnbgblf/related",
+      "scope": "user-provided-media",
+      "upstream_section": "Sound indefication and analyze"
+    },
+    {
+      "id": "soundeffectssearch-com",
+      "name": "soundeffectssearch.com",
+      "category": "media",
+      "description": "find a sound library",
+      "url": "https://www.soundeffectssearch.com/find-a-sound-library/",
+      "scope": "user-provided-media",
+      "upstream_section": "Sound search and analyze"
+    },
+    {
+      "id": "vocal-remover",
+      "name": "Vocal Remover",
+      "category": "media",
+      "description": "An AI-based service that removes vocals from a song, leaving only the music. It works amazingly well.",
+      "url": "https://vocalremover.org/",
+      "scope": "user-provided-media",
+      "upstream_section": "Sound search and analyze"
+    },
+    {
+      "id": "audioforges",
+      "name": "AudioForges",
+      "category": "media",
+      "description": "Free browser tools to clean up noisy recordings (noise/echo removal), separate vocals from music, and transcribe audio with timestamps. No signup.",
+      "url": "https://www.audioforges.com/voice-clean",
+      "scope": "user-provided-media",
+      "upstream_section": "Sound search and analyze"
+    },
+    {
+      "id": "theinpaint",
+      "name": "Theinpaint",
+      "category": "media",
+      "description": "One of the best (and free) online photo object removal tools I've ever seen. Just highlight red on the photo and press Erase. Then do it again, and again, and again (until you get the perfect result).",
+      "url": "https://theinpaint.com/",
+      "scope": "user-provided-media",
+      "upstream_section": "Image editing tools"
+    },
+    {
+      "id": "gfpgan",
+      "name": "GFPGAN",
+      "category": "media",
+      "description": "Blind face restoration algorithm towards real-world face images. Restores blurry, blurred and damaged faces in photos.",
+      "url": "https://replicate.com/tencentarc/gfpgan",
+      "scope": "user-provided-media",
+      "upstream_section": "Image editing tools"
+    },
+    {
+      "id": "remini-ai-photo-enhancer",
+      "name": "Remini AI Photo Enhancer",
+      "category": "media",
+      "description": "Tool allows to restore blurry faces to photos.",
+      "url": "https://app.remini.ai/",
+      "scope": "user-provided-media",
+      "upstream_section": "Image editing tools"
+    },
+    {
+      "id": "letsenhance",
+      "name": "Letsenhance",
+      "category": "media",
+      "description": "Online #AI tool to increase image resolution (x2, x4, x8) without quality loss. 100% automatic. Very fast.",
+      "url": "https://letsenhance.io/",
+      "scope": "user-provided-media",
+      "upstream_section": "Image editing tools"
+    },
+    {
+      "id": "media-io-watermark-remover",
+      "name": "Media IO Watermark Remover",
+      "category": "media",
+      "description": "Select the area and mark the time frame in which you want to remove the object. Works for barely visible watermarks as well as for bright and large objects.",
+      "url": "https://www.media.io/app/removeWatermark",
+      "scope": "user-provided-media",
+      "upstream_section": "Image editing tools"
+    },
+    {
+      "id": "remove-bg",
+      "name": "Remove.bg",
+      "category": "media",
+      "description": "Remove background from image with AI",
+      "url": "https://www.remove.bg/",
+      "scope": "user-provided-media",
+      "upstream_section": "Image editing tools"
+    },
+    {
+      "id": "watermarkremover",
+      "name": "Watermarkremover",
+      "category": "media",
+      "description": "Remove watermark from image with AI",
+      "url": "https://www.watermarkremover.io/",
+      "scope": "user-provided-media",
+      "upstream_section": "Image editing tools"
+    },
+    {
+      "id": "instruct-pix2pix",
+      "name": "Instruct Pix2pix",
+      "category": "media",
+      "description": "Image editing with prompt",
+      "url": "https://huggingface.co/spaces/timbrooks/instruct-pix2pix",
+      "scope": "user-provided-media",
+      "upstream_section": "Image editing tools"
+    },
+    {
+      "id": "bulkpictools",
+      "name": "BulkPicTools",
+      "category": "media",
+      "description": "Free browser-based bulk image toolkit with local AI. Batch face blur (WebGPU/WASM, no upload), EXIF data removal, background removal, format conversion, and image compression — all processed locally on your device. Files never leave your browser. No account required, works offline.",
+      "url": "https://bulkpictools.com",
+      "scope": "user-provided-media",
+      "upstream_section": "Image editing tools"
+    },
+    {
+      "id": "pic2vector",
+      "name": "Pic2Vector",
+      "category": "media",
+      "description": "Free browser-based PNG/JPG/WebP to layered SVG converter. Classical spline tracing (vtracer) runs locally in WebAssembly; images are never uploaded. No account required.",
+      "url": "https://pic2vector.com/",
+      "scope": "user-provided-media",
+      "upstream_section": "Image editing tools"
+    },
+    {
+      "id": "image-upscaler-apify",
+      "name": "Image Upscaler (Apify)",
+      "category": "media",
+      "description": "Upscales photos 2x, 3x or 4x with Real-ESRGAN running on CPU. Paid on Apify per image and per output megapixel.",
+      "url": "https://apify.com/plainrecordlabs/image-upscaler",
+      "scope": "user-provided-media",
+      "upstream_section": "Image editing tools"
+    },
+    {
+      "id": "quick-cache-and-archive-search",
+      "name": "Quick Cache and Archive search",
+      "category": "archives",
+      "description": "quick search website old versions in different search engines and archives (21 source)",
+      "url": "https://quickcacheandarchivesearch.onrender.com/",
+      "scope": "public-web-content",
+      "upstream_section": "Archives"
+    },
+    {
+      "id": "vandal",
+      "name": "Vandal",
+      "category": "archives",
+      "description": "extension that makes working with http://archive.org faster, more comfortable, and more efficient.",
+      "url": "https://chrome.google.com/webstore/detail/vandal/knoccgahmcfhngbjhdbcodajdioedgdo/related",
+      "scope": "public-web-content",
+      "upstream_section": "Archives"
+    },
+    {
+      "id": "arquivo-pt",
+      "name": "Arquivo.pt",
+      "category": "archives",
+      "description": "Portuguese web archive",
+      "url": "https://arquivo.pt/",
+      "scope": "public-web-content",
+      "upstream_section": "Archives"
+    },
+    {
+      "id": "archive-ph-archive-today",
+      "name": "Archive.ph/archive.today",
+      "category": "archives",
+      "description": "(backup for archive.md)",
+      "url": "https://archive.ph/",
+      "scope": "public-web-content",
+      "upstream_section": "Archives"
+    },
+    {
+      "id": "ukwa",
+      "name": "UKWA",
+      "category": "archives",
+      "description": "archive of more than half a billion saved English-language web pages (data from 2013)",
+      "url": "https://www.webarchive.org.uk/",
+      "scope": "public-web-content",
+      "upstream_section": "Archives"
+    },
+    {
+      "id": "ghostarchive",
+      "name": "Ghostarchive",
+      "category": "archives",
+      "description": "Free web archive that uses ReplayWeb.page for viewing archived sites",
+      "url": "https://ghostarchive.org/",
+      "scope": "public-web-content",
+      "upstream_section": "Archives"
+    },
+    {
+      "id": "common-crawl-archive",
+      "name": "Common Crawl Archive",
+      "category": "archives",
+      "description": "Common Crawl Archive (https://commoncrawl.org) allows to get a saved copy of most pages on the internet for every week since October 2014 + less regular data since 2008.",
+      "url": "https://commoncrawl.org",
+      "scope": "public-web-content",
+      "upstream_section": "Archives"
+    },
+    {
+      "id": "the-time-machine",
+      "name": "The Time Machine",
+      "category": "archives",
+      "description": "Tool for gathering domain info from WayBackMachine: - fetches subdomains from waybackurl; - search for /api/JSON/Configuration endpoints and many more (view pic)",
+      "url": "https://github.com/anmolksachan/TheTimeMachine",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with web archives"
+    },
+    {
+      "id": "web-archives",
+      "name": "Web Archives",
+      "category": "archives",
+      "description": "extension for viewing cached web page version in 18 search engines and services",
+      "url": "https://chrome.google.com/webstore/detail/web-archives/hkligngkgcpcolhcnkgccglchdafcnao/related",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with web archives"
+    },
+    {
+      "id": "easycache",
+      "name": "EasyCache",
+      "category": "archives",
+      "description": "quick search website old versions in different search engines and archives",
+      "url": "https://gaetanlhf.github.io/EasyCache/",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with web archives"
+    },
+    {
+      "id": "cachedview-b4your-com",
+      "name": "cachedview.b4your.com",
+      "category": "archives",
+      "description": "quick search website old versions in different search engines and archives",
+      "url": "https://cachedview.b4your.com/en/",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with web archives"
+    },
+    {
+      "id": "internet-archive-wayback-machine-link-ripper",
+      "name": "Internet Archive Wayback Machine Link Ripper",
+      "category": "archives",
+      "description": "Enter a host or URL to retrieve the links to the URL's archived versions at http://wayback.archive.org. A text file is produced which lists the archive URLs.",
+      "url": "https://tools.digitalmethods.net/beta/internetArchiveWaybackMachineLinkRipper/#",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with web archives"
+    },
+    {
+      "id": "waybackpack",
+      "name": "Waybackpack",
+      "category": "archives",
+      "description": "download the entire #WaybackMachine archive for a given URL. You can only download versions for a certain date range (date format YYYYMMDDhhss)",
+      "url": "https://github.com/jsvine/waybackpack",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with web archives"
+    },
+    {
+      "id": "waybackpy",
+      "name": "Waybackpy",
+      "category": "archives",
+      "description": "If you want to write your own script to work with http://archive.org, check out the #python library Wayback Machine API. You can use it to quickly automate the extraction of all sorts of website data from the webarchive.",
+      "url": "https://github.com/akamhy/waybackpy",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with web archives"
+    },
+    {
+      "id": "archivebox",
+      "name": "Archivebox",
+      "category": "archives",
+      "description": "Create your own self-hosted web archive. Save pages from browser history, bookmarks, Pocket etc. Save html, js, css, media, pdf and other files",
+      "url": "https://archivebox.io",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with web archives"
+    },
+    {
+      "id": "waybackpdf",
+      "name": "WaybackPDF",
+      "category": "archives",
+      "description": "Collects a list of saved PDFs for the given domain from http://archive.org and downloads them into a folder.",
+      "url": "https://github.com/Haax9/WaybackPDF",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with web archives"
+    },
+    {
+      "id": "archive-org-downloader",
+      "name": "Archive-org-Downloader",
+      "category": "archives",
+      "description": "A simple #python script for downloading books from http://archive.org in PDF format. You can adjust image resolution to optimize file size and work with link lists.",
+      "url": "https://github.com/MiniGlome/Archive.org-Downloader",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with web archives"
+    },
+    {
+      "id": "waymore",
+      "name": "WayMore",
+      "category": "archives",
+      "description": "Search archived links to domain in Wayback Machine and Common Crawl (+ Urlscan and Alien Vault OTX).",
+      "url": "https://github.com/xnl-h4ck3r/waymore",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with web archives"
+    },
+    {
+      "id": "wayback-keywords-search",
+      "name": "Wayback Keywords Search",
+      "category": "archives",
+      "description": "A tool that allows you to download all the pages of a particular domain from http://archive.org for a particular month or day, and quickly do a keyword search on those pages.",
+      "url": "https://github.com/lorenzoromani1983/wayback-keyword-search",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with web archives"
+    },
+    {
+      "id": "web-archive-google-chrome-extension",
+      "name": "Web Archive Google Chrome Extension",
+      "category": "archives",
+      "description": "Simple Chrome Extensions for getting information about current URL using http://archive.org CDX API",
+      "url": "https://github.com/husseinphp/web-archive",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with web archives"
+    },
+    {
+      "id": "wayback-google-analytics",
+      "name": "WAYBACK GOOGLE ANALYTICS",
+      "category": "archives",
+      "description": "A tool that finds all Google Analytics ID in URL (including old ones from Web Archive).",
+      "url": "https://github.com/bellingcat/wayback-google-analytics",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with web archives"
+    },
+    {
+      "id": "gau",
+      "name": "GAU",
+      "category": "archives",
+      "description": "Simple #golang tool to fetch all known website URLs from: WayBackMachine, AlienVault's Open Threat Exchange, Common Crawl, URLScan",
+      "url": "https://github.com/lc/gau",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with web archives"
+    },
+    {
+      "id": "wayback-archive",
+      "name": "Wayback-Archive",
+      "category": "archives",
+      "description": "Download complete websites from the Wayback Machine with full asset preservation for offline viewing. #python",
+      "url": "https://github.com/GeiserX/Wayback-Archive",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with web archives"
+    },
+    {
+      "id": "pagewitness",
+      "name": "PageWitness",
+      "category": "archives",
+      "description": "Paid. Captures a web page or social media post in an isolated browser as an evidence pack (screenshot, WARC, HAR, PDF and media) with SHA-256 hashes, an Ed25519 signature and two RFC 3161 timestamps. Packs can be checked offline with an open-source #python verifier.",
+      "url": "https://sentinelforensic.app/",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with web archives"
+    },
+    {
+      "id": "warcat",
+      "name": "Warcat",
+      "category": "archives",
+      "description": "My favorite (because it's the easiest) tool for working with WARC files. It allows you to see the list of files in the archive (command \"list\") and unpack it (command \"extract\").",
+      "url": "https://github.com/chfoo/warcat",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files"
+    },
+    {
+      "id": "browsertrix",
+      "name": "Browsertrix",
+      "category": "archives",
+      "description": "Browser-based crawling service that saves websites as WACZ files (containing WARCs). Hosed as SaaS by Webrecorder but can alternatively be self-deployed on your own infrastructure",
+      "url": "https://webrecorder.net/browsertrix/",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files"
+    },
+    {
+      "id": "archiveweb-page",
+      "name": "ArchiveWeb.page",
+      "category": "archives",
+      "description": "Create WARC and WACZ files interactively as you navigate sites in your web browser. Good for saving high-fidelity",
+      "url": "https://webrecorder.net/archivewebpage/",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files"
+    },
+    {
+      "id": "replayweb-page",
+      "name": "ReplayWeb.page",
+      "category": "archives",
+      "description": "If the WARC file is small, you can view its contents with this extremely simple online tool / desktop app. WACZ files of any size will load much faster due to their built-in index. Also it's possible to deploy ReplayWeb.page on your own server",
+      "url": "https://webrecorder.net/replaywebpage/",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files"
+    },
+    {
+      "id": "metawarc",
+      "name": "Metawarc",
+      "category": "archives",
+      "description": "Allows you to quickly analyze the structure of the WARC file and collect metadata from all the files in the archive",
+      "url": "https://github.com/datacoon/metawarc",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files"
+    },
+    {
+      "id": "warcit",
+      "name": "warcit",
+      "category": "archives",
+      "description": "Command line utility to convert a local directory containing website files into a WARC file",
+      "url": "https://github.com/webrecorder/warcit",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files"
+    },
+    {
+      "id": "unwarcit",
+      "name": "unwarcit",
+      "category": "archives",
+      "description": "Command line utility to convert a WARC or WACZ file to a local directory containing website files",
+      "url": "https://github.com/emmadickson/unwarcit",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files"
+    },
+    {
+      "id": "grab-site",
+      "name": "GRAB SITE",
+      "category": "archives",
+      "description": "Af you need to make a WARC archive out of a huge site with a lot of different content, then it is better to use this #python script with dozens of different settings that will optimize the process as much as possible.",
+      "url": "https://github.com/ArchiveTeam/grab-site",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files"
+    },
+    {
+      "id": "har2warc",
+      "name": "har2warc",
+      "category": "archives",
+      "description": "Convert HTTP Archive (HAR) → Web Archive (WARC) format",
+      "url": "https://github.com/webrecorder/har2warc",
+      "scope": "public-web-content",
+      "upstream_section": "Tools for working with WARC (WebARChive) and WACZ (Web Archive Collection Zipped) files"
+    },
+    {
+      "id": "feat-factcheck-explorer-analysis-tool",
+      "name": "FEAT (Factcheck Explorer Analysis Tool)",
+      "category": "public-data",
+      "description": "Analyzes information across a wide variety of queries, including tag/source volume, claim timelines, fact-check details, and statistics.",
+      "url": "https://feat.onrender.com",
+      "scope": "public-datasets",
+      "upstream_section": "Factchecking"
+    },
+    {
+      "id": "google-fact-check-explorer",
+      "name": "Google Fact Check Explorer",
+      "category": "public-data",
+      "description": "Upload an image or paste its link to check which articles it was used in and how factually accurate those articles are.",
+      "url": "https://toolbox.google.com/factcheck/",
+      "scope": "public-datasets",
+      "upstream_section": "Factchecking"
+    },
+    {
+      "id": "connectedpapers",
+      "name": "ConnectedPapers",
+      "category": "public-data",
+      "description": "A tool for gathering information about academic papers. It shows a large graph of references to other articles that are present in the text and clearly see the connections between different authors.",
+      "url": "https://www.connectedpapers.com/",
+      "scope": "public-datasets",
+      "upstream_section": "Science"
+    },
+    {
+      "id": "academictree",
+      "name": "AcademicTree",
+      "category": "public-data",
+      "description": "A tool for finding links between scientists (including little-known ones). 150000+ people in database (in all sections combined). Select a field of science. Enter a person's name. See a tree of their teachers and students",
+      "url": "https://academictree.org/",
+      "scope": "public-datasets",
+      "upstream_section": "Science"
+    },
+    {
+      "id": "clinicaltrials-gov",
+      "name": "clinicaltrials.gov",
+      "category": "public-data",
+      "description": "433,207 research studies in 221 countries. For people who have a difficult-to-treat disease, this registry will help them learn about recently developed drugs and treatments and get contacts of organizations that are researching a particular disease.",
+      "url": "https://clinicaltrials.gov/",
+      "scope": "public-datasets",
+      "upstream_section": "Science"
+    },
+    {
+      "id": "elicit",
+      "name": "Elicit",
+      "category": "public-data",
+      "description": "AI research assistant. Find answers to any question from 175 million papers. The results show a list of papers with summaries + Summary of the 4 most relevant papers.",
+      "url": "https://elicit.org/",
+      "scope": "public-datasets",
+      "upstream_section": "Science"
+    },
+    {
+      "id": "explainpaper",
+      "name": "ExplainPaper",
+      "category": "public-data",
+      "description": "AI is a tool to make reading scientific articles easier. Highlight a phrase, sentence or whole paragraph to get its simple and detailed explanation with #AI.",
+      "url": "https://www.explainpaper.com/",
+      "scope": "public-datasets",
+      "upstream_section": "Science"
+    },
+    {
+      "id": "bielefeld-academic-search-engine",
+      "name": "Bielefeld Academic Search Engine",
+      "category": "public-data",
+      "description": "Search across 311 million 481 thousands documents (most of them with free access). Search by email, domain, first/last name, part of address or keywords.",
+      "url": "https://www.base-search.net/",
+      "scope": "public-datasets",
+      "upstream_section": "Science"
+    },
+    {
+      "id": "scite-ai",
+      "name": "Scite.ai",
+      "category": "public-data",
+      "description": "Enter the article title or DOI to get a list of publications that cite it. Results can be filtered by type (book, review, article), year, author, journal and other parameters.",
+      "url": "https://scite.ai/",
+      "scope": "public-datasets",
+      "upstream_section": "Science"
+    },
+    {
+      "id": "scholarcy",
+      "name": "Scholarcy",
+      "category": "public-data",
+      "description": "AI papers summarizer. Upload the file or copy the access URL to the article to get: Key concepts; Abstract; Synopsis; Highlights; Summary; Links to download tables from paper in Excel.",
+      "url": "https://article-summarizer.scholarcy.com/",
+      "scope": "public-datasets",
+      "upstream_section": "Science"
+    },
+    {
+      "id": "research-rabbit",
+      "name": "Research Rabbit",
+      "category": "public-data",
+      "description": "Find articles and view its connections - similar works, references, citations and more",
+      "url": "https://researchrabbitapp.com/home",
+      "scope": "public-datasets",
+      "upstream_section": "Science"
+    },
+    {
+      "id": "zendy-io",
+      "name": "Zendy.io",
+      "category": "public-data",
+      "description": "Discover academic journals, articles, & books on one seamless platform. Search keyword, authors, titles ISBN, ISSN etc",
+      "url": "https://zendy.io",
+      "scope": "public-datasets",
+      "upstream_section": "Science"
+    },
+    {
+      "id": "scinapse-io",
+      "name": "Scinapse.io",
+      "category": "public-data",
+      "description": "Academic Search Engine. Search by 48000 journals",
+      "url": "https://scinapse.io",
+      "scope": "public-datasets",
+      "upstream_section": "Science"
+    },
+    {
+      "id": "argo-scholar",
+      "name": "Argo Scholar",
+      "category": "public-data",
+      "description": "A tool for analysing connections between research articles",
+      "url": "https://poloclub.github.io/argo-scholar/",
+      "scope": "public-datasets",
+      "upstream_section": "Science"
+    },
+    {
+      "id": "inciteful",
+      "name": "INCITEFUL",
+      "category": "public-data",
+      "description": "Enter paper title, DOI, PubMed URl, arXiv URL to build a graph of links between the research article and other publications (who it cites and who cites it)",
+      "url": "https://inciteful.xyz/",
+      "scope": "public-datasets",
+      "upstream_section": "Science"
+    },
+    {
+      "id": "paperpanda",
+      "name": "PaperPanda",
+      "category": "public-data",
+      "description": "In recent years it has become increasingly difficult to find scientific articles. To download their full versions, websites require registration or payment. This extension finds freely available PDF versions of articles in one click.",
+      "url": "https://chrome.google.com/webstore/detail/paperpanda-%E2%80%94-get-millions/ggjlkinaanncojaippgbndimlhcdlohf/related?utm_source=web",
+      "scope": "public-datasets",
+      "upstream_section": "Science"
+    },
+    {
+      "id": "afrobarometer",
+      "name": "Afrobarometer",
+      "category": "public-data",
+      "description": "huge database of the results of sociological surveys conducted in African countries over the last 20 years",
+      "url": "https://afrobarometer.org/online-data-analysis/analyse-online",
+      "scope": "public-datasets",
+      "upstream_section": "Datasets"
+    },
+    {
+      "id": "arabbarometer",
+      "name": "Arabbarometer",
+      "category": "public-data",
+      "description": "database of the results of sociological surveys conducted in the Arab countries of Africa and the Middle East in 2007-2018",
+      "url": "https://www.arabbarometer.org/survey-data/data-analysis-tool/",
+      "scope": "public-datasets",
+      "upstream_section": "Datasets"
+    },
+    {
+      "id": "dataset-domainsproject-org",
+      "name": "dataset.domainsproject.org",
+      "category": "public-data",
+      "description": "dataset of 616 millions domains (16GB!)",
+      "url": "https://dataset.domainsproject.org/",
+      "scope": "public-datasets",
+      "upstream_section": "Datasets"
+    },
+    {
+      "id": "stevemorse-org",
+      "name": "Stevemorse.org",
+      "category": "public-data",
+      "description": "Searching the Social Security Death Index",
+      "url": "https://stevemorse.org/ssdi/ssdi.html",
+      "scope": "public-datasets",
+      "upstream_section": "Datasets"
+    },
+    {
+      "id": "uk-census-online",
+      "name": "UK Census Online",
+      "category": "public-data",
+      "description": "Database of deaths, births, and marriages. From 1841 to the beginning of the 21st century. Only the first and last names can be searched.",
+      "url": "https://ukcensusonline.com/search/",
+      "scope": "public-datasets",
+      "upstream_section": "Datasets"
+    },
+    {
+      "id": "ipums-variable-search",
+      "name": "IPUMS Variable Search",
+      "category": "public-data",
+      "description": "A service for finding variables in data from sociological surveys in 157 countries from 1960 to 2022. You can find completely rare and surprising things there, like a survey to count the number of bananaboat owners in Zambia.",
+      "url": "https://variable-search.ipums.org/#/",
+      "scope": "public-datasets",
+      "upstream_section": "Datasets"
+    },
+    {
+      "id": "jsoncrack",
+      "name": "Jsoncrack",
+      "category": "visualization",
+      "description": "Online tool for visualizing, editing and searching for text in JSON files. With the ability to save, export and share results via a link.",
+      "url": "https://jsoncrack.com/",
+      "scope": "public-web-content",
+      "upstream_section": "Visualization tools"
+    },
+    {
+      "id": "jsonvisio",
+      "name": "Jsonvisio",
+      "category": "visualization",
+      "description": "Well-made JSON file renderer. Allows you to quickly understand the structure of even the most complex #JSON files.",
+      "url": "https://jsonvisio.com/",
+      "scope": "public-web-content",
+      "upstream_section": "Visualization tools"
+    },
+    {
+      "id": "time-graphics",
+      "name": "Time graphics",
+      "category": "visualization",
+      "description": "Powerful tool for analytics of time-based events: a large number of settings for the visualization of time periods, integration with Google Drive, YouTube, Google Maps, 12 ways to export results (PNG, JSON, PPTX etc.)",
+      "url": "https://time.graphics/",
+      "scope": "public-web-content",
+      "upstream_section": "Visualization tools"
+    },
+    {
+      "id": "gephi",
+      "name": "Gephi",
+      "category": "visualization",
+      "description": "fast and easy to learn graph analytics tool with a lot of modules (plugins)",
+      "url": "https://github.com/gephi/gephi",
+      "scope": "public-web-content",
+      "upstream_section": "Visualization tools"
+    },
+    {
+      "id": "tobloef-com",
+      "name": "Tobloef.com",
+      "category": "visualization",
+      "description": "text to mind map",
+      "url": "https://tobloef.com/text2mindmap/",
+      "scope": "public-web-content",
+      "upstream_section": "Visualization tools"
+    },
+    {
+      "id": "jsonhero",
+      "name": "JSONHero",
+      "category": "visualization",
+      "description": "Free online tool for visualizing data in JSON format. With tree structure display, syntax highlighting, link preview, pictures, colors and many other interesting features.",
+      "url": "https://jsonhero.io/",
+      "scope": "public-web-content",
+      "upstream_section": "Visualization tools"
+    },
+    {
+      "id": "tracez",
+      "name": "TRACEZ",
+      "category": "visualization",
+      "description": "OSINT investigation platform: 32 open sources feed an entity graph you can expand with AI, monitors keep watching for changes, and evidence is signed with Ed25519 so anyone can verify it without an account. Free plan, paid plans from 19 EUR/month.",
+      "url": "https://tracez.no-do.dev/",
+      "scope": "public-web-content",
+      "upstream_section": "Visualization tools"
     }
   ]
 }

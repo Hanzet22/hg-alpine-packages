@@ -20,9 +20,19 @@ def load_catalog():
 def test_catalog_schema_and_provenance():
     data = load_catalog()
     assert data["schema_version"] == 1
+    assert data["catalog_version"] == "0.3.0"
     assert data["upstream"]["license"] == "GPL-3.0-only"
-    assert data["upstream"]["commit"]
+    assert data["upstream"]["commit"] == "bc0d81924d678b4fb5347e5fed86947098d866e1"
     assert data["categories"] and data["entries"]
+
+
+def test_full_safe_port_has_broad_catalog_coverage():
+    data = load_catalog()
+    assert len(data["entries"]) >= 100
+    assert {item["id"] for item in data["categories"]} >= {
+        "authorized-assets", "archives", "media", "public-data",
+        "environment", "visualization",
+    }
 
 
 def test_catalog_entries_are_complete_and_unique():
@@ -50,12 +60,8 @@ def test_catalog_scopes_are_explicit_and_safe():
 def test_catalog_excludes_person_tracking_and_credential_categories():
     data = load_catalog()
     blocked_terms = (
-        "face recognition",
-        "password",
-        "leak search",
-        "phone number",
-        "military tracking",
-        "social profile lookup",
+        "face recognition", "password", "leak search", "phone number",
+        "military tracking", "social profile lookup",
     )
     searchable = json.dumps(data).lower()
     assert not any(term in searchable for term in blocked_terms)
