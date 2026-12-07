@@ -1,6 +1,6 @@
 # Maintainer: Hanzet22 <farhanzet4@gmail.com>
 pkgname=alpine-osint-collection
-pkgver=0.2.0
+pkgver=0.3.0
 pkgrel=0
 pkgdesc="Curated offline-first public-source research catalog CLI"
 url="https://github.com/Hanzet22/hg-alpine-packages"
