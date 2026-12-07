@@ -34,6 +34,41 @@ jobs:
           python -m aoc.cli catalog validate
           python -m aoc.cli catalog list
 
+  cohere-connectivity:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name != 'pull_request' && secrets.COHERE_API_KEY != '' }}
+    steps:
+      - name: Verify Cohere API key without exposing it
+        env:
+          COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
+          AOC_DEBUG: ${{ secrets.DEBUG }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          key = os.environ.get("COHERE_API_KEY", "")
+          if not key:
+              raise SystemExit("COHERE_API_KEY is not configured")
+          request = urllib.request.Request(
+              "https://api.cohere.com/v1/check-api-key",
+              headers={"Authorization": f"Bearer {key}", "Accept": "application/json"},
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  payload = json.loads(response.read().decode("utf-8"))
+                  if response.status != 200 or payload.get("valid") is not True:
+                      raise SystemExit("Cohere key check did not return valid=true")
+                  print("Cohere API authentication: valid")
+          except urllib.error.HTTPError as error:
+              raise SystemExit(f"Cohere API authentication failed (HTTP {error.code})")
+          except urllib.error.URLError as error:
+              raise SystemExit(f"Cohere API connection failed: {error.reason}")
+          print("AOC_DEBUG secret: " + ("present" if os.environ.get("AOC_DEBUG") else "not set"))
+          PY
+
   rust-core:
     runs-on: ubuntu-latest
     permissions:
@@ -149,10 +184,10 @@ jobs:
             -v "$GITHUB_WORKSPACE/packages:/out" \
             -w /src/aports/testing/alpine-osint-collection \
             alpine:edge sh -ec '
-              apk add --no-cache alpine-sdk atools doas
-              # abuild expects a signing key even for a local package build.
-              # Generate an ephemeral CI-only key; it is not published or committed.
-              abuild-keygen -a -i -n
+              apk add --no-cache alpine-sdk atools
+              # Generate an ephemeral key and install its public half as root.
+              abuild-keygen -a -n
+              install -m 0644 /root/.config/abuild/*.rsa.pub /etc/apk/keys/
               abuild -F -r
               find /out -type f -name "*.apk" -print
               test -n "$(find /out -type f -name "*.apk" -print -quit)"
