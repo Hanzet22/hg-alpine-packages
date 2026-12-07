@@ -154,59 +154,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify the exact source declared by APKBUILD
+      - name: Fetch and verify the exact source declared by APKBUILD
         run: |
-          python - <<'PY'
-          import hashlib
-          import shlex
-          from pathlib import Path
-          from urllib.request import urlopen
-
-          recipe_lines = Path("aports/testing/alpine-osint-collection/APKBUILD").read_text(encoding="utf-8").splitlines()
-          source_line = next((line for line in recipe_lines if line.startswith("source=")), None)
-          checksum_index = next((index for index, line in enumerate(recipe_lines) if line.startswith(("sha256sums=", "sha512sums="))), None)
-          if source_line is None or checksum_index is None:
-              raise SystemExit("APKBUILD must declare source and sha256sums/sha512sums")
-
-          source_value = source_line.split('"', 2)[1]
-          source_items = shlex.split(source_value)
-          checksum_name = recipe_lines[checksum_index].split("=", 1)[0]
-          checksum_body = "\n".join(recipe_lines[checksum_index:]).split('"', 1)[1].rsplit('"', 1)[0]
-          algorithm = checksum_name.removesuffix("sums")
-          expected_by_file = {}
-          for line in checksum_body.splitlines():
-              fields = line.split()
-              if fields:
-                  if len(fields) != 2:
-                      raise SystemExit("Malformed APKBUILD checksum entry")
-                  expected_by_file[fields[1]] = fields[0]
-
-          if not source_items:
-              raise SystemExit("APKBUILD source list is empty")
-
-          for source_item in source_items:
-              if "::" in source_item:
-                  filename, url = source_item.split("::", 1)
-              else:
-                  url = source_item
-                  filename = url.rsplit("/", 1)[-1]
-              expected = expected_by_file.get(filename)
-              if not expected:
-                  raise SystemExit("No checksum declared for source: " + filename)
-              if not url.startswith(("https://", "http://")):
-                  raise SystemExit("Unsupported non-HTTP source in CI: " + url)
-              digest = hashlib.new(algorithm)
-              with urlopen(url, timeout=90) as response:
-                  while True:
-                      chunk = response.read(1024 * 1024)
-                      if not chunk:
-                          break
-                      digest.update(chunk)
-              actual = digest.hexdigest()
-              if actual != expected:
-                  raise SystemExit("Checksum mismatch for source: " + filename)
-              print("Verified APKBUILD source: " + filename + " (" + algorithm + ")")
-          PY
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/src" \
+            -w /src/aports/testing/alpine-osint-collection \
+            alpine:edge sh -ec '
+              apk add --no-cache alpine-sdk
+              abuild -F fetch
+            '
 
   apkbuild-validation:
     runs-on: ubuntu-latest
