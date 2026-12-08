@@ -26,8 +26,6 @@
         "anomalies-lost-places",
         "street-view",
         "satellite-aerial-imagery",
-        "military-tracking",
-        "military-visualisation",
         "other"
       ],
       "review_class": "sensitive-location-review",
@@ -129,7 +127,6 @@
       "name": "Image Analysis",
       "subsectors": [
         "EXIF analysis and editing",
-        "face recognition and search",
         "font identification"
       ],
       "review_class": "privacy-review",
@@ -211,7 +208,7 @@
       "name": "Passwords",
       "subsectors": [],
       "review_class": "credential-risk",
-      "default_state": "review-required"
+      "default_state": "disabled"
     },
     {
       "id": "emails",
@@ -227,35 +224,35 @@
       "name": "IDs",
       "subsectors": [],
       "review_class": "identity-risk",
-      "default_state": "review-required"
+      "default_state": "disabled"
     },
     {
       "id": "nicknames",
       "name": "Nicknames",
       "subsectors": [],
       "review_class": "identity-risk",
-      "default_state": "review-required"
+      "default_state": "disabled"
     },
     {
       "id": "phone-numbers",
       "name": "Phone Numbers",
       "subsectors": [],
       "review_class": "private-contact-risk",
-      "default_state": "review-required"
+      "default_state": "disabled"
     },
     {
       "id": "contact-and-leak-search",
       "name": "Universal Contact Search and Leaks Search",
       "subsectors": [],
       "review_class": "prohibited-capability-review",
-      "default_state": "review-required"
+      "default_state": "disabled"
     },
     {
       "id": "sock-puppets",
       "name": "Sock Puppets",
       "subsectors": [],
       "review_class": "deception-risk",
-      "default_state": "review-required"
+      "default_state": "disabled"
     },
     {
       "id": "language-translation",
@@ -311,7 +308,7 @@
       "name": "IMEI and Serial Numbers",
       "subsectors": [],
       "review_class": "identity-risk",
-      "default_state": "review-required"
+      "default_state": "disabled"
     },
     {
       "id": "nft",
