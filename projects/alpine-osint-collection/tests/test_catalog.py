@@ -260,3 +260,29 @@ def test_apkbuild_installs_policy_and_sector_metadata():
     assert 'data/sectors.json" "$pkgdir/usr/share/aoc/sectors.json"' in apkbuild
     assert 'data/safety-policy.json" "$pkgdir/usr/share/aoc/safety-policy.json"' in apkbuild
     assert 'CoC.md" "$pkgdir/usr/share/doc/$pkgname/CoC.md"' in apkbuild
+
+
+def test_sector_reference_index_covers_all_taxonomy_sectors():
+    project_root = Path(__file__).parents[1]
+    taxonomy = json.loads((project_root / "data" / "sectors.json").read_text(encoding="utf-8"))
+    index = json.loads((project_root / "data" / "sector-references.json").read_text(encoding="utf-8"))
+    policy = json.loads((project_root / "data" / "safety-policy.json").read_text(encoding="utf-8"))
+
+    sector_ids = {item["id"] for item in taxonomy["sectors"]}
+    indexed = {item["sector_id"]: item for item in index["sectors"]}
+    references = {item["id"]: item for item in index["references"]}
+
+    assert len(sector_ids) == 50
+    assert set(indexed) == sector_ids
+    assert len(references) == 18
+    assert all(item["url"].startswith("https://") and item["docs"].startswith("https://") for item in references.values())
+    assert all(item["scope"] and item["authentication"] and item["license"] for item in references.values())
+    assert all(set(item["reference_ids"]) <= set(references) for item in indexed.values())
+    assert all(item["state"] in {"reference-only", "no-reviewed-reference", "disabled"} for item in indexed.values())
+
+    disabled = {item["sector_id"] for item in index["sectors"] if item["state"] == "disabled"}
+    policy_disabled = {item["id"] for item in taxonomy["sectors"] if item["default_state"] == "disabled"}
+    assert disabled == policy_disabled
+    assert all(not indexed[item]["reference_ids"] for item in disabled)
+    assert policy["catalog_presence_is_authorization"] is False
+    assert "private_person_tracking" in policy["prohibited_capabilities"]
