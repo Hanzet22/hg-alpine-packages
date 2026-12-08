@@ -20,7 +20,7 @@ Every sector is marked `ported-scaffold` when its dedicated module, taxonomy met
 
 ## Provider source porting
 
-The provider registry currently records 23 provider/source entries across 15 public sectors: 6 adapters already present in the repository and 17 additional documentation-backed references. The 17 references are not executable adapters. No provider is marked Production-approved; licensing, authentication, quotas, privacy controls, and runtime behavior remain unassessed. See `data/provider-porting.json` and the sector-level links in `data/sector-porting.json`.
+The provider registry currently records 38 provider/source entries across 31 public sectors: 6 adapters already present in the repository and 32 additional documentation-backed references. The 32 references are not executable adapters. No provider is marked Production-approved; licensing, authentication, quotas, privacy controls, and runtime behavior remain unassessed. New source families include public web archives, news and fact-check indexes, openly licensed media, defensive vulnerability catalogs, public institution and housing statistics, product catalogs, translation and text-analysis services, public social-media data, and advertising transparency records. See `data/provider-porting.json` and the sector-level links in `data/sector-porting.json`.
 
 ## Restricted modules
 
