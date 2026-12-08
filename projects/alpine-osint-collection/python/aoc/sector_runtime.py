@@ -484,6 +484,34 @@ def _playwright_audit(target):
             if context is not None: context.close()
             if browser is not None: browser.close()
 
+def _cdp_local_metadata(selector):
+    base=os.getenv("AOC_CDP_URL","http://127.0.0.1:9222").strip().rstrip("/")
+    parsed=urllib.parse.urlsplit(base)
+    host=(parsed.hostname or "").lower()
+    try:
+        loopback=host=="localhost" or ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        loopback=False
+    if parsed.scheme!="http" or not loopback or parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.path not in ("","/"):
+        raise RuntimeError("AOC_CDP_URL must be an HTTP loopback URL such as http://127.0.0.1:9222")
+    version=_json(base+"/json/version")
+    fields=("Browser","Protocol-Version","User-Agent","V8-Version","WebKit-Version")
+    result={key:str(version[key])[:300] for key in fields if key in version}
+    if selector=="protocol":
+        protocol=_json(base+"/json/protocol")
+        domains=protocol.get("domains",[]) if isinstance(protocol,dict) else []
+        names=[]
+        methods=events=0
+        for domain in domains:
+            if not isinstance(domain,dict): continue
+            names.append(str(domain.get("domain",""))[:100])
+            methods+=len(domain.get("commands",[]))
+            events+=len(domain.get("events",[]))
+        result.update({"protocol_domain_count":len(names),"protocol_domains":names[:100],"protocol_methods":methods,"protocol_events":events})
+    elif selector!="inventory":
+        raise RuntimeError("use cdp:inventory or cdp:protocol")
+    return [{"endpoint":"local Chrome DevTools Protocol","metadata":result,"scope":"loopback-only browser runtime/protocol metadata; target tabs, URLs, cookies, storage, page content, WebSocket debugger URLs and remote-debugging commands are never accessed"}]
+
 def _remote(cap,q,n):
     if cap=="uspto-trademark":
         key=os.getenv("USPTO_ODP_API_KEY")
@@ -1402,6 +1430,8 @@ def _local(cap,q,n):
         except Exception:
             opencv_metrics={"status":"opencv-analysis-unavailable"}
         return [{"file":p.name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"dimensions":dims,"metadata_reader":reader,"metadata":metadata,"opencv_metrics":opencv_metrics,"note":"local non-biometric image metadata and quality metrics only; sensitive location and identity fields are excluded"}]
+    if cap=="web" and q.strip().lower().startswith("cdp:"):
+        return _cdp_local_metadata(q.strip().split(":",1)[1].lower())
     if cap=="web" and q.strip().lower().startswith("playwright:"):
         return _playwright_audit(q.strip().split(":",1)[1])
     if cap=="web" and q.strip().lower().startswith("tls:"):
