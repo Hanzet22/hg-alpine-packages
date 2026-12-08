@@ -28,8 +28,10 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "existing_adapters": [
+      "local-owned-file-secret-hygiene"
+    ],
+    "adapter_porting": "Local pattern scan of one user-owned file for private-key/token-like material; reports line numbers and pattern categories only, with no breach/leak source access.",
     "source_reference_ids": [],
     "source_discovery": "not-yet-reviewed"
   },
@@ -37,6 +39,6 @@
     "doc-contact-and-leak-search-1"
   ],
   "documentation_state": "documented",
-  "capability_boundary": "Restricted taxonomy module only; no breach/leak search, private-contact discovery, or private database access.",
-  "implementation_note": "Repository representation and defensive documentation only. No operational private-person, credential, identity, leak-search, or deception workflow is provided."
+  "capability_boundary": "Restricted taxonomy module with defensive local secret hygiene for a file the user owns or is authorized to inspect; no breach/leak search, private-contact discovery or private database access.",
+  "implementation_note": "Local pattern scan of one user-owned file for private-key/token-like material; reports line numbers and pattern categories only, with no breach/leak source access."
 }
