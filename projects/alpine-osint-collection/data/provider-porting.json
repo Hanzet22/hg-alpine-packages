@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
   "project": "Alpine OSINT Collection",
-  "purpose": "Provider-level source porting registry for safe public, aggregate, scholarly, environmental, government, entertainment-catalogue and authorized project metadata. This is distinct from sector documentation and does not imply all providers are integrated.",
-  "source_method": "Existing adapter inventory plus official provider documentation researched through Exa, Firecrawl and QuanticData; only providers with a primary documentation endpoint are listed.",
+  "purpose": "Provider-level source and executable-adapter registry for public, aggregate, scholarly, environmental, government and authorized project metadata. Provider integration is distinct from Production approval.",
+  "source_method": "Existing adapters plus executable sector-runtime integrations researched against official provider documentation through Exa, Firecrawl and QuanticData; runtime validation remains deferred.",
   "status_legend": {
-    "implemented-existing": "Adapter source already exists in this repository; runtime validation and Production approval are not implied.",
-    "reference-only": "Provider/API documentation mapped; no adapter implementation is claimed.",
+    "implemented-existing": "Executable adapter exists in the sector runtime or provider module; runtime validation and Production approval are not implied.",
+    "reference-only": "Provider/API documentation mapped; no executable adapter implementation is claimed.",
     "not-assessed": "Production readiness, runtime behavior, terms and operational controls have not been validated."
   },
-  "policy": "No private-person lookup, identity resolution, personal-contact discovery, credential/leak search, sock-puppet/deception, covert tracking, surveillance, or targeting. Restricted sectors remain documentation-only and receive no operational provider mappings.",
+  "policy": "Restricted sectors have functional local-only privacy and defensive processing. No private-person lookup, identity resolution, contact discovery, credential cracking, breach/leak database search, sock-puppet creation, covert tracking, surveillance, or targeting.",
   "providers": [
     {
       "id": "openaq",
@@ -119,7 +119,7 @@
       "scope": "Public company submissions and XBRL filing data; company-level disclosures only, not private-investor profiling.",
       "authentication": "No API key; compliant User-Agent and fair-access limits required",
       "license": "SEC public data terms and fair-access policy apply",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -169,7 +169,7 @@
       "scope": "Public vulnerability catalog for defensive patch prioritization and asset-owner remediation.",
       "authentication": "Public JSON feed",
       "license": "U.S. government public information; check page notices and attribution",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -185,7 +185,7 @@
       "scope": "Public package vulnerability metadata for defensive dependency hygiene and remediation.",
       "authentication": "Public",
       "license": "Per-record source and database terms; retain attribution",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -202,7 +202,7 @@
       "scope": "Public repository, release, issue and project metadata; do not enumerate personal profiles or access private repositories without authorization.",
       "authentication": "Public read requests may be unauthenticated; user-owned token raises rate limits",
       "license": "Repository content retains project-specific licenses; GitHub API terms apply",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -218,7 +218,7 @@
       "scope": "Scholarly works, venues, institutions and aggregate research metadata.",
       "authentication": "Public API; key/polite-pool rules may apply",
       "license": "OpenAlex data CC0; verify current terms",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -267,7 +267,7 @@
       "scope": "Public procurement notices, tender milestones and contract award data published by participating authorities.",
       "authentication": "Dataset and publisher dependent",
       "license": "Per-publisher dataset license; verify source metadata",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -299,7 +299,7 @@
       "scope": "Search and retrieve metadata for government open datasets; catalog metadata is not the dataset payload itself.",
       "authentication": "api.data.gov key; DEMO_KEY for limited exploration",
       "license": "Dataset licenses remain publisher-specific; catalog metadata does not grant reuse rights",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -364,7 +364,7 @@
       "scope": "Public cryptocurrency asset metadata and market aggregates; no wallet attribution or individual transaction profiling.",
       "authentication": "Demo or paid API key depending on plan",
       "license": "Provider terms, attribution and plan limits apply",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -397,7 +397,7 @@
       "scope": "Index metadata for public archived URL captures; use only public captures and respect archive access restrictions, robots policies and content rights.",
       "authentication": "Public queries; restricted archive data may require separately authorized access",
       "license": "Archived page content retains its own rights; CDX metadata availability does not grant republication rights",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -413,7 +413,7 @@
       "scope": "Public news coverage metadata and aggregate media trends for research and fact-context discovery; avoid profiling individual readers or targeting people.",
       "authentication": "Public API; service limits and query behavior should be respected",
       "license": "Review GDELT data and source-article terms; article copyright remains with publishers",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -430,7 +430,7 @@
       "scope": "Search openly licensed and public-domain media assets; preserve item-level license, creator attribution and source-page metadata.",
       "authentication": "API registration/authentication requirements apply; check current docs",
       "license": "Each media item has its own license; API software license does not replace asset license",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -493,7 +493,7 @@
       "scope": "Public U.S. FDIC-insured institution, branch and aggregate financial data; institution-level only, no customer, account-holder or employee profiling.",
       "authentication": "Current public queries do not require a unique API key; verify current service guidance",
       "license": "FDIC public data and linked institution-site notices apply; verify individual dataset conditions",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -508,7 +508,7 @@
       "scope": "Community-contributed packaged-food product, ingredient and nutrition metadata; product catalogue only, not consumer purchase or identity data.",
       "authentication": "Read requests public with a descriptive User-Agent; write operations require authentication",
       "license": "Database under ODbL and contents under Database Contents License; images have separate CC BY-SA terms",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -523,7 +523,7 @@
       "scope": "Search published fact-check claim reviews and publisher verdict metadata; treat results as attributed reviews, not an automated truth oracle.",
       "authentication": "Google API key and applicable quota/project configuration",
       "license": "Publisher content and Google API terms apply; cite original fact-check publishers",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -538,7 +538,7 @@
       "scope": "Public posts and feed data only for user-requested public-topic research and aggregate trends; exclude account enumeration, identity resolution, sensitive inference, contact extraction and individual profiling.",
       "authentication": "Many public read endpoints do not require authentication; other operations require user-authorized OAuth",
       "license": "AT Protocol and service terms apply; user-generated content remains subject to creator rights and platform policy",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -568,7 +568,7 @@
       "scope": "Translate user-submitted text or content the user is authorized to process; do not use translation as a way to enrich private personal records.",
       "authentication": "DeepL API authentication key required; Free and Pro endpoints/plans differ",
       "license": "DeepL API terms, privacy and retention terms, and plan limits apply",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -628,7 +628,7 @@
       "scope": "Protocol documentation and explicitly published public room-directory metadata only; do not enumerate users, infer identities, collect private-room data or access private messages.",
       "authentication": "Public room-directory reads may be unauthenticated; other endpoints require user authorization and homeserver policy compliance.",
       "license": "Matrix specification is openly published; server content and platform terms remain independently applicable.",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -643,7 +643,7 @@
       "scope": "RFC 5321/5322/6531 standards for parsing and validating user-supplied email archives and message formats locally; no address discovery, mailbox probing, account enumeration or message access.",
       "authentication": "Standards documents are public; mail server access is outside this record.",
       "license": "RFC Editor publication terms apply; RFC standards are freely readable.",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -843,6 +843,37 @@
       "license": "LGPL 2.1 or later; bindings and drivers may have additional terms.",
       "adapter_status": "reference-only",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "wikidata-query-service",
+      "name": "Wikidata Query Service",
+      "sector_ids": [
+        "movies",
+        "brand-trademark"
+      ],
+      "kind": "public-knowledge-graph",
+      "base_url": "https://query.wikidata.org/sparql",
+      "docs": "https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service",
+      "scope": "Public entity metadata and knowledge-graph statements; use for non-sensitive public facts, not private-person profiling.",
+      "authentication": "Public endpoint; descriptive User-Agent and query limits required",
+      "license": "Wikidata structured data CC0; review media licensing separately",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "openstreetmap-overpass",
+      "name": "OpenStreetMap Overpass API",
+      "sector_ids": [
+        "maps-geolocation-transport"
+      ],
+      "kind": "public-geospatial-features",
+      "base_url": "https://overpass-api.de/api/interpreter",
+      "docs": "https://wiki.openstreetmap.org/wiki/Overpass_API",
+      "scope": "Public OSM map features in caller-specified bounding boxes; respect server usage policy and avoid sensitive-location targeting.",
+      "authentication": "Public endpoint",
+      "license": "ODbL attribution and share-alike terms apply",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -858,14 +889,14 @@
       "provider_ids": [
         "github-rest"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "archives",
       "provider_ids": [
         "internet-archive-cdx"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "audio",
@@ -873,7 +904,7 @@
         "openverse",
         "musicbrainz"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "automation",
@@ -888,7 +919,7 @@
       "provider_ids": [
         "fdic-bankfind"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "brand-trademark",
@@ -913,14 +944,14 @@
         "github-rest",
         "nvd-api"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "commerce",
       "provider_ids": [
         "open-food-facts"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "company-intelligence",
@@ -928,14 +959,14 @@
         "sec-edgar",
         "usp-to-tsdr"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "cryptocurrency",
       "provider_ids": [
         "coingecko"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "data-analysis",
@@ -968,7 +999,7 @@
         "govinfo-api",
         "coingecko"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "domain-ip-links",
@@ -976,21 +1007,21 @@
         "cisa-kev",
         "osv-api"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "emails",
       "provider_ids": [
         "email-rfc-standards"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "fact-checking",
       "provider_ids": [
         "google-fact-check"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "files",
@@ -1014,7 +1045,7 @@
       "provider_ids": [
         "openverse"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "iot",
@@ -1028,14 +1059,14 @@
       "provider_ids": [
         "deepl-api"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "maintainer-projects",
       "provider_ids": [
         "github-rest"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "maps-geolocation-transport",
@@ -1054,7 +1085,7 @@
       "provider_ids": [
         "matrix-public-room-directory"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "movies",
@@ -1103,7 +1134,7 @@
         "data-gov-v4",
         "govinfo-api"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "search-engines",
@@ -1111,7 +1142,7 @@
         "gdelt-docs",
         "common-crawl-index"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "social-media",
@@ -1119,7 +1150,7 @@
         "bluesky-public-api",
         "mastodon-public-api"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "streaming",
@@ -1136,7 +1167,7 @@
         "find-tender-uk",
         "ckan-action-api"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "text-analysis",
@@ -1158,7 +1189,7 @@
         "govinfo-api",
         "gdelt-docs"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "tv-radio",
@@ -1172,7 +1203,7 @@
       "provider_ids": [
         "openverse"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "virtual-machines",
@@ -1194,13 +1225,13 @@
         "internet-archive-cdx",
         "common-crawl-index"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     }
   ],
   "totals": {
-    "provider_records": 53,
-    "existing_adapters": 6,
-    "reference_only": 47,
+    "provider_records": 55,
+    "existing_adapters": 26,
+    "reference_only": 29,
     "sectors_with_provider_records": 43,
     "production_approved": 0
   }
