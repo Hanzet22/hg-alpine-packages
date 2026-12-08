@@ -757,7 +757,27 @@ def _local(cap,q,n):
         if not p.is_file() or p.stat().st_size>MAX_BYTES: raise RuntimeError("provide a local CSV up to 5 MiB")
         with p.open(encoding="utf-8-sig",newline="") as f: rows=list(csv.DictReader(f))
         cols=list(rows[0]) if rows else []
-        return [{"file":p.name,"rows":len(rows),"columns":cols,"null_counts":{c:sum(not r.get(c) for r in rows) for c in cols},"distinct_counts":{c:len({r.get(c) for r in rows}) for c in cols}}]
+        profiles={}
+        for column in cols:
+            values=[str(row.get(column,"")).strip() for row in rows if str(row.get(column,"")).strip()]
+            nonempty=len(values)
+            if not values: inferred="empty"
+            elif all(value.casefold() in {"true","false"} for value in values): inferred="boolean"
+            elif all(re.fullmatch(r"[+-]?[0-9]+",value) for value in values): inferred="integer"
+            elif all(_is_number(value) for value in values): inferred="number"
+            else:
+                try:
+                    for value in values: dt.date.fromisoformat(value)
+                    inferred="date"
+                except ValueError: inferred="text"
+            item={"inferred_type":inferred,"nonempty":nonempty,"nulls":len(rows)-nonempty,"distinct_values":len(set(values))}
+            if inferred in {"integer","number"}:
+                numbers=[float(value) for value in values]
+                item["numeric_summary"]={"min":min(numbers),"max":max(numbers),"mean":round(statistics.mean(numbers),6),"median":statistics.median(numbers),"population_stddev":round(statistics.pstdev(numbers),6) if len(numbers)>1 else 0.0}
+            profiles[column]=item
+        row_counts=Counter(tuple(str(row.get(column,"")) for column in cols) for row in rows)
+        duplicate_excess=sum(count-1 for count in row_counts.values() if count>1)
+        return [{"file":p.name,"bytes":p.stat().st_size,"rows":len(rows),"columns":cols,"duplicate_rows":duplicate_excess,"column_profiles":profiles,"privacy_note":"aggregate statistics only; row values are not returned"}]
     if cap=="password":
         classes=[r"[a-z]",r"[A-Z]",r"\d",r"[^A-Za-z0-9]"]; count=sum(bool(re.search(x,q)) for x in classes)
         pool=sum(v for p,v in zip(classes,[26,26,10,33]) if re.search(p,q))
