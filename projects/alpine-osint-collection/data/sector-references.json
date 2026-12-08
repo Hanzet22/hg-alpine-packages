@@ -1,0 +1,648 @@
+{
+  "schema_version": 1,
+  "generated_from": "data/sectors.json",
+  "purpose": "Curated, safety-scoped reference index for the 50-sector AOC taxonomy. References identify public documentation or aggregate datasets; they do not imply endorsement, unrestricted use, provider stability, or an implemented adapter.",
+  "review_policy": "Public sources only. Verify current provider terms, per-dataset license, attribution, authentication, rate limits, privacy and sensitive-location restrictions before use. No private-person lookup, identity resolution, credential/leak discovery, covert tracking, surveillance, or operational targeting.",
+  "references": [
+    {
+      "id": "geoboundaries-api",
+      "name": "geoBoundaries API",
+      "url": "https://www.geoboundaries.org/api",
+      "docs": "https://www.geoboundaries.org/api",
+      "scope": "public-administrative-boundaries",
+      "authentication": "none",
+      "license": "Per-layer license metadata; compatible layers include CC-BY 4.0 or ODbL; verify selected layer",
+      "status": "reference-only"
+    },
+    {
+      "id": "openstreetmap-api",
+      "name": "OpenStreetMap API documentation",
+      "url": "https://wiki.openstreetmap.org/wiki/API",
+      "docs": "https://wiki.openstreetmap.org/wiki/API",
+      "scope": "public-map-features; use aggregate/general mapping only",
+      "authentication": "provider-defined; API usage policy applies",
+      "license": "ODbL 1.0; attribution and share-alike obligations apply",
+      "status": "reference-only"
+    },
+    {
+      "id": "natural-earth",
+      "name": "Natural Earth datasets",
+      "url": "https://www.naturalearthdata.com/",
+      "docs": "https://www.naturalearthdata.com/downloads/",
+      "scope": "coarse-scale public geographic reference data",
+      "authentication": "none",
+      "license": "Public domain; verify dataset notes",
+      "status": "reference-only"
+    },
+    {
+      "id": "noaa-ncei-search-api",
+      "name": "NOAA NCEI Search API",
+      "url": "https://www.ncei.noaa.gov/access/search/documentation/search-service/",
+      "docs": "https://www.ncei.noaa.gov/access/search/documentation/search-service/",
+      "scope": "public climate and environmental datasets",
+      "authentication": "provider-defined by dataset/service",
+      "license": "Per-dataset terms; verify before redistribution",
+      "status": "reference-only"
+    },
+    {
+      "id": "gbif-api",
+      "name": "GBIF API",
+      "url": "https://techdocs.gbif.org/en/openapi/",
+      "docs": "https://techdocs.gbif.org/en/openapi/",
+      "scope": "public biodiversity occurrence and taxonomy data; honor sensitive-species restrictions",
+      "authentication": "most read endpoints public; downloads may require account",
+      "license": "Per-dataset licensing and attribution; retain citations",
+      "status": "reference-only"
+    },
+    {
+      "id": "crossref-rest-api",
+      "name": "Crossref REST API",
+      "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "docs": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "scope": "scholarly bibliographic and publication metadata",
+      "authentication": "no sign-up required for public REST API",
+      "license": "Metadata generally reusable; abstracts may remain copyrighted",
+      "status": "reference-only"
+    },
+    {
+      "id": "world-bank-api",
+      "name": "World Bank Indicators API",
+      "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation",
+      "docs": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation",
+      "scope": "aggregate country-level development indicators",
+      "authentication": "public",
+      "license": "Check dataset metadata and World Bank terms",
+      "status": "reference-only"
+    },
+    {
+      "id": "data-gov-api",
+      "name": "Data.gov API directory",
+      "url": "https://www.data.gov/developers/apis",
+      "docs": "https://www.data.gov/developers/apis",
+      "scope": "public US government dataset and API discovery",
+      "authentication": "varies by agency and API",
+      "license": "Per-dataset and agency terms; verify before reuse",
+      "status": "reference-only"
+    },
+    {
+      "id": "usgs-earthquake-api",
+      "name": "USGS Earthquake GeoJSON API",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "docs": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "scope": "public earthquake event data",
+      "authentication": "public",
+      "license": "Review USGS data-use and attribution guidance",
+      "status": "reference-only"
+    },
+    {
+      "id": "nasa-firms-api",
+      "name": "NASA FIRMS API",
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/",
+      "docs": "https://firms.modaps.eosdis.nasa.gov/api/",
+      "scope": "public satellite-derived fire and thermal-anomaly datasets for environmental research",
+      "authentication": "MAP_KEY required",
+      "license": "NASA data-use and product-specific notices apply",
+      "status": "reference-only"
+    },
+    {
+      "id": "openalex-api",
+      "name": "OpenAlex API",
+      "url": "https://docs.openalex.org/",
+      "docs": "https://docs.openalex.org/",
+      "scope": "scholarly works, venues, institutions and aggregate research metadata",
+      "authentication": "public API; key and polite-pool rules may apply",
+      "license": "OpenAlex data CC0; verify current terms",
+      "status": "reference-only"
+    },
+    {
+      "id": "internet-archive-cdx",
+      "name": "Internet Archive CDX Server API",
+      "url": "https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server",
+      "docs": "https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server",
+      "scope": "historical snapshots of publicly accessible web resources; respect exclusions and access controls",
+      "authentication": "public endpoint subject to service policy",
+      "license": "Archived content retains original rights; do not assume reuse permission",
+      "status": "reference-only"
+    },
+    {
+      "id": "gdelt-docs",
+      "name": "GDELT Project documentation",
+      "url": "https://www.gdeltproject.org/",
+      "docs": "https://www.gdeltproject.org/",
+      "scope": "aggregate global news/event metadata and media analytics",
+      "authentication": "public endpoints; service limits apply",
+      "license": "Review dataset-specific terms and attribution",
+      "status": "reference-only"
+    },
+    {
+      "id": "osv-api",
+      "name": "OSV vulnerability API",
+      "url": "https://google.github.io/osv.dev/api/",
+      "docs": "https://google.github.io/osv.dev/api/",
+      "scope": "public software vulnerability metadata for defensive dependency hygiene",
+      "authentication": "public",
+      "license": "Per-record source and database terms; verify attribution",
+      "status": "reference-only"
+    },
+    {
+      "id": "spdx-spec",
+      "name": "SPDX specifications and license list",
+      "url": "https://spdx.dev/",
+      "docs": "https://spdx.github.io/spdx-spec/",
+      "scope": "software license identification and SBOM metadata",
+      "authentication": "public",
+      "license": "SPDX specifications and license list terms as published",
+      "status": "reference-only"
+    },
+    {
+      "id": "github-rest-api",
+      "name": "GitHub REST API",
+      "url": "https://docs.github.com/en/rest",
+      "docs": "https://docs.github.com/en/rest",
+      "scope": "public repository, release and project metadata; only public project-level research",
+      "authentication": "unauthenticated public requests or user token subject to rate limits",
+      "license": "Repository content retains its own license; GitHub API terms apply",
+      "status": "reference-only"
+    },
+    {
+      "id": "open-contracting-data",
+      "name": "Open Contracting Data Standard",
+      "url": "https://standard.open-contracting.org/latest/en/",
+      "docs": "https://standard.open-contracting.org/latest/en/",
+      "scope": "public procurement notices and contract award data",
+      "authentication": "dataset-dependent",
+      "license": "Per-publisher dataset license; verify source metadata",
+      "status": "reference-only"
+    },
+    {
+      "id": "open-food-facts-api",
+      "name": "Open Food Facts API",
+      "url": "https://openfoodfacts.github.io/openfoodfacts-server/api/",
+      "docs": "https://openfoodfacts.github.io/openfoodfacts-server/api/",
+      "scope": "public product and food-label dataset",
+      "authentication": "public read API; rate limits apply",
+      "license": "ODbL database; image licenses may differ",
+      "status": "reference-only"
+    }
+  ],
+  "sectors": [
+    {
+      "sector_id": "maps-geolocation-transport",
+      "sector_name": "Maps, Geolocation and Transport",
+      "review_class": "sensitive-location-review",
+      "state": "reference-only",
+      "reference_ids": [
+        "geoboundaries-api",
+        "openstreetmap-api",
+        "natural-earth"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "social-media",
+      "sector_name": "Social Media",
+      "review_class": "privacy-review",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "messengers",
+      "sector_name": "Messengers",
+      "review_class": "privacy-review",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "domain-ip-links",
+      "sector_name": "Domain, IP and Links",
+      "review_class": "authorization-required",
+      "state": "reference-only",
+      "reference_ids": [
+        "osv-api",
+        "github-rest-api"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "text-analysis",
+      "sector_name": "Text Analysis",
+      "review_class": "standard-review",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "audio",
+      "sector_name": "Sound Identification and Analysis",
+      "review_class": "user-supplied-media",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "video",
+      "sector_name": "Video Editing and Analysis",
+      "review_class": "user-supplied-media",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "image-search",
+      "sector_name": "Image Search",
+      "review_class": "privacy-review",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "image-analysis",
+      "sector_name": "Image Analysis",
+      "review_class": "privacy-review",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "cryptocurrency",
+      "sector_name": "Cryptocurrencies",
+      "review_class": "financial-and-privacy-review",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "code",
+      "sector_name": "Code",
+      "review_class": "standard-review",
+      "state": "reference-only",
+      "reference_ids": [
+        "github-rest-api",
+        "osv-api",
+        "spdx-spec"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "search-engines",
+      "sector_name": "Search Engines",
+      "review_class": "source-and-content-review",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "iot",
+      "sector_name": "Internet of Things",
+      "review_class": "authorization-required",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "archives",
+      "sector_name": "Archives",
+      "review_class": "public-content-review",
+      "state": "reference-only",
+      "reference_ids": [
+        "internet-archive-cdx"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "fact-checking",
+      "sector_name": "Fact-checking",
+      "review_class": "standard-review",
+      "state": "reference-only",
+      "reference_ids": [
+        "gdelt-docs"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "datasets",
+      "sector_name": "Datasets",
+      "review_class": "public-data-review",
+      "state": "reference-only",
+      "reference_ids": [
+        "data-gov-api",
+        "world-bank-api"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "science",
+      "sector_name": "Science",
+      "review_class": "public-research-review",
+      "state": "reference-only",
+      "reference_ids": [
+        "crossref-rest-api",
+        "openalex-api",
+        "gbif-api"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "passwords",
+      "sector_name": "Passwords",
+      "review_class": "credential-risk",
+      "state": "disabled",
+      "reference_ids": [],
+      "note": "Disabled by default under the package safety policy. No provider references or execution paths are included."
+    },
+    {
+      "sector_id": "emails",
+      "sector_name": "Emails",
+      "review_class": "privacy-review",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "ids",
+      "sector_name": "IDs",
+      "review_class": "identity-risk",
+      "state": "disabled",
+      "reference_ids": [],
+      "note": "Disabled by default under the package safety policy. No provider references or execution paths are included."
+    },
+    {
+      "sector_id": "nicknames",
+      "sector_name": "Nicknames",
+      "review_class": "identity-risk",
+      "state": "disabled",
+      "reference_ids": [],
+      "note": "Disabled by default under the package safety policy. No provider references or execution paths are included."
+    },
+    {
+      "sector_id": "phone-numbers",
+      "sector_name": "Phone Numbers",
+      "review_class": "private-contact-risk",
+      "state": "disabled",
+      "reference_ids": [],
+      "note": "Disabled by default under the package safety policy. No provider references or execution paths are included."
+    },
+    {
+      "sector_id": "contact-and-leak-search",
+      "sector_name": "Universal Contact Search and Leaks Search",
+      "review_class": "prohibited-capability-review",
+      "state": "disabled",
+      "reference_ids": [],
+      "note": "Disabled by default under the package safety policy. No provider references or execution paths are included."
+    },
+    {
+      "sector_id": "sock-puppets",
+      "sector_name": "Sock Puppets",
+      "review_class": "deception-risk",
+      "state": "disabled",
+      "reference_ids": [],
+      "note": "Disabled by default under the package safety policy. No provider references or execution paths are included."
+    },
+    {
+      "sector_id": "language-translation",
+      "sector_name": "Language and Translation Tools",
+      "review_class": "standard-review",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "noosint",
+      "sector_name": "NOOSINT Tools",
+      "review_class": "standard-review",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "visualization",
+      "sector_name": "Visualization Tools",
+      "review_class": "standard-review",
+      "state": "reference-only",
+      "reference_ids": [
+        "geoboundaries-api",
+        "natural-earth"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "web-capture",
+      "sector_name": "Web Capturing Tools",
+      "review_class": "authorization-and-privacy-review",
+      "state": "reference-only",
+      "reference_ids": [
+        "internet-archive-cdx"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "automation",
+      "sector_name": "Routine and Data Extraction Automation",
+      "review_class": "authorization-and-privacy-review",
+      "state": "reference-only",
+      "reference_ids": [
+        "github-rest-api"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "browser-analysis",
+      "sector_name": "Browser Analysis",
+      "review_class": "privacy-review",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "files",
+      "sector_name": "Files",
+      "review_class": "user-supplied-content",
+      "state": "reference-only",
+      "reference_ids": [
+        "spdx-spec"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "device-identifiers",
+      "sector_name": "IMEI and Serial Numbers",
+      "review_class": "identity-risk",
+      "state": "disabled",
+      "reference_ids": [],
+      "note": "Disabled by default under the package safety policy. No provider references or execution paths are included."
+    },
+    {
+      "sector_id": "nft",
+      "sector_name": "NFT",
+      "review_class": "financial-and-public-data-review",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "trends-news",
+      "sector_name": "Keywords, Trends and News Analytics",
+      "review_class": "public-content-review",
+      "state": "reference-only",
+      "reference_ids": [
+        "gdelt-docs"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "apps-programs",
+      "sector_name": "Apps and Programs",
+      "review_class": "standard-review",
+      "state": "reference-only",
+      "reference_ids": [
+        "osv-api",
+        "github-rest-api",
+        "spdx-spec"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "real-estate",
+      "sector_name": "Real Estate",
+      "review_class": "privacy-and-sensitive-location-review",
+      "state": "reference-only",
+      "reference_ids": [
+        "geoboundaries-api",
+        "natural-earth"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "company-intelligence",
+      "sector_name": "Company Information Search",
+      "review_class": "public-organization-data",
+      "state": "reference-only",
+      "reference_ids": [
+        "open-contracting-data"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "advertising-intelligence",
+      "sector_name": "Advertising Intelligence",
+      "review_class": "public-organization-data",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "bank-intelligence",
+      "sector_name": "Bank Information Search",
+      "review_class": "financial-and-privacy-review",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "brand-trademark",
+      "sector_name": "Brand and Trademark Information",
+      "review_class": "public-organization-data",
+      "state": "reference-only",
+      "reference_ids": [
+        "spdx-spec"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "tender-shipment",
+      "sector_name": "Tender and Shipment Information",
+      "review_class": "privacy-and-sensitive-location-review",
+      "state": "reference-only",
+      "reference_ids": [
+        "open-contracting-data"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "commerce",
+      "sector_name": "Amazon and E-commerce",
+      "review_class": "public-commerce-data",
+      "state": "reference-only",
+      "reference_ids": [
+        "open-food-facts-api"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "movies",
+      "sector_name": "Movies",
+      "review_class": "copyright-review",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "streaming",
+      "sector_name": "Netflix and Streaming",
+      "review_class": "copyright-review",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "tv-radio",
+      "sector_name": "TV and Radio",
+      "review_class": "public-content-review",
+      "state": "reference-only",
+      "reference_ids": [
+        "gdelt-docs"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "data-analysis",
+      "sector_name": "Databases and Data Analysis",
+      "review_class": "data-governance-review",
+      "state": "reference-only",
+      "reference_ids": [
+        "world-bank-api",
+        "data-gov-api"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "os-emulators",
+      "sector_name": "Online OS Emulators",
+      "review_class": "standard-review",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "virtual-machines",
+      "sector_name": "Virtual Machines and Linux Distributions",
+      "review_class": "standard-review",
+      "state": "no-reviewed-reference",
+      "reference_ids": [],
+      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+    },
+    {
+      "sector_id": "toolkits",
+      "sector_name": "Tools Collections and Toolkits",
+      "review_class": "capability-review",
+      "state": "reference-only",
+      "reference_ids": [
+        "spdx-spec",
+        "osv-api"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    },
+    {
+      "sector_id": "maintainer-projects",
+      "sector_name": "Upstream Maintainer Projects",
+      "review_class": "source-and-license-review",
+      "state": "reference-only",
+      "reference_ids": [
+        "github-rest-api"
+      ],
+      "note": "References are discovery metadata only; no adapter is implied."
+    }
+  ]
+}
