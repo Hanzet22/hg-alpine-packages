@@ -34,6 +34,12 @@ See `data/provider-porting.json` for source scope, authentication, licensing not
 
 These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
 
+## Executable local boundary
+
+Local defensive privacy checklist for account security, app permissions, updates and data minimization; no collection or tracking.
+
+This adapter is local-only and does not perform the restricted upstream collection workflow.
+
 ## Porting notes
 
 This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
