@@ -82,10 +82,10 @@
       "url": "https://acoustid.org/webservice",
       "documentation_url": "https://acoustid.org/chromaprint",
       "scope": "Search supplied audio fingerprints and retrieve linked MusicBrainz recording metadata; near-identical audio matching.",
-      "access_expectation": "Application key required; user key for submissions (and required for lookups from 2027); non-commercial service, about 3 requests/second/user.",
+      "access_expectation": "ACOUSTID_CLIENT_KEY required; ACOUSTID_USER_KEY becomes mandatory for lookups from 2027-01-01. Respect the service's approximate 3 requests/second/user rate guidance.",
       "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
-      "safety_rationale": "Restrict to song/file matching and technical audio fingerprints; never voice identification or speaker profiling.",
-      "status": "documentation-only"
+      "safety_rationale": "Restrict to song/file matching and technical audio fingerprints; only the fingerprint and duration are sent, never the audio file. No voice identification or speaker profiling.",
+      "status": "adapter-implemented-unvalidated"
     },
     {
       "id": "doc-video-1",
