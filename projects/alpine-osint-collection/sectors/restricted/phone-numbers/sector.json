@@ -28,8 +28,10 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "existing_adapters": [
+      "local-phone-format-redaction"
+    ],
+    "adapter_porting": "Offline phone-format validation and redaction only; no subscriber, carrier, geolocation or reverse-number lookup.",
     "source_reference_ids": [],
     "source_discovery": "not-yet-reviewed"
   },
@@ -37,6 +39,6 @@
     "doc-phone-numbers-1"
   ],
   "documentation_state": "documented",
-  "capability_boundary": "Restricted taxonomy module only; no reverse phone lookup, subscriber discovery, contact enrichment, or location inference.",
-  "implementation_note": "Repository representation and defensive documentation only. No operational private-person, credential, identity, leak-search, or deception workflow is provided."
+  "capability_boundary": "Restricted taxonomy module with offline format checking and redaction only; no reverse phone lookup, subscriber discovery, contact enrichment or location inference.",
+  "implementation_note": "Offline phone-format validation and redaction only; no subscriber, carrier, geolocation or reverse-number lookup."
 }
