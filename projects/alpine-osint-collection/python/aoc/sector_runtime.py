@@ -393,6 +393,23 @@ def _arrow_convert(spec):
         if target.exists(): target.unlink(missing_ok=True)
         raise RuntimeError("PyArrow could not convert the supplied CSV: "+type(exc).__name__) from None
 
+def _google_sentiment(text):
+    key=os.getenv("GOOGLE_CLOUD_LANGUAGE_API_KEY","").strip()
+    if not key: raise RuntimeError("set GOOGLE_CLOUD_LANGUAGE_API_KEY for optional Google Cloud Natural Language sentiment analysis")
+    content=text.strip()
+    if not content: raise RuntimeError("provide non-empty text after google-nlp:")
+    if len(content.encode("utf-8"))>10000: raise RuntimeError("Google sentiment adapter is limited to 10,000 UTF-8 bytes per request")
+    if re.search(r"(?i)\b[^\s@]+@[^\s@]+\.[^\s@]+\b",content) or re.search(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----",content):
+        raise RuntimeError("text containing email addresses or private-key material is blocked; remove personal or secret data before cloud processing")
+    body=json.dumps({"document":{"type":"PLAIN_TEXT","content":content},"encodingType":"UTF8"}).encode("utf-8")
+    payload=_json("https://language.googleapis.com/v1/documents:analyzeSentiment",body,{"Content-Type":"application/json; charset=utf-8","X-Goog-Api-Key":key})
+    sentiment=payload.get("documentSentiment",{}) if isinstance(payload,dict) else {}
+    sentences=[]
+    for item in payload.get("sentences",[])[:100] if isinstance(payload,dict) else []:
+        score=item.get("sentiment",{}) if isinstance(item,dict) else {}
+        sentences.append({"score":score.get("score"),"magnitude":score.get("magnitude")})
+    return [{"provider":"Google Cloud Natural Language API v1","language":payload.get("language"),"document_sentiment":{"score":sentiment.get("score"),"magnitude":sentiment.get("magnitude")},"sentence_sentiments":sentences,"sentence_count":len(payload.get("sentences",[])) if isinstance(payload,dict) else 0,"note":"sentiment scores only; sentence text and entities are not returned. Text is sent to Google Cloud. Do not submit personal/sensitive data or use sentiment to score private individuals"}]
+
 def _remote(cap,q,n):
     if cap=="uspto-trademark":
         key=os.getenv("USPTO_ODP_API_KEY")
@@ -1124,6 +1141,8 @@ def _local(cap,q,n):
             return [{"file":p.name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"archive_format":"ZIP","entry_count":len(infos),"total_uncompressed_bytes":total_uncompressed,"entries":entries,"entries_truncated":len(infos)>n,"note":"central-directory metadata only; no archive entry is extracted or executed"}]
         return [{"name":p.name,"bytes":len(b),"mime":mimetypes.guess_type(p.name)[0],"sha256":hashlib.sha256(b).hexdigest(),"note":"local-only; no upload"}]
     if cap=="text":
+        if q.strip().lower().startswith("google-nlp:"):
+            return _google_sentiment(q.split(":",1)[1])
         source=Path(q).expanduser()
         if source.is_file():
             if source.stat().st_size>MAX_BYTES: raise RuntimeError("provide a local text file up to 5 MiB")
