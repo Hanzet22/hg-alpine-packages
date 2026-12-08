@@ -1094,6 +1094,18 @@
       "license_note": "Chrome DevTools Protocol is open source; Chromium and browser distributions retain their own terms.",
       "safety_rationale": "Only /json/version and /json/protocol are requested. The adapter never lists targets, opens WebSockets, reads page URLs/content/cookies/storage, or executes debugger commands. The unauthenticated endpoint must remain loopback-only.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-toolkits-spdx-1",
+      "sector_id": "toolkits",
+      "source_name": "SPDX License List JSON access documentation",
+      "url": "https://spdx.org/licenses/licenses.json",
+      "documentation_url": "https://github.com/spdx/license-list-data/blob/main/accessingLicenses.md",
+      "scope": "Machine-readable SPDX license identifier catalog, license names, deprecated identifiers, OSI approval metadata and detail references.",
+      "access_expectation": "Public HTTPS JSON; no credentials required.",
+      "license_note": "SPDX License List terms and source repository notices apply; metadata is not a legal opinion.",
+      "safety_rationale": "Software supply-chain and license inventory metadata; no personal data or targeting.",
+      "status": "executable-provider-adapter"
     }
   ],
   "sector_coverage": [
