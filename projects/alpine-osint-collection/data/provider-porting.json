@@ -759,10 +759,10 @@
       "kind": "public-nft-collection-and-token-metadata",
       "base_url": "https://api.opensea.io/api/v2",
       "docs": "https://docs.opensea.io/reference",
-      "scope": "Public NFT collection, token and marketplace metadata for catalogue research; do not profile wallet owners, deanonymize individuals or infer sensitive traits.",
-      "authentication": "API key required for current API access; quotas and terms apply.",
-      "license": "OpenSea API terms and underlying creator/content rights apply.",
-      "adapter_status": "reference-only",
+      "scope": "Read-only OpenSea API v2 collection metadata and aggregate collection statistics by slug. Wallet, owner, account, NFT holder and individual transaction lookups are not exposed.",
+      "authentication": "OPENSEA_API_KEY required in x-api-key header",
+      "license": "OpenSea API terms and underlying collection/content rights apply; API quotas and key expiration depend on plan",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -1408,8 +1408,8 @@
   ],
   "totals": {
     "provider_records": 66,
-    "executable_integrations": 52,
-    "reference_only": 14,
+    "executable_integrations": 53,
+    "reference_only": 13,
     "production_approved": 0
   }
 }
