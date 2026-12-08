@@ -1145,6 +1145,22 @@
       "license": "Eurostat dataset-specific reuse conditions and European Commission reuse notices apply; preserve source, update and dataset metadata.",
       "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "macrostrat",
+      "name": "Macrostrat Public Geoscience API v2",
+      "sector_ids": [
+        "science",
+        "maps-geolocation-transport"
+      ],
+      "kind": "public-geological-reference-data",
+      "base_url": "https://macrostrat.org/api/v2",
+      "docs": "https://www.macrostrat.org/docs/data-services",
+      "scope": "Read-only public geological columns, stratigraphic units and allowlisted geologic lexicon dictionaries. Query filters are restricted to age, chronostratigraphic interval, lithology and environment; latitude/longitude and location-based filters are not exposed. Returned records are bounded to 1-50.",
+      "authentication": "Public API; no key required",
+      "license": "CC-BY 4.0; preserve Macrostrat attribution and source references in records.",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
