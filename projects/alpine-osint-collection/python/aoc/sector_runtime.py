@@ -812,6 +812,41 @@ def _remote(cap,q,n):
         if q.strip().lower().startswith(("nvd:","cve:")): return _nvd_search(q.strip(),n)
         u=_url("https://api.github.com/search/repositories",{"q":q,"per_page":_limit(n),"sort":"updated"})
         return "GitHub REST API",u,_json(u,headers={"Accept":"application/vnd.github+json"}).get("items",[])
+    if cap=="crossref" and q.strip().lower().startswith("whoafro:"):
+        spec=q.strip()[len("whoafro:"):]
+        if spec.lower().startswith("indicators:"):
+            term=spec.split(":",1)[1].strip()
+            if not term: raise RuntimeError("use whoafro:indicators:SEARCH_TERM")
+            url="https://data.afro.who.int/api/indicators"
+            payload=_json(url)
+            if not isinstance(payload,list): raise RuntimeError("WHO AFRO indicator catalog returned an unexpected response")
+            needle=term.casefold()
+            rows=[]
+            for item in payload:
+                if not isinstance(item,dict): continue
+                text=" ".join(str(item.get(k,"")) for k in ("indicator_code","dataset_table","column_name","indicator_name","name","description"))
+                if needle in text.casefold():
+                    rows.append({k:item[k] for k in ("indicator_code","dataset_table","column_name","indicator_name","name","description","example_url") if k in item})
+            return "WHO AFRO Regional Data Hub indicator catalog",url,{"total_indicators":len(payload),"match_count":len(rows),"results":rows[:_limit(n)]}
+        if spec.lower().startswith("data:"):
+            fields=spec.split(":",1)[1].split("|")
+            if len(fields) not in (2,3): raise RuntimeError("use whoafro:data:DATASET|INDICATOR[|PERIOD], e.g. whoafro:data:dpc_who_gho_malaria|MALARIA_CONF_CASES|Y/2020/2024")
+            dataset,indicator=(x.strip() for x in fields[:2])
+            if not re.fullmatch(r"[A-Za-z0-9_]{1,120}",dataset) or not re.fullmatch(r"[A-Za-z0-9_]{1,120}",indicator):
+                raise RuntimeError("WHO AFRO dataset and indicator codes must contain only letters, digits and underscores")
+            path=["ck","ic",dataset]
+            if len(fields)==3 and fields[2].strip():
+                period=fields[2].strip()
+                if not re.fullmatch(r"(?:Y|W|M|D)/[0-9]{1,8}(?:/[0-9]{1,8})?",period):
+                    raise RuntimeError("WHO AFRO period must use Y/YYYY[/YYYY], W/YYYYWW[/YYYYWW], M/YYYYMM[/YYYYMM], or D/YYYYMMDD[/YYYYMMDD]")
+                path.extend(period.split("/"))
+            path.append(indicator+".json")
+            url="https://data.afro.who.int/api/data/"+"/".join(urllib.parse.quote(x,safe="") for x in path)
+            payload=_json(url)
+            if isinstance(payload,list):
+                return "WHO AFRO Regional Data Hub public indicator API",url,{"rows":payload[:_limit(n)],"returned_rows":min(len(payload),_limit(n)),"source_row_count":len(payload),"note":"public aggregate indicator data; cite the Data Hub and the source listed in the returned dataset"}
+            return "WHO AFRO Regional Data Hub public indicator API",url,payload
+        raise RuntimeError("use whoafro:indicators:SEARCH_TERM or whoafro:data:DATASET|INDICATOR[|PERIOD]")
     if cap=="crossref" and q.strip().lower().startswith("govinfo:"): return _govinfo_search(q.strip()[len("govinfo:"):],n)
     if cap=="crossref" and q.strip().lower().startswith("gbif:"): return _gbif_taxon(q.strip()[len("gbif:"):],n)
     if cap=="crossref" and q.strip().lower().startswith("census:"): return _census_search(q.strip()[len("census:"):],n)
@@ -1018,6 +1053,16 @@ def _remote(cap,q,n):
         if not key: raise RuntimeError("set GOOGLE_FACTCHECK_API_KEY for the optional Fact Check API")
         u=_url("https://factchecktools.googleapis.com/v1alpha1/claims:search",{"query":q,"pageSize":_limit(n),"key":key})
         return "Google Fact Check Tools API",u.split("&key=")[0],_json(u).get("claims",[])
+    if cap=="openc" and q.strip().lower().startswith("usaspending:"):
+        term=q.strip()[len("usaspending:"):].strip()
+        if not term or len(term)>200: raise RuntimeError("use usaspending:KEYWORD (1-200 characters)")
+        url="https://api.usaspending.gov/api/v2/search/spending_by_award/"
+        body={"filters":{"keywords":[term],"award_type_codes":["A","B","C","D"]},
+              "fields":["Award ID","Description","Start Date","End Date","Award Amount","Awarding Agency","Awarding Sub Agency","Funding Agency","Funding Sub Agency","Contract Award Type","Award Type"],
+              "limit":_limit(n),"page":1,"sort":"Award Amount","order":"desc","subawards":False}
+        payload=_json(url,json.dumps(body).encode("utf-8"),{"Content-Type":"application/json","Accept":"application/json"})
+        results=payload.get("results",[]) if isinstance(payload,dict) else []
+        return "USAspending.gov public award search API",url,{"results":results[:_limit(n)],"page_metadata":payload.get("page_metadata",{}),"note":"public U.S. federal award metadata only; recipient names and individual-recipient searches are intentionally excluded"}
     if cap=="openc" and q.strip().lower().startswith("findtender:"):
         return _findtender(q.strip()[len("findtender:"):],n)
     if cap=="openc":
