@@ -51,7 +51,11 @@
     ],
     "existing_adapters": [
       "usgs-earthquake",
-      "transitland-rest-api"
+      "transitland-rest-api",
+      "openstreetmap-overpass",
+      "nws",
+      "open-meteo",
+      "openaq"
     ],
     "adapter_porting": "OpenStreetMap Overpass and Transitland feed-catalog discovery implemented; additional map and transport providers remain to be ported",
     "source_reference_ids": [
@@ -62,9 +66,16 @@
     "source_discovery": "references-attached"
   },
   "documentation_reference_ids": [
-    "doc-maps-geolocation-transport-1"
+    "doc-maps-geolocation-transport-1",
+    "doc-maps-geolocation-transport-2",
+    "doc-maps-geolocation-transport-3",
+    "doc-maps-geolocation-transport-4",
+    "doc-maps-geo-usgs",
+    "doc-maps-geo-nws",
+    "doc-maps-geo-openmeteo",
+    "doc-maps-geo-openaq"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use coarse/public geographic layers and aggregate transport or hazard datasets. Never derive or expose a private person's precise location, routes, routines, or tactical positioning.",
-  "implementation_note": "The runtime supports bounded OpenStreetMap amenity queries and Transitland public feed-catalog discovery for GTFS, GTFS-Realtime, GBFS and MDS. Transitland requires TRANSITLAND_API_KEY; the adapter returns feed metadata, URLs and publisher license/authorization metadata only. It does not download feeds or track vehicles. Remaining subsectors require separate provider implementations."
+  "implementation_note": "The runtime supports bounded OpenStreetMap amenity queries, Transitland feed discovery, USGS earthquake event searches, NWS point forecasts/hourly forecasts and state alerts, Open-Meteo historical weather, and OpenAQ monitoring-location/sensor measurements. Transitland requires TRANSITLAND_API_KEY; OpenAQ requires OPENAQ_API_KEY. Outputs are bounded by --limit; precise-person location inference and vehicle tracking are out of scope."
 }
