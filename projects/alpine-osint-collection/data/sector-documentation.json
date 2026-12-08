@@ -1106,6 +1106,18 @@
       "license_note": "SPDX License List terms and source repository notices apply; metadata is not a legal opinion.",
       "safety_rationale": "Software supply-chain and license inventory metadata; no personal data or targeting.",
       "status": "executable-provider-adapter"
+    },
+    {
+      "id": "doc-toolkits-scorecard-1",
+      "sector_id": "toolkits",
+      "source_name": "OpenSSF Scorecard REST API and public result documentation",
+      "url": "https://api.scorecard.dev/projects/github.com/ossf/scorecard",
+      "documentation_url": "https://github.com/ossf/scorecard",
+      "scope": "Precomputed public repository supply-chain posture results, aggregate score, individual check results, scan date and engine version.",
+      "access_expectation": "Public GET endpoint; results are only available for projects published to the public API.",
+      "license_note": "OpenSSF states public API data is licensed under CDLA Permissive 2.0; scores are heuristic signals and not a security verdict.",
+      "safety_rationale": "Defensive software supply-chain metadata for public repositories; no scanning or access to private systems.",
+      "status": "executable-provider-adapter"
     }
   ],
   "sector_coverage": [
