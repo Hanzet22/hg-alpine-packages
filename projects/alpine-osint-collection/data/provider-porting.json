@@ -637,10 +637,10 @@
       "kind": "local-user-supplied-image-processing",
       "base_url": "https://docs.opencv.org/",
       "docs": "https://docs.opencv.org/4.x/d7/dbd/group__imgproc.html",
-      "scope": "Local processing of user-supplied or authorized images for non-identifying transformations, quality analysis and image metadata handling; no face recognition or person identification.",
-      "authentication": "Local library; no service credentials.",
-      "license": "OpenCV license and bundled third-party notices apply.",
-      "adapter_status": "reference-only",
+      "scope": "Optional local OpenCV technical image quality metrics (luminance, contrast and Laplacian variance) for user-supplied images with known dimensions up to 40 megapixels. No object, face, identity or person tracking.",
+      "authentication": "Optional local OpenCV Python package; no service credentials",
+      "license": "OpenCV license and distribution conditions apply; user-supplied image rights remain with their owners",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -1408,8 +1408,8 @@
   ],
   "totals": {
     "provider_records": 66,
-    "executable_integrations": 54,
-    "reference_only": 12,
+    "executable_integrations": 55,
+    "reference_only": 11,
     "production_approved": 0
   }
 }
