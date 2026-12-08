@@ -198,3 +198,44 @@ def test_eurostat_rejects_unbounded_or_fine_geography_before_network(monkeypatch
         sector_runtime._remote("crossref", "eurostat:demo_r_d3dens|geoLevel=nuts3", 5)
     with pytest.raises(RuntimeError, match="mutually exclusive"):
         sector_runtime._remote("crossref", "eurostat:demo_r_d3dens|geo=DE|geoLevel=country", 5)
+
+
+def test_macrostrat_columns_query_is_bounded_and_geology_only(monkeypatch):
+    from aoc import sector_runtime
+    captured = {}
+    def fake_json(url, data=None, headers=None):
+        captured["url"] = url
+        return {"success": {"license": "CC-BY 4.0", "data": [{"col_id": 1}, {"col_id": 2}, {"col_id": 3}]}}
+    monkeypatch.setattr(sector_runtime, "_json", fake_json)
+    provider, url, result = sector_runtime._remote("crossref", "macrostrat:columns|interval_name=Permian|lith_type=carbonate", 2)
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+    assert provider == "Macrostrat public geology API v2"
+    assert query["interval_name"] == ["Permian"]
+    assert query["lith_type"] == ["carbonate"]
+    assert query["response"] == ["short"]
+    assert "lat" not in query and "lng" not in query
+    assert result["response"]["success"]["returned_records"] == 2
+    assert len(result["response"]["success"]["data"]) == 2
+    assert result["license"] == "CC-BY 4.0"
+
+
+def test_macrostrat_definitions_are_allowlisted(monkeypatch):
+    from aoc import sector_runtime
+    monkeypatch.setattr(sector_runtime, "_json", lambda url, **_kwargs: {"success": {"data": [{"id": 1}]}})
+    provider, url, result = sector_runtime._remote("crossref", "macrostrat:defs:lithologies", 5)
+    assert provider == "Macrostrat public geology API v2"
+    assert url == "https://macrostrat.org/api/v2/defs/lithologies"
+    assert result["response"]["success"]["data"] == [{"id": 1}]
+
+
+def test_macrostrat_rejects_coordinates_unbounded_age_and_unknown_routes_before_network(monkeypatch):
+    from aoc import sector_runtime
+    monkeypatch.setattr(sector_runtime, "_json", lambda *_a, **_k: pytest.fail("invalid selector must not call network"))
+    with pytest.raises(RuntimeError, match="coordinate and location queries are not exposed"):
+        sector_runtime._remote("crossref", "macrostrat:columns", 5)
+    with pytest.raises(RuntimeError, match="coordinate and location queries are not exposed"):
+        sector_runtime._remote("crossref", "macrostrat:columns|lat=43|lng=-89", 5)
+    with pytest.raises(RuntimeError, match="between 0 and 4600"):
+        sector_runtime._remote("crossref", "macrostrat:columns|age=9999", 5)
+    with pytest.raises(RuntimeError, match="definitions are limited"):
+        sector_runtime._remote("crossref", "macrostrat:defs:private-records", 5)
