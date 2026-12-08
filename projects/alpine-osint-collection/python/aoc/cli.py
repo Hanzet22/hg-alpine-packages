@@ -164,7 +164,7 @@ def catalog_export(category: str | None, output_format: str, output: str | None)
 def main() -> int:
     parser = argparse.ArgumentParser(
         prog="osint",
-        description="Online-capable Alpine OSINT Collection registry",
+        description="Alpine OSINT Collection functional sector research suite",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -278,9 +278,27 @@ def main() -> int:
     indicator.add_argument("--per-page", type=int, default=50, help="Rows per page (1-100)")
     indicator.add_argument("--page", type=int, default=1, help="One-based result page")
 
+    sector = sub.add_parser("sector", help="Run an executable OSINT sector module")
+    sector_sub = sector.add_subparsers(dest="sector_command", required=True)
+    sector_sub.add_parser("list", help="List all functional sector modules")
+    sector_run = sector_sub.add_parser("run", help="Run a public-source adapter or local analysis")
+    sector_run.add_argument("sector_id")
+    sector_run.add_argument("query")
+    sector_run.add_argument("--limit", type=int, default=20)
+    sector_run.add_argument("--output")
+
     sub.add_parser("version", help="Show version")
     args = parser.parse_args()
 
+    if args.command == "sector":
+        from aoc import sector_runtime
+        if args.sector_command == "list":
+            return sector_runtime.emit(sector_runtime.list_sectors())
+        try:
+            return sector_runtime.emit(sector_runtime.run_sector(args.sector_id,args.query,args.limit),args.output)
+        except (RuntimeError,OSError,ValueError) as error:
+            print(f"sector error: {error}",file=sys.stderr)
+            return 2
     if args.command == "version":
         from aoc import __version__
         print(f"aoc {__version__}")
