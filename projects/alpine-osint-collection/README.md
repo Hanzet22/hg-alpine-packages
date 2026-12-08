@@ -32,6 +32,27 @@ The shared ingestion model uses W3C DCAT 3 for cross-catalog metadata, PROV-O fo
 
 **Porting scope:** 50/50 sector modules represented. **Not claimed:** all upstream links imported, all providers implemented, or all modules approved for Production. The restricted tree preserves high-risk sector representation without shipping operational private-person, credential, identity, leak-search, or deception workflows.
 
+## Executable sector runtime (0.8.0)
+
+All 50 sector IDs now have executable entry points. Run `osint sector list` or `osint sector run <sector-id> <query> --limit 20`. Public-source adapters use bounded, read-only API requests and preserve provider payloads. Local analysis accepts user-supplied files and records provenance, UTC collection time, and a query digest.
+
+Examples:
+
+```sh
+osint sector run trends-news "renewable energy policy"
+osint sector run science "perovskite solar cells"
+osint sector run maintainer-projects "alpine linux"
+osint sector run files ./research-notes.txt
+osint sector run data-analysis ./public-dataset.csv
+osint sector run contact-and-leak-search ./my-owned-repository-file
+```
+
+The runtime includes GDELT, Bluesky public search, Matrix public-room directory, GitHub repository search, OpenAlex, Openverse, Internet Archive, CISA KEV, OSV, SEC issuer metadata, FDIC, Open Food Facts, CoinGecko, Wikidata, OpenStreetMap Overpass and Open Contracting adapters, plus local file/text/CSV processing. Optional translation requires a user-supplied DeepL key; optional claim review requires a Google Fact Check API key.
+
+Restricted sectors are executable local privacy/defensive utilities: password hygiene, identifier/device redaction, offline alias and phone/email parsing, local secret hygiene for user-owned files, and aggregate content-pattern analysis. They do not perform private-person lookup, credential cracking, breach-database searches, subscriber lookup, account attribution, or device tracking.
+
+This is the first functional runtime tranche, not a claim that every upstream provider is ported or Production-approved. Some sector capabilities share an appropriate public-data adapter; further domain-specific adapters remain planned. Runtime tests, endpoint validation, smoke tests and CI review remain deferred as requested.
+
 ## Safety and scope
 
 AOC is a source registry and research utility, not an automated private-person search or surveillance suite. It excludes workflows for identifying or tracking private individuals, face recognition, credential discovery, leaked-data lookup, account access, and operational targeting. Domain research is limited to assets you own or are explicitly authorized to assess. Media analysis is limited to files supplied by the user or otherwise authorized media. Historical demographic sources are for aggregate archival research, not locating or profiling people. Respect source terms, privacy, sensitive-data restrictions, rate limits, and applicable law.
