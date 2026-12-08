@@ -974,6 +974,18 @@
       "license_note": "GovInfo public-domain and copyright notices apply; inspect package/granule-level rights and attribution.",
       "safety_rationale": "Official public government publications only; no individual account, wallet or private-person lookup.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-data-analysis-duckdb",
+      "sector_id": "data-analysis",
+      "source_name": "DuckDB Python API and CSV Import",
+      "url": "https://duckdb.org/docs/1.4/clients/python/overview.html",
+      "documentation_url": "https://duckdb.org/docs/1.4/data/csv/overview.html",
+      "scope": "Local in-memory analytical SQL engine and CSV reader. AOC exposes only fixed aggregate profiling, not arbitrary SQL or external data access.",
+      "access_expectation": "Optional local Python package; no service API or credentials.",
+      "license_note": "DuckDB is MIT-licensed; verify optional dependency and user-data licensing.",
+      "safety_rationale": "One exact user-supplied CSV up to 5 MiB is processed in memory; no raw rows are returned, no database is persisted, and SQL text is not user-controlled.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -1325,7 +1337,8 @@
     {
       "sector_id": "data-analysis",
       "reference_ids": [
-        "doc-data-analysis-1"
+        "doc-data-analysis-1",
+        "doc-data-analysis-duckdb"
       ],
       "status": "documented"
     },
