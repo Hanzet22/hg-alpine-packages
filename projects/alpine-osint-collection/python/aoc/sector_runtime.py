@@ -361,6 +361,38 @@ def _n8n_readonly(query,n):
         return "n8n local read-only API",url,{"executions":[{k:item[k] for k in fields if k in item} for item in rows[:n] if isinstance(item,dict)],"next_cursor":payload.get("nextCursor") if isinstance(payload,dict) else None,"note":"execution metadata only; includeData=false; no execution data, node payloads or credentials are retrieved"}
     raise RuntimeError("use n8n:workflows, n8n:executions, or n8n:executions:STATUS")
 
+def _arrow_convert(spec):
+    parts=spec.split("|")
+    if len(parts)!=2: raise RuntimeError("use arrow:/path/to/input.csv|/path/to/output.arrow")
+    source=Path(parts[0].strip()).expanduser()
+    target=Path(parts[1].strip()).expanduser()
+    if not source.is_file() or source.stat().st_size>MAX_BYTES:
+        raise RuntimeError("Arrow conversion accepts one local CSV up to 5 MiB")
+    if source.resolve().parent!=target.parent.resolve() or target.suffix.lower()!=".arrow" or target.exists():
+        raise RuntimeError("Arrow output must be a new .arrow file in the same directory as the input; existing files are never overwritten")
+    try:
+        import pyarrow as pa
+        import pyarrow.csv as pacsv
+    except ImportError:
+        raise RuntimeError("install the optional PyArrow package to use arrow:INPUT.csv|OUTPUT.arrow") from None
+    try:
+        table=pacsv.read_csv(str(source.resolve()))
+        if table.num_columns>200 or table.num_rows>1000000:
+            raise RuntimeError("Arrow conversion is limited to 200 columns and 1,000,000 rows")
+        with pa.OSFile(str(target.resolve()),"wb") as sink:
+            with pa.ipc.new_file(sink,table.schema) as writer:
+                writer.write_table(table)
+        size=target.stat().st_size
+        if size>25*1024*1024:
+            target.unlink(missing_ok=True)
+            raise RuntimeError("Arrow IPC output exceeds the 25 MiB output limit")
+        return [{"input":source.name,"output":target.name,"format":"Arrow IPC file","rows":table.num_rows,"columns":table.num_columns,"schema":[{"name":field.name,"type":str(field.type)} for field in list(table.schema)[:200]],"output_bytes":size,"output_sha256":hashlib.sha256(target.read_bytes()).hexdigest(),"note":"local CSV-to-Arrow conversion; no upload, no overwrite, and output is created beside the input"}]
+    except RuntimeError:
+        raise
+    except Exception as exc:
+        if target.exists(): target.unlink(missing_ok=True)
+        raise RuntimeError("PyArrow could not convert the supplied CSV: "+type(exc).__name__) from None
+
 def _remote(cap,q,n):
     if cap=="uspto-trademark":
         key=os.getenv("USPTO_ODP_API_KEY")
@@ -1067,6 +1099,8 @@ def _local(cap,q,n):
         base.update({"metadata_reader":"ffprobe","format":{k:v for k,v in (parsed.get("format") or {}).items() if k in {"format_name","duration","size","bit_rate"}},"streams":selected[:_limit(n)],"note":"local technical media metadata only; embedded tags, GPS, creator identity and media content are not extracted"})
         return [base]
     if cap=="file":
+        if q.strip().lower().startswith("arrow:"):
+            return _arrow_convert(q.split(":",1)[1].strip())
         if q.strip().lower().startswith("tika:"):
             return _tika_local_metadata(q.split(":",1)[1].strip())
         archive_mode=q.strip().lower().startswith("archive:")
@@ -1106,6 +1140,8 @@ def _local(cap,q,n):
         phones=len(re.findall(r"(?<!\w)(?:\+?\d[\d(). -]{5,}\d)(?!\w)",t))
         return [{"file":filename,"characters":len(t),"lines":len(t.splitlines()),"paragraphs":len([x for x in re.split(r"\n\s*\n",t) if x.strip()]),"sentences":len(re.findall(r"[.!?]+",t)),"words":len(words),"unique_words":len(set(words)),"lexical_diversity":round(len(set(words))/len(words),4) if words else 0.0,"average_word_length":round(sum(map(len,words))/len(words),2) if words else 0.0,"top_terms":Counter(x for x in words if len(x)>2).most_common(20),"top_bigrams":[{"terms":" ".join(k),"count":v} for k,v in bigrams.most_common(10)],"top_trigrams":[{"terms":" ".join(k),"count":v} for k,v in trigrams.most_common(10)],"contact_pattern_counts":{"email_like":emails,"url_like":urls,"phone_like":phones},"sha256":hashlib.sha256(t.encode()).hexdigest(),"privacy_note":"aggregate text statistics and pattern counts only; no contact values are extracted"}]
     if cap=="csv":
+        if q.strip().lower().startswith("arrow:"):
+            return _arrow_convert(q.split(":",1)[1].strip())
         if q.strip().lower().startswith("duckdb:"):
             return _duckdb_csv_profile(q.split(":",1)[1].strip())
         p=Path(q).expanduser()
