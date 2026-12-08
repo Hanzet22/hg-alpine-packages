@@ -998,6 +998,18 @@
       "license_note": "Open Government Licence v3.0 except where otherwise stated in individual notices.",
       "safety_rationale": "Procurement notice and buyer-organization information only; no authenticated eSender submissions, private account records or live shipment tracking.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-automation-n8n-api",
+      "sector_id": "automation",
+      "source_name": "n8n Public REST API",
+      "url": "https://docs.n8n.io/connect/n8n-api/",
+      "documentation_url": "https://docs.n8n.io/connect/n8n-api/authentication",
+      "scope": "Read-only workflow metadata and execution summaries on an explicitly user-owned local n8n instance.",
+      "access_expectation": "N8N_API_KEY or AOC_N8N_API_KEY in X-N8N-API-KEY; AOC_N8N_URL is restricted to HTTP localhost/loopback; GET requests only.",
+      "license_note": "n8n Sustainable Use License and applicable service terms apply.",
+      "safety_rationale": "No workflow mutation or execution; nodes, credentials, secrets and execution payloads are never retrieved; API key is sent only to loopback.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -1226,7 +1238,8 @@
     {
       "sector_id": "automation",
       "reference_ids": [
-        "doc-automation-1"
+        "doc-automation-1",
+        "doc-automation-n8n-api"
       ],
       "status": "documented"
     },
