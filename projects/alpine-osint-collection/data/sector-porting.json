@@ -9,12 +9,12 @@
     "public_modules": 43,
     "restricted_modules": 7,
     "ported_modules": 50,
-    "provider_adapters_existing": 70,
+    "provider_adapters_existing": 71,
     "documented_sectors": 50,
-    "documentation_references": 96,
-    "provider_source_records": 71,
+    "documentation_references": 97,
+    "provider_source_records": 72,
     "sectors_with_provider_records": 43,
-    "existing_adapters": 129,
+    "existing_adapters": 130,
     "reference_only_providers": 1,
     "production_approved_providers": 0
   },
@@ -47,12 +47,14 @@
         "gbif",
         "openstreetmap-overpass",
         "transitland-rest-api",
-        "nasa-eonet-v3"
+        "nasa-eonet-v3",
+        "usgs-water-ogc-api"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-maps-geolocation-transport-1",
-        "doc-maps-eonet-1"
+        "doc-maps-eonet-1",
+        "doc-maps-usgs-water-1"
       ],
       "documentation_state": "documented",
       "provider_ids": [
@@ -64,7 +66,8 @@
         "gbif",
         "openstreetmap-overpass",
         "transitland-rest-api",
-        "nasa-eonet-v3"
+        "nasa-eonet-v3",
+        "usgs-water-ogc-api"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "osm",
