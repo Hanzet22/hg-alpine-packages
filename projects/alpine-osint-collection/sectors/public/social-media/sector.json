@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "sector_id": "social-media",
+  "name": "Social Media",
+  "taxonomy_source": "https://github.com/cipher387/osint_stuff_tool_collection",
+  "review_class": "privacy-review",
+  "taxonomy_default_state": "review-required",
+  "porting_state": "ported-scaffold",
+  "distribution": {
+    "class": "public",
+    "production_default": true,
+    "reason": "Public/authorized/user-provided data scope; provider-specific review still applies."
+  },
+  "subsectors": [
+    "platform-specific public content",
+    "video platforms",
+    "forums and communities",
+    "professional networks",
+    "creator platforms",
+    "gaming communities",
+    "open-source communities"
+  ],
+  "ingestion": {
+    "supported_modes": [
+      "public-aggregate-metadata",
+      "user-authorized-export"
+    ],
+    "canonical_record": "../_shared/RECORD.schema.json",
+    "provider_manifest": "../_shared/PROVIDER-MANIFEST.schema.json",
+    "pipeline_stages": [
+      "source-discovery",
+      "provenance-capture",
+      "license-and-access-metadata",
+      "bounded-acquisition",
+      "normalization",
+      "redaction-and-minimization",
+      "local-storage-or-export"
+    ],
+    "existing_adapters": [],
+    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "source_reference_ids": [],
+    "source_discovery": "not-yet-reviewed"
+  },
+  "capability_boundary": "Limit to public-interest content, aggregate trends, platform-provided public APIs, and user-authorized exports. No bulk profile enumeration, private-account access, or dossier generation.",
+  "implementation_note": "This module defines the sector ingestion contract and source scope. It does not claim every upstream tool has a live adapter."
+}

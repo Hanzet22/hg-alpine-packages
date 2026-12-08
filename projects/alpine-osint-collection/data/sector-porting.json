@@ -1,0 +1,738 @@
+{
+  "schema_version": 1,
+  "project": "Alpine OSINT Collection",
+  "baseline_commit": "da7cc5413647b64b304261f730c7c37bfa565dba",
+  "taxonomy_source": "https://github.com/cipher387/osint_stuff_tool_collection",
+  "purpose": "Complete module-level port of all 50 upstream taxonomy sectors. This index tracks repository representation separately from provider imports, adapters, and Production approval.",
+  "totals": {
+    "sectors": 50,
+    "public_modules": 43,
+    "restricted_modules": 7,
+    "ported_modules": 50,
+    "provider_adapters_existing": 6
+  },
+  "status_legend": {
+    "ported_scaffold": "sector metadata, documentation, directory placement, and shared ingestion contract are present",
+    "provider_source_porting": "source-specific records and adapters are a subsequent implementation layer",
+    "restricted": "retained in source tree but excluded from Production by default"
+  },
+  "sectors": [
+    {
+      "sector_id": "maps-geolocation-transport",
+      "name": "Maps, Geolocation and Transport",
+      "review_class": "sensitive-location-review",
+      "module_path": "sectors/public/maps-geolocation-transport",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 19,
+      "reference_ids": [
+        "geoboundaries-api",
+        "openstreetmap-api",
+        "natural-earth"
+      ],
+      "existing_adapters": [
+        "usgs-earthquake"
+      ],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "social-media",
+      "name": "Social Media",
+      "review_class": "privacy-review",
+      "module_path": "sectors/public/social-media",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 7,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "messengers",
+      "name": "Messengers",
+      "review_class": "privacy-review",
+      "module_path": "sectors/public/messengers",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 7,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "domain-ip-links",
+      "name": "Domain, IP and Links",
+      "review_class": "authorization-required",
+      "module_path": "sectors/public/domain-ip-links",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 19,
+      "reference_ids": [
+        "osv-api",
+        "github-rest-api"
+      ],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "text-analysis",
+      "name": "Text Analysis",
+      "review_class": "standard-review",
+      "module_path": "sectors/public/text-analysis",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "audio",
+      "name": "Sound Identification and Analysis",
+      "review_class": "user-supplied-media",
+      "module_path": "sectors/public/audio",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "video",
+      "name": "Video Editing and Analysis",
+      "review_class": "user-supplied-media",
+      "module_path": "sectors/public/video",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 1,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "image-search",
+      "name": "Image Search",
+      "review_class": "privacy-review",
+      "module_path": "sectors/public/image-search",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 3,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "image-analysis",
+      "name": "Image Analysis",
+      "review_class": "privacy-review",
+      "module_path": "sectors/public/image-analysis",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 2,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "cryptocurrency",
+      "name": "Cryptocurrencies",
+      "review_class": "financial-and-privacy-review",
+      "module_path": "sectors/public/cryptocurrency",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "code",
+      "name": "Code",
+      "review_class": "standard-review",
+      "module_path": "sectors/public/code",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [
+        "github-rest-api",
+        "osv-api",
+        "spdx-spec"
+      ],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "search-engines",
+      "name": "Search Engines",
+      "review_class": "source-and-content-review",
+      "module_path": "sectors/public/search-engines",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 8,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "iot",
+      "name": "Internet of Things",
+      "review_class": "authorization-required",
+      "module_path": "sectors/public/iot",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 1,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "archives",
+      "name": "Archives",
+      "review_class": "public-content-review",
+      "module_path": "sectors/public/archives",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 3,
+      "reference_ids": [
+        "internet-archive-cdx"
+      ],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "fact-checking",
+      "name": "Fact-checking",
+      "review_class": "standard-review",
+      "module_path": "sectors/public/fact-checking",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [
+        "gdelt-docs"
+      ],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "datasets",
+      "name": "Datasets",
+      "review_class": "public-data-review",
+      "module_path": "sectors/public/datasets",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [
+        "data-gov-api",
+        "world-bank-api"
+      ],
+      "existing_adapters": [
+        "openaq",
+        "noaa-cdo",
+        "nws",
+        "usgs-earthquake",
+        "world-bank",
+        "open-meteo"
+      ],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "science",
+      "name": "Science",
+      "review_class": "public-research-review",
+      "module_path": "sectors/public/science",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [
+        "crossref-rest-api",
+        "openalex-api",
+        "gbif-api"
+      ],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "passwords",
+      "name": "Passwords",
+      "review_class": "credential-risk",
+      "module_path": "sectors/restricted/passwords",
+      "distribution": "restricted",
+      "production_default": false,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "restricted-module-design-review"
+    },
+    {
+      "sector_id": "emails",
+      "name": "Emails",
+      "review_class": "privacy-review",
+      "module_path": "sectors/public/emails",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 1,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "ids",
+      "name": "IDs",
+      "review_class": "identity-risk",
+      "module_path": "sectors/restricted/ids",
+      "distribution": "restricted",
+      "production_default": false,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "restricted-module-design-review"
+    },
+    {
+      "sector_id": "nicknames",
+      "name": "Nicknames",
+      "review_class": "identity-risk",
+      "module_path": "sectors/restricted/nicknames",
+      "distribution": "restricted",
+      "production_default": false,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "restricted-module-design-review"
+    },
+    {
+      "sector_id": "phone-numbers",
+      "name": "Phone Numbers",
+      "review_class": "private-contact-risk",
+      "module_path": "sectors/restricted/phone-numbers",
+      "distribution": "restricted",
+      "production_default": false,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "restricted-module-design-review"
+    },
+    {
+      "sector_id": "contact-and-leak-search",
+      "name": "Universal Contact Search and Leaks Search",
+      "review_class": "prohibited-capability-review",
+      "module_path": "sectors/restricted/contact-and-leak-search",
+      "distribution": "restricted",
+      "production_default": false,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "restricted-module-design-review"
+    },
+    {
+      "sector_id": "sock-puppets",
+      "name": "Sock Puppets",
+      "review_class": "deception-risk",
+      "module_path": "sectors/restricted/sock-puppets",
+      "distribution": "restricted",
+      "production_default": false,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "restricted-module-design-review"
+    },
+    {
+      "sector_id": "language-translation",
+      "name": "Language and Translation Tools",
+      "review_class": "standard-review",
+      "module_path": "sectors/public/language-translation",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "noosint",
+      "name": "NOOSINT Tools",
+      "review_class": "standard-review",
+      "module_path": "sectors/public/noosint",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "visualization",
+      "name": "Visualization Tools",
+      "review_class": "standard-review",
+      "module_path": "sectors/public/visualization",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [
+        "geoboundaries-api",
+        "natural-earth"
+      ],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "web-capture",
+      "name": "Web Capturing Tools",
+      "review_class": "authorization-and-privacy-review",
+      "module_path": "sectors/public/web-capture",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [
+        "internet-archive-cdx"
+      ],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "automation",
+      "name": "Routine and Data Extraction Automation",
+      "review_class": "authorization-and-privacy-review",
+      "module_path": "sectors/public/automation",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [
+        "github-rest-api"
+      ],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "browser-analysis",
+      "name": "Browser Analysis",
+      "review_class": "privacy-review",
+      "module_path": "sectors/public/browser-analysis",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "files",
+      "name": "Files",
+      "review_class": "user-supplied-content",
+      "module_path": "sectors/public/files",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [
+        "spdx-spec"
+      ],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "device-identifiers",
+      "name": "IMEI and Serial Numbers",
+      "review_class": "identity-risk",
+      "module_path": "sectors/restricted/device-identifiers",
+      "distribution": "restricted",
+      "production_default": false,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "restricted-module-design-review"
+    },
+    {
+      "sector_id": "nft",
+      "name": "NFT",
+      "review_class": "financial-and-public-data-review",
+      "module_path": "sectors/public/nft",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "trends-news",
+      "name": "Keywords, Trends and News Analytics",
+      "review_class": "public-content-review",
+      "module_path": "sectors/public/trends-news",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [
+        "gdelt-docs"
+      ],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "apps-programs",
+      "name": "Apps and Programs",
+      "review_class": "standard-review",
+      "module_path": "sectors/public/apps-programs",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [
+        "osv-api",
+        "github-rest-api",
+        "spdx-spec"
+      ],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "real-estate",
+      "name": "Real Estate",
+      "review_class": "privacy-and-sensitive-location-review",
+      "module_path": "sectors/public/real-estate",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [
+        "geoboundaries-api",
+        "natural-earth"
+      ],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "company-intelligence",
+      "name": "Company Information Search",
+      "review_class": "public-organization-data",
+      "module_path": "sectors/public/company-intelligence",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [
+        "open-contracting-data"
+      ],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "advertising-intelligence",
+      "name": "Advertising Intelligence",
+      "review_class": "public-organization-data",
+      "module_path": "sectors/public/advertising-intelligence",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "bank-intelligence",
+      "name": "Bank Information Search",
+      "review_class": "financial-and-privacy-review",
+      "module_path": "sectors/public/bank-intelligence",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "brand-trademark",
+      "name": "Brand and Trademark Information",
+      "review_class": "public-organization-data",
+      "module_path": "sectors/public/brand-trademark",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [
+        "spdx-spec"
+      ],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "tender-shipment",
+      "name": "Tender and Shipment Information",
+      "review_class": "privacy-and-sensitive-location-review",
+      "module_path": "sectors/public/tender-shipment",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [
+        "open-contracting-data"
+      ],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "commerce",
+      "name": "Amazon and E-commerce",
+      "review_class": "public-commerce-data",
+      "module_path": "sectors/public/commerce",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [
+        "open-food-facts-api"
+      ],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "movies",
+      "name": "Movies",
+      "review_class": "copyright-review",
+      "module_path": "sectors/public/movies",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "streaming",
+      "name": "Netflix and Streaming",
+      "review_class": "copyright-review",
+      "module_path": "sectors/public/streaming",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "tv-radio",
+      "name": "TV and Radio",
+      "review_class": "public-content-review",
+      "module_path": "sectors/public/tv-radio",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [
+        "gdelt-docs"
+      ],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "data-analysis",
+      "name": "Databases and Data Analysis",
+      "review_class": "data-governance-review",
+      "module_path": "sectors/public/data-analysis",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [
+        "world-bank-api",
+        "data-gov-api"
+      ],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "os-emulators",
+      "name": "Online OS Emulators",
+      "review_class": "standard-review",
+      "module_path": "sectors/public/os-emulators",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "virtual-machines",
+      "name": "Virtual Machines and Linux Distributions",
+      "review_class": "standard-review",
+      "module_path": "sectors/public/virtual-machines",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "toolkits",
+      "name": "Tools Collections and Toolkits",
+      "review_class": "capability-review",
+      "module_path": "sectors/public/toolkits",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 2,
+      "reference_ids": [
+        "spdx-spec",
+        "osv-api"
+      ],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    },
+    {
+      "sector_id": "maintainer-projects",
+      "name": "Upstream Maintainer Projects",
+      "review_class": "source-and-license-review",
+      "module_path": "sectors/public/maintainer-projects",
+      "distribution": "public",
+      "production_default": true,
+      "porting_state": "ported-scaffold",
+      "subsector_count": 0,
+      "reference_ids": [
+        "github-rest-api"
+      ],
+      "existing_adapters": [],
+      "next_stage": "provider-source-porting"
+    }
+  ]
+}

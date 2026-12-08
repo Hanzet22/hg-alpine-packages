@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/aoc/provider-manifest.schema.json",
+  "title": "AOC provider manifest",
+  "type": "object",
+  "required": [
+    "provider_id",
+    "sector_ids",
+    "base_url",
+    "access_mode",
+    "authentication",
+    "license_policy",
+    "adapter_status",
+    "distribution"
+  ],
+  "properties": {
+    "provider_id": {
+      "type": "string"
+    },
+    "sector_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "base_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "documentation_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "access_mode": {
+      "enum": [
+        "public-api",
+        "public-download",
+        "user-provided",
+        "authorized-asset",
+        "reference-only"
+      ]
+    },
+    "authentication": {
+      "type": "string"
+    },
+    "license_policy": {
+      "type": "string"
+    },
+    "rate_limit_policy": {
+      "type": "string"
+    },
+    "data_scope": {
+      "type": "string"
+    },
+    "adapter_status": {
+      "enum": [
+        "reference-only",
+        "planned",
+        "implemented",
+        "production-approved",
+        "isolated"
+      ]
+    },
+    "distribution": {
+      "enum": [
+        "public",
+        "restricted"
+      ]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

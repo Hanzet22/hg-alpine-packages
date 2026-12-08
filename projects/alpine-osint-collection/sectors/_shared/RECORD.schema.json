@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/aoc/record.schema.json",
+  "title": "AOC normalized source record",
+  "type": "object",
+  "required": [
+    "record_id",
+    "sector_id",
+    "source",
+    "retrieved_at",
+    "provenance",
+    "rights",
+    "data"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sector_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "provider",
+        "canonical_url"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "dataset_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "canonical_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "retrieved_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "api",
+            "download",
+            "user-provided",
+            "authorized-local"
+          ]
+        },
+        "query_fingerprint": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "upstream_record_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "required": [
+        "access_level",
+        "license_status"
+      ],
+      "properties": {
+        "access_level": {
+          "enum": [
+            "public",
+            "restricted-public",
+            "user-provided",
+            "authorized",
+            "unknown"
+          ]
+        },
+        "license_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "license_status": {
+          "enum": [
+            "identified",
+            "dataset-specific-review",
+            "unknown",
+            "not-applicable"
+          ]
+        },
+        "attribution": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "data": {
+      "type": "object"
+    },
+    "minimization": {
+      "type": "object",
+      "properties": {
+        "redactions_applied": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "personal_data_present": {
+          "type": "boolean"
+        },
+        "retention_class": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

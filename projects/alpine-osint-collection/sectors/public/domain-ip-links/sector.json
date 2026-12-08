@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "sector_id": "domain-ip-links",
+  "name": "Domain, IP and Links",
+  "taxonomy_source": "https://github.com/cipher387/osint_stuff_tool_collection",
+  "review_class": "authorization-required",
+  "taxonomy_default_state": "review-required",
+  "porting_state": "ported-scaffold",
+  "distribution": {
+    "class": "public",
+    "production_default": true,
+    "reason": "Public/authorized/user-provided data scope; provider-specific review still applies."
+  },
+  "subsectors": [
+    "authorized dorks and security research",
+    "APK analysis",
+    "searchers-scrapers-extractors-parsers",
+    "wordlist utilities",
+    "redirect lookup",
+    "cookie analysis",
+    "file metadata and downloads",
+    "backlink analysis",
+    "website analysis",
+    "favicon search",
+    "domain and IP research",
+    "subdomain inventory",
+    "cloud infrastructure",
+    "domain databases",
+    "traffic and technology lookup",
+    "directory discovery",
+    "source analysis",
+    "broken-link checking",
+    "URL unshortening"
+  ],
+  "ingestion": {
+    "supported_modes": [
+      "public-metadata",
+      "authorized-owned-assets"
+    ],
+    "canonical_record": "../_shared/RECORD.schema.json",
+    "provider_manifest": "../_shared/PROVIDER-MANIFEST.schema.json",
+    "pipeline_stages": [
+      "source-discovery",
+      "provenance-capture",
+      "license-and-access-metadata",
+      "bounded-acquisition",
+      "normalization",
+      "redaction-and-minimization",
+      "local-storage-or-export"
+    ],
+    "existing_adapters": [],
+    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "source_reference_ids": [
+      "osv-api",
+      "github-rest-api"
+    ],
+    "source_discovery": "references-attached"
+  },
+  "capability_boundary": "Security and infrastructure research is restricted to operator-owned or explicitly authorized assets. No indiscriminate scanning, brute force, access-control bypass, or exploit execution.",
+  "implementation_note": "This module defines the sector ingestion contract and source scope. It does not claim every upstream tool has a live adapter."
+}

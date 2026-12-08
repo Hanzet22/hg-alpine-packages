@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "sector_id": "sock-puppets",
+  "name": "Sock Puppets",
+  "taxonomy_source": "https://github.com/cipher387/osint_stuff_tool_collection",
+  "review_class": "deception-risk",
+  "taxonomy_default_state": "disabled",
+  "porting_state": "ported-scaffold",
+  "distribution": {
+    "class": "restricted",
+    "production_default": false,
+    "reason": "High-risk category retained as a repository module but isolated from Production distribution."
+  },
+  "subsectors": [],
+  "ingestion": {
+    "supported_modes": [
+      "taxonomy-metadata",
+      "documentation-only"
+    ],
+    "canonical_record": "../_shared/RECORD.schema.json",
+    "provider_manifest": "../_shared/PROVIDER-MANIFEST.schema.json",
+    "pipeline_stages": [
+      "source-discovery",
+      "provenance-capture",
+      "license-and-access-metadata",
+      "bounded-acquisition",
+      "normalization",
+      "redaction-and-minimization",
+      "local-storage-or-export"
+    ],
+    "existing_adapters": [],
+    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "source_reference_ids": [],
+    "source_discovery": "not-yet-reviewed"
+  },
+  "capability_boundary": "Restricted taxonomy module only; no deceptive persona creation, impersonation, coordinated inauthentic behavior, or evasion.",
+  "implementation_note": "This module completes the sector's repository representation and schema placement only. It intentionally contains no operational lookup provider, execution recipe, or personal-data source list."
+}

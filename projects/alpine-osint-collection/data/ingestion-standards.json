@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "purpose": "Shared standards for metadata interoperability, provenance, API descriptions, and license identification across all sector ingestion modules.",
+  "standards": [
+    {
+      "id": "w3c-dcat-3",
+      "name": "W3C Data Catalog Vocabulary 3",
+      "url": "https://www.w3.org/TR/vocab-dcat-3/",
+      "scope": "cross-domain dataset and data-service metadata interoperability",
+      "status": "architecture-reference"
+    },
+    {
+      "id": "w3c-prov-o",
+      "name": "W3C PROV-O",
+      "url": "https://www.w3.org/TR/prov-o/",
+      "scope": "provenance representation for entities, activities, and agents",
+      "status": "architecture-reference"
+    },
+    {
+      "id": "openapi-specification",
+      "name": "OpenAPI Specification",
+      "url": "https://spec.openapis.org/oas/latest.html",
+      "scope": "machine-readable HTTP API descriptions",
+      "status": "architecture-reference"
+    },
+    {
+      "id": "dcat-us-3",
+      "name": "DCAT-US Schema v3.0",
+      "url": "https://resources.data.gov/resources/dcat-us3/",
+      "scope": "US public-sector dataset catalog metadata profile",
+      "status": "architecture-reference"
+    },
+    {
+      "id": "data-gov-catalog-api",
+      "name": "Data.gov Catalog API",
+      "url": "https://resources.data.gov/catalog-api/",
+      "scope": "dataset discovery and DCAT-US metadata retrieval",
+      "status": "provider-reference"
+    },
+    {
+      "id": "spdx-license-list",
+      "name": "SPDX License List",
+      "url": "https://spdx.org/licenses/",
+      "scope": "standardized software and dataset license identifiers where applicable",
+      "status": "architecture-reference"
+    },
+    {
+      "id": "usda-fas-open-data",
+      "name": "USDA Foreign Agricultural Service Open Data APIs",
+      "url": "https://apps.fas.usda.gov/opendatawebv2/",
+      "scope": "public aggregate agricultural commodity, production, supply, and trade data",
+      "status": "provider-reference"
+    }
+  ],
+  "design_rules": [
+    "Keep domain-specific payloads intact under data while normalizing only the common record envelope.",
+    "Treat DCAT as catalog metadata, not as a replacement for provider schemas.",
+    "Capture provenance and rights before data transformation.",
+    "Do not assume one provider license applies to every dataset on that provider.",
+    "Do not map personal-data or restricted access datasets into public ingestion merely because metadata is discoverable."
+  ]
+}

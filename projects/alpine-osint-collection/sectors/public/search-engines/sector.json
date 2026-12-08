@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "sector_id": "search-engines",
+  "name": "Search Engines",
+  "taxonomy_source": "https://github.com/cipher387/osint_stuff_tool_collection",
+  "review_class": "source-and-content-review",
+  "taxonomy_default_state": "review-required",
+  "porting_state": "ported-scaffold",
+  "distribution": {
+    "class": "public",
+    "production_default": true,
+    "reason": "Public/authorized/user-provided data scope; provider-specific review still applies."
+  },
+  "subsectors": [
+    "open directories",
+    "universal search",
+    "darknet and deep-web search",
+    "public bucket discovery",
+    "authorized bug-bounty and vulnerability search",
+    "file-sharing search",
+    "DuckDuckGo tools",
+    "Google tools"
+  ],
+  "ingestion": {
+    "supported_modes": [
+      "public-api",
+      "public-download",
+      "user-provided-data"
+    ],
+    "canonical_record": "../_shared/RECORD.schema.json",
+    "provider_manifest": "../_shared/PROVIDER-MANIFEST.schema.json",
+    "pipeline_stages": [
+      "source-discovery",
+      "provenance-capture",
+      "license-and-access-metadata",
+      "bounded-acquisition",
+      "normalization",
+      "redaction-and-minimization",
+      "local-storage-or-export"
+    ],
+    "existing_adapters": [],
+    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "source_reference_ids": [],
+    "source_discovery": "not-yet-reviewed"
+  },
+  "capability_boundary": "Use ordinary public web search and public directories for lawful research. Exclude darknet/leak searching, exposed credential discovery, and private-record lookup.",
+  "implementation_note": "This module defines the sector ingestion contract and source scope. It does not claim every upstream tool has a live adapter."
+}

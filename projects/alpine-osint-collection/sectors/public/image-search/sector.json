@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "sector_id": "image-search",
+  "name": "Image Search",
+  "taxonomy_source": "https://github.com/cipher387/osint_stuff_tool_collection",
+  "review_class": "privacy-review",
+  "taxonomy_default_state": "review-required",
+  "porting_state": "ported-scaffold",
+  "distribution": {
+    "class": "public",
+    "production_default": true,
+    "reason": "Public/authorized/user-provided data scope; provider-specific review still applies."
+  },
+  "subsectors": [
+    "reverse image search engines and automation",
+    "video search tools",
+    "image editing tools"
+  ],
+  "ingestion": {
+    "supported_modes": [
+      "public-aggregate-metadata",
+      "user-authorized-export"
+    ],
+    "canonical_record": "../_shared/RECORD.schema.json",
+    "provider_manifest": "../_shared/PROVIDER-MANIFEST.schema.json",
+    "pipeline_stages": [
+      "source-discovery",
+      "provenance-capture",
+      "license-and-access-metadata",
+      "bounded-acquisition",
+      "normalization",
+      "redaction-and-minimization",
+      "local-storage-or-export"
+    ],
+    "existing_adapters": [],
+    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "source_reference_ids": [],
+    "source_discovery": "not-yet-reviewed"
+  },
+  "capability_boundary": "Use for public non-person imagery, product/brand assets, and user-owned media. No face search, biometric identification, or locating a person from an image.",
+  "implementation_note": "This module defines the sector ingestion contract and source scope. It does not claim every upstream tool has a live adapter."
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "sector_id": "maps-geolocation-transport",
+  "name": "Maps, Geolocation and Transport",
+  "taxonomy_source": "https://github.com/cipher387/osint_stuff_tool_collection",
+  "review_class": "sensitive-location-review",
+  "taxonomy_default_state": "review-required",
+  "porting_state": "ported-scaffold",
+  "distribution": {
+    "class": "public",
+    "production_default": true,
+    "reason": "Public/authorized/user-provided data scope; provider-specific review still applies."
+  },
+  "subsectors": [
+    "social-media-and-photos",
+    "nature",
+    "aviation",
+    "maritime",
+    "railway",
+    "routes",
+    "politics-conflicts-crisis",
+    "worldwide-events",
+    "urban-industrial-infrastructure",
+    "sport-maps",
+    "culture",
+    "street-webcams",
+    "AI-geolocation",
+    "transport",
+    "communications-internet-technologies",
+    "anomalies-lost-places",
+    "street-view",
+    "satellite-aerial-imagery",
+    "other"
+  ],
+  "ingestion": {
+    "supported_modes": [
+      "public-api",
+      "public-download",
+      "user-provided-data"
+    ],
+    "canonical_record": "../_shared/RECORD.schema.json",
+    "provider_manifest": "../_shared/PROVIDER-MANIFEST.schema.json",
+    "pipeline_stages": [
+      "source-discovery",
+      "provenance-capture",
+      "license-and-access-metadata",
+      "bounded-acquisition",
+      "normalization",
+      "redaction-and-minimization",
+      "local-storage-or-export"
+    ],
+    "existing_adapters": [
+      "usgs-earthquake"
+    ],
+    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "source_reference_ids": [
+      "geoboundaries-api",
+      "openstreetmap-api",
+      "natural-earth"
+    ],
+    "source_discovery": "references-attached"
+  },
+  "capability_boundary": "Use coarse/public geographic layers and aggregate transport or hazard datasets. Never derive or expose a private person's precise location, routes, routines, or tactical positioning.",
+  "implementation_note": "This module defines the sector ingestion contract and source scope. It does not claim every upstream tool has a live adapter."
+}

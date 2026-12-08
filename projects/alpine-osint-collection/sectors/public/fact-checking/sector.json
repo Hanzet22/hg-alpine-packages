@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "sector_id": "fact-checking",
+  "name": "Fact-checking",
+  "taxonomy_source": "https://github.com/cipher387/osint_stuff_tool_collection",
+  "review_class": "standard-review",
+  "taxonomy_default_state": "review-required",
+  "porting_state": "ported-scaffold",
+  "distribution": {
+    "class": "public",
+    "production_default": true,
+    "reason": "Public/authorized/user-provided data scope; provider-specific review still applies."
+  },
+  "subsectors": [],
+  "ingestion": {
+    "supported_modes": [
+      "public-api",
+      "public-download",
+      "user-provided-data"
+    ],
+    "canonical_record": "../_shared/RECORD.schema.json",
+    "provider_manifest": "../_shared/PROVIDER-MANIFEST.schema.json",
+    "pipeline_stages": [
+      "source-discovery",
+      "provenance-capture",
+      "license-and-access-metadata",
+      "bounded-acquisition",
+      "normalization",
+      "redaction-and-minimization",
+      "local-storage-or-export"
+    ],
+    "existing_adapters": [],
+    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "source_reference_ids": [
+      "gdelt-docs"
+    ],
+    "source_discovery": "references-attached"
+  },
+  "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve source attribution, license, provenance, and access constraints; do not infer or expose private-person identity or sensitive personal information.",
+  "implementation_note": "This module defines the sector ingestion contract and source scope. It does not claim every upstream tool has a live adapter."
+}
