@@ -813,7 +813,16 @@ def _local(cap,q,n):
         c=Counter((str(x.get("time_bucket") or x.get("date","?"))[:16],str(x.get("content_hash") or x.get("text_hash",""))[:16]) for x in rows if isinstance(x,dict) and (x.get("content_hash") or x.get("text_hash")))
         return [{"time_bucket":k[0],"shared_content_fingerprint":k[1],"count":v} for k,v in c.items() if v>1][:n]
     if cap=="privacy": return [{"check":x,"status":"not_assessed"} for x in ["MFA and unique passwords","App permissions and location sharing","Third-party cookies","Browser and OS updates","Public profile minimization","Data broker opt-outs"]]
-    if cap=="tools": return [{"tool":x,"path":shutil.which(x)} for x in ["qemu-system-aarch64","qemu-system-x86_64","virsh","VBoxManage","podman","docker"] if shutil.which(x)]
+    if cap=="tools":
+        kind=q.strip().lower().partition(":")[2] if q.strip().lower().startswith("tools:") else "all"
+        catalogs={
+            "emulators":["qemu-system-aarch64","qemu-system-x86_64","qemu-img","bochs","dosbox","dosbox-staging","pcsx2","retroarch","rpcs3","mupen64plus","flycast"],
+            "virtualization":["virsh","virt-install","VBoxManage","vmrun","prlctl","podman","docker","incus","lxc","firecracker","cloud-hypervisor"]
+        }
+        if kind not in {"all","emulators","virtualization"}: raise RuntimeError("use tools, tools:emulators, or tools:virtualization")
+        selected=(catalogs["emulators"]+catalogs["virtualization"]) if kind=="all" else catalogs[kind]
+        found=[{"tool":name,"path":shutil.which(name),"category":"emulator" if name in catalogs["emulators"] else "virtualization"} for name in selected if shutil.which(name)]
+        return [{"requested_category":kind,"installed_count":len(found),"installed_tools":found[:n],"scope":"local executable discovery only; no virtual machines or containers are started"}]
     if cap=="image":
         p=Path(q).expanduser()
         if not p.is_file() or p.stat().st_size>MAX_BYTES: raise RuntimeError("provide one local image up to 5 MiB")
@@ -864,6 +873,8 @@ def run_sector(sector_id,query,limit=20):
     n=_limit(limit); cap=CAP[sector_id]
     if sector_id in {"audio","video"} and query.strip().lower().startswith("file:"):
         provider="AOC local ffprobe media metadata"; records=_local("media",sector_id+":"+query.strip()[5:],n); source=None
+    elif sector_id in {"os-emulators","virtual-machines"} and query.strip().lower().startswith("tools"):
+        provider="AOC local virtualization tool discovery"; records=_local("tools",query,n); source=None
     elif cap in {"file","text","csv","vega","workflow","password","redact","aliases","phone","email","secrets","aggregate","privacy","tools","web","image","translation"}:
         provider="AOC local/optional adapter"; records=_local(cap,query,n); source=None
     else: provider,source,records=_remote(cap,query,n)
