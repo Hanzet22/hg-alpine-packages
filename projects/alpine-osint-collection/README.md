@@ -61,6 +61,7 @@ osint sector run datasets 'govinfo:federal API' --limit 10
 osint sector run files 'tika:/path/to/document.pdf' --limit 10
 osint sector run data-analysis 'duckdb:/path/to/data.csv' --limit 20
 osint sector run tender-shipment 'findtender:stage:tender' --limit 20
+osint sector run automation 'n8n:workflows' --limit 20
 osint sector run datasets 'census:2023/acs/acs5|NAME,B01003_001E|state:*' --limit 10
 osint sector run maps-geolocation-transport 'fema:state:TX' --limit 10
 osint sector run datasets 'noaa:datasets' --limit 10
@@ -196,3 +197,6 @@ DuckDB analytics: install the optional `duckdb` Python package to use `duckdb:/p
 
 
 UK procurement: `findtender:feed`, `findtender:stage:tender`, `findtender:updated:FROM|TO[|STAGE]`, `findtender:notice:NNNNNN-YYYY`, and `findtender:ocid:OCID` use the public Find a Tender OCDS release-package API. It is distinct from the authenticated eSender submission API. The adapter returns bounded public procurement summaries and a pagination pointer; respect provider `Retry-After` responses.
+
+
+Automation: set `N8N_API_KEY` and optionally `AOC_N8N_URL` (default `http://127.0.0.1:5678`) to query your own local n8n instance using `n8n:workflows` or `n8n:executions[:STATUS]`. Only read-only GET metadata is returned. The key is never sent to non-loopback hosts, and workflow mutation/execution is not supported.
