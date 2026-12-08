@@ -4,11 +4,11 @@
 
 # Alpine OSINT Collection
 
-Alpine OSINT Collection (AOC) is an online-capable registry of public-source research services, APIs, upstream CLI tools, and local processing utilities, packaged for Alpine Linux. Python provides the user-facing CLI and Rust provides the catalog/search core.
+Alpine OSINT Collection (AOC) is a functional OSINT research suite for Alpine Linux: 50 sector entry points, read-only public-source adapters, local evidence processing, provenance-aware output, and a searchable source catalog. Python provides the sector runtime and user-facing CLI; Rust provides the catalog/search core.
 
 ## Ported catalog
 
-Version **0.7.0** contains **156 entries** across six categories, including the retained upstream-derived set and a new curated public-data extension:
+Catalog baseline **0.7.0** contains **156 entries** across six categories, including the retained upstream-derived set and a new curated public-data extension:
 
 | Category | Entries |
 | --- | ---: |
@@ -106,7 +106,7 @@ osint provider openaq locations --coordinates 3.75,101.25 --radius 10000 --limit
 osint provider openaq measurements 3917 --datetime-from 2026-01-01 --datetime-to 2026-01-31 --limit 1000
 ```
 
-Search uses deterministic relevance scoring over names, identifiers, categories, descriptions, and access metadata. Results sort by score and then name for stable output. JSON, CSV and readable TXT output can be written to stdout or a local file. Export supports the full catalog or one category. The registry identifies online-capable sources and provider requirements; only entries marked `implemented` have a live AOC adapter. OpenAQ requests use the user's own `OPENAQ_API_KEY`, sent in the `X-API-Key` header; credentials are never stored in the catalog or printed. AOC's current CLI searches and exports its registry locally, while network retrieval is performed by the selected upstream provider or tool. AOC 0.7.0 includes six live provider adapters: OpenAQ v3 location discovery and sensor measurements; NOAA NCEI CDO v2 dataset, station and observation queries; NWS point forecasts, hourly forecasts and active alerts; USGS earthquake event GeoJSON queries; World Bank country-indicator queries; and Open-Meteo global historical weather queries (one coordinate pair, maximum 31-day window, CC BY 4.0 attribution). NOAA CDO requires a user-supplied NOAA_CDO_TOKEN; NWS is public and requires no API key. The NWS API covers the United States only. Other catalog entries remain reference-only until a real adapter is shipped for them.
+Search uses deterministic relevance scoring over names, identifiers, categories, descriptions, and access metadata. Results sort by score and then name for stable output. JSON, CSV and readable TXT output can be written to stdout or a local file. Export supports the full catalog or one category. The source registry distinguishes reference-only records from 26 executable adapter integrations. The original six provider adapters remain available. The sector runtime additionally integrates SEC issuer metadata, CISA KEV, OSV, GitHub repositories, OpenAlex, Open Contracting, Data.gov CKAN, CoinGecko, Wayback CDX, GDELT, Openverse, FDIC, Open Food Facts, Google Fact Check, Bluesky, DeepL, Matrix public-room directory, email syntax parsing, Wikidata and OpenStreetMap Overpass. OpenAQ requests use the user's own `OPENAQ_API_KEY`; credentials are never stored in the catalog or printed. `osint catalog` remains local metadata search/export; `osint sector run` performs the selected public-source collection or local analysis. NOAA CDO still requires a user-supplied token; NWS is public and covers the United States. Implemented adapters are not Production-approved until separately reviewed; provider-specific quotas, terms and attribution remain applicable.
 
 ## Additional directory references and safety
 
