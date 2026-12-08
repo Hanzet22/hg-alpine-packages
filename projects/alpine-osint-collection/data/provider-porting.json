@@ -1008,6 +1008,22 @@
       "license": "Feed-specific licenses are returned as metadata; Transitland API and Atlas terms apply",
       "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "ffprobe-media-metadata",
+      "name": "FFprobe Local Media Metadata Reader",
+      "sector_ids": [
+        "audio",
+        "video"
+      ],
+      "kind": "user-supplied-media-metadata",
+      "base_url": "https://ffmpeg.org/ffprobe.html",
+      "docs": "https://ffmpeg.org/ffprobe.html",
+      "scope": "Local technical metadata inspection for user-supplied audio/video files using optional ffprobe. Extracts format and stream codecs/dimensions/audio parameters only; excludes embedded tags, GPS, creator identity, transcripts, biometric recognition and media content.",
+      "authentication": "Optional local ffprobe executable; no service credentials",
+      "license": "FFmpeg/FFprobe distribution and licensing conditions apply; user-supplied media rights remain with their owners",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1376,8 +1392,8 @@
     }
   ],
   "totals": {
-    "provider_records": 64,
-    "executable_integrations": 45,
+    "provider_records": 65,
+    "executable_integrations": 46,
     "reference_only": 19,
     "production_approved": 0
   }
