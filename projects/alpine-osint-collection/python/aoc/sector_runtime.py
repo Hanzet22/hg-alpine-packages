@@ -256,6 +256,49 @@ def _remote(cap,q,n):
     if cap=="gdelt":
         u=_url("https://api.gdeltproject.org/api/v2/doc/doc",{"query":q,"mode":"ArtList","format":"json","maxrecords":_limit(n),"sort":"HybridRel"})
         return "GDELT DOC API",u,_json(u).get("articles",[])
+    if cap=="musicbrainz" and q.strip().lower().startswith("acoustid:"):
+        client=os.getenv("ACOUSTID_CLIENT_KEY","").strip()
+        if not client: raise RuntimeError("set ACOUSTID_CLIENT_KEY for AcoustID fingerprint lookup")
+        user_key=os.getenv("ACOUSTID_USER_KEY","").strip()
+        if dt.date.today()>=dt.date(2027,1,1) and not user_key:
+            raise RuntimeError("AcoustID lookups require ACOUSTID_USER_KEY from 2027-01-01")
+        selector=q.strip()[len("acoustid:"):].strip()
+        if selector.lower().startswith("file:"):
+            filename=selector.split(":",1)[1].strip()
+            media=Path(filename).expanduser()
+            if not media.is_file() or media.stat().st_size>MAX_BYTES: raise RuntimeError("provide one local audio file up to 5 MiB")
+            fpcalc=shutil.which("fpcalc")
+            if not fpcalc: raise RuntimeError("install Chromaprint fpcalc to fingerprint a local audio file")
+            try:
+                result=subprocess.run([fpcalc,"-json",str(media.resolve())],capture_output=True,text=True,timeout=20,check=False)
+            except subprocess.TimeoutExpired:
+                raise RuntimeError("Chromaprint exceeded the 20-second local processing limit") from None
+            if result.returncode!=0: raise RuntimeError("Chromaprint could not fingerprint the supplied audio file")
+            try: fingerprint_data=json.loads(result.stdout)
+            except json.JSONDecodeError: raise RuntimeError("Chromaprint returned invalid JSON") from None
+            duration=fingerprint_data.get("duration")
+            fingerprint=fingerprint_data.get("fingerprint","")
+        else:
+            duration_text,separator,fingerprint=selector.partition("|")
+            if not separator: raise RuntimeError("use acoustid:file:/path/to/audio or acoustid:DURATION|FINGERPRINT")
+            try: duration=float(duration_text)
+            except ValueError: raise RuntimeError("AcoustID duration must be a number of seconds") from None
+        if not isinstance(duration,(int,float)) or not (1<=duration<=86400): raise RuntimeError("audio duration must be between 1 and 86400 seconds")
+        if not isinstance(fingerprint,str) or not re.fullmatch(r"[A-Za-z0-9_+/=-]{32,20000}",fingerprint):
+            raise RuntimeError("Chromaprint fingerprint format or length is invalid")
+        body=urllib.parse.urlencode({"format":"json","meta":"recordings+releasegroups+compress","duration":duration,"fingerprint":fingerprint}).encode()
+        headers={"Content-Type":"application/x-www-form-urlencoded","Acoustid-App-Key":client}
+        if user_key: headers["Acoustid-User-Key"]=user_key
+        url="https://api.acoustid.org/v2/lookup"
+        payload=_json(url,body,headers)
+        if payload.get("status")!="ok": raise RuntimeError("AcoustID rejected the fingerprint lookup request")
+        rows=[]
+        for match in payload.get("results",[])[:n]:
+            recordings=[]
+            for recording in match.get("recordings",[])[:5]:
+                recordings.append({"id":recording.get("id"),"title":recording.get("title"),"duration":recording.get("duration"),"artists":[{"id":artist.get("id"),"name":artist.get("name")} for artist in recording.get("artists",[]) if isinstance(artist,dict)],"releasegroups":[{"id":group.get("id"),"title":group.get("title"),"type":group.get("type")} for group in recording.get("releasegroups",[]) if isinstance(group,dict)})
+            rows.append({"acoustid":match.get("id"),"score":match.get("score"),"recordings":recordings})
+        return "AcoustID Web Service and Chromaprint",url,{"results":rows,"note":"only the audio fingerprint and duration are sent; no audio file or voice identity data is uploaded"}
     if cap=="musicbrainz":
         u=_url("https://musicbrainz.org/ws/2/recording/",{"query":q,"fmt":"json","limit":_limit(n)})
         return "MusicBrainz recording search API",u,_json(u).get("recordings",[])
