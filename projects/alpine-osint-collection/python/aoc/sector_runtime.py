@@ -202,6 +202,46 @@ def _govinfo_search(query,n):
     rows=[{k:item[k] for k in fields if k in item} for item in results[:n] if isinstance(item,dict)]
     return "GovInfo API Search Service",url,{"count":payload.get("count"),"results":rows,"offset_mark":payload.get("offsetMark"),"note":"public government publication metadata and links only"}
 
+def _tika_local_metadata(path):
+    p=Path(path).expanduser()
+    if not p.is_file() or p.stat().st_size>MAX_BYTES:
+        raise RuntimeError("Apache Tika accepts one local file up to 5 MiB")
+    base=os.getenv("AOC_TIKA_URL","http://127.0.0.1:9998").strip().rstrip("/")
+    parsed=urllib.parse.urlsplit(base)
+    host=(parsed.hostname or "").lower()
+    try:
+        loopback=host=="localhost" or ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        loopback=False
+    if parsed.scheme!="http" or not loopback or parsed.username or parsed.password or parsed.query or parsed.fragment:
+        raise RuntimeError("AOC_TIKA_URL must be an HTTP loopback URL such as http://127.0.0.1:9998")
+    raw=p.read_bytes()
+    content_type=mimetypes.guess_type(p.name)[0] or "application/octet-stream"
+    request=urllib.request.Request(base+"/meta",data=raw,method="PUT",headers={"User-Agent":UA,"Accept":"application/json","Content-Type":content_type,"Content-Disposition":"attachment; filename="+p.name.replace('"',"_")})
+    try:
+        with urllib.request.urlopen(request,timeout=20) as response:
+            result=response.read(MAX_BYTES+1)
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError("local Apache Tika returned HTTP "+str(exc.code)) from None
+    except (urllib.error.URLError,TimeoutError):
+        raise RuntimeError("local Apache Tika is unavailable at AOC_TIKA_URL; start a loopback-only Tika server") from None
+    if len(result)>MAX_BYTES:
+        raise RuntimeError("Apache Tika metadata response exceeds 5 MiB")
+    try:
+        metadata=json.loads(result.decode("utf-8"))
+    except (ValueError,UnicodeDecodeError):
+        raise RuntimeError("Apache Tika returned invalid metadata JSON") from None
+    if not isinstance(metadata,dict):
+        raise RuntimeError("Apache Tika returned an unexpected metadata structure")
+    allowed=("Content-Type","Content-Length","X-TIKA:Parsed-By","X-TIKA:Parsed-By-Full-Set","pdf:PDFVersion","pdf:encrypted","xmpTPg:NPages","Page-Count","meta:page-count","dc:format")
+    safe={}
+    for key in allowed:
+        value=metadata.get(key)
+        if value is not None:
+            if isinstance(value,list): safe[key]=[str(v)[:300] for v in value[:10]]
+            else: safe[key]=str(value)[:500]
+    return [{"name":p.name,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"tika_server":"loopback","metadata":safe,"note":"local Apache Tika metadata-only parsing; author, creator, GPS, comments, embedded content and personal identity fields are excluded"}]
+
 def _remote(cap,q,n):
     if cap=="uspto-trademark":
         key=os.getenv("USPTO_ODP_API_KEY")
@@ -904,6 +944,8 @@ def _local(cap,q,n):
         base.update({"metadata_reader":"ffprobe","format":{k:v for k,v in (parsed.get("format") or {}).items() if k in {"format_name","duration","size","bit_rate"}},"streams":selected[:_limit(n)],"note":"local technical media metadata only; embedded tags, GPS, creator identity and media content are not extracted"})
         return [base]
     if cap=="file":
+        if q.strip().lower().startswith("tika:"):
+            return _tika_local_metadata(q.split(":",1)[1].strip())
         archive_mode=q.strip().lower().startswith("archive:")
         filename=q.split(":",1)[1].strip() if archive_mode else q
         p=Path(filename).expanduser()
