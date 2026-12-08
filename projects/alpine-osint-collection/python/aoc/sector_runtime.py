@@ -88,6 +88,41 @@ def _domain_intel(query):
     return [{"target":target,"target_type":kind,"rdap":rdap,"dns":dns,
              "scope":"public registration and DNS metadata only; no port scanning, service probing, contact harvesting, or private-address enumeration"}]
 
+def _nvd_search(query,n):
+    selector,term=query.split(":",1)
+    term=term.strip()
+    if not term: raise RuntimeError("provide terms after nvd: or one or more CVE IDs after cve:")
+    params={"resultsPerPage":_limit(n)}
+    if selector.lower()=="cve":
+        ids=[item.strip().upper() for item in term.split(",") if item.strip()]
+        if not 1<=len(ids)<=20 or any(not re.fullmatch(r"CVE-[0-9]{4}-[0-9]{4,}",item) for item in ids):
+            raise RuntimeError("use cve:CVE-YYYY-NNNN or a comma-separated list of up to 20 CVE IDs")
+        params["cveIds"]=",".join(ids)
+    else:
+        params["keywordSearch"]=term
+    url=_url("https://services.nvd.nist.gov/rest/json/cves/2.0",params)
+    headers={}
+    api_key=os.getenv("NVD_API_KEY")
+    if api_key: headers["apiKey"]=api_key
+    payload=_json(url,headers=headers)
+    rows=[]
+    for wrapper in payload.get("vulnerabilities",[])[:n]:
+        cve=wrapper.get("cve",{}) if isinstance(wrapper,dict) else {}
+        descriptions=cve.get("descriptions",[])
+        description=next((x.get("value") for x in descriptions if isinstance(x,dict) and x.get("lang")=="en"),None)
+        metrics=[]
+        for key in ("cvssMetricV40","cvssMetricV31","cvssMetricV30","cvssMetricV2"):
+            for metric in cve.get("metrics",{}).get(key,[])[:2]:
+                data=metric.get("cvssData",{}) if isinstance(metric,dict) else {}
+                metrics.append({"version":data.get("version"),"source":metric.get("source"),"type":metric.get("type"),"base_score":data.get("baseScore"),"base_severity":data.get("baseSeverity") or metric.get("baseSeverity"),"vector":data.get("vectorString")})
+        weaknesses=[]
+        for weakness in cve.get("weaknesses",[]):
+            if not isinstance(weakness,dict): continue
+            for item in weakness.get("description",[]):
+                if isinstance(item,dict) and item.get("value"): weaknesses.append(item["value"])
+        rows.append({"cve_id":cve.get("id"),"published":cve.get("published"),"last_modified":cve.get("lastModified"),"vulnerability_status":cve.get("vulnStatus"),"description":description[:1800] if isinstance(description,str) else None,"cvss":metrics,"weaknesses":sorted(set(weaknesses))})
+    return "NIST National Vulnerability Database API 2.0",url,rows
+
 def _remote(cap,q,n):
     if cap=="uspto-trademark":
         key=os.getenv("USPTO_ODP_API_KEY")
@@ -296,6 +331,7 @@ def _remote(cap,q,n):
         rows=_json(u).get("chunk",[])
         return "Matrix public room directory",u,[x for x in rows if q.casefold() in (str(x.get("name",""))+" "+str(x.get("topic",""))).casefold()]
     if cap=="github":
+        if q.strip().lower().startswith(("nvd:","cve:")): return _nvd_search(q.strip(),n)
         u=_url("https://api.github.com/search/repositories",{"q":q,"per_page":_limit(n),"sort":"updated"})
         return "GitHub REST API",u,_json(u,headers={"Accept":"application/vnd.github+json"}).get("items",[])
     if cap=="crossref":
@@ -375,10 +411,12 @@ def _remote(cap,q,n):
         rows=_json(u)
         return "Internet Archive Wayback CDX API",u,rows[1:] if isinstance(rows,list) and rows else []
     if cap=="kev":
+        if q.strip().lower().startswith(("nvd:","cve:")): return _nvd_search(q.strip(),n)
         u="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
         rows=_json(u).get("vulnerabilities",[])
         return "CISA KEV public catalog",u,[x for x in rows if q.casefold() in json.dumps(x).casefold()][:n]
     if cap=="osv":
+        if q.strip().lower().startswith(("nvd:","cve:")): return _nvd_search(q.strip(),n)
         body=json.dumps({"package":{"name":q,"ecosystem":"PyPI"}}).encode()
         u="https://api.osv.dev/v1/query"
         return "OSV vulnerability API",u,_json(u,body,{"Content-Type":"application/json"}).get("vulns",[])[:n]
