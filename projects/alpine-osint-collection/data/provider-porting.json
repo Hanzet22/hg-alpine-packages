@@ -1,0 +1,539 @@
+{
+  "schema_version": 1,
+  "project": "Alpine OSINT Collection",
+  "purpose": "Provider-level source porting registry for safe public, aggregate, scholarly, environmental, government, entertainment-catalogue and authorized project metadata. This is distinct from sector documentation and does not imply all providers are integrated.",
+  "source_method": "Existing adapter inventory plus official provider documentation researched through Exa, Firecrawl and QuanticData; only providers with a primary documentation endpoint are listed.",
+  "status_legend": {
+    "implemented-existing": "Adapter source already exists in this repository; runtime validation and Production approval are not implied.",
+    "reference-only": "Provider/API documentation mapped; no adapter implementation is claimed.",
+    "not-assessed": "Production readiness, runtime behavior, terms and operational controls have not been validated."
+  },
+  "policy": "No private-person lookup, identity resolution, personal-contact discovery, credential/leak search, sock-puppet/deception, covert tracking, surveillance, or targeting. Restricted sectors remain documentation-only and receive no operational provider mappings.",
+  "providers": [
+    {
+      "id": "openaq",
+      "name": "OpenAQ API",
+      "sector_ids": [
+        "maps-geolocation-transport",
+        "datasets"
+      ],
+      "kind": "environmental-observations",
+      "base_url": "https://api.openaq.org/v3",
+      "docs": "https://docs.openaq.org/",
+      "scope": "Public air-quality observations and monitoring-station metadata; use for environmental analysis, not locating or profiling individuals.",
+      "authentication": "API key required by current API",
+      "license": "Check source and dataset metadata; preserve provider attribution",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "noaa-cdo",
+      "name": "NOAA Climate Data Online API",
+      "sector_ids": [
+        "datasets",
+        "science"
+      ],
+      "kind": "climate-data",
+      "base_url": "https://www.ncei.noaa.gov/cdo-web/api/v2",
+      "docs": "https://www.ncei.noaa.gov/cdo-web/webservices/v2",
+      "scope": "Public climate and weather station datasets and observations.",
+      "authentication": "Token required",
+      "license": "Per-dataset NOAA terms and notices; verify before redistribution",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "nws",
+      "name": "National Weather Service API",
+      "sector_ids": [
+        "datasets",
+        "maps-geolocation-transport"
+      ],
+      "kind": "weather-forecast-and-alerts",
+      "base_url": "https://api.weather.gov",
+      "docs": "https://www.weather.gov/documentation/services-web-api",
+      "scope": "Public forecasts, alerts and weather observations for public safety and environmental context.",
+      "authentication": "No API key; descriptive User-Agent required",
+      "license": "Follow NWS attribution and data-use guidance",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "usgs-earthquake",
+      "name": "USGS Earthquake GeoJSON API",
+      "sector_ids": [
+        "maps-geolocation-transport",
+        "datasets"
+      ],
+      "kind": "geophysical-events",
+      "base_url": "https://earthquake.usgs.gov/fdsnws/event/1",
+      "docs": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "scope": "Public earthquake event catalog and aggregate geophysical data.",
+      "authentication": "Public",
+      "license": "USGS data-use and attribution guidance applies",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "world-bank",
+      "name": "World Bank Indicators API",
+      "sector_ids": [
+        "datasets",
+        "science"
+      ],
+      "kind": "economic-indicators",
+      "base_url": "https://api.worldbank.org/v2",
+      "docs": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation",
+      "scope": "Aggregate country-level development and economic indicators.",
+      "authentication": "Public; some advanced access patterns may vary",
+      "license": "Check indicator and dataset metadata and World Bank terms",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "open-meteo",
+      "name": "Open-Meteo API",
+      "sector_ids": [
+        "datasets",
+        "maps-geolocation-transport"
+      ],
+      "kind": "weather-and-climate",
+      "base_url": "https://api.open-meteo.com/v1",
+      "docs": "https://open-meteo.com/en/docs",
+      "scope": "Weather forecasts and historical weather data for environmental and planning research.",
+      "authentication": "No key for non-commercial use; commercial terms differ",
+      "license": "Attribution and applicable API plan terms required",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "sec-edgar",
+      "name": "SEC EDGAR APIs",
+      "sector_ids": [
+        "company-intelligence",
+        "datasets"
+      ],
+      "kind": "public-company-filings",
+      "base_url": "https://data.sec.gov",
+      "docs": "https://www.sec.gov/edgar/sec-api-documentation",
+      "scope": "Public company submissions and XBRL filing data; company-level disclosures only, not private-investor profiling.",
+      "authentication": "No API key; compliant User-Agent and fair-access limits required",
+      "license": "SEC public data terms and fair-access policy apply",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "census-api",
+      "name": "U.S. Census Bureau API",
+      "sector_ids": [
+        "datasets",
+        "science",
+        "tender-shipment"
+      ],
+      "kind": "aggregate-statistics",
+      "base_url": "https://api.census.gov/data",
+      "docs": "https://www.census.gov/data/developers/guidance/api-user-guide.html",
+      "scope": "Public aggregate demographic, economic, geographic and commodity-flow statistics; avoid re-identification and small-cell inference.",
+      "authentication": "Many datasets allow public access; key increases limits",
+      "license": "U.S. government data generally public domain unless noted; verify each dataset",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "openfema",
+      "name": "OpenFEMA API",
+      "sector_ids": [
+        "datasets",
+        "maps-geolocation-transport"
+      ],
+      "kind": "public-disaster-data",
+      "base_url": "https://www.fema.gov/api/open",
+      "docs": "https://www.fema.gov/about/openfema/api",
+      "scope": "Read-only public disaster, assistance-program and hazard datasets; avoid using records to target disaster survivors.",
+      "authentication": "No subscription or API key",
+      "license": "Review dataset-level notices and FEMA terms",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "cisa-kev",
+      "name": "CISA Known Exploited Vulnerabilities Catalog",
+      "sector_ids": [
+        "code",
+        "domain-ip-links",
+        "datasets"
+      ],
+      "kind": "defensive-vulnerability-advisories",
+      "base_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "docs": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "scope": "Public vulnerability catalog for defensive patch prioritization and asset-owner remediation.",
+      "authentication": "Public JSON feed",
+      "license": "U.S. government public information; check page notices and attribution",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "osv-api",
+      "name": "OSV Vulnerability API",
+      "sector_ids": [
+        "code",
+        "domain-ip-links"
+      ],
+      "kind": "defensive-software-vulnerability-data",
+      "base_url": "https://api.osv.dev/v1",
+      "docs": "https://google.github.io/osv.dev/api/",
+      "scope": "Public package vulnerability metadata for defensive dependency hygiene and remediation.",
+      "authentication": "Public",
+      "license": "Per-record source and database terms; retain attribution",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "github-rest",
+      "name": "GitHub REST API",
+      "sector_ids": [
+        "code",
+        "maintainer-projects",
+        "apps-programs"
+      ],
+      "kind": "public-project-metadata",
+      "base_url": "https://api.github.com",
+      "docs": "https://docs.github.com/en/rest",
+      "scope": "Public repository, release, issue and project metadata; do not enumerate personal profiles or access private repositories without authorization.",
+      "authentication": "Public read requests may be unauthenticated; user-owned token raises rate limits",
+      "license": "Repository content retains project-specific licenses; GitHub API terms apply",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "openalex",
+      "name": "OpenAlex API",
+      "sector_ids": [
+        "science",
+        "datasets"
+      ],
+      "kind": "scholarly-metadata",
+      "base_url": "https://api.openalex.org",
+      "docs": "https://docs.openalex.org/",
+      "scope": "Scholarly works, venues, institutions and aggregate research metadata.",
+      "authentication": "Public API; key/polite-pool rules may apply",
+      "license": "OpenAlex data CC0; verify current terms",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "crossref",
+      "name": "Crossref REST API",
+      "sector_ids": [
+        "science",
+        "datasets"
+      ],
+      "kind": "scholarly-bibliographic-metadata",
+      "base_url": "https://api.crossref.org",
+      "docs": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "scope": "Bibliographic metadata for scholarly publications; abstracts and full-text content may retain separate copyright.",
+      "authentication": "Public REST API; polite pool benefits from contact identification",
+      "license": "Metadata reuse terms apply; content rights remain separate",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "gbif",
+      "name": "GBIF API",
+      "sector_ids": [
+        "science",
+        "datasets",
+        "maps-geolocation-transport"
+      ],
+      "kind": "biodiversity-data",
+      "base_url": "https://api.gbif.org/v1",
+      "docs": "https://techdocs.gbif.org/en/openapi/",
+      "scope": "Public biodiversity occurrence and taxonomy data; honor generalized coordinates and sensitive-species data restrictions.",
+      "authentication": "Most read endpoints public; downloads may require account",
+      "license": "Per-dataset license and attribution; preserve citations",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "open-contracting",
+      "name": "Open Contracting Data Standard",
+      "sector_ids": [
+        "tender-shipment",
+        "datasets"
+      ],
+      "kind": "public-procurement-data-standard",
+      "base_url": "https://standard.open-contracting.org/latest/en/",
+      "docs": "https://standard.open-contracting.org/latest/en/",
+      "scope": "Public procurement notices, tender milestones and contract award data published by participating authorities.",
+      "authentication": "Dataset and publisher dependent",
+      "license": "Per-publisher dataset license; verify source metadata",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "find-tender-uk",
+      "name": "UK Find a Tender OCDS API",
+      "sector_ids": [
+        "tender-shipment",
+        "datasets"
+      ],
+      "kind": "public-procurement-notices",
+      "base_url": "https://www.find-tender.service.gov.uk",
+      "docs": "https://www.find-tender.service.gov.uk/Developer/Documentation",
+      "scope": "Public UK procurement notices with OCDS release and record package outputs.",
+      "authentication": "Public download/API access described; verify current service requirements",
+      "license": "Open Government Licence for notice data as described by provider",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "data-gov-v4",
+      "name": "Data.gov Catalog API v4",
+      "sector_ids": [
+        "datasets",
+        "science"
+      ],
+      "kind": "government-dataset-discovery",
+      "base_url": "https://api.gsa.gov/technology/datagov/v4",
+      "docs": "https://resources.data.gov/catalog-api/",
+      "scope": "Search and retrieve metadata for government open datasets; catalog metadata is not the dataset payload itself.",
+      "authentication": "api.data.gov key; DEMO_KEY for limited exploration",
+      "license": "Dataset licenses remain publisher-specific; catalog metadata does not grant reuse rights",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "ckan-action-api",
+      "name": "CKAN Action API",
+      "sector_ids": [
+        "datasets",
+        "tender-shipment"
+      ],
+      "kind": "open-data-catalog-api",
+      "base_url": "https://docs.ckan.org/en/2.11/api/",
+      "docs": "https://docs.ckan.org/en/2.11/api/",
+      "scope": "Search public dataset catalogs and retrieve package/resource metadata; only public resources and authorized publisher accounts.",
+      "authentication": "Public read endpoints often unauthenticated; private/publisher operations require authorized credentials",
+      "license": "Per-dataset license; never infer catalog-wide reuse rights",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "govinfo-api",
+      "name": "GovInfo API",
+      "sector_ids": [
+        "datasets",
+        "science",
+        "trends-news"
+      ],
+      "kind": "official-government-publications",
+      "base_url": "https://api.govinfo.gov",
+      "docs": "https://api.govinfo.gov/docs/",
+      "scope": "Official U.S. government publications, collections, package metadata and document granules.",
+      "authentication": "api.data.gov key",
+      "license": "Public domain and copyright notices vary by item; verify package notices",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "usp-to-tsdr",
+      "name": "USPTO TSDR API",
+      "sector_ids": [
+        "brand-trademark",
+        "company-intelligence"
+      ],
+      "kind": "official-trademark-records",
+      "base_url": "https://developer.uspto.gov/api-catalog/tsdr-data-api",
+      "docs": "https://developer.uspto.gov/api-catalog/tsdr-data-api",
+      "scope": "Official trademark application status and public prosecution documents; no private-person profiling.",
+      "authentication": "API usage and credentials follow current USPTO developer documentation",
+      "license": "Check USPTO API terms and document-specific notices",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "coingecko",
+      "name": "CoinGecko API",
+      "sector_ids": [
+        "cryptocurrency",
+        "datasets"
+      ],
+      "kind": "aggregate-crypto-market-data",
+      "base_url": "https://api.coingecko.com/api/v3",
+      "docs": "https://docs.coingecko.com/reference/introduction",
+      "scope": "Public cryptocurrency asset metadata and market aggregates; no wallet attribution or individual transaction profiling.",
+      "authentication": "Demo or paid API key depending on plan",
+      "license": "Provider terms, attribution and plan limits apply",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "tmdb",
+      "name": "The Movie Database API",
+      "sector_ids": [
+        "movies",
+        "streaming",
+        "tv-radio"
+      ],
+      "kind": "entertainment-catalog-metadata",
+      "base_url": "https://api.themoviedb.org/3",
+      "docs": "https://developer.themoviedb.org/reference/intro/getting-started",
+      "scope": "Movie, television and entertainment catalogue metadata; avoid person-profile enrichment.",
+      "authentication": "API credential required",
+      "license": "TMDB attribution and API terms apply; not an open content license",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    }
+  ],
+  "sector_coverage": [
+    {
+      "sector_id": "apps-programs",
+      "provider_ids": [
+        "github-rest"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "brand-trademark",
+      "provider_ids": [
+        "usp-to-tsdr"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "code",
+      "provider_ids": [
+        "cisa-kev",
+        "osv-api",
+        "github-rest"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "company-intelligence",
+      "provider_ids": [
+        "sec-edgar",
+        "usp-to-tsdr"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "cryptocurrency",
+      "provider_ids": [
+        "coingecko"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "datasets",
+      "provider_ids": [
+        "openaq",
+        "noaa-cdo",
+        "nws",
+        "usgs-earthquake",
+        "world-bank",
+        "open-meteo",
+        "sec-edgar",
+        "census-api",
+        "openfema",
+        "cisa-kev",
+        "openalex",
+        "crossref",
+        "gbif",
+        "open-contracting",
+        "find-tender-uk",
+        "data-gov-v4",
+        "ckan-action-api",
+        "govinfo-api",
+        "coingecko"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "domain-ip-links",
+      "provider_ids": [
+        "cisa-kev",
+        "osv-api"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "maintainer-projects",
+      "provider_ids": [
+        "github-rest"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "maps-geolocation-transport",
+      "provider_ids": [
+        "openaq",
+        "nws",
+        "usgs-earthquake",
+        "open-meteo",
+        "openfema",
+        "gbif"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "movies",
+      "provider_ids": [
+        "tmdb"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "science",
+      "provider_ids": [
+        "noaa-cdo",
+        "world-bank",
+        "census-api",
+        "openalex",
+        "crossref",
+        "gbif",
+        "data-gov-v4",
+        "govinfo-api"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "streaming",
+      "provider_ids": [
+        "tmdb"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "tender-shipment",
+      "provider_ids": [
+        "census-api",
+        "open-contracting",
+        "find-tender-uk",
+        "ckan-action-api"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "trends-news",
+      "provider_ids": [
+        "govinfo-api"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "tv-radio",
+      "provider_ids": [
+        "tmdb"
+      ],
+      "status": "source-mapped-not-implemented"
+    }
+  ],
+  "totals": {
+    "provider_records": 23,
+    "existing_adapters": 6,
+    "reference_only": 17,
+    "sectors_with_provider_records": 15,
+    "production_approved": 0
+  }
+}
