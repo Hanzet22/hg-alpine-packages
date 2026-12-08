@@ -35,9 +35,11 @@
       "nws",
       "usgs-earthquake",
       "world-bank",
-      "open-meteo"
+      "open-meteo",
+      "census-api",
+      "openfema"
     ],
-    "adapter_porting": "CKAN/Data.gov/HDX catalog search, NOAA CDO dataset/station/observation retrieval, and World Bank aggregate indicator queries are implemented; additional provider families remain in progress",
+    "adapter_porting": "CKAN/Data.gov/HDX, NOAA CDO, World Bank aggregate indicators, Census aggregate queries and OpenFEMA disaster declarations are implemented",
     "source_reference_ids": [
       "data-gov-api",
       "world-bank-api"
@@ -47,9 +49,10 @@
   "documentation_reference_ids": [
     "doc-datasets-1",
     "doc-datasets-noaa",
-    "doc-datasets-worldbank"
+    "doc-datasets-worldbank",
+    "doc-datasets-census"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "The sector supports Data.gov and HDX CKAN search, NOAA CDO climate datasets/stations/data (NOAA_CDO_TOKEN required), and World Bank aggregate country indicators. Provider selectors are bounded and preserve upstream metadata; no individual-level datasets are inferred."
+  "implementation_note": "The sector supports Data.gov/HDX CKAN search, NOAA CDO, World Bank country indicators, Census aggregate statistics and OpenFEMA disaster declarations. Census uses bounded variables/geography; OpenFEMA only returns public disaster summaries. NOAA_CDO_TOKEN and optional CENSUS_API_KEY are read from environment."
 }
