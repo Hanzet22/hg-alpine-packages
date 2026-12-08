@@ -30,9 +30,10 @@
     ],
     "existing_adapters": [
       "n8n-readonly-api",
-      "local-declarative-workflow"
+      "local-declarative-workflow",
+      "playwright-static-audit"
     ],
-    "adapter_porting": "Local declarative file workflows and loopback-only read-only n8n workflow/execution metadata are implemented",
+    "adapter_porting": "Local declarative workflows, loopback-only n8n metadata inspection and constrained Playwright static site diagnostics are implemented.",
     "source_reference_ids": [
       "github-rest-api",
       "n8n-workflow-api",
@@ -42,9 +43,10 @@
   },
   "documentation_reference_ids": [
     "doc-automation-1",
-    "doc-automation-n8n-api"
+    "doc-automation-n8n-api",
+    "doc-automation-playwright"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "The automation sector supports local declarative workflows (SHA-256, text statistics and CSV profiles) plus read-only metadata access to the user's own loopback n8n instance. n8n operations are GET-only; no workflow changes or execution are triggered and credentials/nodes/payloads are excluded."
+  "implementation_note": "The automation sector supports local declarative workflows (SHA-256, text statistics and CSV profiles) plus read-only metadata access to the user's own loopback n8n instance. n8n operations are GET-only; no workflow changes or execution are triggered and credentials/nodes/payloads are excluded. Local declarative workflows, loopback-only n8n metadata inspection and constrained Playwright static site diagnostics are implemented."
 }
