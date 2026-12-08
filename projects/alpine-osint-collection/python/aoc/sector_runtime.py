@@ -905,6 +905,8 @@ def _remote(cap,q,n):
             for part in parts[1:]:
                 key,sep,value=part.partition("=")
                 key=key.strip().lower(); value=value.strip()
+                if key in {"lat","lng","location","coordinates"}:
+                    raise RuntimeError("Macrostrat coordinate and location queries are not exposed")
                 if not sep or key not in allowed or key in filters or not value or len(value)>80:
                     raise RuntimeError("Macrostrat column filters allow one each of interval_name, age, age_top, age_bottom, lith, lith_type, lith_class, environ, environ_type, environ_class, or status_code")
                 filters[key]=value
