@@ -20,7 +20,7 @@ CAP={
 "web-capture":"wayback-cdx","automation":"file","browser-analysis":"web","files":"file","device-identifiers":"redact",
 "nft":"coingecko","trends-news":"gdelt","apps-programs":"github","real-estate":"ckan",
 "company-intelligence":"sec","advertising-intelligence":"gdelt","bank-intelligence":"fdic","brand-trademark":"sec",
-"tender-shipment":"openc","commerce":"food","movies":"archive-video","streaming":"archive-video","tv-radio":"archive-video",
+"tender-shipment":"openc","commerce":"food","movies":"wikidata","streaming":"archive-video","tv-radio":"archive-video",
 "data-analysis":"csv","os-emulators":"tools","virtual-machines":"tools","toolkits":"osv","maintainer-projects":"github"
 }
 def _get(url, data=None, headers=None):
