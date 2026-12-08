@@ -9,13 +9,13 @@
     "public_modules": 43,
     "restricted_modules": 7,
     "ported_modules": 50,
-    "provider_adapters_existing": 37,
+    "provider_adapters_existing": 65,
     "documented_sectors": 50,
-    "documentation_references": 52,
-    "provider_source_records": 62,
+    "documentation_references": 91,
+    "provider_source_records": 66,
     "sectors_with_provider_records": 43,
-    "existing_adapters": 31,
-    "reference_only_providers": 25,
+    "existing_adapters": 116,
+    "reference_only_providers": 1,
     "production_approved_providers": 0
   },
   "status_legend": {
@@ -39,7 +39,14 @@
         "natural-earth"
       ],
       "existing_adapters": [
-        "usgs-earthquake"
+        "usgs-earthquake",
+        "openaq",
+        "nws",
+        "open-meteo",
+        "openfema",
+        "gbif",
+        "openstreetmap-overpass",
+        "transitland-rest-api"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
@@ -70,7 +77,10 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 7,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "bluesky-public-api",
+        "mastodon-public-api"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-social-media-1"
@@ -94,7 +104,9 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 7,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "matrix-public-room-directory"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-messengers-1"
@@ -120,7 +132,12 @@
         "osv-api",
         "github-rest-api"
       ],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "cisa-kev",
+        "osv-api",
+        "iana-rdap",
+        "cloudflare-doh"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-domain-ip-links-1"
@@ -147,7 +164,8 @@
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [
-        "google-cloud-sentiment"
+        "google-cloud-sentiment",
+        "google-cloud-language"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
@@ -172,7 +190,13 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "openverse",
+        "musicbrainz",
+        "musicbrainz-api",
+        "ffprobe-media-metadata",
+        "acoustid-web-service"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-audio-1",
@@ -182,7 +206,9 @@
       "provider_ids": [
         "openverse",
         "musicbrainz",
-        "musicbrainz-api"
+        "musicbrainz-api",
+        "ffprobe-media-metadata",
+        "acoustid-web-service"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "musicbrainz",
@@ -198,7 +224,11 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 1,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "openverse",
+        "youtube-data-api",
+        "ffprobe-media-metadata"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-video-1"
@@ -206,7 +236,8 @@
       "documentation_state": "documented",
       "provider_ids": [
         "openverse",
-        "youtube-data-api"
+        "youtube-data-api",
+        "ffprobe-media-metadata"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "youtube",
@@ -222,7 +253,9 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 3,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "openverse"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-image-search-1"
@@ -245,7 +278,10 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 2,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "opencv-image-processing",
+        "exiftool-metadata"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-image-analysis-1"
@@ -255,7 +291,7 @@
         "exiftool-metadata",
         "opencv-image-processing"
       ],
-      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "image",
       "runtime_state": "implemented-unvalidated"
     },
@@ -269,7 +305,9 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "coingecko"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-cryptocurrency-1"
@@ -296,7 +334,12 @@
         "osv-api",
         "spdx-spec"
       ],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "cisa-kev",
+        "osv-api",
+        "github-rest",
+        "nvd-api"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-code-1"
@@ -322,7 +365,10 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 8,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "gdelt-docs",
+        "common-crawl-index"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-search-engines-1"
@@ -346,7 +392,9 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 1,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "nvd-api"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-iot-1"
@@ -355,7 +403,7 @@
       "provider_ids": [
         "nvd-api"
       ],
-      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "kev",
       "runtime_state": "implemented-unvalidated"
     },
@@ -371,7 +419,9 @@
       "reference_ids": [
         "internet-archive-cdx"
       ],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "internet-archive-cdx"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-archives-1"
@@ -396,7 +446,9 @@
       "reference_ids": [
         "gdelt-docs"
       ],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "google-fact-check"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-fact-checking-1"
@@ -428,7 +480,22 @@
         "nws",
         "usgs-earthquake",
         "world-bank",
-        "open-meteo"
+        "open-meteo",
+        "sec-edgar",
+        "census-api",
+        "openfema",
+        "cisa-kev",
+        "openalex",
+        "crossref",
+        "gbif",
+        "open-contracting",
+        "find-tender-uk",
+        "data-gov-v4",
+        "ckan-action-api",
+        "govinfo-api",
+        "coingecko",
+        "hdx-ckan-api",
+        "transitland-rest-api"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
@@ -455,7 +522,8 @@
         "ckan-action-api",
         "govinfo-api",
         "coingecko",
-        "hdx-ckan-api"
+        "hdx-ckan-api",
+        "transitland-rest-api"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "ckan",
@@ -475,7 +543,16 @@
         "openalex-api",
         "gbif-api"
       ],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "noaa-cdo",
+        "world-bank",
+        "census-api",
+        "openalex",
+        "crossref",
+        "gbif",
+        "data-gov-v4",
+        "govinfo-api"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-science-1"
@@ -526,7 +603,9 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 1,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "email-rfc-standards"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-emails-1",
@@ -655,7 +734,9 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "deepl-api"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-language-translation-1"
@@ -704,7 +785,9 @@
         "geoboundaries-api",
         "natural-earth"
       ],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "vega-lite"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-visualization-1"
@@ -713,7 +796,7 @@
       "provider_ids": [
         "vega-lite"
       ],
-      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "vega",
       "runtime_state": "implemented-unvalidated"
     },
@@ -729,7 +812,10 @@
       "reference_ids": [
         "internet-archive-cdx"
       ],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "internet-archive-cdx",
+        "common-crawl-index"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-web-capture-1"
@@ -758,7 +844,8 @@
       "existing_adapters": [
         "n8n-workflow-api",
         "local-declarative-workflow",
-        "playwright-static-audit"
+        "playwright-static-audit",
+        "playwright-browser-automation"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
@@ -787,7 +874,9 @@
       "reference_ids": [],
       "existing_adapters": [
         "playwright-static-audit",
-        "chrome-devtools-local-metadata"
+        "chrome-devtools-local-metadata",
+        "playwright-browser-automation",
+        "chrome-devtools-protocol"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
@@ -818,7 +907,10 @@
       ],
       "existing_adapters": [
         "apache-tika-metadata",
-        "apache-arrow-ipc"
+        "apache-arrow-ipc",
+        "exiftool-metadata",
+        "apache-tika",
+        "apache-arrow"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
@@ -866,7 +958,9 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "opensea-marketplace-api"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-nft-1"
@@ -875,7 +969,7 @@
       "provider_ids": [
         "opensea-marketplace-api"
       ],
-      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "coingecko",
       "runtime_state": "implemented-unvalidated"
     },
@@ -891,7 +985,10 @@
       "reference_ids": [
         "gdelt-docs"
       ],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "govinfo-api",
+        "gdelt-docs"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-trends-news-1"
@@ -919,7 +1016,9 @@
         "github-rest-api",
         "spdx-spec"
       ],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "github-rest"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-apps-programs-1"
@@ -945,7 +1044,10 @@
         "geoboundaries-api",
         "natural-earth"
       ],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "hud-user-data",
+        "census-acs-housing"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-real-estate-1"
@@ -972,7 +1074,9 @@
       "reference_ids": [
         "open-contracting-data"
       ],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "sec-edgar"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-company-intelligence-1"
@@ -995,7 +1099,9 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "meta-ads-library"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-advertising-intelligence-1"
@@ -1004,7 +1110,7 @@
       "provider_ids": [
         "meta-ads-library"
       ],
-      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "meta-ads",
       "runtime_state": "implemented-unvalidated"
     },
@@ -1018,7 +1124,9 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "fdic-bankfind"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-bank-intelligence-1"
@@ -1043,7 +1151,10 @@
       "reference_ids": [
         "spdx-spec"
       ],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "wikidata-query-service",
+        "uspto-trademark-decisions"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-brand-trademark-1"
@@ -1071,7 +1182,10 @@
       ],
       "existing_adapters": [
         "open-contracting-data",
-        "find-tender-uk"
+        "find-tender-uk",
+        "census-api",
+        "open-contracting",
+        "ckan-action-api"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
@@ -1102,7 +1216,9 @@
       "reference_ids": [
         "open-food-facts-api"
       ],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "open-food-facts"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-commerce-1"
@@ -1125,7 +1241,10 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "tmdb",
+        "wikidata-query-service"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-movies-1"
@@ -1135,7 +1254,7 @@
         "tmdb",
         "wikidata-query-service"
       ],
-      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "tmdb-movie",
       "runtime_state": "implemented-unvalidated"
     },
@@ -1149,7 +1268,9 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "tmdb-watch-providers"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-streaming-1"
@@ -1175,7 +1296,10 @@
       "reference_ids": [
         "gdelt-docs"
       ],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "youtube-data-api",
+        "radio-browser"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-tv-radio-1"
@@ -1205,7 +1329,8 @@
       ],
       "existing_adapters": [
         "duckdb-analytics",
-        "apache-arrow-ipc"
+        "apache-arrow-ipc",
+        "apache-arrow"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
@@ -1233,7 +1358,8 @@
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [
-        "qemu-local-inventory"
+        "qemu-local-inventory",
+        "qemu-system-emulation"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
@@ -1258,7 +1384,8 @@
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [
-        "libvirt-local-inventory"
+        "libvirt-local-inventory",
+        "libvirt-virtualization-api"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
@@ -1286,7 +1413,9 @@
         "spdx-spec",
         "osv-api"
       ],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "nvd-api"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-toolkits-1"
@@ -1296,7 +1425,7 @@
         "nvd-api",
         "osv-api"
       ],
-      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "osv",
       "runtime_state": "implemented-unvalidated"
     },
@@ -1312,7 +1441,9 @@
       "reference_ids": [
         "github-rest-api"
       ],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "github-rest"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-maintainer-projects-1"
