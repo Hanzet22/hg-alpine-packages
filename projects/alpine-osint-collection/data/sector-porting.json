@@ -9,13 +9,13 @@
     "public_modules": 43,
     "restricted_modules": 7,
     "ported_modules": 50,
-    "provider_adapters_existing": 31,
+    "provider_adapters_existing": 37,
     "documented_sectors": 50,
     "documentation_references": 52,
-    "provider_source_records": 57,
+    "provider_source_records": 62,
     "sectors_with_provider_records": 43,
     "existing_adapters": 31,
-    "reference_only_providers": 26,
+    "reference_only_providers": 25,
     "production_approved_providers": 0
   },
   "status_legend": {
@@ -127,10 +127,12 @@
       "documentation_state": "documented",
       "provider_ids": [
         "cisa-kev",
-        "osv-api"
+        "osv-api",
+        "iana-rdap",
+        "cloudflare-doh"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
-      "runtime_capability": "dns",
+      "runtime_capability": "domain-intel",
       "runtime_state": "implemented-unvalidated"
     },
     {
@@ -931,10 +933,11 @@
       "documentation_state": "documented",
       "provider_ids": [
         "hud-user-data",
+        "census-acs-housing",
         "data-gov-v4"
       ],
-      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
-      "runtime_capability": "hud",
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "housing",
       "runtime_state": "implemented-unvalidated"
     },
     {
@@ -1028,11 +1031,11 @@
       ],
       "documentation_state": "documented",
       "provider_ids": [
-        "usp-to-tsdr",
+        "uspto-trademark-decisions",
         "wikidata-query-service"
       ],
-      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
-      "runtime_capability": "wikidata",
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "uspto-trademark",
       "runtime_state": "implemented-unvalidated"
     },
     {
@@ -1130,10 +1133,11 @@
       ],
       "documentation_state": "documented",
       "provider_ids": [
+        "tmdb-watch-providers",
         "tmdb"
       ],
-      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
-      "runtime_capability": "tmdb-tv",
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "tmdb-watch",
       "runtime_state": "implemented-unvalidated"
     },
     {
@@ -1155,11 +1159,12 @@
       ],
       "documentation_state": "documented",
       "provider_ids": [
-        "tmdb",
-        "youtube-data-api"
+        "radio-browser",
+        "youtube-data-api",
+        "tmdb"
       ],
-      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
-      "runtime_capability": "youtube",
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "radio-browser",
       "runtime_state": "implemented-unvalidated"
     },
     {

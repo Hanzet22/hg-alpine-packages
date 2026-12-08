@@ -1,7 +1,7 @@
 """Executable OSINT sector runtime. Public-source requests are read-only and bounded;
 restricted sectors expose local privacy/defensive processing only."""
 from __future__ import annotations
-import csv, datetime as dt, hashlib, json, math, mimetypes, os, re, shutil, urllib.error, urllib.parse, urllib.request
+import csv, datetime as dt, hashlib, ipaddress, json, math, mimetypes, os, re, shutil, socket, urllib.error, urllib.parse, urllib.request
 from collections import Counter
 from email.utils import parseaddr
 from pathlib import Path
@@ -11,16 +11,16 @@ LIMIT=50
 MAX_BYTES=5*1024*1024
 RESTRICTED={"passwords","ids","nicknames","phone-numbers","contact-and-leak-search","sock-puppets","device-identifiers"}
 CAP={
-"maps-geolocation-transport":"osm","social-media":"bluesky","messengers":"matrix","domain-ip-links":"dns",
+"maps-geolocation-transport":"osm","social-media":"bluesky","messengers":"matrix","domain-ip-links":"domain-intel",
 "text-analysis":"text","audio":"musicbrainz","video":"youtube","image-search":"openverse","image-analysis":"image",
 "cryptocurrency":"coingecko","code":"github","search-engines":"gdelt","iot":"kev","archives":"wayback-cdx",
 "fact-checking":"factcheck","datasets":"ckan","science":"openalex","passwords":"password","emails":"email",
 "ids":"redact","nicknames":"aliases","phone-numbers":"phone","contact-and-leak-search":"secrets",
 "sock-puppets":"aggregate","language-translation":"translation","noosint":"privacy","visualization":"vega",
 "web-capture":"wayback-cdx","automation":"workflow","browser-analysis":"web","files":"file","device-identifiers":"redact",
-"nft":"coingecko","trends-news":"gdelt","apps-programs":"github","real-estate":"hud",
-"company-intelligence":"sec","advertising-intelligence":"meta-ads","bank-intelligence":"fdic","brand-trademark":"wikidata",
-"tender-shipment":"openc","commerce":"food","movies":"tmdb-movie","streaming":"tmdb-tv","tv-radio":"youtube",
+"nft":"coingecko","trends-news":"gdelt","apps-programs":"github","real-estate":"housing",
+"company-intelligence":"sec","advertising-intelligence":"meta-ads","bank-intelligence":"fdic","brand-trademark":"uspto-trademark",
+"tender-shipment":"openc","commerce":"food","movies":"tmdb-movie","streaming":"tmdb-watch","tv-radio":"radio-browser",
 "data-analysis":"csv","os-emulators":"github","virtual-machines":"github","toolkits":"osv","maintainer-projects":"github"
 }
 def _get(url, data=None, headers=None):
@@ -41,7 +41,143 @@ def _url(base,params): return base+"?"+urllib.parse.urlencode(params)
 def _limit(n):
     if not 1<=n<=LIMIT: raise RuntimeError("limit must be 1-50")
     return n
+
+def _domain_intel(query):
+    raw=query.strip().rstrip(".")
+    try:
+        address=ipaddress.ip_address(raw)
+        if not address.is_global: raise RuntimeError("only globally routable public IP addresses are accepted")
+        kind="ip"; target=str(address)
+        rdap_url="https://rdap.org/ip/"+urllib.parse.quote(target,safe=":")
+    except ValueError:
+        try: target=raw.encode("idna").decode("ascii").lower()
+        except UnicodeError: raise RuntimeError("provide one valid public domain name or public IP address") from None
+        labels=target.split(".")
+        if len(labels)<2 or any(not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?",x) for x in labels):
+            raise RuntimeError("provide one public domain name, not a URL, range, or local hostname")
+        if target.endswith((".local",".localhost",".internal")):
+            raise RuntimeError("local and internal hostnames are not supported")
+        kind="domain"; rdap_url="https://rdap.org/domain/"+urllib.parse.quote(target,safe=".-")
+    rdap={}
+    try:
+        data=_json(rdap_url,headers={"Accept":"application/rdap+json"})
+        keep=("objectClassName","handle","ldhName","name","type","country","startAddress","endAddress","ipVersion","status")
+        rdap={k:data[k] for k in keep if k in data}
+        rdap["events"]=[{"eventAction":x.get("eventAction"),"eventDate":x.get("eventDate")} for x in data.get("events",[]) if isinstance(x,dict)]
+        rdap["nameservers"]=[x.get("ldhName") for x in data.get("nameservers",[]) if isinstance(x,dict) and x.get("ldhName")]
+    except RuntimeError as exc:
+        rdap={"unavailable":str(exc)}
+    dns={}
+    if kind=="domain":
+        for record_type in ("A","AAAA","MX","NS","CAA"):
+            url=_url("https://cloudflare-dns.com/dns-query",{"name":target,"type":record_type})
+            try:
+                payload=_json(url,headers={"Accept":"application/dns-json"})
+                answers=[]
+                for item in payload.get("Answer",[]):
+                    value=str(item.get("data","")).strip()
+                    if record_type in ("A","AAAA"):
+                        try:
+                            ip=ipaddress.ip_address(value)
+                            if ip.is_global: answers.append(str(ip))
+                        except ValueError: continue
+                    elif value: answers.append(value)
+                dns[record_type]=answers
+            except RuntimeError:
+                dns[record_type]=[]
+    return [{"target":target,"target_type":kind,"rdap":rdap,"dns":dns,
+             "scope":"public registration and DNS metadata only; no port scanning, service probing, contact harvesting, or private-address enumeration"}]
+
 def _remote(cap,q,n):
+    if cap=="uspto-trademark":
+        key=os.getenv("USPTO_ODP_API_KEY")
+        if not key: raise RuntimeError("set USPTO_ODP_API_KEY for the official USPTO Trademark Decisions and Proceedings API")
+        u="https://api.uspto.gov/api/v1/trademark/decision-proceeding/search"
+        payload={"q":q,"pagination":{"offset":0,"limit":_limit(n)}}
+        data=_json(u,json.dumps(payload).encode("utf-8"),{"Content-Type":"application/json","X-API-KEY":key})
+        rows=data.get("tradeMarkDecisionsDataBag",data.get("results",[]))
+        return "USPTO Trademark Decisions and Proceedings API",u,rows[:n] if isinstance(rows,list) else data
+    if cap=="radio-browser":
+        field,value=(q.split(":",1) if ":" in q else ("name",q))
+        field=field.strip().lower()
+        if field not in {"name","tag","country","countrycode","language","codec","state"}:
+            raise RuntimeError("Radio Browser query prefix must be name:, tag:, country:, countrycode:, language:, codec:, or state:")
+        param="countrycode" if field=="country" else field
+        if param=="countrycode" and not re.fullmatch(r"[A-Za-z]{2}",value.strip()):
+            raise RuntimeError("Radio Browser country code must be ISO 3166-1 alpha-2")
+        try:
+            ips=sorted({x[4][0] for x in socket.getaddrinfo("all.api.radio-browser.info",443,type=socket.SOCK_STREAM)})
+            hosts=sorted({socket.gethostbyaddr(ip)[0].rstrip(".") for ip in ips if ip})
+        except OSError:
+            hosts=[]
+        hosts=[h for h in hosts if h.endswith(".api.radio-browser.info")]
+        if not hosts: raise RuntimeError("Radio Browser server discovery failed; retry later")
+        host=hosts[0]
+        u=_url("https://"+host+"/json/stations/search",{param:value.strip(),"limit":_limit(n),"hidebroken":"true","order":"clickcount","reverse":"true"})
+        data=_json(u,headers={"User-Agent":UA})
+        fields=("stationuuid","name","url_resolved","homepage","favicon","tags","countrycode","language","codec","bitrate","lastcheckok","clickcount")
+        return "Radio Browser public station directory",u,[{k:x.get(k) for k in fields if k in x} for x in data if isinstance(x,dict)]
+    if cap=="tmdb-watch":
+        token=os.getenv("TMDB_READ_TOKEN")
+        if not token: raise RuntimeError("set TMDB_READ_TOKEN for TMDB watch-provider availability")
+        match=re.match(r"^(movie|tv):(.+?)(?:@([A-Za-z]{2}))?$",q.strip(),re.I)
+        if not match: raise RuntimeError("use movie:TITLE@CC or tv:TITLE@CC, e.g. movie:Arrival@ID; CC defaults to AOC_STREAMING_COUNTRY or US")
+        kind,title,country=match.groups()
+        kind=kind.lower(); country=(country or os.getenv("AOC_STREAMING_COUNTRY","US")).upper()
+        if not re.fullmatch(r"[A-Z]{2}",country): raise RuntimeError("streaming country must be a two-letter ISO country code")
+        headers={"Authorization":"Bearer "+token,"Accept":"application/json"}
+        search_url=_url("https://api.themoviedb.org/3/search/"+kind,{"query":title.strip(),"include_adult":"false","page":1})
+        found=_json(search_url,headers=headers).get("results",[])
+        if not found: return "TMDB Watch Provider API (JustWatch data)",search_url,[]
+        item=found[0]; media_id=item.get("id")
+        watch_url=f"https://api.themoviedb.org/3/{kind}/{media_id}/watch/providers"
+        availability=_json(watch_url,headers=headers).get("results",{}).get(country,{})
+        categories=("flatrate","free","ads","rent","buy")
+        return "TMDB Watch Provider API (JustWatch data)",watch_url,[{
+            "title":item.get("title") or item.get("name"),
+            "media_type":kind,"tmdb_id":media_id,"country":country,
+            "provider_categories":{category:[{"provider_id":x.get("provider_id"),"provider_name":x.get("provider_name"),"display_priority":x.get("display_priority")} for x in availability.get(category,[])] for category in categories if availability.get(category)},
+            "tmdb_watch_link":availability.get("link"),
+            "data_attribution":"JustWatch (required by TMDB for watch-provider data)"
+        }]
+    if cap=="housing":
+        query=q.strip()
+        if query.lower().startswith("hud:"):
+            state=query.split(":",1)[1].strip().upper()
+            token=os.getenv("HUD_USER_API_KEY")
+            if not token: raise RuntimeError("set HUD_USER_API_KEY for HUD Fair Market Rent data")
+            if not re.fullmatch(r"[A-Z]{2}",state): raise RuntimeError("HUD query format is hud:CA using a two-letter US state code")
+            year=os.getenv("AOC_HUD_YEAR","2026")
+            u="https://www.huduser.gov/hudapi/public/fmr/statedata/"+state+"?"+urllib.parse.urlencode({"year":year})
+            return "HUD USER Fair Market Rent API",u,_json(u,headers={"Authorization":"Bearer "+token})
+        states={"AL":"01","AK":"02","AZ":"04","AR":"05","CA":"06","CO":"08","CT":"09","DE":"10","DC":"11","FL":"12","GA":"13","HI":"15","ID":"16","IL":"17","IN":"18","IA":"19","KS":"20","KY":"21","LA":"22","ME":"23","MD":"24","MA":"25","MI":"26","MN":"27","MS":"28","MO":"29","MT":"30","NE":"31","NV":"32","NH":"33","NJ":"34","NM":"35","NY":"36","NC":"37","ND":"38","OH":"39","OK":"40","OR":"41","PA":"42","RI":"44","SC":"45","SD":"46","TN":"47","TX":"48","UT":"49","VT":"50","VA":"51","WA":"53","WV":"54","WI":"55","WY":"56"}
+        state=query.upper()
+        if state not in states: raise RuntimeError("use a two-letter US state code for ACS housing data, or hud:CA for HUD Fair Market Rent")
+        year=os.getenv("AOC_ACS_YEAR","2024")
+        if not re.fullmatch(r"20[0-9]{2}",year): raise RuntimeError("AOC_ACS_YEAR must be a four-digit year")
+        fields="NAME,B25064_001E,B25003_001E,B25003_002E,B25003_003E,B25002_001E,B25002_003E"
+        params={"get":fields,"for":"county:*","in":"state:"+states[state]}
+        api_key=os.getenv("CENSUS_API_KEY")
+        if api_key: params["key"]=api_key
+        u=_url(f"https://api.census.gov/data/{year}/acs/acs5",params)
+        payload=_json(u)
+        if not isinstance(payload,list) or len(payload)<2: return "U.S. Census ACS 5-year housing estimates",u,[]
+        header=payload[0]; output=[]
+        for row in payload[1:1+_limit(n)]:
+            item=dict(zip(header,row))
+            output.append({"county":item.get("NAME"),"state_fips":states[state],
+                "median_gross_rent_usd":item.get("B25064_001E"),
+                "occupied_housing_units":item.get("B25003_001E"),
+                "owner_occupied_units":item.get("B25003_002E"),
+                "renter_occupied_units":item.get("B25003_003E"),
+                "total_housing_units":item.get("B25002_001E"),
+                "vacant_housing_units":item.get("B25002_003E"),
+                "survey":"American Community Survey 5-year estimates","year":year})
+        return "U.S. Census ACS 5-year housing estimates",u.split("&key=")[0],output
+    if cap=="domain-intel":
+        u="https://rdap.org/"
+        return "RDAP + Cloudflare DNS-over-HTTPS",u,_domain_intel(q)
+
     if cap=="gdelt":
         u=_url("https://api.gdeltproject.org/api/v2/doc/doc",{"query":q,"mode":"ArtList","format":"json","maxrecords":_limit(n),"sort":"HybridRel"})
         return "GDELT DOC API",u,_json(u).get("articles",[])
@@ -67,14 +203,6 @@ def _remote(cap,q,n):
         fields="id,page_name,ad_creation_time,ad_creative_bodies,ad_creative_link_titles,ad_delivery_start_time,ad_delivery_stop_time,publisher_platforms"
         u=_url("https://graph.facebook.com/v27.0/ads_archive",{"search_terms":q,"ad_reached_countries":country,"ad_type":"ALL","fields":fields,"limit":_limit(n),"access_token":token})
         return "Meta Ad Library Ads Archive API",u.split("&access_token=")[0],_json(u).get("data",[])
-    if cap=="hud":
-        token=os.getenv("HUD_USER_API_KEY")
-        if not token: raise RuntimeError("set HUD_USER_API_KEY for HUD Fair Market Rent data")
-        state=q.strip().upper()
-        if not re.fullmatch(r"[A-Z]{2}",state): raise RuntimeError("HUD Fair Market Rent query requires a two-letter US state code")
-        year=os.getenv("AOC_HUD_YEAR","2026")
-        u="https://www.huduser.gov/hudapi/public/fmr/statedata/"+state+"?"+urllib.parse.urlencode({"year":year})
-        return "HUD USER Fair Market Rent API",u,_json(u,headers={"Authorization":"Bearer "+token})
     if cap=="bluesky":
         u=_url("https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts",{"q":q,"limit":_limit(n)})
         return "Bluesky public API",u,_json(u).get("posts",[])
@@ -236,13 +364,6 @@ def _local(cap,q,n):
         return [{"time_bucket":k[0],"shared_content_fingerprint":k[1],"count":v} for k,v in c.items() if v>1][:n]
     if cap=="privacy": return [{"check":x,"status":"not_assessed"} for x in ["MFA and unique passwords","App permissions and location sharing","Third-party cookies","Browser and OS updates","Public profile minimization","Data broker opt-outs"]]
     if cap=="tools": return [{"tool":x,"path":shutil.which(x)} for x in ["qemu-system-aarch64","qemu-system-x86_64","virsh","VBoxManage","podman","docker"] if shutil.which(x)]
-    if cap=="dns":
-        import socket
-        host=q.strip().rstrip(".")
-        if not re.fullmatch(r"(?=.{1,253}$)[A-Za-z0-9.-]+",host): raise RuntimeError("provide a public hostname, not an IP range or URL")
-        try: rows=sorted({x[4][0] for x in socket.getaddrinfo(host,None)})
-        except OSError: rows=[]
-        return [{"hostname":host,"resolved_addresses":rows,"note":"single DNS resolution only; no port scan or service probing"}]
     if cap=="image":
         p=Path(q).expanduser()
         if not p.is_file() or p.stat().st_size>MAX_BYTES: raise RuntimeError("provide one local image up to 5 MiB")
@@ -275,7 +396,7 @@ def run_sector(sector_id,query,limit=20):
     if sector_id not in CAP: raise RuntimeError("unknown sector: "+sector_id)
     if not query.strip(): raise RuntimeError("query/input cannot be empty")
     n=_limit(limit); cap=CAP[sector_id]
-    if cap in {"file","text","csv","vega","workflow","password","redact","aliases","phone","email","secrets","aggregate","privacy","tools","web","dns","image","translation"}:
+    if cap in {"file","text","csv","vega","workflow","password","redact","aliases","phone","email","secrets","aggregate","privacy","tools","web","image","translation"}:
         provider="AOC local/optional adapter"; records=_local(cap,query,n); source=None
     else: provider,source,records=_remote(cap,query,n)
     return {"sector":sector_id,"provider":provider,"source_url":source,"collected_at":dt.datetime.now(dt.timezone.utc).isoformat(),

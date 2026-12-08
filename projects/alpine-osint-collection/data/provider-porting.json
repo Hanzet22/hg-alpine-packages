@@ -336,22 +336,6 @@
       "production_status": "not-assessed"
     },
     {
-      "id": "usp-to-tsdr",
-      "name": "USPTO TSDR API",
-      "sector_ids": [
-        "brand-trademark",
-        "company-intelligence"
-      ],
-      "kind": "official-trademark-records",
-      "base_url": "https://developer.uspto.gov/api-catalog/tsdr-data-api",
-      "docs": "https://developer.uspto.gov/api-catalog/tsdr-data-api",
-      "scope": "Official trademark application status and public prosecution documents; no private-person profiling.",
-      "authentication": "API usage and credentials follow current USPTO developer documentation",
-      "license": "Check USPTO API terms and document-specific notices",
-      "adapter_status": "reference-only",
-      "production_status": "not-assessed"
-    },
-    {
       "id": "coingecko",
       "name": "CoinGecko API",
       "sector_ids": [
@@ -371,8 +355,7 @@
       "id": "tmdb",
       "name": "The Movie Database API",
       "sector_ids": [
-        "movies",
-        "streaming"
+        "movies"
       ],
       "kind": "entertainment-catalog-metadata",
       "base_url": "https://api.themoviedb.org/3",
@@ -904,6 +887,96 @@
       "license": "MusicBrainz data licensing and attribution terms apply",
       "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "uspto-trademark-decisions",
+      "name": "USPTO Trademark Decisions and Proceedings API",
+      "sector_ids": [
+        "brand-trademark"
+      ],
+      "kind": "official-trademark-proceedings-and-decisions",
+      "base_url": "https://api.uspto.gov/api/v1/trademark/decision-proceeding/search",
+      "docs": "https://data.uspto.gov/apis/trademark-decisions/search",
+      "scope": "Official public trademark expungement/reexamination proceedings, petitions to the Director, and administrative decisions; not a general trademark application search or full TSDR case-status API.",
+      "authentication": "USPTO Open Data Portal API key in X-API-KEY header; account registration and key issuance required",
+      "license": "USPTO API terms and record/document notices apply",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "tmdb-watch-providers",
+      "name": "TMDB Watch Providers API (JustWatch data)",
+      "sector_ids": [
+        "streaming"
+      ],
+      "kind": "country-specific-streaming-availability-metadata",
+      "base_url": "https://api.themoviedb.org/3",
+      "docs": "https://developer.themoviedb.org/reference/movie-watch-providers",
+      "scope": "Country-specific streaming, rental, purchase, free and ad-supported provider metadata for matched movie/TV titles; does not provide full content deep links.",
+      "authentication": "TMDB read access token",
+      "license": "TMDB API terms apply; JustWatch attribution is mandatory for watch-provider data; commercial use requires appropriate agreement",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "radio-browser",
+      "name": "Radio Browser API",
+      "sector_ids": [
+        "tv-radio"
+      ],
+      "kind": "public-radio-station-metadata",
+      "base_url": "https://all.api.radio-browser.info",
+      "docs": "https://api.radio-browser.info/",
+      "scope": "Public radio-station directory metadata and station search; metadata only, no stream recording or listener tracking.",
+      "authentication": "Public; descriptive User-Agent required; discover servers through provider DNS guidance",
+      "license": "Radio Browser API is free/open source; individual station streams retain their own rights",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "iana-rdap",
+      "name": "RDAP public registration data",
+      "sector_ids": [
+        "domain-ip-links"
+      ],
+      "kind": "domain-and-ip-registration-metadata",
+      "base_url": "https://rdap.org",
+      "docs": "https://www.rfc-editor.org/rfc/rfc9082",
+      "scope": "Public domain or single globally routable IP registration metadata; contact objects are intentionally excluded from AOC output.",
+      "authentication": "Public RDAP bootstrap/redirect service; registry policies and rate limits apply",
+      "license": "Registry-specific data-use and privacy policies apply",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "cloudflare-doh",
+      "name": "Cloudflare DNS-over-HTTPS",
+      "sector_ids": [
+        "domain-ip-links"
+      ],
+      "kind": "public-dns-record-resolution",
+      "base_url": "https://cloudflare-dns.com/dns-query",
+      "docs": "https://www.rfc-editor.org/rfc/rfc8484",
+      "scope": "A, AAAA, MX, NS and CAA records for one supplied public hostname; private/reserved IP answers are excluded.",
+      "authentication": "Public JSON DNS endpoint",
+      "license": "Cloudflare service terms and DNS privacy considerations apply",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "census-acs-housing",
+      "name": "U.S. Census ACS 5-year API (housing)",
+      "sector_ids": [
+        "real-estate"
+      ],
+      "kind": "aggregate-county-housing-estimates",
+      "base_url": "https://api.census.gov/data",
+      "docs": "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+      "scope": "County-level median gross rent, tenure, total housing units and vacancy estimates; aggregate statistics only, not property listings or household-level records.",
+      "authentication": "Public for ordinary use; optional CENSUS_API_KEY raises request limits",
+      "license": "U.S. government statistical data is generally public domain subject to dataset notices",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -955,7 +1028,7 @@
     {
       "sector_id": "brand-trademark",
       "provider_ids": [
-        "usp-to-tsdr",
+        "uspto-trademark-decisions",
         "wikidata-query-service"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
@@ -1037,7 +1110,9 @@
       "sector_id": "domain-ip-links",
       "provider_ids": [
         "cisa-kev",
-        "osv-api"
+        "osv-api",
+        "iana-rdap",
+        "cloudflare-doh"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
@@ -1153,6 +1228,7 @@
       "sector_id": "real-estate",
       "provider_ids": [
         "hud-user-data",
+        "census-acs-housing",
         "data-gov-v4"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
@@ -1190,7 +1266,7 @@
     {
       "sector_id": "streaming",
       "provider_ids": [
-        "tmdb"
+        "tmdb-watch-providers"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
@@ -1231,8 +1307,9 @@
     {
       "sector_id": "tv-radio",
       "provider_ids": [
-        "tmdb",
-        "youtube-data-api"
+        "radio-browser",
+        "youtube-data-api",
+        "tmdb"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
@@ -1268,9 +1345,9 @@
     }
   ],
   "totals": {
-    "provider_records": 57,
-    "existing_adapters": 31,
-    "reference_only": 26,
+    "provider_records": 62,
+    "existing_adapters": 37,
+    "reference_only": 25,
     "sectors_with_provider_records": 43,
     "production_approved": 0
   }
