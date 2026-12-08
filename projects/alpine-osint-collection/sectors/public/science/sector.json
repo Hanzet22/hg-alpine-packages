@@ -32,9 +32,10 @@
     "existing_adapters": [
       "crossref",
       "openalex",
-      "world-bank"
+      "world-bank",
+      "census-api"
     ],
-    "adapter_porting": "Crossref bibliographic metadata search, OpenAlex scholarly works search, and World Bank aggregate country-indicator queries are implemented",
+    "adapter_porting": "Crossref, OpenAlex, World Bank aggregate indicators and Census aggregate statistics are implemented",
     "source_reference_ids": [
       "crossref-rest-api",
       "openalex-api",
@@ -44,9 +45,10 @@
   },
   "documentation_reference_ids": [
     "doc-science-1",
-    "doc-science-worldbank"
+    "doc-science-worldbank",
+    "doc-science-census"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "Crossref is the default bibliographic search, OpenAlex is selectable with openalex:QUERY, and World Bank aggregate indicators are selectable with worldbank:ISO3,INDICATOR_CODE,START_YEAR,END_YEAR. No personal research profiling or individual-level inference is supported."
+  "implementation_note": "Crossref is the default bibliographic search, OpenAlex is selectable with openalex:QUERY, World Bank indicators with worldbank:ISO3,INDICATOR,START,END, and Census aggregate data with census:DATASET|VARIABLES|FOR[,IN]. No individual-level inference is supported."
 }
