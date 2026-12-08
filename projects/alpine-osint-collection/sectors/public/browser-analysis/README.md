@@ -31,6 +31,8 @@ See `data/provider-porting.json` for source scope, authentication, licensing not
 
 ## Documentation references
 
+- [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/) — Local runtime and protocol metadata; target/session APIs are not used.
+
 - [Playwright Python API](https://playwright.dev/python/docs/api/class-page) — Constrained browser rendering and static page diagnostics.
 
 - [Python SSL/TLS Documentation](https://docs.python.org/3/library/ssl.html) — Verified TLS client connections and peer certificate metadata.
@@ -43,6 +45,6 @@ These references describe APIs, standards, formats, libraries, or policies. They
 
 Install Playwright and Chromium, then run `osint sector run browser-analysis 'playwright:https://example.org' --limit 10` for a site you own or are authorized to assess. The adapter pins the host to a validated public IPv4 address, disables JavaScript, blocks external origins, scripts, XHR/fetch, forms/POST, downloads, images, media and WebSockets, and exports only page metrics/security headers. It does not use cookies, sessions or logins.
 
-This module is part of the public sector tree. The browser-analysis sector supports HTTPS response-header inspection for owned/authorized hosts and tls:HOST verified TLS certificate inspection on port 443. TLS mode rejects non-public DNS resolution, uses the system trust store and returns certificate/protocol metadata only; no port scanning or content scraping. Query syntax: `tls:HOST` or `tls:https://HOST`. The TLS mode performs one verified handshake to port 443 only.
+This module is part of the public sector tree. The browser-analysis sector supports HTTPS response-header inspection for owned/authorized hosts, `tls:HOST` verified TLS certificate inspection on port 443, constrained Playwright static diagnostics, and loopback-only CDP metadata inventory. TLS mode rejects non-public DNS resolution, uses the system trust store and returns certificate/protocol metadata only; no port scanning or content scraping. Query syntax: `tls:HOST` or `tls:https://HOST`. The TLS mode performs one verified handshake to port 443 only.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.
