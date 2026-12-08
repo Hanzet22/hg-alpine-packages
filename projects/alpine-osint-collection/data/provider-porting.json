@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "Alpine OSINT Collection",
   "purpose": "Provider-level source and executable-adapter registry for public, aggregate, scholarly, environmental, government and authorized project metadata. Provider integration is distinct from Production approval.",
-  "source_method": "Existing adapters plus executable sector-runtime integrations researched against official provider documentation through Exa, Firecrawl, Parallel and QuanticData; runtime validation remains deferred.",
+  "source_method": "Existing adapters plus executable sector-runtime integrations researched against official provider documentation through Exa, Firecrawl, Geekflare and QuanticData; runtime validation remains deferred.",
   "status_legend": {
     "implemented-existing": "Executable adapter exists in the sector runtime or provider module; runtime validation and Production approval are not implied.",
     "reference-only": "Provider/API documentation mapped; no executable adapter implementation is claimed.",
@@ -234,7 +234,7 @@
       "scope": "Bibliographic metadata for scholarly publications; abstracts and full-text content may retain separate copyright.",
       "authentication": "Public REST API; polite pool benefits from contact identification",
       "license": "Metadata reuse terms apply; content rights remain separate",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -262,9 +262,9 @@
         "datasets"
       ],
       "kind": "public-procurement-data-standard",
-      "base_url": "https://standard.open-contracting.org/latest/en/",
-      "docs": "https://standard.open-contracting.org/latest/en/",
-      "scope": "Public procurement notices, tender milestones and contract award data published by participating authorities.",
+      "base_url": "https://data.open-contracting.org/publications.json",
+      "docs": "https://ocp-data-registry.readthedocs.io/en/latest/",
+      "scope": "Public OCP Data Registry publication metadata and bounded compiled OCDS JSONL releases; publisher dataset licenses and coverage remain specific to each publication.",
       "authentication": "Dataset and publisher dependent",
       "license": "Per-publisher dataset license; verify source metadata",
       "adapter_status": "implemented-existing",
@@ -312,10 +312,10 @@
       "kind": "open-data-catalog-api",
       "base_url": "https://docs.ckan.org/en/2.11/api/",
       "docs": "https://docs.ckan.org/en/2.11/api/",
-      "scope": "Search public dataset catalogs and retrieve package/resource metadata; only public resources and authorized publisher accounts.",
+      "scope": "Public CKAN package_search metadata from Data.gov and Humanitarian Data Exchange; dataset/resource licenses remain publisher-specific.",
       "authentication": "Public read endpoints often unauthenticated; private/publisher operations require authorized credentials",
       "license": "Per-dataset license; never infer catalog-wide reuse rights",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -443,7 +443,7 @@
       "scope": "Public crawl index metadata for web research, preservation and aggregate analysis; do not use for personal-data harvesting or access-control circumvention.",
       "authentication": "Public index access; avoid overloading index service and use bulk datasets for large jobs",
       "license": "Underlying crawled content retains publisher rights and crawl-specific terms; index access does not grant reuse rights",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -977,6 +977,21 @@
       "license": "U.S. government statistical data is generally public domain subject to dataset notices",
       "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "hdx-ckan-api",
+      "name": "Humanitarian Data Exchange CKAN API",
+      "sector_ids": [
+        "datasets"
+      ],
+      "kind": "humanitarian-open-dataset-catalog",
+      "base_url": "https://data.humdata.org/api/3/action/package_search",
+      "docs": "https://data.humdata.org/faq",
+      "scope": "Public humanitarian dataset catalog metadata through CKAN package_search; access restrictions and each dataset's license remain publisher-specific.",
+      "authentication": "Public catalog search; individual resources may have separate access conditions",
+      "license": "Per-dataset license; do not infer reuse rights from catalog presence",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1101,7 +1116,8 @@
         "data-gov-v4",
         "ckan-action-api",
         "govinfo-api",
-        "coingecko"
+        "coingecko",
+        "hdx-ckan-api"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
@@ -1344,9 +1360,9 @@
     }
   ],
   "totals": {
-    "provider_records": 62,
-    "existing_adapters": 37,
-    "reference_only": 25,
+    "provider_records": 63,
+    "existing_adapters": 41,
+    "reference_only": 22,
     "sectors_with_provider_records": 43,
     "production_approved": 0
   }
