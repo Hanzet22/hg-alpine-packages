@@ -328,6 +328,39 @@ def _findtender(query,n):
     links=payload.get("links",{}) if isinstance(payload,dict) else {}
     return "UK Find a Tender OCDS Release Package API",url,{"license":payload.get("license") if isinstance(payload,dict) else None,"published_date":payload.get("publishedDate") if isinstance(payload,dict) else None,"release_count":len(releases),"notices":notices,"next_page":links.get("next") if isinstance(links,dict) else None,"note":"public UK procurement notices only; bounded OCDS release-package results; no private submission or supplier account data"}
 
+def _n8n_readonly(query,n):
+    key=os.getenv("N8N_API_KEY",os.getenv("AOC_N8N_API_KEY","")).strip()
+    if not key: raise RuntimeError("set N8N_API_KEY for read-only access to your own n8n instance")
+    base=os.getenv("AOC_N8N_URL","http://127.0.0.1:5678").strip().rstrip("/")
+    parsed=urllib.parse.urlsplit(base)
+    host=(parsed.hostname or "").lower()
+    try:
+        loopback=host=="localhost" or ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        loopback=False
+    if parsed.scheme!="http" or not loopback or parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.path not in ("","/"):
+        raise RuntimeError("AOC_N8N_URL must be an HTTP loopback URL such as http://127.0.0.1:5678")
+    selector=query.strip().lower()
+    headers={"X-N8N-API-KEY":key,"Accept":"application/json"}
+    if selector=="workflows":
+        url=_url(base+"/api/v1/workflows",{"limit":_limit(n)})
+        payload=_json(url,headers=headers)
+        rows=payload.get("data",[]) if isinstance(payload,dict) else []
+        fields=("id","name","active","createdAt","updatedAt")
+        return "n8n local read-only API",url,{"workflows":[{k:item[k] for k in fields if k in item} for item in rows[:n] if isinstance(item,dict)],"next_cursor":payload.get("nextCursor") if isinstance(payload,dict) else None,"note":"workflow metadata only; nodes, credentials, secrets and execution payloads are never retrieved"}
+    if selector.startswith("executions"):
+        parts=selector.split(":")
+        if len(parts)>2 or (len(parts)==2 and parts[1] not in {"success","error","waiting","running","canceled","crashed","new"}):
+            raise RuntimeError("use n8n:executions or n8n:executions:STATUS")
+        params={"limit":_limit(n),"includeData":"false"}
+        if len(parts)==2: params["status"]=parts[1]
+        url=_url(base+"/api/v1/executions",params)
+        payload=_json(url,headers=headers)
+        rows=payload.get("data",[]) if isinstance(payload,dict) else []
+        fields=("id","finished","mode","retryOf","startedAt","stoppedAt","workflowId","status")
+        return "n8n local read-only API",url,{"executions":[{k:item[k] for k in fields if k in item} for item in rows[:n] if isinstance(item,dict)],"next_cursor":payload.get("nextCursor") if isinstance(payload,dict) else None,"note":"execution metadata only; includeData=false; no execution data, node payloads or credentials are retrieved"}
+    raise RuntimeError("use n8n:workflows, n8n:executions, or n8n:executions:STATUS")
+
 def _remote(cap,q,n):
     if cap=="uspto-trademark":
         key=os.getenv("USPTO_ODP_API_KEY")
@@ -986,6 +1019,8 @@ def _local(cap,q,n):
         numeric=all((not x.get(cols[1])) or _is_number(x.get(cols[1])) for x in values)
         return [{"$schema":"https://vega.github.io/schema/vega-lite/v5.json","description":"AOC local CSV visualization; review source and licensing before sharing.","data":{"values":values},"mark":"bar" if numeric else "point","encoding":{"x":{"field":cols[0],"type":"nominal"},"y":{"field":cols[1],"type":"quantitative" if numeric else "nominal"}}}]
     if cap=="workflow":
+        if q.strip().lower().startswith("n8n:"):
+            return _n8n_readonly(q.strip()[len("n8n:"):],n)
         p=Path(q).expanduser()
         if not p.is_file() or p.stat().st_size>MAX_BYTES: raise RuntimeError("provide a local declarative workflow JSON up to 5 MiB")
         spec=json.loads(p.read_text(encoding="utf-8"))
