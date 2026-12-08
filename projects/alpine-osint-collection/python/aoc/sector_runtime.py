@@ -11,16 +11,16 @@ LIMIT=50
 MAX_BYTES=5*1024*1024
 RESTRICTED={"passwords","ids","nicknames","phone-numbers","contact-and-leak-search","sock-puppets","device-identifiers"}
 CAP={
-"maps-geolocation-transport":"osm","social-media":"bluesky","messengers":"matrix","domain-ip-links":"kev",
-"text-analysis":"text","audio":"openverse","video":"openverse","image-search":"openverse","image-analysis":"file",
+"maps-geolocation-transport":"osm","social-media":"bluesky","messengers":"matrix","domain-ip-links":"dns",
+"text-analysis":"text","audio":"openverse-audio","video":"archive-video","image-search":"openverse","image-analysis":"image",
 "cryptocurrency":"coingecko","code":"github","search-engines":"gdelt","iot":"kev","archives":"archive",
-"fact-checking":"factcheck","datasets":"openalex","science":"openalex","passwords":"password","emails":"email",
+"fact-checking":"factcheck","datasets":"ckan","science":"openalex","passwords":"password","emails":"email",
 "ids":"redact","nicknames":"aliases","phone-numbers":"phone","contact-and-leak-search":"secrets",
 "sock-puppets":"aggregate","language-translation":"translation","noosint":"privacy","visualization":"csv",
 "web-capture":"archive","automation":"file","browser-analysis":"web","files":"file","device-identifiers":"redact",
-"nft":"coingecko","trends-news":"gdelt","apps-programs":"github","real-estate":"osm",
+"nft":"coingecko","trends-news":"gdelt","apps-programs":"github","real-estate":"ckan",
 "company-intelligence":"sec","advertising-intelligence":"gdelt","bank-intelligence":"fdic","brand-trademark":"sec",
-"tender-shipment":"openc","commerce":"food","movies":"wikidata","streaming":"wikidata","tv-radio":"gdelt",
+"tender-shipment":"openc","commerce":"food","movies":"archive-video","streaming":"archive-video","tv-radio":"archive-video",
 "data-analysis":"csv","os-emulators":"tools","virtual-machines":"tools","toolkits":"kev","maintainer-projects":"github"
 }
 def _get(url, data=None, headers=None):
@@ -61,7 +61,16 @@ def _remote(cap,q,n):
         return "OpenAlex API",u,_json(u).get("results",[])
     if cap=="openverse":
         u=_url("https://api.openverse.org/v1/images/",{"q":q,"page_size":_limit(n)})
-        return "Openverse API",u,_json(u).get("results",[])
+        return "Openverse image API",u,_json(u).get("results",[])
+    if cap=="openverse-audio":
+        u=_url("https://api.openverse.org/v1/audio/",{"q":q,"page_size":_limit(n)})
+        return "Openverse audio API",u,_json(u).get("results",[])
+    if cap=="archive-video":
+        u=_url("https://archive.org/advancedsearch.php",{"q":q+" AND mediatype:movies","fl[]":["identifier","title","date","mediatype"],"rows":_limit(n),"output":"json"})
+        return "Internet Archive moving-image metadata",u,_json(u).get("response",{}).get("docs",[])
+    if cap=="ckan":
+        u=_url("https://catalog.data.gov/api/3/action/package_search",{"q":q,"rows":_limit(n)})
+        return "Data.gov CKAN catalog API",u,_json(u).get("result",{}).get("results",[])
     if cap=="archive":
         u=_url("https://archive.org/advancedsearch.php",{"q":q,"fl[]":["identifier","title","mediatype","date"],"rows":_limit(n),"output":"json"})
         return "Internet Archive Advanced Search",u,_json(u).get("response",{}).get("docs",[])
@@ -158,6 +167,27 @@ def _local(cap,q,n):
         return [{"time_bucket":k[0],"shared_content_fingerprint":k[1],"count":v} for k,v in c.items() if v>1][:n]
     if cap=="privacy": return [{"check":x,"status":"not_assessed"} for x in ["MFA and unique passwords","App permissions and location sharing","Third-party cookies","Browser and OS updates","Public profile minimization","Data broker opt-outs"]]
     if cap=="tools": return [{"tool":x,"path":shutil.which(x)} for x in ["qemu-system-aarch64","qemu-system-x86_64","virsh","VBoxManage","podman","docker"] if shutil.which(x)]
+    if cap=="dns":
+        import socket
+        host=q.strip().rstrip(".")
+        if not re.fullmatch(r"(?=.{1,253}$)[A-Za-z0-9.-]+",host): raise RuntimeError("provide a public hostname, not an IP range or URL")
+        try: rows=sorted({x[4][0] for x in socket.getaddrinfo(host,None)})
+        except OSError: rows=[]
+        return [{"hostname":host,"resolved_addresses":rows,"note":"single DNS resolution only; no port scan or service probing"}]
+    if cap=="image":
+        p=Path(q).expanduser()
+        if not p.is_file() or p.stat().st_size>MAX_BYTES: raise RuntimeError("provide one local image up to 5 MiB")
+        b=p.read_bytes(); dims=None
+        if b.startswith(b"\\x89PNG\\r\\n\\x1a\\n") and len(b)>=24: dims={"width":int.from_bytes(b[16:20],"big"),"height":int.from_bytes(b[20:24],"big")}
+        elif b[:2]==b"\\xff\\xd8":
+            i=2
+            while i+9<len(b):
+                if b[i]!=255: i+=1; continue
+                marker=b[i+1]; size=int.from_bytes(b[i+2:i+4],"big")
+                if marker in (192,193,194,195,197,198,199,201,202,203,205,206,207): dims={"height":int.from_bytes(b[i+5:i+7],"big"),"width":int.from_bytes(b[i+7:i+9],"big")}; break
+                if size<2: break
+                i+=2+size
+        return [{"file":p.name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"dimensions":dims,"note":"local non-biometric image metadata only"}]
     if cap=="web":
         u=urllib.parse.urlparse(q)
         if u.scheme!="https" or not u.hostname: raise RuntimeError("requires HTTPS URL for a domain you own or are authorized to assess")
@@ -176,7 +206,7 @@ def run_sector(sector_id,query,limit=20):
     if sector_id not in CAP: raise RuntimeError("unknown sector: "+sector_id)
     if not query.strip(): raise RuntimeError("query/input cannot be empty")
     n=_limit(limit); cap=CAP[sector_id]
-    if cap in {"file","text","csv","password","redact","aliases","phone","email","secrets","aggregate","privacy","tools","web","translation"}:
+    if cap in {"file","text","csv","password","redact","aliases","phone","email","secrets","aggregate","privacy","tools","web","dns","image","translation"}:
         provider="AOC local/optional adapter"; records=_local(cap,query,n); source=None
     else: provider,source,records=_remote(cap,query,n)
     return {"sector":sector_id,"provider":provider,"source_url":source,"collected_at":dt.datetime.now(dt.timezone.utc).isoformat(),
