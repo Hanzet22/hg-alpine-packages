@@ -368,7 +368,7 @@ def _arrow_convert(spec):
     target=Path(parts[1].strip()).expanduser()
     if not source.is_file() or source.stat().st_size>MAX_BYTES:
         raise RuntimeError("Arrow conversion accepts one local CSV up to 5 MiB")
-    if source.resolve().parent!=target.parent.resolve() or target.suffix.lower()!=".arrow" or target.exists():
+    if source.resolve().parent!=target.parent.resolve() or target.suffix.lower()!=".arrow" or target.exists() or target.is_symlink():
         raise RuntimeError("Arrow output must be a new .arrow file in the same directory as the input; existing files are never overwritten")
     try:
         import pyarrow as pa
