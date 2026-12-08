@@ -213,11 +213,11 @@ def _tika_local_metadata(path):
         loopback=host=="localhost" or ipaddress.ip_address(host).is_loopback
     except ValueError:
         loopback=False
-    if parsed.scheme!="http" or not loopback or parsed.username or parsed.password or parsed.query or parsed.fragment:
+    if parsed.scheme!="http" or not loopback or parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.path not in ("","/"):
         raise RuntimeError("AOC_TIKA_URL must be an HTTP loopback URL such as http://127.0.0.1:9998")
     raw=p.read_bytes()
     content_type=mimetypes.guess_type(p.name)[0] or "application/octet-stream"
-    request=urllib.request.Request(base+"/meta",data=raw,method="PUT",headers={"User-Agent":UA,"Accept":"application/json","Content-Type":content_type,"Content-Disposition":"attachment; filename="+p.name.replace('"',"_")})
+    request=urllib.request.Request(base+"/meta",data=raw,method="PUT",headers={"User-Agent":UA,"Accept":"application/json","Content-Type":content_type,"Content-Disposition":"attachment; filename="+re.sub(r"[^A-Za-z0-9._-]","_",p.name)[:180]})
     try:
         with urllib.request.urlopen(request,timeout=20) as response:
             result=response.read(MAX_BYTES+1)
