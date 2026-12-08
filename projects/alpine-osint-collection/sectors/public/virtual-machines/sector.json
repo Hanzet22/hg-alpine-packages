@@ -30,18 +30,20 @@
       "local-storage-or-export"
     ],
     "existing_adapters": [
-      "local-virtualization-tool-discovery"
+      "local-virtualization-tool-discovery",
+      "libvirt-local-inventory"
     ],
-    "adapter_porting": "GitHub public virtualization project search and local hypervisor/container executable discovery are implemented",
+    "adapter_porting": "GitHub public virtualization project search, local tool discovery and read-only libvirt qemu:///system host/domain-count inventory are implemented.",
     "source_reference_ids": [
       "libvirt-virtualization-api"
     ],
     "source_discovery": "references-attached"
   },
   "documentation_reference_ids": [
-    "doc-virtual-machines-1"
+    "doc-virtual-machines-1",
+    "doc-virtual-machines-libvirt"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "The sector supports public GitHub project search and local executable discovery with tools or tools:virtualization. It reports installed executable paths only; no VM, container, network or host service is started or modified."
+  "implementation_note": "The sector supports public GitHub project search and local executable discovery with tools or tools:virtualization. It reports installed executable paths only; no VM, container, network or host service is started or modified. GitHub public virtualization project search, local tool discovery and read-only libvirt qemu:///system host/domain-count inventory are implemented."
 }
