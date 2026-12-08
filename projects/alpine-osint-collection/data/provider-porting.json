@@ -424,10 +424,10 @@
       "kind": "music-catalog-metadata",
       "base_url": "https://musicbrainz.org/ws/2",
       "docs": "https://musicbrainz.org/doc/MusicBrainz_API",
-      "scope": "Music recording, release, label, work and genre metadata for cataloguing; do not use artist records for personal profiling.",
+      "scope": "Read-only public MusicBrainz recording metadata search. Audio recording metadata only; no artist personal profiling or voice identification.",
       "authentication": "Public read requests do not require API key; meaningful User-Agent required; authenticated user-data operations separate",
       "license": "Database licensing and attribution rules vary by dataset; verify current MusicBrainz terms",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -683,10 +683,10 @@
       "kind": "declarative-data-visualization",
       "base_url": "https://vega.github.io/vega-lite/",
       "docs": "https://vega.github.io/vega-lite/docs/",
-      "scope": "Visualize public, aggregate or user-authorized datasets; preserve source attribution and avoid exposing personal or sensitive records in charts.",
+      "scope": "Local generation of Vega-Lite visualization specifications from user-supplied CSV data; raw rows are not uploaded or embedded in the spec.",
       "authentication": "Open-source local library; no service credentials.",
       "license": "Vega-Lite project license applies.",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -1408,8 +1408,8 @@
   ],
   "totals": {
     "provider_records": 66,
-    "executable_integrations": 50,
-    "reference_only": 16,
+    "executable_integrations": 52,
+    "reference_only": 14,
     "production_approved": 0
   }
 }
