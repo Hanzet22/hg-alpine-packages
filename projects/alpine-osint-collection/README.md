@@ -34,7 +34,7 @@ The shared ingestion model uses W3C DCAT 3 for cross-catalog metadata, PROV-O fo
 
 ## Executable sector runtime (0.8.0)
 
-All 50 sector IDs now have executable entry points. Run `osint sector list` or `osint sector run <sector-id> <query> --limit 20`. Public-source adapters use bounded, read-only API requests and preserve provider payloads. Local analysis accepts user-supplied files and records provenance, UTC collection time, and a query digest.
+All 50 sector IDs now have executable entry points. Run `osint sector list` or `osint sector run <sector-id> <query> --limit 20`. For software license metadata, use `osint sector run toolkits spdx:MIT --limit 10` or search by license name with `spdx:Apache`. Public-source adapters use bounded, read-only API requests and preserve provider payloads. Local analysis accepts user-supplied files and records provenance, UTC collection time, and a query digest.
 
 Examples:
 
