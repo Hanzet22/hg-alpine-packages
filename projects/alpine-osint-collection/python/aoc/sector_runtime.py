@@ -256,6 +256,14 @@ def _remote(cap,q,n):
         return "GitHub REST API",u,_json(u,headers={"Accept":"application/vnd.github+json"}).get("items",[])
     if cap=="crossref":
         query=q.strip()
+        if query.lower().startswith("openalex:"):
+            search=query.split(":",1)[1].strip()
+            if not search: raise RuntimeError("use openalex:SEARCH TERMS to query OpenAlex")
+            u=_url("https://api.openalex.org/works",{"search":search,"per-page":_limit(n)})
+            return "OpenAlex API",u,_json(u).get("results",[])
+        if query.lower().startswith("crossref:"):
+            query=query.split(":",1)[1].strip()
+
         headers={"User-Agent":UA}
         contact=os.getenv("CROSSREF_MAILTO") or os.getenv("AOC_CONTACT_EMAIL")
         if contact:
