@@ -28,8 +28,11 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; source references mapped but new adapters not implemented",
+    "existing_adapters": [
+      "local-file-hash",
+      "zip-central-directory-inspector"
+    ],
+    "adapter_porting": "Local file SHA-256/MIME metadata and bounded ZIP central-directory inspection are implemented without extraction",
     "source_reference_ids": [
       "spdx-spec",
       "exiftool-metadata",
@@ -43,5 +46,5 @@
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
+  "implementation_note": "The files sector computes SHA-256 and MIME metadata for user-supplied files up to 5 MiB. The archive: selector inspects ZIP central-directory names, sizes, compression, encryption flags and path-traversal names without extracting or executing entries."
 }
