@@ -67,6 +67,7 @@ osint sector run os-emulators 'qemu:inventory' --limit 20
 osint sector run virtual-machines 'libvirt:inventory' --limit 20
 osint sector run text-analysis 'google-nlp:This is an example sentence.' --limit 5
 osint sector run browser-analysis 'playwright:https://example.org' --limit 10
+osint sector run browser-analysis 'cdp:inventory' --limit 10
 osint sector run datasets 'census:2023/acs/acs5|NAME,B01003_001E|state:*' --limit 10
 osint sector run maps-geolocation-transport 'fema:state:TX' --limit 10
 osint sector run datasets 'noaa:datasets' --limit 10
@@ -217,3 +218,6 @@ Google Cloud Natural Language: set `GOOGLE_CLOUD_LANGUAGE_API_KEY` to enable `go
 
 
 Playwright browser audit: install the optional Playwright Python package and Chromium, then use `playwright:https://PUBLIC_HOST` only for an owned/authorized site. The ephemeral context disables JavaScript, blocks scripts/XHR/fetch, cross-origin traffic, form submissions, POST, downloads, images, media and WebSockets; only page metrics and security headers are returned. No cookies, sessions, credentials or page content are exported.
+
+
+Local Chrome DevTools Protocol: `cdp:inventory` or `cdp:protocol` queries only `AOC_CDP_URL` (default `http://127.0.0.1:9222`) for browser version/protocol metadata. It never enumerates tabs, opens debugger WebSockets, or reads page content/cookies/storage. Keep the unauthenticated endpoint bound to loopback.
