@@ -1058,6 +1058,18 @@
       "license_note": "Google Cloud API terms, pricing and data processing terms apply; text must be authorized for cloud processing.",
       "safety_rationale": "The adapter is explicitly opt-in, limits text to 10,000 UTF-8 bytes, blocks obvious email/private-key patterns, returns scores only and excludes entity extraction or sensitive-trait inference.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-browser-analysis-playwright",
+      "sector_id": "browser-analysis",
+      "source_name": "Playwright Python Browser Automation",
+      "url": "https://playwright.dev/python/docs/intro",
+      "documentation_url": "https://playwright.dev/python/docs/api/class-page",
+      "scope": "Constrained static rendering and diagnostic metrics for owned/authorized public HTTPS origins.",
+      "access_expectation": "Optional local Playwright Python package and Chromium; ephemeral unauthenticated browser context, no browser profile or credentials.",
+      "license_note": "Playwright is Apache-2.0; browser binaries and third-party dependencies retain their own terms.",
+      "safety_rationale": "DNS is validated and pinned to a public IPv4 address; JavaScript, scripts, external origins, XHR/fetch, form submissions, POST, downloads, images, media and WebSockets are blocked; no cookies, storage state or page body are exported.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -1296,7 +1308,8 @@
       "sector_id": "browser-analysis",
       "reference_ids": [
         "doc-browser-analysis-1",
-        "doc-browser-analysis-tls"
+        "doc-browser-analysis-tls",
+        "doc-browser-analysis-playwright"
       ],
       "status": "documented"
     },
