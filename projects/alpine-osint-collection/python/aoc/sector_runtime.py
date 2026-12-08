@@ -104,7 +104,7 @@ def _nvd_search(query,n):
     headers={}
     api_key=os.getenv("NVD_API_KEY")
     if api_key: headers["apiKey"]=api_key
-    payload=_json(url,headers=headers)
+    payload=_local_json(url,headers=headers)
     rows=[]
     for wrapper in payload.get("vulnerabilities",[])[:n]:
         cve=wrapper.get("cve",{}) if isinstance(wrapper,dict) else {}
@@ -219,18 +219,9 @@ def _tika_local_metadata(path):
     content_type=mimetypes.guess_type(p.name)[0] or "application/octet-stream"
     request=urllib.request.Request(base+"/meta",data=raw,method="PUT",headers={"User-Agent":UA,"Accept":"application/json","Content-Type":content_type,"Content-Disposition":"attachment; filename="+re.sub(r"[^A-Za-z0-9._-]","_",p.name)[:180]})
     try:
-        with urllib.request.urlopen(request,timeout=20) as response:
-            result=response.read(MAX_BYTES+1)
-    except urllib.error.HTTPError as exc:
-        raise RuntimeError("local Apache Tika returned HTTP "+str(exc.code)) from None
-    except (urllib.error.URLError,TimeoutError):
-        raise RuntimeError("local Apache Tika is unavailable at AOC_TIKA_URL; start a loopback-only Tika server") from None
-    if len(result)>MAX_BYTES:
-        raise RuntimeError("Apache Tika metadata response exceeds 5 MiB")
-    try:
-        metadata=json.loads(result.decode("utf-8"))
-    except (ValueError,UnicodeDecodeError):
-        raise RuntimeError("Apache Tika returned invalid metadata JSON") from None
+        metadata=_local_json(base+"/meta",{"User-Agent":UA,"Accept":"application/json","Content-Type":content_type,"Content-Disposition":"attachment; filename="+re.sub(r"[^A-Za-z0-9._-]","_",p.name)[:180]},data=raw,method="PUT")
+    except RuntimeError as exc:
+        raise RuntimeError("local Apache Tika request failed: "+str(exc)) from None
     if not isinstance(metadata,dict):
         raise RuntimeError("Apache Tika returned an unexpected metadata structure")
     allowed=("Content-Type","Content-Length","X-TIKA:Parsed-By","X-TIKA:Parsed-By-Full-Set","pdf:PDFVersion","pdf:encrypted","xmpTPg:NPages","Page-Count","meta:page-count","dc:format")
@@ -494,11 +485,11 @@ def _cdp_local_metadata(selector):
         loopback=False
     if parsed.scheme!="http" or not loopback or parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.path not in ("","/"):
         raise RuntimeError("AOC_CDP_URL must be an HTTP loopback URL such as http://127.0.0.1:9222")
-    version=_json(base+"/json/version")
+    version=_local_json(base+"/json/version")
     fields=("Browser","Protocol-Version","User-Agent","V8-Version","WebKit-Version")
     result={key:str(version[key])[:300] for key in fields if key in version}
     if selector=="protocol":
-        protocol=_json(base+"/json/protocol")
+        protocol=_local_json(base+"/json/protocol")
         domains=protocol.get("domains",[]) if isinstance(protocol,dict) else []
         names=[]
         methods=events=0
@@ -511,6 +502,22 @@ def _cdp_local_metadata(selector):
     elif selector!="inventory":
         raise RuntimeError("use cdp:inventory or cdp:protocol")
     return [{"endpoint":"local Chrome DevTools Protocol","metadata":result,"scope":"loopback-only browser runtime/protocol metadata; target tabs, URLs, cookies, storage, page content, WebSocket debugger URLs and remote-debugging commands are never accessed"}]
+
+def _local_json(url,headers=None,data=None,method=None):
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self,req,fp,code,msg,response_headers,newurl):
+            return None
+    request=urllib.request.Request(url,data=data,headers=headers or {},method=method)
+    try:
+        with urllib.request.build_opener(NoRedirect).open(request,timeout=20) as response:
+            raw=response.read(MAX_BYTES+1)
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError("local service HTTP "+str(exc.code)+"; redirects are not followed") from None
+    except (urllib.error.URLError,TimeoutError):
+        raise RuntimeError("local service unavailable or timed out") from None
+    if len(raw)>MAX_BYTES: raise RuntimeError("local service response exceeds 5 MiB")
+    try: return json.loads(raw.decode("utf-8"))
+    except (ValueError,UnicodeDecodeError): raise RuntimeError("local service returned invalid JSON") from None
 
 def _remote(cap,q,n):
     if cap=="uspto-trademark":
