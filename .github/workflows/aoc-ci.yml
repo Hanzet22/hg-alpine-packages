@@ -109,6 +109,12 @@ jobs:
               python3 -m installer -d "$stage" "$wheel"
               install -Dm755 rust-core/target/release/osint-core "$stage/usr/bin/osint-core"
               install -Dm644 data/catalog.json "$stage/usr/share/aoc/catalog.json"
+              install -Dm644 data/sectors.json "$stage/usr/share/aoc/sectors.json"
+              install -Dm644 data/safety-policy.json "$stage/usr/share/aoc/safety-policy.json"
+              install -Dm644 CoC.md "$stage/usr/share/doc/alpine-osint-collection/CoC.md"
+              python3 -m json.tool "$stage/usr/share/aoc/sectors.json" >/dev/null
+              python3 -m json.tool "$stage/usr/share/aoc/safety-policy.json" >/dev/null
+              test -s "$stage/usr/share/doc/alpine-osint-collection/CoC.md"
               site_packages="$(find "$stage/usr/lib" -type d -name site-packages -print -quit)"
               test -n "$site_packages"
               export PYTHONPATH="$site_packages"
