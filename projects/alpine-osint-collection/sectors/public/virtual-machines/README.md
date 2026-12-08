@@ -30,6 +30,8 @@ See `data/provider-porting.json` for source scope, authentication, licensing not
 
 ## Documentation references
 
+- [libvirt API](https://libvirt.org/docs.html) and [virsh manual](https://libvirt.org/manpages/virsh.html) — Read-only local hypervisor inventory.
+
 - [libvirt Documentation](https://libvirt.org/docs.html) — Virtualization management API and tools.
 
 - [Alpine Linux User Handbook](https://docs.alpinelinux.org/user-handbook/0.1a/index.html) — Alpine Linux installation guidance and information about system components.
@@ -37,6 +39,8 @@ See `data/provider-porting.json` for source scope, authentication, licensing not
 These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
 
 ## Porting notes
+
+Run `osint sector run virtual-machines 'libvirt:inventory' --limit 20` to inspect the local system libvirt version, host resources and aggregate defined-domain count. Guest names and VM lifecycle operations are excluded; no remote hypervisor is contacted.
 
 This module is part of the public sector tree. The sector supports public GitHub project search and local executable discovery with tools or tools:virtualization. It reports installed executable paths only; no VM, container, network or host service is started or modified. Run `osint sector run virtual-machines tools:virtualization` to inspect local executable availability.
 
