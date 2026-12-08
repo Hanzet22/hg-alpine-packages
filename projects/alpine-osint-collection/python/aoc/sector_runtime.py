@@ -805,7 +805,7 @@ def _remote(cap,q,n):
         for match in payload.get("results",[])[:n]:
             recordings=[]
             for recording in match.get("recordings",[])[:5]:
-                recordings.append({"id":recording.get("id"),"title":recording.get("title"),"duration":recording.get("duration"),"artists":[{"id":artist.get("id"),"name":artist.get("name")} for artist in recording.get("artists",[]) if isinstance(artist,dict)],"releasegroups":[{"id":group.get("id"),"title":group.get("title"),"type":group.get("type")} for group in recording.get("releasegroups",[]) if isinstance(group,dict)})
+                recordings.append({"id":recording.get("id"),"title":recording.get("title"),"duration":recording.get("duration"),"artists":[{"id":artist.get("id"),"name":artist.get("name")} for artist in recording.get("artists",[]) if isinstance(artist,dict)],"releasegroups":[{"id":group.get("id"),"title":group.get("title"),"type":group.get("type")} for group in recording.get("releasegroups",[]) if isinstance(group,dict)]})
             rows.append({"acoustid":match.get("id"),"score":match.get("score"),"recordings":recordings})
         return "AcoustID Web Service and Chromaprint",url,{"results":rows,"note":"only the audio fingerprint and duration are sent; no audio file or voice identity data is uploaded"}
     if cap=="musicbrainz":
