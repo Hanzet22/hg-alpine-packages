@@ -38,7 +38,7 @@ Use coarse/public geographic layers and aggregate transport or hazard datasets. 
 - Pipeline: source discovery → provenance and license capture → bounded acquisition → normalization → minimization/redaction → local export.
 - Canonical record: [shared record contract](../../_shared/RECORD.schema.json)
 - Provider manifest: [provider manifest contract](../../_shared/PROVIDER-MANIFEST.schema.json)
-- Existing AOC adapters: `usgs-earthquake`, `openstreetmap-overpass`, `transitland-rest-api`
+- Existing AOC adapters: `usgs-earthquake`, `openstreetmap-overpass`, `transitland-rest-api`, `nws`, `open-meteo`, `openaq`
 
 ## Source references
 
@@ -47,6 +47,11 @@ Use coarse/public geographic layers and aggregate transport or hazard datasets. 
 - `natural-earth`
 
 ## Documentation references
+
+- [USGS FDSN Event Web Service](https://earthquake.usgs.gov/fdsnws/event/1/) — Public earthquake event catalog.
+- [National Weather Service API](https://www.weather.gov/documentation/services-web-api) — Point forecasts and active U.S. weather alerts.
+- [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api) — Bounded historical weather series with CC BY 4.0 attribution.
+- [OpenAQ API v3](https://docs.openaq.org/) — Public air-quality monitoring locations and sensor measurements.
 
 - [Transitland v2 REST API — Feeds](https://www.transit.land/documentation/rest-api/feeds) — Read-only catalog discovery for GTFS, GTFS-Realtime, GBFS and MDS feeds, including geographic search, stable Onestop IDs, feed URLs, feed versions and publisher-provided license metadata. Requires a Transitland API key.
 - [GTFS Schedule Reference](https://gtfs.org/documentation/schedule/reference/) — Static transit feed data model.
@@ -61,3 +66,14 @@ These references describe APIs, standards, formats, libraries, or policies. They
 This module is part of the public sector tree. Transitland feed discovery is implemented but unvalidated and requires `TRANSITLAND_API_KEY`. The adapter only returns public feed metadata and publisher-supplied license/authentication information; it does not download GTFS archives or collect vehicle positions. Individual feeds still require license and attribution review before reuse.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.
+
+## Executable query selectors
+
+- `usgs:START_DATE,END_DATE[,MIN_MAGNITUDE]` — bounded earthquake event search
+- `nws:forecast:LAT,LON`, `nws:hourly:LAT,LON`, or `nws:alerts:US_STATE`
+- `openmeteo:LAT,LON|START_DATE,END_DATE` — historical weather
+- `openaq:locations:ISO2` or `openaq:locations:LAT,LON[,RADIUS_METERS]`
+- `openaq:measurements:SENSOR_ID[|DATETIME_FROM|DATETIME_TO]`
+- `transit:search:QUERY`, `transit:onestop:ID`, `transit:near:LAT,LON,RADIUS|QUERY`, and `transit:spec:gtfs|QUERY`
+
+Optional credentials: `TRANSITLAND_API_KEY` and `OPENAQ_API_KEY`. All selectors use bounded read-only provider requests; weather and alert results are capped by `--limit`. No individual tracking or private-person location inference is supported.
