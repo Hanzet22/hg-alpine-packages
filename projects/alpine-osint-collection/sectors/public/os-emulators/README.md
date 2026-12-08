@@ -30,6 +30,8 @@ See `data/provider-porting.json` for source scope, authentication, licensing not
 
 ## Documentation references
 
+- [QEMU System Emulation](https://www.qemu.org/docs/master/system/) — Local emulator capability and machine-type discovery.
+
 - [QEMU Documentation](https://www.qemu.org/docs/master/) — System emulation and virtual machine tooling.
 
 - [QEMU System Emulation documentation](https://www.qemu.org/docs/master/system/introduction.html/) — System emulation, virtualization accelerators, devices, storage, networking, and VM management interfaces.
@@ -37,6 +39,8 @@ See `data/provider-porting.json` for source scope, authentication, licensing not
 These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
 
 ## Porting notes
+
+Run `osint sector run os-emulators 'qemu:inventory' --limit 20` to inspect installed QEMU binaries and supported machine types. The command does not launch a guest or open/modify disk images.
 
 This module is part of the public sector tree. The sector supports public GitHub project search and local executable discovery with tools or tools:emulators. It reports installed executable paths only; no emulator is launched and no guest image is modified. Run `osint sector run os-emulators tools:emulators` to inspect local executable availability.
 
