@@ -24,7 +24,11 @@ Use public, aggregate, organization-level, or user-provided data with documented
 
 ## Source references
 
-- `github-rest-api`
+- [n8n API](https://docs.n8n.io/connect/n8n-api/) — Workflow automation on instances owned/administered by the user, using scoped credentials.
+- [Playwright](https://playwright.dev/docs/intro) — Browser testing and diagnostics on owned or authorized applications.
+- Existing GitHub REST and MDN WebExtensions references remain attached.
+
+See `data/provider-porting.json` for source scope, authentication, licensing notes and adapter status.
 
 ## Documentation references
 

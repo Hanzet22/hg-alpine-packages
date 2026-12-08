@@ -24,7 +24,10 @@ Use public, aggregate, organization-level, or user-provided data with documented
 
 ## Source references
 
-- No sector-specific provider reference is attached in `data/sector-references.json` yet.
+- [Playwright](https://playwright.dev/docs/intro) — Browser testing and diagnostics on owned or authorized applications.
+- [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/) — Debug the user's own browser or authorized test targets.
+
+See `data/provider-porting.json` for source scope, authentication, licensing notes and adapter status.
 
 ## Documentation references
 

@@ -24,7 +24,9 @@ Use public, aggregate, organization-level, or user-provided data with documented
 
 ## Source references
 
-- No sector-specific provider reference is attached in `data/sector-references.json` yet.
+- [EFF Surveillance Self-Defense](https://ssd.eff.org/) — Defensive privacy education and threat-modeling guidance; not an operational collection source.
+
+See `data/provider-porting.json` for source scope, authentication, licensing notes and adapter status.
 
 ## Documentation references
 

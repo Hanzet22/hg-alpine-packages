@@ -24,7 +24,9 @@ Use public, aggregate, organization-level, or user-provided data with documented
 
 ## Source references
 
-- No sector-specific provider reference is attached in `data/sector-references.json` yet.
+- [QEMU System Emulation](https://www.qemu.org/docs/master/system/) — Local isolated OS emulation for compatibility and education.
+
+See `data/provider-porting.json` for source scope, authentication, licensing notes and adapter status.
 
 ## Documentation references
 

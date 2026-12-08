@@ -25,7 +25,10 @@ Analyze user-supplied or authorized images for non-biometric metadata and editin
 
 ## Source references
 
-- No sector-specific provider reference is attached in `data/sector-references.json` yet.
+- [OpenCV Image Processing](https://docs.opencv.org/4.x/d7/dbd/group__imgproc.html) — Local, non-identifying image processing for user-supplied images.
+- [ExifTool](https://exiftool.org/) — Read/edit metadata in user-provided media; redact sensitive location fields before sharing.
+
+See `data/provider-porting.json` for source scope, authentication, licensing notes and adapter status.
 
 ## Documentation references
 

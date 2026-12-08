@@ -24,7 +24,9 @@ Use public, aggregate, organization-level, or user-provided data with documented
 
 ## Source references
 
-- No sector-specific provider reference is attached in `data/sector-references.json` yet.
+- [OpenSea API](https://docs.opensea.io/reference) — Public collection, token and marketplace catalogue metadata only; no wallet-owner profiling.
+
+See `data/provider-porting.json` for source scope, authentication, licensing notes and adapter status.
 
 ## Documentation references
 

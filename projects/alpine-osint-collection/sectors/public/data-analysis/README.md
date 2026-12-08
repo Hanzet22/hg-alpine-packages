@@ -24,8 +24,11 @@ Use public, aggregate, organization-level, or user-provided data with documented
 
 ## Source references
 
-- `world-bank-api`
-- `data-gov-api`
+- [DuckDB](https://duckdb.org/docs/stable/) — Local SQL analytics over public, aggregate or authorized datasets.
+- [Apache Arrow](https://arrow.apache.org/docs/) — Columnar data interchange and processing.
+- Existing World Bank and Data.gov public dataset references remain attached.
+
+See `data/provider-porting.json` for source scope, authentication, licensing notes and adapter status.
 
 ## Documentation references
 

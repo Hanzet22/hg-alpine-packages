@@ -24,7 +24,9 @@ Use public, aggregate, organization-level, or user-provided data with documented
 
 ## Source references
 
-- No sector-specific provider reference is attached in `data/sector-references.json` yet.
+- [libvirt Documentation](https://libvirt.org/docs.html) — Manage VMs and hypervisors owned or administered by the user.
+
+See `data/provider-porting.json` for source scope, authentication, licensing notes and adapter status.
 
 ## Documentation references
 

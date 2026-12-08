@@ -24,7 +24,12 @@ Use public, aggregate, organization-level, or user-provided data with documented
 
 ## Source references
 
-- `spdx-spec`
+- [Apache Tika](https://tika.apache.org/) — Local file-format detection and text/metadata extraction from user-provided files.
+- [ExifTool](https://exiftool.org/) — User-provided media metadata inspection and editing.
+- [Apache Arrow](https://arrow.apache.org/docs/) — Columnar data interchange; preserve schema and provenance.
+- Existing SPDX and W3C tabular-data references remain attached.
+
+See `data/provider-porting.json` for source scope, authentication, licensing notes and adapter status.
 
 ## Documentation references
 

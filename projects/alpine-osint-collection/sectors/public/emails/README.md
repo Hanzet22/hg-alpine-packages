@@ -24,7 +24,9 @@ Parse only user-provided mail archives for local organization, redaction, and se
 
 ## Source references
 
-- No sector-specific provider reference is attached in `data/sector-references.json` yet.
+- [RFC 5321](https://www.rfc-editor.org/info/rfc5321/) and [RFC 6531](https://www.rfc-editor.org/info/rfc6531/) — SMTP and internationalized email standards for parsing user-provided archives, not address discovery.
+
+See `data/provider-porting.json` for source scope, authentication, licensing notes and adapter status.
 
 ## Documentation references
 

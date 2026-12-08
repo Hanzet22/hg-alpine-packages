@@ -30,7 +30,9 @@ Support user-provided exports and public channel metadata only where platform te
 
 ## Source references
 
-- No sector-specific provider reference is attached in `data/sector-references.json` yet.
+- [Matrix Client-Server API](https://spec.matrix.org/latest/client-server-api/) — Published room-directory metadata only; no user enumeration or private-room/message access.
+
+See `data/provider-porting.json` for source scope, authentication, licensing notes and adapter status.
 
 ## Documentation references
 

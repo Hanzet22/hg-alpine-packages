@@ -24,8 +24,10 @@ Use public, aggregate, organization-level, or user-provided data with documented
 
 ## Source references
 
-- `geoboundaries-api`
-- `natural-earth`
+- [Vega-Lite](https://vega.github.io/vega-lite/docs/) — Declarative visualization of public, aggregate or authorized datasets.
+- Existing [Natural Earth](https://www.naturalearthdata.com/) and geoBoundaries references remain attached.
+
+See `data/provider-porting.json` for source scope, authentication, licensing notes and adapter status.
 
 ## Documentation references
 
