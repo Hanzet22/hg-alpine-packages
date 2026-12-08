@@ -104,7 +104,7 @@ def _nvd_search(query,n):
     headers={}
     api_key=os.getenv("NVD_API_KEY")
     if api_key: headers["apiKey"]=api_key
-    payload=_local_json(url,headers=headers)
+    payload=_json(url,headers=headers)
     rows=[]
     for wrapper in payload.get("vulnerabilities",[])[:n]:
         cve=wrapper.get("cve",{}) if isinstance(wrapper,dict) else {}
@@ -217,7 +217,6 @@ def _tika_local_metadata(path):
         raise RuntimeError("AOC_TIKA_URL must be an HTTP loopback URL such as http://127.0.0.1:9998")
     raw=p.read_bytes()
     content_type=mimetypes.guess_type(p.name)[0] or "application/octet-stream"
-    request=urllib.request.Request(base+"/meta",data=raw,method="PUT",headers={"User-Agent":UA,"Accept":"application/json","Content-Type":content_type,"Content-Disposition":"attachment; filename="+re.sub(r"[^A-Za-z0-9._-]","_",p.name)[:180]})
     try:
         metadata=_local_json(base+"/meta",{"User-Agent":UA,"Accept":"application/json","Content-Type":content_type,"Content-Disposition":"attachment; filename="+re.sub(r"[^A-Za-z0-9._-]","_",p.name)[:180]},data=raw,method="PUT")
     except RuntimeError as exc:
@@ -335,7 +334,7 @@ def _n8n_readonly(query,n):
     headers={"X-N8N-API-KEY":key,"Accept":"application/json"}
     if selector=="workflows":
         url=_url(base+"/api/v1/workflows",{"limit":_limit(n)})
-        payload=_json(url,headers=headers)
+        payload=_local_json(url,headers=headers)
         rows=payload.get("data",[]) if isinstance(payload,dict) else []
         fields=("id","name","active","createdAt","updatedAt")
         return "n8n local read-only API",url,{"workflows":[{k:item[k] for k in fields if k in item} for item in rows[:n] if isinstance(item,dict)],"next_cursor":payload.get("nextCursor") if isinstance(payload,dict) else None,"note":"workflow metadata only; nodes, credentials, secrets and execution payloads are never retrieved"}
@@ -346,7 +345,7 @@ def _n8n_readonly(query,n):
         params={"limit":_limit(n),"includeData":"false"}
         if len(parts)==2: params["status"]=parts[1]
         url=_url(base+"/api/v1/executions",params)
-        payload=_json(url,headers=headers)
+        payload=_local_json(url,headers=headers)
         rows=payload.get("data",[]) if isinstance(payload,dict) else []
         fields=("id","finished","mode","retryOf","startedAt","stoppedAt","workflowId","status")
         return "n8n local read-only API",url,{"executions":[{k:item[k] for k in fields if k in item} for item in rows[:n] if isinstance(item,dict)],"next_cursor":payload.get("nextCursor") if isinstance(payload,dict) else None,"note":"execution metadata only; includeData=false; no execution data, node payloads or credentials are retrieved"}
