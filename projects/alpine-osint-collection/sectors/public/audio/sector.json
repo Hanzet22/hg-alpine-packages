@@ -28,16 +28,20 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "existing_adapters": [
+      "musicbrainz-api",
+      "ffprobe-media-metadata"
+    ],
+    "adapter_porting": "MusicBrainz public recording metadata search and optional local ffprobe audio stream inspection are implemented",
     "source_reference_ids": [],
     "source_discovery": "not-yet-reviewed"
   },
   "documentation_reference_ids": [
     "doc-audio-1",
-    "doc-audio-2"
+    "doc-audio-2",
+    "doc-audio-ffprobe"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
+  "implementation_note": "MusicBrainz supports public recording/artist/release metadata lookup. Local audio files can be inspected with file:/path/to/audio using optional ffprobe; only technical codec, duration, sample rate and channel metadata are returned. Embedded tags, creator identity, transcripts and biometric voice identification are excluded."
 }
