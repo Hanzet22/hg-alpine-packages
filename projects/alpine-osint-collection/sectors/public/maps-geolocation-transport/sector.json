@@ -56,7 +56,8 @@
       "nws",
       "open-meteo",
       "openaq",
-      "openfema"
+      "openfema",
+      "gbif-taxonomy-api"
     ],
     "adapter_porting": "OpenStreetMap Overpass and Transitland feed-catalog discovery implemented; additional map and transport providers remain to be ported",
     "source_reference_ids": [
@@ -75,9 +76,10 @@
     "doc-maps-geo-nws",
     "doc-maps-geo-openmeteo",
     "doc-maps-geo-openaq",
-    "doc-maps-openfema"
+    "doc-maps-openfema",
+    "doc-maps-gbif"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use coarse/public geographic layers and aggregate transport or hazard datasets. Never derive or expose a private person's precise location, routes, routines, or tactical positioning.",
-  "implementation_note": "The runtime supports bounded OpenStreetMap amenity queries, Transitland feed discovery, USGS earthquake event searches, NWS point forecasts/hourly forecasts and state alerts, Open-Meteo historical weather, and OpenAQ monitoring-location/sensor measurements. Transitland requires TRANSITLAND_API_KEY; OpenAQ requires OPENAQ_API_KEY. Outputs are bounded by --limit; precise-person location inference and vehicle tracking are out of scope. OpenFEMA adds public disaster declaration summaries by state or disaster number; no survivor or household assistance records are queried."
+  "implementation_note": "The runtime supports bounded OpenStreetMap amenity queries, Transitland feed discovery, USGS earthquake event searches, NWS point forecasts/hourly forecasts and state alerts, Open-Meteo historical weather, and OpenAQ monitoring-location/sensor measurements. Transitland requires TRANSITLAND_API_KEY; OpenAQ requires OPENAQ_API_KEY. Outputs are bounded by --limit; precise-person location inference and vehicle tracking are out of scope. OpenFEMA adds public disaster declaration summaries by state or disaster number; no survivor or household assistance records are queried. GBIF support is limited to taxonomic name search/matching; occurrence coordinates and sensitive-species locations are not queried."
 }
