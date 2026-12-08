@@ -20,13 +20,15 @@ Use public, aggregate, organization-level, or user-provided data with documented
 - Pipeline: source discovery → provenance and license capture → bounded acquisition → normalization → minimization/redaction → local export.
 - Canonical record: [shared record contract](../../_shared/RECORD.schema.json)
 - Provider manifest: [provider manifest contract](../../_shared/PROVIDER-MANIFEST.schema.json)
-- Existing AOC adapters: none assigned to this sector yet
+- Existing AOC adapters: `musicbrainz-api`, `ffprobe-media-metadata` (optional local executable)
 
 ## Source references
 
 - No sector-specific provider reference is attached in `data/sector-references.json` yet.
 
 ## Documentation references
+
+- [FFprobe Documentation](https://ffmpeg.org/ffprobe.html) — Local media container and audio stream metadata inspection; AOC excludes embedded tags and identity fields.
 
 - [MusicBrainz API](https://musicbrainz.org/doc/MusicBrainz_API) — Music metadata lookup/search by recording, artist, release, ISRC and related identifiers; non-biometric audio analysis.
 - [AcoustID Web Service](https://acoustid.org/chromaprint) — Search supplied audio fingerprints and retrieve linked MusicBrainz recording metadata; near-identical audio matching.
@@ -35,6 +37,6 @@ These references describe APIs, standards, formats, libraries, or policies. They
 
 ## Porting notes
 
-This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
+This module is part of the public sector tree. Use `file:/path/to/audio-file` for local inspection. If `ffprobe` is installed, the adapter returns technical format, codec, duration, sample rate and channel data only. It does not extract embedded tags, creator identity, transcripts or voice biometrics. Files remain local and are capped at 5 MiB.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.
