@@ -187,7 +187,7 @@ The catalog retains upstream repository, commit, license, sync date, and curatio
 - Catalog tests: `tests`
 - Project logo: `assets/logo.png`
 
-Run Python checks with `python -m pytest tests`. Run Rust checks with `cargo fmt --check` and `cargo test --locked` from `rust-core`.
+Create the isolated Python environment from the project root with `python3 -m venv .venv`, then install the editable project and test dependency with `.venv/bin/python -m pip install -e '.[test]'`. Run Python checks with `.venv/bin/python -m pytest tests`; run the CLI with `.venv/bin/python -m aoc.cli ...`. Do not install project/test dependencies into the system interpreter. Run Rust checks with `cargo fmt --check` and `cargo test --locked` from `rust-core`.
 
 ## Community standards
 
