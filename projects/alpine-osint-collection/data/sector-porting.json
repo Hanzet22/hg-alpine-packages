@@ -1436,7 +1436,9 @@
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
-        "doc-toolkits-1"
+        "doc-toolkits-1",
+        "doc-toolkits-spdx-1",
+        "doc-toolkits-scorecard-1"
       ],
       "documentation_state": "documented",
       "provider_ids": [
