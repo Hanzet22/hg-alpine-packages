@@ -786,12 +786,14 @@
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [
-        "playwright-static-audit"
+        "playwright-static-audit",
+        "chrome-devtools-local-metadata"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-browser-analysis-1",
-        "doc-browser-analysis-playwright"
+        "doc-browser-analysis-playwright",
+        "doc-browser-analysis-cdp"
       ],
       "documentation_state": "documented",
       "provider_ids": [
