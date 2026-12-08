@@ -334,6 +334,14 @@ def _remote(cap,q,n):
         if q.strip().lower().startswith(("nvd:","cve:")): return _nvd_search(q.strip(),n)
         u=_url("https://api.github.com/search/repositories",{"q":q,"per_page":_limit(n),"sort":"updated"})
         return "GitHub REST API",u,_json(u,headers={"Accept":"application/vnd.github+json"}).get("items",[])
+    if cap=="crossref" and q.strip().lower().startswith("worldbank:"):
+        fields=q.strip()[len("worldbank:"):].split(",")
+        if len(fields)!=4: raise RuntimeError("use worldbank:ISO3,INDICATOR_CODE,START_YEAR,END_YEAR")
+        try: start_year,end_year=int(fields[2]),int(fields[3])
+        except ValueError: raise RuntimeError("World Bank years must be integers") from None
+        from aoc.providers import world_bank
+        result=world_bank.get_indicator(country=fields[0].strip(),indicator=fields[1].strip(),start_year=start_year,end_year=end_year,per_page=_limit(n))
+        return "World Bank Indicators API v2",world_bank.API_BASE+"/country/"+fields[0].strip().upper()+"/indicator/"+fields[1].strip(),result
     if cap=="crossref":
         query=q.strip()
         if query.lower().startswith("openalex:"):
@@ -382,6 +390,31 @@ def _remote(cap,q,n):
     if cap=="archive-video":
         u=_url("https://archive.org/advancedsearch.php",{"q":q+" AND mediatype:movies","fl[]":["identifier","title","date","mediatype"],"rows":_limit(n),"output":"json"})
         return "Internet Archive moving-image metadata",u,_json(u).get("response",{}).get("docs",[])
+    if cap=="ckan" and q.strip().lower().startswith("noaa:"):
+        query=q.strip()[len("noaa:"):]
+        from aoc.providers import noaa_cdo
+        if query.lower()=="datasets":
+            result=noaa_cdo.get_datasets(limit=_limit(n))
+            return "NOAA NCEI Climate Data Online API v2",noaa_cdo.API_BASE+"/datasets",result
+        if query.lower().startswith("stations:"):
+            dataset_id=query.split(":",1)[1].strip()
+            if not dataset_id: raise RuntimeError("use noaa:stations:DATASET_ID")
+            result=noaa_cdo.get_stations(datasetid=dataset_id,limit=_limit(n))
+            return "NOAA NCEI Climate Data Online API v2",noaa_cdo.API_BASE+"/stations",result
+        if query.lower().startswith("data:"):
+            fields=query.split(":",1)[1].split("|")
+            if len(fields)!=3: raise RuntimeError("use noaa:data:DATASET_ID|START_DATE|END_DATE")
+            result=noaa_cdo.get_data(datasetid=fields[0].strip(),start_date=fields[1].strip(),end_date=fields[2].strip(),limit=_limit(n))
+            return "NOAA NCEI Climate Data Online API v2",noaa_cdo.API_BASE+"/data",result
+        raise RuntimeError("use noaa:datasets, noaa:stations:DATASET_ID, or noaa:data:DATASET_ID|START_DATE|END_DATE")
+    if cap=="ckan" and q.strip().lower().startswith("worldbank:"):
+        fields=q.strip()[len("worldbank:"):].split(",")
+        if len(fields)!=4: raise RuntimeError("use worldbank:ISO3,INDICATOR_CODE,START_YEAR,END_YEAR")
+        try: start_year,end_year=int(fields[2]),int(fields[3])
+        except ValueError: raise RuntimeError("World Bank years must be integers") from None
+        from aoc.providers import world_bank
+        result=world_bank.get_indicator(country=fields[0].strip(),indicator=fields[1].strip(),start_year=start_year,end_year=end_year,per_page=_limit(n))
+        return "World Bank Indicators API v2",world_bank.API_BASE+"/country/"+fields[0].strip().upper()+"/indicator/"+fields[1].strip(),result
     if cap=="ckan":
         query=q.strip()
         if query.lower().startswith("hdx:"):
@@ -483,6 +516,56 @@ def _remote(cap,q,n):
                 rows.append(item)
                 if len(rows)>=_limit(n): break
         return "Open Contracting Partnership Data Registry",registry+"/publications.json",rows
+    if cap=="osm" and q.strip().lower().startswith("usgs:"):
+        parts=q.strip().split(":",1)[1].split(",")
+        if len(parts) not in (2,3): raise RuntimeError("use usgs:START_DATE,END_DATE[,MIN_MAGNITUDE]")
+        from aoc.providers import usgs_earthquake
+        magnitude=float(parts[2]) if len(parts)==3 and parts[2].strip() else None
+        result=usgs_earthquake.get_events(start_date=parts[0].strip(),end_date=parts[1].strip(),min_magnitude=magnitude,limit=_limit(n))
+        return "USGS Earthquake Hazards Program",usgs_earthquake.API_URL,{"metadata":result.get("metadata",{}),"features":result.get("features",[]),"query":result.get("query",{})}
+    if cap=="osm" and q.strip().lower().startswith("nws:"):
+        parts=q.strip().split(":")
+        from aoc.providers import nws
+        if len(parts)==3 and parts[1].lower()=="alerts":
+            result=nws.get_alerts(parts[2])
+            return "US National Weather Service",_url("https://api.weather.gov/alerts/active",{"area":parts[2].upper()}),result
+        if len(parts)==3 and parts[1].lower() in {"forecast","hourly"}:
+            try: latitude,longitude=map(float,parts[2].split(","))
+            except (TypeError,ValueError): raise RuntimeError("use nws:forecast:LAT,LON or nws:hourly:LAT,LON") from None
+            result=nws.get_forecast(latitude,longitude,hourly=parts[1].lower()=="hourly")
+            return "US National Weather Service",result.get("forecast_url"),result
+        raise RuntimeError("use nws:forecast:LAT,LON, nws:hourly:LAT,LON, or nws:alerts:US_STATE")
+    if cap=="osm" and q.strip().lower().startswith("openmeteo:"):
+        selector,sep,dates=q.strip().split(":",1)[1].partition("|")
+        if not sep: raise RuntimeError("use openmeteo:LAT,LON|START_DATE,END_DATE")
+        try: latitude,longitude=map(float,selector.split(","))
+        except (TypeError,ValueError): raise RuntimeError("Open-Meteo coordinates must be LAT,LON") from None
+        date_parts=[x.strip() for x in dates.split(",")]
+        if len(date_parts)!=2: raise RuntimeError("Open-Meteo date range must be START_DATE,END_DATE")
+        from aoc.providers import open_meteo
+        result=open_meteo.get_historical_weather(latitude,longitude,start_date=date_parts[0],end_date=date_parts[1])
+        return "Open-Meteo Historical Weather API",result.get("source_url"),result
+    if cap=="osm" and q.strip().lower().startswith("openaq:"):
+        parts=q.strip().split(":")
+        from aoc.providers import openaq
+        if len(parts)==3 and parts[1].lower()=="locations":
+            target=parts[2].strip()
+            if re.fullmatch(r"[A-Za-z]{2}",target):
+                result=openaq.get_locations(iso=target,limit=_limit(n))
+            else:
+                coords=target.split(",")
+                if len(coords) not in (2,3): raise RuntimeError("use openaq:locations:ISO2 or openaq:locations:LAT,LON[,RADIUS_METERS]")
+                radius=int(coords[2]) if len(coords)==3 else 1000
+                result=openaq.get_locations(coordinates=",".join(coords[:2]),radius=radius,limit=_limit(n))
+            return "OpenAQ API v3",result.get("retrieved_from"),result
+        if len(parts)==3 and parts[1].lower()=="measurements":
+            fields=parts[2].split("|")
+            if not fields or not fields[0].isdigit(): raise RuntimeError("use openaq:measurements:SENSOR_ID[|DATETIME_FROM|DATETIME_TO]")
+            from_value=fields[1].strip() if len(fields)>1 and fields[1].strip() else None
+            to_value=fields[2].strip() if len(fields)>2 and fields[2].strip() else None
+            result=openaq.get_measurements(int(fields[0]),datetime_from=from_value,datetime_to=to_value,limit=_limit(n))
+            return "OpenAQ API v3",result.get("retrieved_from"),result
+        raise RuntimeError("use openaq:locations:ISO2 or openaq:locations:LAT,LON[,RADIUS_METERS], or openaq:measurements:SENSOR_ID")
     if cap=="osm" and q.strip().lower().startswith("transit:"):
         api_key=os.getenv("TRANSITLAND_API_KEY")
         if not api_key:
