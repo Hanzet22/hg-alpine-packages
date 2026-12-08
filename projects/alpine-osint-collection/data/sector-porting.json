@@ -9,12 +9,12 @@
     "public_modules": 43,
     "restricted_modules": 7,
     "ported_modules": 50,
-    "provider_adapters_existing": 69,
+    "provider_adapters_existing": 70,
     "documented_sectors": 50,
-    "documentation_references": 95,
-    "provider_source_records": 70,
+    "documentation_references": 96,
+    "provider_source_records": 71,
     "sectors_with_provider_records": 43,
-    "existing_adapters": 128,
+    "existing_adapters": 129,
     "reference_only_providers": 1,
     "production_approved_providers": 0
   },
@@ -46,11 +46,13 @@
         "openfema",
         "gbif",
         "openstreetmap-overpass",
-        "transitland-rest-api"
+        "transitland-rest-api",
+        "nasa-eonet-v3"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
-        "doc-maps-geolocation-transport-1"
+        "doc-maps-geolocation-transport-1",
+        "doc-maps-eonet-1"
       ],
       "documentation_state": "documented",
       "provider_ids": [
@@ -61,7 +63,8 @@
         "openfema",
         "gbif",
         "openstreetmap-overpass",
-        "transitland-rest-api"
+        "transitland-rest-api",
+        "nasa-eonet-v3"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "osm",
