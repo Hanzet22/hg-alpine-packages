@@ -34,6 +34,9 @@ package() {
 	install -Dm755 "$builddir/rust-core/target/release/osint-core" "$pkgdir/usr/bin/osint-core"
 	python3 -m installer -d "$pkgdir" "$builddir"/.dist/*.whl
 	install -Dm644 "$builddir/data/catalog.json" "$pkgdir/usr/share/aoc/catalog.json"
+	install -Dm644 "$builddir/data/sectors.json" "$pkgdir/usr/share/aoc/sectors.json"
+	install -Dm644 "$builddir/data/safety-policy.json" "$pkgdir/usr/share/aoc/safety-policy.json"
+	install -Dm644 "$builddir/CoC.md" "$pkgdir/usr/share/doc/$pkgname/CoC.md"
 	install -Dm644 "$builddir/assets/logo.png" "$pkgdir/usr/share/aoc/logo.png"
 	install -Dm644 "$builddir/../../LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 	install -Dm644 "$builddir/../../LICENSES/GPL-3.0.txt" "$pkgdir/usr/share/licenses/$pkgname/GPL-3.0.txt"
