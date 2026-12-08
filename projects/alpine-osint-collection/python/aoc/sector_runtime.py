@@ -1205,12 +1205,57 @@ def _local(cap,q,n):
         return [{"time_bucket":k[0],"shared_content_fingerprint":k[1],"count":v} for k,v in c.items() if v>1][:n]
     if cap=="privacy": return [{"check":x,"status":"not_assessed"} for x in ["MFA and unique passwords","App permissions and location sharing","Third-party cookies","Browser and OS updates","Public profile minimization","Data broker opt-outs"]]
     if cap=="tools":
-        kind=q.strip().lower().partition(":")[2] if q.strip().lower().startswith("tools:") else "all"
+        selector=q.strip().lower()
+        if selector=="qemu:inventory":
+            entries=[]
+            for name in ("qemu-system-aarch64","qemu-system-x86_64","qemu-img"):
+                binary=shutil.which(name)
+                if not binary:
+                    entries.append({"tool":name,"installed":False})
+                    continue
+                try:
+                    version=subprocess.run([binary,"--version"],capture_output=True,text=True,timeout=5,check=False)
+                    item={"tool":name,"installed":version.returncode==0,"version":(version.stdout or version.stderr).splitlines()[0][:180] if (version.stdout or version.stderr) else None}
+                    if name.startswith("qemu-system-") and version.returncode==0:
+                        machines=subprocess.run([binary,"-machine","help"],capture_output=True,text=True,timeout=5,check=False)
+                        machine_names=[]
+                        for line in (machines.stdout or "").splitlines():
+                            match=re.match(r"^\s*([A-Za-z0-9_.+-]+)\s+",line)
+                            if match and match.group(1).lower() not in {"name","supported"}:
+                                machine_names.append(match.group(1))
+                        item["machine_types"]=machine_names[:50]
+                        item["machine_types_truncated"]=len(machine_names)>50
+                    entries.append(item)
+                except subprocess.TimeoutExpired:
+                    entries.append({"tool":name,"installed":True,"status":"metadata-command-timeout"})
+            return [{"engine":"QEMU local capability inventory","tools":entries,"scope":"read-only executable/version/machine-type discovery; no guest VM, image or payload is launched"}]
+        if selector=="libvirt:inventory":
+            virsh=shutil.which("virsh")
+            if not virsh: return [{"engine":"libvirt/virsh","installed":False,"scope":"local read-only hypervisor discovery"}]
+            def run_virsh(args):
+                try:
+                    result=subprocess.run([virsh,"-c","qemu:///system",*args],capture_output=True,text=True,timeout=8,check=False,env={**os.environ,"LC_ALL":"C"})
+                    if result.returncode!=0: return {"error":"command-unavailable-or-permission-denied"}
+                    return {"output":result.stdout[:12000]}
+                except subprocess.TimeoutExpired:
+                    return {"error":"command-timeout"}
+            version=run_virsh(["version"])
+            node=run_virsh(["nodeinfo"])
+            domains=run_virsh(["list","--all","--name"])
+            resources={}
+            if "output" in node:
+                for line in node["output"].splitlines():
+                    match=re.match(r"^\s*(CPU model|CPU\(s\)|CPU frequency|CPU socket\(s\)|Core\(s\) per socket|Thread\(s\) per core|NUMA cell\(s\)|Memory size):\s*(.*?)\s*$",line)
+                    if match: resources[match.group(1)]=match.group(2)[:100]
+            domain_count=sum(bool(line.strip()) for line in domains.get("output","").splitlines()) if "output" in domains else None
+            version_lines=version.get("output","").splitlines() if "output" in version else []
+            return [{"engine":"libvirt local hypervisor inventory","installed":True,"connection":"qemu:///system","version":version_lines[:5],"host_resources":resources,"defined_domain_count":domain_count,"domain_names_exposed":False,"nodeinfo_status":"available" if "output" in node else node.get("error"),"domain_list_status":"available" if "output" in domains else domains.get("error"),"scope":"read-only local hypervisor metadata; guest names, disks, console output, snapshots and guest execution are not accessed"}]
+        kind=selector.partition(":")[2] if selector.startswith("tools:") else "all"
         catalogs={
             "emulators":["qemu-system-aarch64","qemu-system-x86_64","qemu-img","bochs","dosbox","dosbox-staging","pcsx2","retroarch","rpcs3","mupen64plus","flycast"],
             "virtualization":["virsh","virt-install","VBoxManage","vmrun","prlctl","podman","docker","incus","lxc","firecracker","cloud-hypervisor"]
         }
-        if kind not in {"all","emulators","virtualization"}: raise RuntimeError("use tools, tools:emulators, or tools:virtualization")
+        if kind not in {"all","emulators","virtualization"}: raise RuntimeError("use tools, tools:emulators, tools:virtualization, qemu:inventory, or libvirt:inventory")
         selected=(catalogs["emulators"]+catalogs["virtualization"]) if kind=="all" else catalogs[kind]
         found=[{"tool":name,"path":shutil.which(name),"category":"emulator" if name in catalogs["emulators"] else "virtualization"} for name in selected if shutil.which(name)]
         return [{"requested_category":kind,"installed_count":len(found),"installed_tools":found[:n],"scope":"local executable discovery only; no virtual machines or containers are started"}]
@@ -1318,7 +1363,7 @@ def run_sector(sector_id,query,limit=20):
     n=_limit(limit); cap=CAP[sector_id]
     if sector_id in {"audio","video"} and query.strip().lower().startswith("file:"):
         provider="AOC local ffprobe media metadata"; records=_local("media",sector_id+":"+query.strip()[5:],n); source=None
-    elif sector_id in {"os-emulators","virtual-machines"} and (query.strip().lower()=="tools" or query.strip().lower().startswith("tools:")):
+    elif sector_id in {"os-emulators","virtual-machines"} and (query.strip().lower()=="tools" or query.strip().lower().startswith(("tools:","qemu:","libvirt:"))):
         provider="AOC local virtualization tool discovery"; records=_local("tools",query,n); source=None
     elif cap in {"file","text","csv","vega","workflow","password","redact","aliases","phone","email","secrets","aggregate","privacy","tools","web","image","translation"}:
         provider="AOC local/optional adapter"; records=_local(cap,query,n); source=None
