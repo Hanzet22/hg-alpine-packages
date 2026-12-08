@@ -1024,6 +1024,21 @@
       "license": "FFmpeg/FFprobe distribution and licensing conditions apply; user-supplied media rights remain with their owners",
       "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "acoustid-web-service",
+      "name": "AcoustID Web Service and Chromaprint",
+      "sector_ids": [
+        "audio"
+      ],
+      "kind": "audio-recording-fingerprint-metadata",
+      "base_url": "https://api.acoustid.org/v2/lookup",
+      "docs": "https://acoustid.org/webservice",
+      "scope": "Match user-supplied Chromaprint audio fingerprints to public AcoustID and MusicBrainz recording metadata. Local fpcalc is optional; only fingerprint and duration are sent, never the audio file. No speaker identification or voice biometrics.",
+      "authentication": "ACOUSTID_CLIENT_KEY required; ACOUSTID_USER_KEY required for lookups from 2027-01-01",
+      "license": "AcoustID service terms and linked MusicBrainz data terms apply; observe approximately 3 requests per second per user",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1392,8 +1407,8 @@
     }
   ],
   "totals": {
-    "provider_records": 65,
-    "executable_integrations": 46,
+    "provider_records": 66,
+    "executable_integrations": 47,
     "reference_only": 19,
     "production_approved": 0
   }
