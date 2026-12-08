@@ -1142,6 +1142,18 @@
       "license_note": "Preserve USAspending.gov and source agency attribution; review data caveats and upstream terms.",
       "safety_rationale": "Public procurement transparency and aggregate award metadata; no personal-recipient search or profiling.",
       "status": "executable-provider-adapter"
+    },
+    {
+      "id": "doc-maps-eonet-1",
+      "sector_id": "maps-geolocation-transport",
+      "source_name": "NASA Earth Observatory Natural Event Tracker API v3",
+      "url": "https://eonet.gsfc.nasa.gov/api/v3/events",
+      "documentation_url": "https://eonet.gsfc.nasa.gov/docs/v3",
+      "scope": "Read-only event/category/source catalogue for curated natural events, with bounded event records and source-reported geometry. Supports open, closed, all, category and days filters.",
+      "access_expectation": "Public HTTPS GET API; no key documented; runtime limits event count to 1-50 and geometry to five entries per event.",
+      "license_note": "Review the EONET disclaimer and attribution/source terms for each event and linked dataset; do not assume one blanket license covers all source material.",
+      "safety_rationale": "Environmental and natural-hazard context only; no person, household, device or individual movement data is collected. Coordinates are source-reported and not authoritative emergency guidance.",
+      "status": "executable-provider-adapter"
     }
   ],
   "sector_coverage": [
@@ -1157,7 +1169,8 @@
         "doc-maps-geo-openmeteo",
         "doc-maps-geo-openaq",
         "doc-maps-openfema",
-        "doc-maps-gbif"
+        "doc-maps-gbif",
+        "doc-maps-eonet-1"
       ],
       "status": "documented"
     },
