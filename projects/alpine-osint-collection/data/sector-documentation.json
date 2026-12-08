@@ -674,6 +674,42 @@
       "license_note": "Public visibility does not waive author rights or instance terms; retain only the minimum text and metadata needed for the stated public-interest query.",
       "safety_rationale": "AOC restricts this adapter to hashtag-only queries and public-visibility posts, omits account identifiers and media URLs, and does not support profile enumeration, private content or person tracking.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-code-2",
+      "sector_id": "code",
+      "source_name": "NIST NVD API 2.0 — Vulnerabilities",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+      "documentation_url": "https://nvd.nist.gov/developers/vulnerabilities",
+      "scope": "Read-only CVE metadata search and exact CVE lookup, including descriptions, publication/modification dates, CVSS metrics and CWE weakness identifiers.",
+      "access_expectation": "HTTP GET; public limit is 5 requests per rolling 30 seconds, optional apiKey header supports 50 requests per rolling 30 seconds. AOC makes one bounded request per CLI invocation.",
+      "license_note": "NVD data use, attribution and upstream CVE record notices apply; CVE records may carry separate notices.",
+      "safety_rationale": "Defensive vulnerability awareness and patch prioritization only. AOC omits exploit references and proof-of-concept content and does not execute exploits, scan targets or perform device discovery.",
+      "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-iot-2",
+      "sector_id": "iot",
+      "source_name": "NIST NVD API 2.0 — Vulnerabilities",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+      "documentation_url": "https://nvd.nist.gov/developers/vulnerabilities",
+      "scope": "Read-only CVE metadata search and exact CVE lookup, including descriptions, publication/modification dates, CVSS metrics and CWE weakness identifiers.",
+      "access_expectation": "HTTP GET; public limit is 5 requests per rolling 30 seconds, optional apiKey header supports 50 requests per rolling 30 seconds. AOC makes one bounded request per CLI invocation.",
+      "license_note": "NVD data use, attribution and upstream CVE record notices apply; CVE records may carry separate notices.",
+      "safety_rationale": "Defensive vulnerability awareness and patch prioritization only. AOC omits exploit references and proof-of-concept content and does not execute exploits, scan targets or perform device discovery.",
+      "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-toolkits-2",
+      "sector_id": "toolkits",
+      "source_name": "NIST NVD API 2.0 — Vulnerabilities",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+      "documentation_url": "https://nvd.nist.gov/developers/vulnerabilities",
+      "scope": "Read-only CVE metadata search and exact CVE lookup, including descriptions, publication/modification dates, CVSS metrics and CWE weakness identifiers.",
+      "access_expectation": "HTTP GET; public limit is 5 requests per rolling 30 seconds, optional apiKey header supports 50 requests per rolling 30 seconds. AOC makes one bounded request per CLI invocation.",
+      "license_note": "NVD data use, attribution and upstream CVE record notices apply; CVE records may carry separate notices.",
+      "safety_rationale": "Defensive vulnerability awareness and patch prioritization only. AOC omits exploit references and proof-of-concept content and does not execute exploits, scan targets or perform device discovery.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -755,7 +791,8 @@
     {
       "sector_id": "code",
       "reference_ids": [
-        "doc-code-1"
+        "doc-code-1",
+        "doc-code-2"
       ],
       "status": "documented"
     },
@@ -769,7 +806,8 @@
     {
       "sector_id": "iot",
       "reference_ids": [
-        "doc-iot-1"
+        "doc-iot-1",
+        "doc-iot-2"
       ],
       "status": "documented"
     },
@@ -1022,7 +1060,8 @@
     {
       "sector_id": "toolkits",
       "reference_ids": [
-        "doc-toolkits-1"
+        "doc-toolkits-1",
+        "doc-toolkits-2"
       ],
       "status": "documented"
     },
