@@ -870,6 +870,31 @@ def _local(cap,q,n):
                         metadata[name]=str(value)[:200] if isinstance(value,str) else value
                 reader="ExifTool (GPS, serial numbers, owner names, comments and file paths omitted)"
         return [{"file":p.name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"dimensions":dims,"metadata_reader":reader,"metadata":metadata,"note":"local non-biometric image metadata only; sensitive location and identity fields are excluded"}]
+    if cap=="web" and q.strip().lower().startswith("tls:"):
+        target=q.strip().split(":",1)[1].strip()
+        parsed=urllib.parse.urlparse(target if "://" in target else "https://"+target)
+        if parsed.scheme!="https" or not parsed.hostname or parsed.username or parsed.password or parsed.port not in (None,443):
+            raise RuntimeError("use tls:HOST or tls:https://HOST for an authorized public HTTPS hostname on port 443")
+        host=parsed.hostname.encode("idna").decode("ascii").lower().rstrip(".")
+        try:
+            addresses={ipaddress.ip_address(item[4][0]) for item in socket.getaddrinfo(host,443,type=socket.SOCK_STREAM)}
+        except OSError:
+            raise RuntimeError("TLS hostname DNS lookup failed") from None
+        if not addresses or any(not address.is_global for address in addresses):
+            raise RuntimeError("TLS inspection is restricted to globally routable public hosts")
+        address=next(iter(addresses))
+        context=ssl.create_default_context()
+        try:
+            with socket.create_connection((str(address),443),timeout=10) as raw:
+                with context.wrap_socket(raw,server_hostname=host) as conn:
+                    cert=conn.getpeercert()
+                    der=conn.getpeercert(binary_form=True)
+                    san=[value for kind,value in cert.get("subjectAltName",[]) if kind=="DNS"][:100]
+                    return [{"host":host,"resolved_address":str(address),"tls_version":conn.version(),"cipher":conn.cipher(),"certificate":{"subject":cert.get("subject"),"issuer":cert.get("issuer"),"not_before":cert.get("notBefore"),"not_after":cert.get("notAfter"),"dns_subject_alt_names":san,"sha256":hashlib.sha256(der).hexdigest()},"certificate_validation":"passed"}]
+        except ssl.SSLCertVerificationError:
+            raise RuntimeError("TLS certificate verification failed for the requested public host") from None
+        except (OSError,ssl.SSLError,TimeoutError):
+            raise RuntimeError("could not complete a verified TLS handshake with the requested public host") from None
     if cap=="web":
         u=urllib.parse.urlparse(q)
         if u.scheme!="https" or not u.hostname: raise RuntimeError("requires HTTPS URL for a domain you own or are authorized to assess")
