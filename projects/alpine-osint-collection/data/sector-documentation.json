@@ -890,6 +890,42 @@
       "license_note": "Respect provider terms and attribution; use aggregate datasets only.",
       "safety_rationale": "No individual or household assistance records are queried; avoid re-identification, small-cell inference or targeting disaster survivors.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-science-gbif",
+      "sector_id": "science",
+      "source_name": "GBIF Taxon API v2",
+      "url": "https://api.gbif.org/v2/taxon/search",
+      "documentation_url": "https://techdocs.gbif.org/en/openapi/v2/taxon",
+      "scope": "Scientific-name search and taxonomic matching using current ChecklistBank-indexed taxon data; no occurrence coordinates or location queries.",
+      "access_expectation": "Public read API; bounded requests with limit parameter.",
+      "license_note": "GBIF records are supplied under publisher-specific dataset licenses; preserve dataset attribution and review each license.",
+      "safety_rationale": "Taxonomy metadata only. AOC does not request occurrence records, exact coordinates or sensitive-species locations.",
+      "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-datasets-gbif",
+      "sector_id": "datasets",
+      "source_name": "GBIF Taxon API v2",
+      "url": "https://api.gbif.org/v2/taxon/search",
+      "documentation_url": "https://techdocs.gbif.org/en/openapi/v2/taxon",
+      "scope": "Scientific-name search and taxonomic matching using current ChecklistBank-indexed taxon data; no occurrence coordinates or location queries.",
+      "access_expectation": "Public read API; bounded requests with limit parameter.",
+      "license_note": "GBIF records are supplied under publisher-specific dataset licenses; preserve dataset attribution and review each license.",
+      "safety_rationale": "Taxonomy metadata only. AOC does not request occurrence records, exact coordinates or sensitive-species locations.",
+      "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-maps-gbif",
+      "sector_id": "maps-geolocation-transport",
+      "source_name": "GBIF Taxon API v2",
+      "url": "https://api.gbif.org/v2/taxon/search",
+      "documentation_url": "https://techdocs.gbif.org/en/openapi/v2/taxon",
+      "scope": "Scientific-name search and taxonomic matching using current ChecklistBank-indexed taxon data; no occurrence coordinates or location queries.",
+      "access_expectation": "Public read API; bounded requests with limit parameter.",
+      "license_note": "GBIF records are supplied under publisher-specific dataset licenses; preserve dataset attribution and review each license.",
+      "safety_rationale": "Taxonomy metadata only. AOC does not request occurrence records, exact coordinates or sensitive-species locations.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -904,7 +940,8 @@
         "doc-maps-geo-nws",
         "doc-maps-geo-openmeteo",
         "doc-maps-geo-openaq",
-        "doc-maps-openfema"
+        "doc-maps-openfema",
+        "doc-maps-gbif"
       ],
       "status": "documented"
     },
@@ -1019,7 +1056,8 @@
         "doc-datasets-1",
         "doc-datasets-noaa",
         "doc-datasets-worldbank",
-        "doc-datasets-census"
+        "doc-datasets-census",
+        "doc-datasets-gbif"
       ],
       "status": "documented"
     },
@@ -1028,7 +1066,8 @@
       "reference_ids": [
         "doc-science-1",
         "doc-science-worldbank",
-        "doc-science-census"
+        "doc-science-census",
+        "doc-science-gbif"
       ],
       "status": "documented"
     },
