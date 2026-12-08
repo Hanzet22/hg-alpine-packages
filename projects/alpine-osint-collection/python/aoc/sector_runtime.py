@@ -1136,7 +1136,9 @@ def _remote(cap,q,n):
               "limit":_limit(n),"page":1,"sort":"Award Amount","order":"desc","subawards":False}
         payload=_json(url,json.dumps(body).encode("utf-8"),{"Content-Type":"application/json","Accept":"application/json"})
         results=payload.get("results",[]) if isinstance(payload,dict) else []
-        return "USAspending.gov public award search API",url,{"results":results[:_limit(n)],"page_metadata":payload.get("page_metadata",{}),"note":"public U.S. federal award metadata only; recipient names and individual-recipient searches are intentionally excluded"}
+        safe_fields=("Award ID","Description","Start Date","End Date","Award Amount","Awarding Agency","Awarding Sub Agency","Funding Agency","Funding Sub Agency","Contract Award Type","Award Type")
+        safe_results=[{key:item[key] for key in safe_fields if key in item} for item in results if isinstance(item,dict)]
+        return "USAspending.gov public award search API",url,{"results":safe_results[:_limit(n)],"page_metadata":payload.get("page_metadata",{}),"note":"public award-level metadata only; recipient names, recipient identifiers, recipient locations and individual-recipient searches are excluded"}
     if cap=="openc" and q.strip().lower().startswith("findtender:"):
         return _findtender(q.strip()[len("findtender:"):],n)
     if cap=="openc":
