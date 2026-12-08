@@ -744,10 +744,10 @@
       "kind": "local-file-format-detection-and-extraction",
       "base_url": "https://tika.apache.org/",
       "docs": "https://tika.apache.org/",
-      "scope": "Identify file formats and extract text/metadata from user-provided files in a bounded local processing workflow; handle untrusted files in isolation and minimize extracted personal data.",
-      "authentication": "Local library/service; no upstream API credentials.",
+      "scope": "Optional local Apache Tika metadata-only parsing for user-supplied files up to 5 MiB via a loopback-only HTTP server. Personal author/creator fields, GPS, comments and embedded content are excluded; no document is sent to a public endpoint.",
+      "authentication": "No upstream credentials; AOC_TIKA_URL defaults to http://127.0.0.1:9998 and must resolve to localhost or a loopback IP. Tika itself has no authentication, so do not expose it on a network interface.",
       "license": "Apache License 2.0; parsers may have additional third-party licenses.",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -1408,8 +1408,8 @@
   ],
   "totals": {
     "provider_records": 66,
-    "executable_integrations": 55,
-    "reference_only": 11,
+    "executable_integrations": 56,
+    "reference_only": 10,
     "production_approved": 0
   }
 }
