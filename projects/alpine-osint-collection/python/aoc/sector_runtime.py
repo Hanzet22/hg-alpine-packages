@@ -225,6 +225,33 @@ def _gbif_taxon(query,n):
     raise RuntimeError("use gbif:search:QUERY or gbif:match:SCIENTIFIC_NAME")
 
 
+
+def _usgs_water_catalog(query,n):
+    selector=query.strip()
+    if selector.lower().startswith("collection:"):
+        collection=selector.split(":",1)[1].strip()
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,100}",collection):
+            raise RuntimeError("USGS Water collection ID must be a simple identifier from usgs-water:collections")
+        url="https://api.waterdata.usgs.gov/ogcapi/v1/collections/"+urllib.parse.quote(collection,safe="-_")
+        payload=_json(url+"?f=json")
+        return "USGS Water Data OGC API",url,{"collection":{key:payload[key] for key in ("id","title","description","keywords","extent","itemType","crs","storageCRS","links") if key in payload},"note":"collection metadata only; no monitoring-site or observation records are queried"}
+    if selector.lower()=="collections":
+        term=""
+    elif selector.lower().startswith("collections:"):
+        term=selector.split(":",1)[1].strip().casefold()
+    else:
+        raise RuntimeError("use usgs-water:collections[:SEARCH_TERM] or usgs-water:collection:COLLECTION_ID")
+    url="https://api.waterdata.usgs.gov/ogcapi/v1/collections?f=json"
+    payload=_json(url)
+    collections=payload.get("collections",[]) if isinstance(payload,dict) else []
+    output=[]
+    for item in collections:
+        if not isinstance(item,dict): continue
+        if term and term not in " ".join(str(item.get(key,"")) for key in ("id","title","description","keywords")).casefold():
+            continue
+        output.append({key:item[key] for key in ("id","title","description","keywords","extent","itemType","crs","storageCRS") if key in item})
+    return "USGS Water Data OGC API",url,{"count":len(output),"collections":output[:_limit(n)],"note":"public water-data collection catalogue only; no site-level or observation data are queried"}
+
 def _eonet_search(query,n):
     selector=query.strip()
     if not selector:
@@ -1153,6 +1180,7 @@ def _remote(cap,q,n):
                 rows.append(item)
                 if len(rows)>=_limit(n): break
         return "Open Contracting Partnership Data Registry",registry+"/publications.json",rows
+    if cap=="osm" and q.strip().lower().startswith("usgs-water:"): return _usgs_water_catalog(q.strip()[len("usgs-water:"):],n)
     if cap=="osm" and q.strip().lower().startswith("eonet:"): return _eonet_search(q.strip()[len("eonet:"):],n)
     if cap=="osm" and q.strip().lower().startswith("gbif:"): return _gbif_taxon(q.strip()[len("gbif:"):],n)
     if cap=="osm" and q.strip().lower().startswith("fema:"): return _fema_search(q.strip()[len("fema:"):],n)
