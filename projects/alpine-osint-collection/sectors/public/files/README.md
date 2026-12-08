@@ -20,7 +20,7 @@ Use public, aggregate, organization-level, or user-provided data with documented
 - Pipeline: source discovery → provenance and license capture → bounded acquisition → normalization → minimization/redaction → local export.
 - Canonical record: [shared record contract](../../_shared/RECORD.schema.json)
 - Provider manifest: [provider manifest contract](../../_shared/PROVIDER-MANIFEST.schema.json)
-- Existing AOC adapters: none assigned to this sector yet
+- Existing AOC adapters: `local-file-hash`, `zip-central-directory-inspector`
 
 ## Source references
 
@@ -39,6 +39,6 @@ These references describe APIs, standards, formats, libraries, or policies. They
 
 ## Porting notes
 
-This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
+This module is part of the public sector tree. The files sector computes SHA-256 and MIME metadata for user-supplied files up to 5 MiB. The archive: selector inspects ZIP central-directory names, sizes, compression, encryption flags and path-traversal names without extracting or executing entries. Use `archive:/path/to/file.zip` for ZIP metadata inspection. Output is bounded by `--limit` and the 10,000-entry metadata ceiling.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.
