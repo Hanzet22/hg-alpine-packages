@@ -52,6 +52,7 @@ Use coarse/public geographic layers and aggregate transport or hazard datasets. 
 - [National Weather Service API](https://www.weather.gov/documentation/services-web-api) — Point forecasts and active U.S. weather alerts.
 - [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api) — Bounded historical weather series with CC BY 4.0 attribution.
 - [OpenAQ API v3](https://docs.openaq.org/) — Public air-quality monitoring locations and sensor measurements.
+- [OpenFEMA API](https://www.fema.gov/about/openfema/api) — Public disaster declaration summaries; no survivor or household assistance records.
 
 - [Transitland v2 REST API — Feeds](https://www.transit.land/documentation/rest-api/feeds) — Read-only catalog discovery for GTFS, GTFS-Realtime, GBFS and MDS feeds, including geographic search, stable Onestop IDs, feed URLs, feed versions and publisher-provided license metadata. Requires a Transitland API key.
 - [GTFS Schedule Reference](https://gtfs.org/documentation/schedule/reference/) — Static transit feed data model.
@@ -69,6 +70,7 @@ The sector module is a porting unit, not proof that every upstream link or provi
 
 ## Executable query selectors
 
+- `fema:disasters`, `fema:state:TX`, or `fema:number:1491` — public disaster declaration summaries
 - `usgs:START_DATE,END_DATE[,MIN_MAGNITUDE]` — bounded earthquake event search
 - `nws:forecast:LAT,LON`, `nws:hourly:LAT,LON`, or `nws:alerts:US_STATE`
 - `openmeteo:LAT,LON|START_DATE,END_DATE` — historical weather
