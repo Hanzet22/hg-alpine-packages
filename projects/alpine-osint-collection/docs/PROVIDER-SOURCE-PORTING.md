@@ -18,8 +18,20 @@ Seven restricted identity/credential/contact/deception taxonomy modules remain d
 
 ## Current source mapping
 
-The machine-readable registry is `data/provider-porting.json`. At the current branch checkpoint it records **72 source records** across **43 public sectors**: **71 executable adapter integrations** and **one reference-only source**. No provider is Production-approved. The two newest environmental integrations are NASA EONET v3 and USGS Water Data OGC API; both are exposed as bounded, read-only collection/event catalogue selectors through the maps/geolocation/transport runtime. Their outputs are public natural-event metadata or water-data collection metadata, not person-level location records.
+The machine-readable registry is `data/provider-porting.json`. At the current branch checkpoint it records **73 source records** across **43 public sectors**: **72 executable adapter integrations** and **one reference-only source**. No provider is Production-approved. The two newest environmental integrations are NASA EONET v3 and USGS Water Data OGC API; both are exposed as bounded, read-only collection/event catalogue selectors through the maps/geolocation/transport runtime. Their outputs are public natural-event metadata or water-data collection metadata, not person-level location records.
 
 ## Coverage and maturity
 
 The `sector_coverage` array records mapped source references. Absence of a provider entry means a sector remains taxonomy/documentation-only. Reference-only records are not executable adapters. Executable wiring is not endpoint validation, license approval, or Production readiness. Runtime validation and smoke tests remain separate release gates and must not be inferred from registry counts.
+
+
+## Eurostat Statistics API
+
+The science sector includes a bounded read-only adapter for Eurostat's public Statistics API (JSON-stat 2.0). Examples:
+
+```sh
+osint sector run science 'eurostat:demo_r_d3dens|geoLevel=aggregate|last=3' --limit 10
+osint sector run science 'eurostat:nama_10_gdp|geo=DE|since=2020|until=2024' --limit 10
+```
+
+The default geography is European aggregate data and the default period is the latest five time positions. Explicit geography is limited to a single validated code; `geoLevel` is restricted to `aggregate` or `country`. Time windows require both start and end years and are capped at ten years, or `last=1..10`. Fine-grained NUTS selectors and microdata are not exposed. Responses must be valid JSON-stat datasets and remain subject to the shared 5 MiB response cap. Dataset-specific reuse conditions and source/update metadata must be retained.
