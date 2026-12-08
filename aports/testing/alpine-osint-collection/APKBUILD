@@ -1,7 +1,7 @@
 # Maintainer: Hanzet22 <farhanzet4@gmail.com>
 pkgname=alpine-osint-collection
 pkgver=0.7.0
-pkgrel=3
+pkgrel=4
 pkgdesc="Online-capable public-source registry and research CLI"
 url="https://github.com/Hanzet22/hg-alpine-packages"
 arch="aarch64 x86_64"
@@ -10,8 +10,8 @@ depends="python3"
 makedepends="cargo py3-gpep517 py3-setuptools py3-wheel py3-installer python3-dev"
 checkdepends="py3-pytest"
 options="net"
-source="hg-alpine-packages-cb90fc2f1b2254a79f0bf615b08737ba5e10db4e.tar.gz::https://github.com/Hanzet22/hg-alpine-packages/archive/cb90fc2f1b2254a79f0bf615b08737ba5e10db4e.tar.gz"
-builddir="$srcdir/hg-alpine-packages-cb90fc2f1b2254a79f0bf615b08737ba5e10db4e/projects/alpine-osint-collection"
+source="hg-alpine-packages-890c58e7c4faf91dd3bb75d027ed5adde2f2ce49.tar.gz::https://github.com/Hanzet22/hg-alpine-packages/archive/890c58e7c4faf91dd3bb75d027ed5adde2f2ce49.tar.gz"
+builddir="$srcdir/hg-alpine-packages-890c58e7c4faf91dd3bb75d027ed5adde2f2ce49/projects/alpine-osint-collection"
 
 prepare() {
 	default_prepare
@@ -43,5 +43,5 @@ package() {
 }
 
 sha256sums="
-b1028a3c6e8439fc376c018d871c19f1d18c02192226bf6b0b910149a1f0eb9e  hg-alpine-packages-cb90fc2f1b2254a79f0bf615b08737ba5e10db4e.tar.gz
+0a39fe61d5a12e93bbb1256e10da0e6b06c196d46ef10b5a5fc4afca46ac7db2  hg-alpine-packages-890c58e7c4faf91dd3bb75d027ed5adde2f2ce49.tar.gz
 "
