@@ -606,6 +606,33 @@ def _remote(cap,q,n):
     if cap=="food":
         u=_url("https://world.openfoodfacts.org/cgi/search.pl",{"search_terms":q,"search_simple":1,"action":"process","json":1,"page_size":_limit(n)})
         return "Open Food Facts API",u,_json(u).get("products",[])
+    if cap=="coingecko" and q.strip().lower().startswith("opensea:"):
+        key=os.getenv("OPENSEA_API_KEY","").strip()
+        if not key: raise RuntimeError("set OPENSEA_API_KEY for OpenSea collection metadata")
+        parts=q.strip().split(":")
+        if len(parts)!=3 or parts[1].lower() not in {"collection","stats"} or not re.fullmatch(r"[A-Za-z0-9-]{1,100}",parts[2]):
+            raise RuntimeError("use opensea:collection:SLUG or opensea:stats:SLUG; wallet/account lookups are not supported")
+        slug=parts[2]
+        endpoint="collections/"+urllib.parse.quote(slug,safe="-")
+        if parts[1].lower()=="stats": endpoint+="/stats"
+        url="https://api.opensea.io/api/v2/"+endpoint
+        payload=_json(url,headers={"x-api-key":key,"Accept":"application/json"})
+        if parts[1].lower()=="stats":
+            total=payload.get("total",{}) if isinstance(payload,dict) else {}
+            intervals=payload.get("intervals",[]) if isinstance(payload,dict) else []
+            allowed={"volume","sales","average_price","floor_price","floor_price_symbol","volume_symbol","interval"}
+            return "OpenSea Marketplace API v2",url,{"total":{k:v for k,v in total.items() if k in allowed},"intervals":[{k:v for k,v in item.items() if k in allowed} for item in intervals[:n] if isinstance(item,dict)],"note":"aggregate collection statistics only; no wallet or owner lookups"}
+        collection=payload.get("collection",payload) if isinstance(payload,dict) else {}
+        fields=("collection","name","description","image_url","banner_image_url","category","is_disabled","is_nsfw","safelist_status","opensea_url","project_url","discord_url","telegram_url","twitter_username")
+        result={k:collection[k] for k in fields if k in collection}
+        if isinstance(result.get("description"),str): result["description"]=result["description"][:1200]
+        contracts=collection.get("contracts",[])
+        if isinstance(contracts,list):
+            result["contracts"]=[{k:c[k] for k in ("chain","address","token_standard") if k in c} for c in contracts[:20] if isinstance(c,dict)]
+        fees=collection.get("fees",[])
+        if isinstance(fees,list):
+            result["fees"]=[{k:item[k] for k in ("fee","fee_type") if k in item} for item in fees[:20] if isinstance(item,dict)]
+        return "OpenSea Marketplace API v2",url,result
     if cap=="coingecko":
         u=_url("https://api.coingecko.com/api/v3/search",{"query":q})
         d=_json(u); return "CoinGecko search API",u,(d.get("coins",[])+d.get("nfts",[]))[:n]
