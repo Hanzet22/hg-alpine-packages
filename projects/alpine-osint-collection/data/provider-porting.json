@@ -525,17 +525,17 @@
     },
     {
       "id": "mastodon-public-api",
-      "name": "Mastodon Public Data API",
+      "name": "Mastodon Public Hashtag Timeline API",
       "sector_ids": [
         "social-media"
       ],
-      "kind": "public-instance-timeline-data",
-      "base_url": "https://{instance}/api/v1",
-      "docs": "https://docs.joinmastodon.org/client/public/",
-      "scope": "Public instance timelines and public posts only when enabled by the instance; aggregate or user-specified topic analysis only, with no account enumeration, relationship mapping or personal profiling.",
-      "authentication": "Public timeline access may be unauthenticated and can be disabled by instance administrators; other endpoints require authorization",
-      "license": "Instance terms and individual post rights apply; honor instance policies, deletion and visibility settings",
-      "adapter_status": "reference-only",
+      "kind": "public-social-content",
+      "base_url": "https://{instance}/api/v1/timelines/tag/{hashtag}",
+      "docs": "https://docs.joinmastodon.org/methods/timelines/#tag",
+      "scope": "Read-only public hashtag timeline on one configured Mastodon instance. Only statuses with public visibility are retained; author/account identifiers, status URLs and media URLs are omitted. No profile lookup, bulk account enumeration, private posts or dossier generation.",
+      "authentication": "Public preview where enabled; optional MASTODON_ACCESS_TOKEN with read:statuses scope for instances requiring authentication",
+      "license": "Publisher and instance terms apply; public visibility is not a blanket reuse license",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -1377,8 +1377,8 @@
   ],
   "totals": {
     "provider_records": 64,
-    "executable_integrations": 42,
-    "reference_only": 22,
+    "executable_integrations": 43,
+    "reference_only": 21,
     "production_approved": 0
   }
 }

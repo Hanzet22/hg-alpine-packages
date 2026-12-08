@@ -276,7 +276,7 @@ def _remote(cap,q,n):
         for status in statuses:
             if not isinstance(status,dict) or status.get("visibility")!="public": continue
             body=html.unescape(re.sub(r"<[^>]*>"," ",str(status.get("content",""))))
-            body=re.sub(r"\\s+"," ",body).strip()[:2000]
+            body=re.sub(r"\s+"," ",body).strip()[:2000]
             rows.append({
                 "status_id":status.get("id"),
                 "created_at":status.get("created_at"),
