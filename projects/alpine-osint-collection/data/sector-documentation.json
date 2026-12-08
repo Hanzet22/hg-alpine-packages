@@ -573,11 +573,11 @@
       "source_name": "QEMU System Emulation documentation",
       "url": "https://www.qemu.org/docs/master/system/",
       "documentation_url": "https://www.qemu.org/docs/master/system/introduction.html/",
-      "scope": "System emulation, virtualization accelerators, devices, storage, networking, and VM management interfaces.",
-      "access_expectation": "Public documentation; local QEMU installation and configuration are required.",
+      "scope": "Read-only local QEMU executable/version and supported machine-type inventory; no VM is launched and no disk image is opened or modified.",
+      "access_expectation": "Local QEMU binaries; the adapter runs only fixed version and machine-help commands.",
       "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
-      "safety_rationale": "Local emulation and virtualization documentation; no private-record access function.",
-      "status": "documentation-only"
+      "safety_rationale": "Read-only local capability discovery; no guest execution, disk-image modification or payload execution.",
+      "status": "adapter-implemented-unvalidated"
     },
     {
       "id": "doc-virtual-machines-1",
@@ -1034,6 +1034,18 @@
       "license_note": "Apache Arrow libraries are Apache License 2.0; source-data rights remain with the data owner.",
       "safety_rationale": "AOC converts one exact local CSV up to 5 MiB to a new same-directory Arrow IPC file, limits schema dimensions, refuses overwrites and symlink targets, and returns only output metadata.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-virtual-machines-libvirt",
+      "sector_id": "virtual-machines",
+      "source_name": "libvirt API and virsh documentation",
+      "url": "https://libvirt.org/docs.html",
+      "documentation_url": "https://libvirt.org/manpages/virsh.html",
+      "scope": "Read-only local libvirt version, host resource summary and aggregate defined-domain count through the local qemu:///system connection.",
+      "access_expectation": "Local virsh executable and permission to access the system libvirt socket; no remote URI is accepted.",
+      "license_note": "libvirt is licensed under LGPL-2.1-or-later; inspect third-party component licenses.",
+      "safety_rationale": "The adapter never exposes guest names, disks, snapshots or console output and never performs VM lifecycle operations.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -1404,7 +1416,8 @@
     {
       "sector_id": "virtual-machines",
       "reference_ids": [
-        "doc-virtual-machines-1"
+        "doc-virtual-machines-1",
+        "doc-virtual-machines-libvirt"
       ],
       "status": "documented"
     },
