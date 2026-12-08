@@ -2,7 +2,7 @@
 
 - **Sector ID:** `tender-shipment`
 - **Review class:** `privacy-and-sensitive-location-review`
-- **Porting state:** `ported-scaffold`
+- **Porting state:** `implemented-unvalidated`
 - **Distribution:** `public`
 - **Upstream taxonomy:** [Cyber Detective OSINT tools collection](https://github.com/cipher387/osint_stuff_tool_collection)
 
@@ -20,11 +20,12 @@ Use public procurement notices and aggregate logistics statistics. Avoid sensiti
 - Pipeline: source discovery → provenance and license capture → bounded acquisition → normalization → minimization/redaction → local export.
 - Canonical record: [shared record contract](../../_shared/RECORD.schema.json)
 - Provider manifest: [provider manifest contract](../../_shared/PROVIDER-MANIFEST.schema.json)
-- Existing AOC adapters: none assigned to this sector yet
+- Existing AOC adapters: `open-contracting-data`, `find-tender-uk`
 
 ## Source references
 
-- `open-contracting-data`
+- [Open Contracting Data Registry](https://data.open-contracting.org/) — Public OCDS datasets and release data.
+- [UK Find a Tender OCDS API](https://www.find-tender.service.gov.uk/apidocumentation/1.0/GET-ocdsReleasePackages) — Public UK procurement release packages; no authentication required for the OCDS data API.
 
 ## Documentation references
 
@@ -34,6 +35,6 @@ These references describe APIs, standards, formats, libraries, or policies. They
 
 ## Porting notes
 
-This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
+This module is part of the public sector tree. Find a Tender selectors: `findtender:feed`, `findtender:stage:tender`, `findtender:updated:2026-12-01T00:00:00|2026-12-09T00:00:00|tender`, `findtender:notice:000001-2021`, or `findtender:ocid:ocds-h6vhtk-0001b4`. Results are bounded OCDS release summaries with a next-page pointer where supplied. Respect `Retry-After` on HTTP 429/503; no automatic retry is performed.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.
