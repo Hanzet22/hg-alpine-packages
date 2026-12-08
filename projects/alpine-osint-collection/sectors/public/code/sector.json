@@ -29,8 +29,12 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "existing_adapters": [
+      "github-rest",
+      "osv-api",
+      "nvd-api"
+    ],
+    "adapter_porting": "GitHub repository search, OSV package vulnerability lookup and NVD API 2.0 defensive CVE metadata search are implemented",
     "source_reference_ids": [
       "github-rest-api",
       "osv-api",
@@ -43,5 +47,5 @@
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
+  "implementation_note": "GitHub repository search remains the default. NVD supports nvd:KEYWORDS and cve:CVE-ID selectors; results are defensive CVE metadata only, with no exploit retrieval or execution."
 }
