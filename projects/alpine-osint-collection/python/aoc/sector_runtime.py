@@ -405,10 +405,11 @@ def _google_sentiment(text):
     payload=_json("https://language.googleapis.com/v1/documents:analyzeSentiment",body,{"Content-Type":"application/json; charset=utf-8","X-Goog-Api-Key":key})
     sentiment=payload.get("documentSentiment",{}) if isinstance(payload,dict) else {}
     sentences=[]
-    for item in payload.get("sentences",[])[:100] if isinstance(payload,dict) else []:
+    raw_sentences=payload.get("sentences",[]) if isinstance(payload,dict) else []
+    for item in raw_sentences[:100]:
         score=item.get("sentiment",{}) if isinstance(item,dict) else {}
         sentences.append({"score":score.get("score"),"magnitude":score.get("magnitude")})
-    return [{"provider":"Google Cloud Natural Language API v1","language":payload.get("language"),"document_sentiment":{"score":sentiment.get("score"),"magnitude":sentiment.get("magnitude")},"sentence_sentiments":sentences,"sentence_count":len(payload.get("sentences",[])) if isinstance(payload,dict) else 0,"note":"sentiment scores only; sentence text and entities are not returned. Text is sent to Google Cloud. Do not submit personal/sensitive data or use sentiment to score private individuals"}]
+    return [{"provider":"Google Cloud Natural Language API v1","language":payload.get("language"),"document_sentiment":{"score":sentiment.get("score"),"magnitude":sentiment.get("magnitude")},"sentence_sentiments":sentences,"sentence_count":len(raw_sentences),"note":"sentiment scores only; sentence text and entities are not returned. Text is sent to Google Cloud. Do not submit personal/sensitive data or use sentiment to score private individuals"}]
 
 def _remote(cap,q,n):
     if cap=="uspto-trademark":
