@@ -32,6 +32,8 @@ See `data/provider-porting.json` for source scope, authentication, licensing not
 
 ## Documentation references
 
+- [Apache Arrow Python IPC](https://arrow.apache.org/docs/python/ipc.html) — Local Arrow IPC file conversion and interchange.
+
 - [DuckDB Python API](https://duckdb.org/docs/1.4/clients/python/overview.html) — Optional local in-memory analytical engine.
 - [DuckDB CSV Import](https://duckdb.org/docs/1.4/data/csv/overview.html) — CSV schema inference and import behavior.
 
@@ -40,6 +42,8 @@ See `data/provider-porting.json` for source scope, authentication, licensing not
 These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
 
 ## Porting notes
+
+Install PyArrow and run `osint sector run data-analysis 'arrow:/path/input.csv|/path/input.arrow' --limit 10`. The output must be a new `.arrow` file in the same directory as the source; existing files and symlink targets are rejected.
 
 This module is part of the public sector tree. The data-analysis sector performs local CSV profiling on files up to 5 MiB. It returns schema, inferred column types, null/distinct counts, numeric min/max/mean/median/standard deviation, and duplicate-row counts. Raw row values are never returned or uploaded.
 
