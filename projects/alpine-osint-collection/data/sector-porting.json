@@ -9,12 +9,12 @@
     "public_modules": 43,
     "restricted_modules": 7,
     "ported_modules": 50,
-    "provider_adapters_existing": 67,
+    "provider_adapters_existing": 69,
     "documented_sectors": 50,
-    "documentation_references": 93,
-    "provider_source_records": 68,
+    "documentation_references": 95,
+    "provider_source_records": 70,
     "sectors_with_provider_records": 43,
-    "existing_adapters": 126,
+    "existing_adapters": 128,
     "reference_only_providers": 1,
     "production_approved_providers": 0
   },
@@ -551,11 +551,13 @@
         "crossref",
         "gbif",
         "data-gov-v4",
-        "govinfo-api"
+        "govinfo-api",
+        "who-afro-regional-data-hub"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
-        "doc-science-1"
+        "doc-science-1",
+        "doc-science-who-afro"
       ],
       "documentation_state": "documented",
       "provider_ids": [
@@ -566,7 +568,8 @@
         "crossref",
         "gbif",
         "data-gov-v4",
-        "govinfo-api"
+        "govinfo-api",
+        "who-afro-regional-data-hub"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "crossref",
@@ -1201,12 +1204,14 @@
         "find-tender-uk",
         "census-api",
         "open-contracting",
-        "ckan-action-api"
+        "ckan-action-api",
+        "usaspending-award-search-api"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-tender-shipment-1",
-        "doc-tender-find-tender"
+        "doc-tender-find-tender",
+        "doc-tender-usaspending"
       ],
       "documentation_state": "documented",
       "provider_ids": [
@@ -1214,7 +1219,8 @@
         "open-contracting",
         "find-tender-uk",
         "ckan-action-api",
-        "data-gov-v4"
+        "data-gov-v4",
+        "usaspending-award-search-api"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "openc",
