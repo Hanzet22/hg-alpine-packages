@@ -2564,7 +2564,7 @@
       "category": "public-data",
       "description": "Public read-only API for U.S. federal award metadata using bounded keyword filters. AOC excludes recipient names and individual-recipient searches and returns award identifiers, descriptions, dates, amounts and agency metadata.",
       "url": "https://api.usaspending.gov/docs/endpoints",
-      "scope": "public-procurement-aggregate-metadata",
+      "scope": "public-award-metadata",
       "upstream_section": "Open public datasets and research",
       "access": {
         "mode": "web+api",
