@@ -729,10 +729,10 @@
       "kind": "browser-debugging-protocol",
       "base_url": "https://chromedevtools.github.io/devtools-protocol/",
       "docs": "https://chromedevtools.github.io/devtools-protocol/",
-      "scope": "Inspect and debug the user's own browser or authorized test targets; do not attach to third-party sessions or collect private browsing data.",
-      "authentication": "Local debugging endpoint; access must be restricted to trusted local clients.",
-      "license": "Chromium project license and component notices apply.",
-      "adapter_status": "reference-only",
+      "scope": "Loopback-only read-only Chrome DevTools Protocol browser version and protocol schema inventory. The adapter never lists tabs/targets, reads URLs/cookies/storage/page content, opens WebSockets or sends debugger commands.",
+      "authentication": "No API key; AOC_CDP_URL must be an HTTP localhost/loopback URL and the browser debugging endpoint must not be exposed to a LAN or internet interface",
+      "license": "Chrome DevTools Protocol is open source; Chromium and browser distributions retain their own terms.",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -1408,8 +1408,8 @@
   ],
   "totals": {
     "provider_records": 66,
-    "executable_integrations": 64,
-    "reference_only": 2,
+    "executable_integrations": 65,
+    "reference_only": 1,
     "production_approved": 0
   }
 }
