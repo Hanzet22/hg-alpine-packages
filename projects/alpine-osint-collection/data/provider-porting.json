@@ -1039,6 +1039,21 @@
       "license": "AcoustID service terms and linked MusicBrainz data terms apply; observe approximately 3 requests per second per user",
       "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "spdx-license-list",
+      "name": "SPDX License List JSON",
+      "sector_ids": [
+        "toolkits"
+      ],
+      "kind": "software-license-identifiers-and-metadata",
+      "base_url": "https://spdx.org/licenses/licenses.json",
+      "docs": "https://github.com/spdx/license-list-data/blob/main/accessingLicenses.md",
+      "scope": "Read-only lookup of SPDX license identifiers, names, deprecation flags, OSI approval metadata and canonical references. Does not provide legal compatibility determinations; review full license texts and project-specific terms.",
+      "authentication": "Public JSON; no API key",
+      "license": "SPDX License List data and repository terms; preserve source references and verify current notices",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
