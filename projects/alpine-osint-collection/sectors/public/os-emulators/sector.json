@@ -30,9 +30,10 @@
       "local-storage-or-export"
     ],
     "existing_adapters": [
-      "local-emulator-tool-discovery"
+      "local-emulator-tool-discovery",
+      "qemu-local-inventory"
     ],
-    "adapter_porting": "GitHub public emulator project search and local executable discovery for QEMU, Bochs, DOSBox, PCSX2, RetroArch and related tools are implemented",
+    "adapter_porting": "GitHub public emulator project search, executable discovery and read-only QEMU version/machine-type inventory are implemented.",
     "source_reference_ids": [
       "qemu-system-emulation"
     ],
@@ -43,5 +44,5 @@
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "The sector supports public GitHub project search and local executable discovery with tools or tools:emulators. It reports installed executable paths only; no emulator is launched and no guest image is modified."
+  "implementation_note": "The sector supports public GitHub project search and local executable discovery with tools or tools:emulators. It reports installed executable paths only; no emulator is launched and no guest image is modified. GitHub public emulator project search, executable discovery and read-only QEMU version/machine-type inventory are implemented."
 }
