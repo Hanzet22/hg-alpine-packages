@@ -1430,7 +1430,8 @@
         "osv-api"
       ],
       "existing_adapters": [
-        "nvd-api"
+        "nvd-api",
+        "spdx-license-list"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
@@ -1439,7 +1440,8 @@
       "documentation_state": "documented",
       "provider_ids": [
         "nvd-api",
-        "osv-api"
+        "osv-api",
+        "spdx-license-list"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "osv",
