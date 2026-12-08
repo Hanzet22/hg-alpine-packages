@@ -38,9 +38,10 @@
       "open-meteo",
       "census-api",
       "openfema",
-      "gbif-taxonomy-api"
+      "gbif-taxonomy-api",
+      "govinfo-api"
     ],
-    "adapter_porting": "CKAN, NOAA CDO, World Bank, Census, OpenFEMA and GBIF taxonomic dataset discovery are implemented.",
+    "adapter_porting": "CKAN, NOAA CDO, World Bank, Census, OpenFEMA, GBIF and GovInfo public data discovery are implemented.",
     "source_reference_ids": [
       "data-gov-api",
       "world-bank-api"
@@ -52,9 +53,10 @@
     "doc-datasets-noaa",
     "doc-datasets-worldbank",
     "doc-datasets-census",
-    "doc-datasets-gbif"
+    "doc-datasets-gbif",
+    "doc-datasets-govinfo"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "CKAN, NOAA CDO, World Bank, Census, OpenFEMA and GBIF taxonomic dataset discovery are implemented. GBIF selectors use gbif:search:QUERY or gbif:match:SCIENTIFIC_NAME and return taxonomy metadata only, never occurrence coordinates."
+  "implementation_note": "CKAN, NOAA CDO, World Bank, Census, OpenFEMA, GBIF and GovInfo public data discovery are implemented. Use `govinfo:QUERY` with `GOVINFO_API_KEY`; results contain bounded official publication metadata and links only."
 }
