@@ -224,6 +224,53 @@ def _gbif_taxon(query,n):
         return "GBIF Taxon API v2",url,{"match":row,"confidence":payload.get("confidence"),"note":"taxonomy match only; no occurrence records or location coordinates are requested"}
     raise RuntimeError("use gbif:search:QUERY or gbif:match:SCIENTIFIC_NAME")
 
+
+def _eonet_search(query,n):
+    selector=query.strip()
+    if not selector:
+        raise RuntimeError("use eonet:open, eonet:closed, eonet:all, eonet:categories, eonet:sources, or eonet:category:CATEGORY_ID[|days=N]")
+    if selector.lower() in {"categories","sources"}:
+        endpoint=selector.lower()
+        url="https://eonet.gsfc.nasa.gov/api/v3/"+endpoint
+        payload=_json(url)
+        key="categories" if endpoint=="categories" else "sources"
+        rows=payload.get(key,[]) if isinstance(payload,dict) else []
+        return "NASA Earth Observatory Natural Event Tracker API v3",url,{"count":len(rows),"results":rows[:_limit(n)],"note":"public natural-event taxonomy/source metadata only"}
+    parts,sep,options=selector.partition("|")
+    parts=parts.split(":")
+    if len(parts)==1 and parts[0].lower() in {"open","closed","all"}:
+        status=parts[0].lower()
+        category=None
+    elif len(parts)==2 and parts[0].lower()=="category":
+        status="open"
+        category=parts[1].strip()
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,63}",category):
+            raise RuntimeError("EONET category must be one category ID from eonet:categories")
+    else:
+        raise RuntimeError("use eonet:open, eonet:closed, eonet:all, or eonet:category:CATEGORY_ID")
+    params={"status":status,"limit":_limit(n)}
+    if category: params["category"]=category
+    if sep:
+        for item in options.split("&"):
+            key,equals,value=item.partition("=")
+            if not equals or key!="days" or not value.isdigit() or not 1<=int(value)<=365:
+                raise RuntimeError("EONET options support only days=1..365, e.g. eonet:open|days=30")
+            params["days"]=int(value)
+    url=_url("https://eonet.gsfc.nasa.gov/api/v3/events",params)
+    payload=_json(url)
+    events=payload.get("events",[]) if isinstance(payload,dict) else []
+    output=[]
+    for event in events[:n]:
+        if not isinstance(event,dict): continue
+        row={key:event[key] for key in ("id","title","description","link","closed","categories","sources") if key in event}
+        geometries=[]
+        for geometry in event.get("geometry",[])[:5] if isinstance(event.get("geometry"),list) else []:
+            if not isinstance(geometry,dict): continue
+            geometries.append({key:geometry[key] for key in ("date","type","coordinates","magnitudeValue","magnitudeUnit","magnitudeDescription") if key in geometry})
+        row["geometry"]=geometries
+        output.append(row)
+    return "NASA Earth Observatory Natural Event Tracker API v3",url,{"title":payload.get("title"),"description":payload.get("description"),"count":len(events),"events":output,"note":"curated public natural-event metadata; geometry is source-reported and may not represent exact event boundaries or current conditions"}
+
 def _govinfo_search(query,n):
     term=query.strip()
     if not term: raise RuntimeError("provide search terms after govinfo:")
@@ -1106,6 +1153,7 @@ def _remote(cap,q,n):
                 rows.append(item)
                 if len(rows)>=_limit(n): break
         return "Open Contracting Partnership Data Registry",registry+"/publications.json",rows
+    if cap=="osm" and q.strip().lower().startswith("eonet:"): return _eonet_search(q.strip()[len("eonet:"):],n)
     if cap=="osm" and q.strip().lower().startswith("gbif:"): return _gbif_taxon(q.strip()[len("gbif:"):],n)
     if cap=="osm" and q.strip().lower().startswith("fema:"): return _fema_search(q.strip()[len("fema:"):],n)
     if cap=="osm" and q.strip().lower().startswith("usgs:"):
