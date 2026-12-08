@@ -32,6 +32,12 @@ Restricted taxonomy module only; no deceptive persona creation, impersonation, c
 
 These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
 
+## Executable local boundary
+
+Aggregate duplicate content-fingerprint counts by user-supplied time bucket in a local dataset; no persona creation, impersonation or evasion.
+
+This adapter is local-only and does not perform the restricted upstream collection workflow.
+
 ## Porting notes
 
 This sector is included under `sectors/restricted/` and excluded from Production by default. Its module preserves taxonomy and defensive documentation without operational private-person, credential, identity, leak-search, or deception workflows.
