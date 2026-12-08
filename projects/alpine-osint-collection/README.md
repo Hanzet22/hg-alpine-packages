@@ -45,11 +45,19 @@ osint sector run maintainer-projects "alpine linux"
 osint sector run files ./research-notes.txt
 osint sector run data-analysis ./public-dataset.csv
 osint sector run contact-and-leak-search ./my-owned-repository-file
+osint sector run audio "ambient electronic recording" --limit 10
+osint sector run video "public science lecture" --limit 10
+osint sector run real-estate CA --limit 10
+osint sector run advertising-intelligence "public health campaign" --limit 10
+osint sector run visualization ./public-dataset.csv
 ```
 
 The runtime includes GDELT, Bluesky public search, Matrix public-room directory, GitHub repository search, OpenAlex, Openverse, Internet Archive, CISA KEV, OSV, SEC issuer metadata, FDIC, Open Food Facts, CoinGecko, Wikidata, OpenStreetMap Overpass and Open Contracting adapters, plus local file/text/CSV processing. Optional translation requires a user-supplied DeepL key; optional claim review requires a Google Fact Check API key.
 
 Restricted sectors are executable local privacy/defensive utilities: password hygiene, identifier/device redaction, offline alias and phone/email parsing, local secret hygiene for user-owned files, and aggregate content-pattern analysis. They do not perform private-person lookup, credential cracking, breach-database searches, subscriber lookup, account attribution, or device tracking.
+
+
+Optional provider credentials are read from environment variables and are never written into the catalog: `YOUTUBE_API_KEY`, `TMDB_READ_TOKEN`, `META_AD_LIBRARY_TOKEN`, `AOC_META_AD_COUNTRY`, `HUD_USER_API_KEY`, `AOC_HUD_YEAR`, `DEEPL_AUTH_KEY`, and `GOOGLE_FACTCHECK_API_KEY`. MusicBrainz public search requires a descriptive User-Agent and no more than one request per second. TMDB content is subject to its API terms and attribution requirements; commercial use requires the appropriate agreement. Meta Ad Library results are limited by Meta's regional and ad-category coverage. HUD Fair Market Rent data is US aggregate housing data, not individual property listings.
 
 This is the first functional runtime tranche, not a claim that every upstream provider is ported or Production-approved. Some sector capabilities share an appropriate public-data adapter; further domain-specific adapters remain planned. Runtime tests, endpoint validation, smoke tests and CI review remain deferred as requested.
 
@@ -106,7 +114,7 @@ osint provider openaq locations --coordinates 3.75,101.25 --radius 10000 --limit
 osint provider openaq measurements 3917 --datetime-from 2026-01-01 --datetime-to 2026-01-31 --limit 1000
 ```
 
-Search uses deterministic relevance scoring over names, identifiers, categories, descriptions, and access metadata. Results sort by score and then name for stable output. JSON, CSV and readable TXT output can be written to stdout or a local file. Export supports the full catalog or one category. The source registry distinguishes reference-only records from 26 executable adapter integrations. The original six provider adapters remain available. The sector runtime additionally integrates SEC issuer metadata, CISA KEV, OSV, GitHub repositories, OpenAlex, Open Contracting, Data.gov CKAN, CoinGecko, Wayback CDX, GDELT, Openverse, FDIC, Open Food Facts, Google Fact Check, Bluesky, DeepL, Matrix public-room directory, email syntax parsing, Wikidata and OpenStreetMap Overpass. OpenAQ requests use the user's own `OPENAQ_API_KEY`; credentials are never stored in the catalog or printed. `osint catalog` remains local metadata search/export; `osint sector run` performs the selected public-source collection or local analysis. NOAA CDO still requires a user-supplied token; NWS is public and covers the United States. Implemented adapters are not Production-approved until separately reviewed; provider-specific quotas, terms and attribution remain applicable.
+Search uses deterministic relevance scoring over names, identifiers, categories, descriptions, and access metadata. Results sort by score and then name for stable output. JSON, CSV and readable TXT output can be written to stdout or a local file. Export supports the full catalog or one category. The source registry distinguishes reference-only records from 31 executable adapter integrations. The original six provider adapters remain available. The sector runtime additionally integrates SEC issuer metadata, CISA KEV, OSV, GitHub repositories, OpenAlex, Open Contracting, Data.gov CKAN, CoinGecko, Wayback CDX, GDELT, Openverse, FDIC, Open Food Facts, Google Fact Check, Bluesky, DeepL, Matrix public-room directory, email syntax parsing, Wikidata, OpenStreetMap Overpass, MusicBrainz, YouTube Data API, TMDB, Meta Ad Library and HUD USER Fair Market Rent. OpenAQ requests use the user's own `OPENAQ_API_KEY`; credentials are never stored in the catalog or printed. `osint catalog` remains local metadata search/export; `osint sector run` performs the selected public-source collection or local analysis. NOAA CDO still requires a user-supplied token; NWS is public and covers the United States. Implemented adapters are not Production-approved until separately reviewed; provider-specific quotas, terms and attribution remain applicable.
 
 ## Additional directory references and safety
 
