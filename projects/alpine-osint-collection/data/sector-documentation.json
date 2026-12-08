@@ -926,6 +926,18 @@
       "license_note": "GBIF records are supplied under publisher-specific dataset licenses; preserve dataset attribution and review each license.",
       "safety_rationale": "Taxonomy metadata only. AOC does not request occurrence records, exact coordinates or sensitive-species locations.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-nft-opensea-api",
+      "sector_id": "nft",
+      "source_name": "OpenSea API v2 — Collections and Statistics",
+      "url": "https://api.opensea.io/api/v2/collections",
+      "documentation_url": "https://docs.opensea.io/reference/api-overview",
+      "scope": "Read-only collection metadata and aggregate collection statistics by collection slug, including volume and floor-price metrics.",
+      "access_expectation": "OPENSEA_API_KEY required in x-api-key header; honor API rate-limit headers and key expiration.",
+      "license_note": "OpenSea API terms and underlying collection/content rights apply.",
+      "safety_rationale": "AOC excludes wallet, owner, account and holder lookups; only collection-level public metadata and aggregate statistics are returned.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -1181,7 +1193,8 @@
     {
       "sector_id": "nft",
       "reference_ids": [
-        "doc-nft-1"
+        "doc-nft-1",
+        "doc-nft-opensea-api"
       ],
       "status": "documented"
     },
