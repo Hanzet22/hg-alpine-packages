@@ -37,7 +37,7 @@
       "world-bank",
       "open-meteo"
     ],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "adapter_porting": "CKAN/Data.gov/HDX catalog search, NOAA CDO dataset/station/observation retrieval, and World Bank aggregate indicator queries are implemented; additional provider families remain in progress",
     "source_reference_ids": [
       "data-gov-api",
       "world-bank-api"
@@ -45,9 +45,11 @@
     "source_discovery": "references-attached"
   },
   "documentation_reference_ids": [
-    "doc-datasets-1"
+    "doc-datasets-1",
+    "doc-datasets-noaa",
+    "doc-datasets-worldbank"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
+  "implementation_note": "The sector supports Data.gov and HDX CKAN search, NOAA CDO climate datasets/stations/data (NOAA_CDO_TOKEN required), and World Bank aggregate country indicators. Provider selectors are bounded and preserve upstream metadata; no individual-level datasets are inferred."
 }
