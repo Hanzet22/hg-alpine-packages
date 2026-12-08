@@ -809,9 +809,21 @@ def _local(cap,q,n):
             return [{"file":p.name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"archive_format":"ZIP","entry_count":len(infos),"total_uncompressed_bytes":total_uncompressed,"entries":entries,"entries_truncated":len(infos)>n,"note":"central-directory metadata only; no archive entry is extracted or executed"}]
         return [{"name":p.name,"bytes":len(b),"mime":mimetypes.guess_type(p.name)[0],"sha256":hashlib.sha256(b).hexdigest(),"note":"local-only; no upload"}]
     if cap=="text":
-        t=Path(q).read_text(encoding="utf-8",errors="replace") if Path(q).is_file() else q
+        source=Path(q).expanduser()
+        if source.is_file():
+            if source.stat().st_size>MAX_BYTES: raise RuntimeError("provide a local text file up to 5 MiB")
+            t=source.read_text(encoding="utf-8",errors="replace")
+            filename=source.name
+        else:
+            t=q
+            filename=None
         words=re.findall(r"\b[\w'-]+\b",t.casefold())
-        return [{"characters":len(t),"words":len(words),"unique_words":len(set(words)),"top_terms":Counter(x for x in words if len(x)>2).most_common(20),"sha256":hashlib.sha256(t.encode()).hexdigest()}]
+        bigrams=Counter(zip(words,words[1:]))
+        trigrams=Counter(zip(words,words[1:],words[2:]))
+        emails=len(re.findall(r"(?i)\b[^\s@]+@[^\s@]+\.[^\s@]+\b",t))
+        urls=len(re.findall(r"(?i)\bhttps?://[^\s]+",t))
+        phones=len(re.findall(r"(?<!\w)(?:\+?\d[\d(). -]{5,}\d)(?!\w)",t))
+        return [{"file":filename,"characters":len(t),"lines":len(t.splitlines()),"paragraphs":len([x for x in re.split(r"\n\s*\n",t) if x.strip()]),"sentences":len(re.findall(r"[.!?]+",t)),"words":len(words),"unique_words":len(set(words)),"lexical_diversity":round(len(set(words))/len(words),4) if words else 0.0,"average_word_length":round(sum(map(len,words))/len(words),2) if words else 0.0,"top_terms":Counter(x for x in words if len(x)>2).most_common(20),"top_bigrams":[{"terms":" ".join(k),"count":v} for k,v in bigrams.most_common(10)],"top_trigrams":[{"terms":" ".join(k),"count":v} for k,v in trigrams.most_common(10)],"contact_pattern_counts":{"email_like":emails,"url_like":urls,"phone_like":phones},"sha256":hashlib.sha256(t.encode()).hexdigest(),"privacy_note":"aggregate text statistics and pattern counts only; no contact values are extracted"}]
     if cap=="csv":
         p=Path(q).expanduser()
         if not p.is_file() or p.stat().st_size>MAX_BYTES: raise RuntimeError("provide a local CSV up to 5 MiB")
