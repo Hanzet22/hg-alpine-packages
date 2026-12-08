@@ -246,6 +246,8 @@ def _duckdb_csv_profile(filename):
     p=Path(filename).expanduser()
     if not p.is_file() or p.stat().st_size>MAX_BYTES:
         raise RuntimeError("DuckDB profiling accepts one local CSV up to 5 MiB")
+    if re.search(r"[*?\[\]]",str(p.resolve())):
+        raise RuntimeError("DuckDB CSV profiling does not accept glob patterns; provide one exact local file")
     try:
         import duckdb
     except ImportError:
