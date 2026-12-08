@@ -886,6 +886,52 @@ def _remote(cap,q,n):
         if q.strip().lower().startswith(("nvd:","cve:")): return _nvd_search(q.strip(),n)
         u=_url("https://api.github.com/search/repositories",{"q":q,"per_page":_limit(n),"sort":"updated"})
         return "GitHub REST API",u,_json(u,headers={"Accept":"application/vnd.github+json"}).get("items",[])
+    if cap=="crossref" and q.strip().lower().startswith("eurostat:"):
+        spec=q.strip()[len("eurostat:"):]
+        parts=[part.strip() for part in spec.split("|")]
+        dataset=parts[0] if parts else ""
+        if not re.fullmatch(r"[A-Za-z0-9_]{1,100}",dataset):
+            raise RuntimeError("use eurostat:DATASET_CODE[|geo=CODE|geoLevel=aggregate|since=YYYY|until=YYYY|last=N]")
+        options={}
+        for part in parts[1:]:
+            key,sep,value=part.partition("=")
+            key=key.strip()
+            if not sep or key not in {"geo","geoLevel","since","until","last"} or key in options or not value.strip():
+                raise RuntimeError("Eurostat options: geo=CODE, geoLevel=aggregate|country, since=YYYY, until=YYYY, or last=1..10")
+            options[key]=value.strip()
+        if "geo" in options and "geoLevel" in options:
+            raise RuntimeError("Eurostat geo and geoLevel filters are mutually exclusive")
+        params={"format":"JSON","lang":"EN"}
+        if "geo" in options:
+            if not re.fullmatch(r"[A-Za-z0-9_]{2,20}",options["geo"]):
+                raise RuntimeError("Eurostat geo code must be 2-20 letters, digits or underscores")
+            params["geo"]=options["geo"]
+        else:
+            level=options.get("geoLevel","aggregate").lower()
+            if level not in {"aggregate","country"}:
+                raise RuntimeError("Eurostat geoLevel is restricted to aggregate or country")
+            params["geoLevel"]=level
+        if "last" in options:
+            if "since" in options or "until" in options or not re.fullmatch(r"(?:[1-9]|10)",options["last"]):
+                raise RuntimeError("Eurostat last must be 1-10 and cannot be combined with since/until")
+            params["lastTimePeriod"]=options["last"]
+        elif "since" in options or "until" in options:
+            if not all(key in options for key in ("since","until")):
+                raise RuntimeError("Eurostat time range requires both since=YYYY and until=YYYY")
+            if not re.fullmatch(r"(?:19|20)[0-9]{2}",options["since"]) or not re.fullmatch(r"(?:19|20)[0-9]{2}",options["until"]):
+                raise RuntimeError("Eurostat since/until values must be four-digit years from 1900 to 2099")
+            start,end=int(options["since"]),int(options["until"])
+            if end<start or end-start>10:
+                raise RuntimeError("Eurostat year range must be ordered and no wider than 10 years")
+            params["sinceTimePeriod"]=options["since"]
+            params["untilTimePeriod"]=options["until"]
+        else:
+            params["lastTimePeriod"]="5"
+        url=_url("https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"+dataset,params)
+        payload=_json(url,headers={"Accept":"application/json"})
+        if not isinstance(payload,dict) or payload.get("class")!="dataset" or not isinstance(payload.get("id"),list):
+            raise RuntimeError("Eurostat returned an unexpected JSON-stat dataset response")
+        return "Eurostat Statistics API (JSON-stat 2.0)",url,{"dataset":payload}
     if cap=="crossref" and q.strip().lower().startswith("whoafro:"):
         spec=q.strip()[len("whoafro:"):]
         if spec.lower().startswith("indicators:"):
