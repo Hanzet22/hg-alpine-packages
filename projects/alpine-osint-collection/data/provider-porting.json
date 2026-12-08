@@ -1124,8 +1124,7 @@
       "sector_id": "movies",
       "provider_ids": [
         "tmdb",
-        "wikidata-query-service",
-        "internet-archive-cdx"
+        "wikidata-query-service"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
@@ -1191,8 +1190,7 @@
     {
       "sector_id": "streaming",
       "provider_ids": [
-        "tmdb",
-        "internet-archive-cdx"
+        "tmdb"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
@@ -1234,7 +1232,6 @@
       "sector_id": "tv-radio",
       "provider_ids": [
         "tmdb",
-        "internet-archive-cdx",
         "youtube-data-api"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
@@ -1243,7 +1240,6 @@
       "sector_id": "video",
       "provider_ids": [
         "openverse",
-        "internet-archive-cdx",
         "youtube-data-api"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
