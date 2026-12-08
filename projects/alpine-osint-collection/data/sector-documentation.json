@@ -1178,6 +1178,18 @@
       "license_note": "Follow Eurostat dataset-specific reuse conditions and European Commission reuse notices; preserve dataset source and update metadata.",
       "safety_rationale": "Aggregate public statistics only. The adapter does not expose microdata or fine-grained regional NUTS selectors.",
       "status": "executable-provider-adapter"
+    },
+    {
+      "id": "doc-science-macrostrat",
+      "sector_id": "science",
+      "source_name": "Macrostrat Public Geoscience API v2",
+      "url": "https://macrostrat.org/api/v2/columns",
+      "documentation_url": "https://www.macrostrat.org/docs/data-services",
+      "scope": "Public geological columns, stratigraphic units and allowlisted lexicon definitions. Query filters are limited to age, interval, lithology and environment; no latitude/longitude query selectors are exposed.",
+      "access_expectation": "Public HTTPS GET API; no key required; returned records are capped at 1-50 and response bodies at the shared 5 MiB limit.",
+      "license_note": "Macrostrat API data are available under CC-BY 4.0; retain attribution and record-level source references.",
+      "safety_rationale": "Geological reference data for research and education; excludes location-based lookup selectors and all person-related data.",
+      "status": "executable-provider-adapter"
     }
   ],
   "sector_coverage": [
@@ -1326,7 +1338,8 @@
         "doc-science-gbif",
         "doc-science-govinfo",
         "doc-science-who-afro",
-        "doc-science-eurostat"
+        "doc-science-eurostat",
+        "doc-science-macrostrat"
       ],
       "status": "documented"
     },
