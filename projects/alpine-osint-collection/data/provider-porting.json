@@ -280,10 +280,10 @@
       "kind": "public-procurement-notices",
       "base_url": "https://www.find-tender.service.gov.uk",
       "docs": "https://www.find-tender.service.gov.uk/Developer/Documentation",
-      "scope": "Public UK procurement notices with OCDS release and record package outputs.",
-      "authentication": "Public download/API access described; verify current service requirements",
-      "license": "Open Government Licence for notice data as described by provider",
-      "adapter_status": "reference-only",
+      "scope": "Read-only UK Find a Tender public OCDS release-package API. Supports bounded feed, procurement-stage, update-window, exact notice-ID and OCID queries; returns a minimized notice summary and pagination pointer.",
+      "authentication": "Public OCDS data API requires no credentials; do not use the authenticated eSender submission API",
+      "license": "Open Government Licence v3.0, except where otherwise stated in individual notices",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -1408,8 +1408,8 @@
   ],
   "totals": {
     "provider_records": 66,
-    "executable_integrations": 57,
-    "reference_only": 9,
+    "executable_integrations": 58,
+    "reference_only": 8,
     "production_approved": 0
   }
 }
