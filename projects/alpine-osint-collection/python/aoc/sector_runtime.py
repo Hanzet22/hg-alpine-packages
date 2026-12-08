@@ -1,7 +1,7 @@
 """Executable OSINT sector runtime. Public-source requests are read-only and bounded;
 restricted sectors expose local privacy/defensive processing only."""
 from __future__ import annotations
-import csv, datetime as dt, gzip, hashlib, ipaddress, io, json, math, mimetypes, os, re, shutil, socket, urllib.error, urllib.parse, urllib.request
+import csv, datetime as dt, gzip, hashlib, html, ipaddress, io, json, math, mimetypes, os, re, shutil, socket, urllib.error, urllib.parse, urllib.request
 from collections import Counter
 from email.utils import parseaddr
 from pathlib import Path
@@ -243,6 +243,50 @@ def _remote(cap,q,n):
         fields="id,page_name,ad_creation_time,ad_creative_bodies,ad_creative_link_titles,ad_delivery_start_time,ad_delivery_stop_time,publisher_platforms"
         u=_url("https://graph.facebook.com/v27.0/ads_archive",{"search_terms":q,"ad_reached_countries":country,"ad_type":"ALL","fields":fields,"limit":_limit(n),"access_token":token})
         return "Meta Ad Library Ads Archive API",u.split("&access_token=")[0],_json(u).get("data",[])
+    if cap=="bluesky" and q.strip().lower().startswith("mastodon:"):
+        tag=q.strip()[len("mastodon:"):].strip().lstrip("#")
+        if tag.lower().startswith("tag:"): tag=tag.split(":",1)[1].strip().lstrip("#")
+        if not re.fullmatch(r"[A-Za-z0-9_]{1,64}",tag):
+            raise RuntimeError("Mastodon adapter accepts one hashtag only: mastodon:TAG; user/account searches are not supported")
+        instance=os.getenv("AOC_MASTODON_INSTANCE","mastodon.social").strip()
+        parsed=urllib.parse.urlparse(instance if "://" in instance else "https://"+instance)
+        if parsed.scheme!="https" or not parsed.hostname or parsed.username or parsed.password or parsed.path not in ("","/") or parsed.query or parsed.fragment or parsed.port not in (None,443):
+            raise RuntimeError("AOC_MASTODON_INSTANCE must be one HTTPS Mastodon host without a path, credentials, or custom port")
+        host=parsed.hostname.encode("idna").decode("ascii").lower().rstrip(".")
+        if len(host)>253 or len(host.split("."))<2 or any(not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?",part) for part in host.split(".")):
+            raise RuntimeError("AOC_MASTODON_INSTANCE must be a public DNS hostname")
+        try:
+            addresses={ipaddress.ip_address(item[4][0]) for item in socket.getaddrinfo(host,443,type=socket.SOCK_STREAM)}
+        except OSError:
+            raise RuntimeError("Mastodon instance DNS lookup failed") from None
+        if not addresses or any(not address.is_global for address in addresses):
+            raise RuntimeError("Mastodon instance must resolve only to globally routable addresses")
+        u=_url("https://"+host+"/api/v1/timelines/tag/"+urllib.parse.quote(tag,safe=""),{"limit":min(_limit(n),40)})
+        headers={"Accept":"application/json"}
+        token=os.getenv("MASTODON_ACCESS_TOKEN")
+        if token: headers["Authorization"]="Bearer "+token
+        try:
+            statuses=_json(u,headers=headers)
+        except RuntimeError as exc:
+            if "HTTP 401" in str(exc):
+                raise RuntimeError("Mastodon instance requires an access token or has disabled unauthenticated hashtag timelines; set MASTODON_ACCESS_TOKEN with read:statuses scope if authorized") from None
+            raise
+        if not isinstance(statuses,list): raise RuntimeError("Mastodon returned an unexpected public hashtag timeline")
+        rows=[]
+        for status in statuses:
+            if not isinstance(status,dict) or status.get("visibility")!="public": continue
+            body=html.unescape(re.sub(r"<[^>]*>"," ",str(status.get("content",""))))
+            body=re.sub(r"\\s+"," ",body).strip()[:2000]
+            rows.append({
+                "status_id":status.get("id"),
+                "created_at":status.get("created_at"),
+                "language":status.get("language"),
+                "content_text":body,
+                "hashtags":[item.get("name") for item in status.get("tags",[]) if isinstance(item,dict) and item.get("name")],
+                "media_attachment_count":len(status.get("media_attachments",[])) if isinstance(status.get("media_attachments"),list) else 0,
+                "visibility":"public"
+            })
+        return "Mastodon public hashtag timeline API",u,rows[:n]
     if cap=="bluesky":
         u=_url("https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts",{"q":q,"limit":_limit(n)})
         return "Bluesky public API",u,_json(u).get("posts",[])

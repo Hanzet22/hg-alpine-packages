@@ -37,15 +37,21 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
-    "source_reference_ids": [],
+    "existing_adapters": [
+      "bluesky-public-api",
+      "mastodon-public-api"
+    ],
+    "adapter_porting": "Bluesky public search and Mastodon public hashtag timeline implemented; remaining platforms and subsectors require separate reviewed adapters",
+    "source_reference_ids": [
+      "mastodon-public-api"
+    ],
     "source_discovery": "not-yet-reviewed"
   },
   "documentation_reference_ids": [
-    "doc-social-media-1"
+    "doc-social-media-1",
+    "doc-social-media-2"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Limit to public-interest content, aggregate trends, platform-provided public APIs, and user-authorized exports. No bulk profile enumeration, private-account access, or dossier generation.",
-  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
+  "implementation_note": "Bluesky public search is available by default. Mastodon hashtag lookup uses mastodon:TAG and AOC_MASTODON_INSTANCE (default mastodon.social); some instances require MASTODON_ACCESS_TOKEN. Only public hashtag statuses are retained, with author identifiers and media URLs omitted. This does not implement private content, account lookup or profile enumeration."
 }

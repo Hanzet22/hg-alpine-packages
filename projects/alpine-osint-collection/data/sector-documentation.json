@@ -662,6 +662,18 @@
       "license_note": "Specification documentation does not grant rights to individual realtime datasets.",
       "safety_rationale": "Reference-only for understanding public feed schemas; AOC does not collect or expose live vehicle positions in this integration.",
       "status": "documentation-only"
+    },
+    {
+      "id": "doc-social-media-2",
+      "sector_id": "social-media",
+      "source_name": "Mastodon API — Hashtag Timelines",
+      "url": "https://docs.joinmastodon.org/methods/timelines/#tag",
+      "documentation_url": "https://docs.joinmastodon.org/methods/timelines/",
+      "scope": "Read-only public hashtag timeline endpoint GET /api/v1/timelines/tag/:hashtag; returns public statuses and supports cursor pagination.",
+      "access_expectation": "Public OAuth access where instance preview is enabled; some instances require an app token with read:statuses. Respect per-instance access controls and rate limits.",
+      "license_note": "Public visibility does not waive author rights or instance terms; retain only the minimum text and metadata needed for the stated public-interest query.",
+      "safety_rationale": "AOC restricts this adapter to hashtag-only queries and public-visibility posts, omits account identifiers and media URLs, and does not support profile enumeration, private content or person tracking.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -678,7 +690,8 @@
     {
       "sector_id": "social-media",
       "reference_ids": [
-        "doc-social-media-1"
+        "doc-social-media-1",
+        "doc-social-media-2"
       ],
       "status": "documented"
     },
