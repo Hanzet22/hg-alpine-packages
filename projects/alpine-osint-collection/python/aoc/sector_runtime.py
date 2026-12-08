@@ -1142,6 +1142,8 @@ def _local(cap,q,n):
         numeric=all((not x.get(cols[1])) or _is_number(x.get(cols[1])) for x in values)
         return [{"$schema":"https://vega.github.io/schema/vega-lite/v5.json","description":"AOC local CSV visualization; review source and licensing before sharing.","data":{"values":values},"mark":"bar" if numeric else "point","encoding":{"x":{"field":cols[0],"type":"nominal"},"y":{"field":cols[1],"type":"quantitative" if numeric else "nominal"}}}]
     if cap=="workflow":
+        if q.strip().lower().startswith("playwright:"):
+            return _playwright_audit(q.strip().split(":",1)[1])
         if q.strip().lower().startswith("n8n:"):
             return _n8n_readonly(q.strip()[len("n8n:"):],n)
         p=Path(q).expanduser()
