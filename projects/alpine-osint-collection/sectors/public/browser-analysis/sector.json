@@ -29,8 +29,11 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; source references mapped but new adapters not implemented",
+    "existing_adapters": [
+      "authorized-https-header-inspection",
+      "verified-tls-certificate-inspection"
+    ],
+    "adapter_porting": "Authorized HTTPS response-header inspection and verified TLS certificate metadata inspection are implemented",
     "source_reference_ids": [
       "playwright-browser-automation",
       "chrome-devtools-protocol"
@@ -38,9 +41,10 @@
     "source_discovery": "references-attached"
   },
   "documentation_reference_ids": [
-    "doc-browser-analysis-1"
+    "doc-browser-analysis-1",
+    "doc-browser-analysis-tls"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
+  "implementation_note": "The browser-analysis sector supports HTTPS response-header inspection for owned/authorized hosts and tls:HOST verified TLS certificate inspection on port 443. TLS mode rejects non-public DNS resolution, uses the system trust store and returns certificate/protocol metadata only; no port scanning or content scraping."
 }
