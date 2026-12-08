@@ -28,8 +28,10 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "existing_adapters": [
+      "local-synthetic-password-estimator"
+    ],
+    "adapter_porting": "Offline strength estimate for an explicitly marked synthetic sample only; no real password validation, reuse checks, remote lookup, cracking or credential testing.",
     "source_reference_ids": [],
     "source_discovery": "not-yet-reviewed"
   },
@@ -37,6 +39,6 @@
     "doc-passwords-1"
   ],
   "documentation_state": "documented",
-  "capability_boundary": "Restricted taxonomy module only; no password collection, checking, recovery, validation, cracking, or credential-source access.",
-  "implementation_note": "Repository representation and defensive documentation only. No operational private-person, credential, identity, leak-search, or deception workflow is provided."
+  "capability_boundary": "Restricted taxonomy module with a synthetic-sample-only offline strength estimator. Never submit real passwords or credentials; no credential-source access, cracking, recovery, reuse checking or login testing.",
+  "implementation_note": "Offline strength estimate for an explicitly marked synthetic sample only; no real password validation, reuse checks, remote lookup, cracking or credential testing."
 }
