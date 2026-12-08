@@ -29,17 +29,20 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "existing_adapters": [
+      "sec-edgar"
+    ],
+    "adapter_porting": "SEC EDGAR issuer search, exact ticker resolution, and CIK-based company submissions history are implemented",
     "source_reference_ids": [
       "open-contracting-data"
     ],
     "source_discovery": "references-attached"
   },
   "documentation_reference_ids": [
-    "doc-company-intelligence-1"
+    "doc-company-intelligence-1",
+    "doc-company-intelligence-sec-submissions"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
+  "implementation_note": "The sector supports issuer name/ticker search, ticker:SYMBOL resolution and cik:CIK lookup through SEC EDGAR. CIK lookup returns company-level metadata and a bounded recent filing index; it does not retrieve filing documents or profile private individuals."
 }
