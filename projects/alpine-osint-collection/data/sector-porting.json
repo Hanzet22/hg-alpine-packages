@@ -9,12 +9,12 @@
     "public_modules": 43,
     "restricted_modules": 7,
     "ported_modules": 50,
-    "provider_adapters_existing": 71,
+    "provider_adapters_existing": 72,
     "documented_sectors": 50,
-    "documentation_references": 97,
-    "provider_source_records": 72,
+    "documentation_references": 98,
+    "provider_source_records": 73,
     "sectors_with_provider_records": 43,
-    "existing_adapters": 130,
+    "existing_adapters": 131,
     "reference_only_providers": 1,
     "production_approved_providers": 0
   },
@@ -558,12 +558,14 @@
         "gbif",
         "data-gov-v4",
         "govinfo-api",
-        "who-afro-regional-data-hub"
+        "who-afro-regional-data-hub",
+        "eurostat-statistics-api"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-science-1",
-        "doc-science-who-afro"
+        "doc-science-who-afro",
+        "doc-science-eurostat"
       ],
       "documentation_state": "documented",
       "provider_ids": [
@@ -575,7 +577,8 @@
         "gbif",
         "data-gov-v4",
         "govinfo-api",
-        "who-afro-regional-data-hub"
+        "who-afro-regional-data-hub",
+        "eurostat-statistics-api"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "crossref",
