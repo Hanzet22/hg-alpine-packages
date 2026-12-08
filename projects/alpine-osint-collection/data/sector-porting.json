@@ -757,12 +757,14 @@
       ],
       "existing_adapters": [
         "n8n-workflow-api",
-        "local-declarative-workflow"
+        "local-declarative-workflow",
+        "playwright-static-audit"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-automation-1",
-        "doc-automation-n8n-api"
+        "doc-automation-n8n-api",
+        "doc-automation-playwright"
       ],
       "documentation_state": "documented",
       "provider_ids": [
@@ -783,17 +785,20 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "playwright-static-audit"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
-        "doc-browser-analysis-1"
+        "doc-browser-analysis-1",
+        "doc-browser-analysis-playwright"
       ],
       "documentation_state": "documented",
       "provider_ids": [
         "chrome-devtools-protocol",
         "playwright-browser-automation"
       ],
-      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "web",
       "runtime_state": "implemented-unvalidated"
     },
