@@ -528,11 +528,20 @@ def _remote(cap,q,n):
         from aoc.providers import nws
         if len(parts)==3 and parts[1].lower()=="alerts":
             result=nws.get_alerts(parts[2])
+            features=result.get("features",[])
+            result["count"]=len(features)
+            result["features"]=features[:_limit(n)]
+            result["truncated"]=len(features)>n
             return "US National Weather Service",_url("https://api.weather.gov/alerts/active",{"area":parts[2].upper()}),result
         if len(parts)==3 and parts[1].lower() in {"forecast","hourly"}:
             try: latitude,longitude=map(float,parts[2].split(","))
             except (TypeError,ValueError): raise RuntimeError("use nws:forecast:LAT,LON or nws:hourly:LAT,LON") from None
             result=nws.get_forecast(latitude,longitude,hourly=parts[1].lower()=="hourly")
+            properties=result.get("properties",{})
+            periods=properties.get("periods")
+            if isinstance(periods,list):
+                properties["periods"]=periods[:_limit(n)]
+                properties["periods_truncated"]=len(periods)>n
             return "US National Weather Service",result.get("forecast_url"),result
         raise RuntimeError("use nws:forecast:LAT,LON, nws:hourly:LAT,LON, or nws:alerts:US_STATE")
     if cap=="osm" and q.strip().lower().startswith("openmeteo:"):
@@ -544,6 +553,12 @@ def _remote(cap,q,n):
         if len(date_parts)!=2: raise RuntimeError("Open-Meteo date range must be START_DATE,END_DATE")
         from aoc.providers import open_meteo
         result=open_meteo.get_historical_weather(latitude,longitude,start_date=date_parts[0],end_date=date_parts[1])
+        for period in ("hourly","daily"):
+            block=result.get("data",{}).get(period)
+            if isinstance(block,dict):
+                original=len(block.get("time",[])) if isinstance(block.get("time"),list) else 0
+                result["data"][period]={key:(value[:_limit(n)] if isinstance(value,list) else value) for key,value in block.items()}
+                result["data"][period+"_truncated"]=original>n
         return "Open-Meteo Historical Weather API",result.get("source_url"),result
     if cap=="osm" and q.strip().lower().startswith("openaq:"):
         parts=q.strip().split(":")
