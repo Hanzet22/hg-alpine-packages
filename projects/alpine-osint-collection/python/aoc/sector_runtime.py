@@ -1040,7 +1040,25 @@ def _local(cap,q,n):
                     if name in allowed and isinstance(value,(str,int,float,bool)):
                         metadata[name]=str(value)[:200] if isinstance(value,str) else value
                 reader="ExifTool (GPS, serial numbers, owner names, comments and file paths omitted)"
-        return [{"file":p.name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"dimensions":dims,"metadata_reader":reader,"metadata":metadata,"note":"local non-biometric image metadata only; sensitive location and identity fields are excluded"}]
+        opencv_metrics={"status":"not-installed"}
+        try:
+            import cv2
+            if dims and dims["width"]>0 and dims["height"]>0 and dims["width"]*dims["height"]<=40000000:
+                image=cv2.imread(str(p.resolve()),cv2.IMREAD_UNCHANGED)
+                if image is not None:
+                    if len(image.shape)==2: gray=image
+                    elif image.shape[2]==4: gray=cv2.cvtColor(image,cv2.COLOR_BGRA2GRAY)
+                    else: gray=cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)
+                    mean,stddev=cv2.meanStdDev(gray)
+                    opencv_metrics={"mean_luminance":round(float(mean[0][0]),3),"luminance_stddev":round(float(stddev[0][0]),3),"laplacian_variance":round(float(cv2.Laplacian(gray,cv2.CV_64F).var()),3),"note":"technical image quality metrics only; no object, face or identity recognition"}
+                    reader+=" + OpenCV"
+                else: opencv_metrics={"status":"image-decode-unavailable"}
+            else: opencv_metrics={"status":"skipped-unknown-or-over-40-megapixel-dimensions"}
+        except ImportError:
+            pass
+        except Exception:
+            opencv_metrics={"status":"opencv-analysis-unavailable"}
+        return [{"file":p.name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"dimensions":dims,"metadata_reader":reader,"metadata":metadata,"opencv_metrics":opencv_metrics,"note":"local non-biometric image metadata and quality metrics only; sensitive location and identity fields are excluded"}]
     if cap=="web" and q.strip().lower().startswith("tls:"):
         target=q.strip().split(":",1)[1].strip()
         parsed=urllib.parse.urlparse(target if "://" in target else "https://"+target)
