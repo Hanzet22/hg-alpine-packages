@@ -1,0 +1,32 @@
+name: Source Snapshot Digest
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["feature/**"]
+    paths:
+      - "projects/alpine-osint-collection/**"
+      - "aports/testing/alpine-osint-collection/**"
+      - ".github/workflows/source-snapshot-digest.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Calculate immutable GitHub source archive SHA-256
+        env:
+          REPOSITORY: ${{ github.repository }}
+          COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/source.tar.gz"
+          curl --fail --location --retry 3 \
+            "https://github.com/$REPOSITORY/archive/$COMMIT.tar.gz" \
+            --output "$archive"
+          digest="$(sha256sum "$archive" | awk '{print $1}')"
+          printf 'Commit: %s\nArchive: %s\nSHA-256: %s\n' \
+            "$COMMIT" "$REPOSITORY/archive/$COMMIT.tar.gz" "$digest" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "SOURCE_SHA256=$digest" >> "$GITHUB_OUTPUT"
