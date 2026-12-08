@@ -1082,6 +1082,18 @@
       "license_note": "Playwright is Apache-2.0; browser binaries and third-party dependencies retain their own terms.",
       "safety_rationale": "DNS is validated and pinned to a public IPv4 address; JavaScript, scripts, external origins, XHR/fetch, form submissions, POST, downloads, images, media and WebSockets are blocked; no cookies, storage state or page body are exported.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-browser-analysis-cdp",
+      "sector_id": "browser-analysis",
+      "source_name": "Chrome DevTools Protocol",
+      "url": "https://chromedevtools.github.io/devtools-protocol/",
+      "documentation_url": "https://chromedevtools.github.io/devtools-protocol/json",
+      "scope": "Read-only local browser runtime/version and protocol schema metadata; no target/session inspection or debugger commands.",
+      "access_expectation": "A local Chrome/Chromium remote-debugging endpoint; AOC_CDP_URL restricted to HTTP localhost/loopback.",
+      "license_note": "Chrome DevTools Protocol is open source; Chromium and browser distributions retain their own terms.",
+      "safety_rationale": "Only /json/version and /json/protocol are requested. The adapter never lists targets, opens WebSockets, reads page URLs/content/cookies/storage, or executes debugger commands. The unauthenticated endpoint must remain loopback-only.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -1322,7 +1334,8 @@
       "reference_ids": [
         "doc-browser-analysis-1",
         "doc-browser-analysis-tls",
-        "doc-browser-analysis-playwright"
+        "doc-browser-analysis-playwright",
+        "doc-browser-analysis-cdp"
       ],
       "status": "documented"
     },
