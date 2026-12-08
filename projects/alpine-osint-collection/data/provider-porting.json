@@ -383,13 +383,274 @@
       "license": "TMDB attribution and API terms apply; not an open content license",
       "adapter_status": "reference-only",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "internet-archive-cdx",
+      "name": "Internet Archive Wayback CDX API",
+      "sector_ids": [
+        "archives",
+        "web-capture"
+      ],
+      "kind": "archived-public-web-capture-index",
+      "base_url": "https://web.archive.org/cdx/search/cdx",
+      "docs": "https://archive.org/services/docs/api/wayback-cdx-server.html",
+      "scope": "Index metadata for public archived URL captures; use only public captures and respect archive access restrictions, robots policies and content rights.",
+      "authentication": "Public queries; restricted archive data may require separately authorized access",
+      "license": "Archived page content retains its own rights; CDX metadata availability does not grant republication rights",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "gdelt-docs",
+      "name": "GDELT DOC 2.0 API",
+      "sector_ids": [
+        "trends-news",
+        "search-engines"
+      ],
+      "kind": "global-news-coverage-and-trends",
+      "base_url": "https://api.gdeltproject.org/api/v2/doc/doc",
+      "docs": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
+      "scope": "Public news coverage metadata and aggregate media trends for research and fact-context discovery; avoid profiling individual readers or targeting people.",
+      "authentication": "Public API; service limits and query behavior should be respected",
+      "license": "Review GDELT data and source-article terms; article copyright remains with publishers",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "openverse",
+      "name": "Openverse API",
+      "sector_ids": [
+        "image-search",
+        "audio",
+        "video"
+      ],
+      "kind": "openly-licensed-media-discovery",
+      "base_url": "https://api.openverse.org/v1",
+      "docs": "https://api.openverse.org/v1/",
+      "scope": "Search openly licensed and public-domain media assets; preserve item-level license, creator attribution and source-page metadata.",
+      "authentication": "API registration/authentication requirements apply; check current docs",
+      "license": "Each media item has its own license; API software license does not replace asset license",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "musicbrainz",
+      "name": "MusicBrainz API",
+      "sector_ids": [
+        "audio"
+      ],
+      "kind": "music-catalog-metadata",
+      "base_url": "https://musicbrainz.org/ws/2",
+      "docs": "https://musicbrainz.org/doc/MusicBrainz_API",
+      "scope": "Music recording, release, label, work and genre metadata for cataloguing; do not use artist records for personal profiling.",
+      "authentication": "Public read requests do not require API key; meaningful User-Agent required; authenticated user-data operations separate",
+      "license": "Database licensing and attribution rules vary by dataset; verify current MusicBrainz terms",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "common-crawl-index",
+      "name": "Common Crawl URL Index",
+      "sector_ids": [
+        "search-engines",
+        "web-capture"
+      ],
+      "kind": "public-web-archive-index",
+      "base_url": "https://index.commoncrawl.org",
+      "docs": "https://index.commoncrawl.org/",
+      "scope": "Public crawl index metadata for web research, preservation and aggregate analysis; do not use for personal-data harvesting or access-control circumvention.",
+      "authentication": "Public index access; avoid overloading index service and use bulk datasets for large jobs",
+      "license": "Underlying crawled content retains publisher rights and crawl-specific terms; index access does not grant reuse rights",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "nvd-api",
+      "name": "NIST National Vulnerability Database API 2.0",
+      "sector_ids": [
+        "iot",
+        "toolkits",
+        "code"
+      ],
+      "kind": "defensive-vulnerability-catalog",
+      "base_url": "https://services.nvd.nist.gov/rest/json",
+      "docs": "https://nvd.nist.gov/developers",
+      "scope": "Public CVE and product-vulnerability metadata for defensive inventory, patch prioritization and remediation; no exploit execution or target discovery.",
+      "authentication": "Public access; API key increases rate limits; current request limits must be respected",
+      "license": "NIST NVD data use and attribution guidance applies; review upstream CVE record notices",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "fdic-bankfind",
+      "name": "FDIC BankFind Suite API",
+      "sector_ids": [
+        "bank-intelligence"
+      ],
+      "kind": "regulated-bank-institution-and-aggregate-financial-data",
+      "base_url": "https://api.fdic.gov/banks",
+      "docs": "https://api.fdic.gov/banks/docs/",
+      "scope": "Public U.S. FDIC-insured institution, branch and aggregate financial data; institution-level only, no customer, account-holder or employee profiling.",
+      "authentication": "Current public queries do not require a unique API key; verify current service guidance",
+      "license": "FDIC public data and linked institution-site notices apply; verify individual dataset conditions",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "open-food-facts",
+      "name": "Open Food Facts API v3",
+      "sector_ids": [
+        "commerce"
+      ],
+      "kind": "open-product-catalog-and-food-label-data",
+      "base_url": "https://world.openfoodfacts.org/api/v3",
+      "docs": "https://openfoodfacts.github.io/openfoodfacts-server/api/",
+      "scope": "Community-contributed packaged-food product, ingredient and nutrition metadata; product catalogue only, not consumer purchase or identity data.",
+      "authentication": "Read requests public with a descriptive User-Agent; write operations require authentication",
+      "license": "Database under ODbL and contents under Database Contents License; images have separate CC BY-SA terms",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "google-fact-check",
+      "name": "Google Fact Check Tools API",
+      "sector_ids": [
+        "fact-checking"
+      ],
+      "kind": "published-fact-check-claim-index",
+      "base_url": "https://factchecktools.googleapis.com/v1alpha1",
+      "docs": "https://developers.google.com/fact-check/tools/api/reference/rest",
+      "scope": "Search published fact-check claim reviews and publisher verdict metadata; treat results as attributed reviews, not an automated truth oracle.",
+      "authentication": "Google API key and applicable quota/project configuration",
+      "license": "Publisher content and Google API terms apply; cite original fact-check publishers",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "bluesky-public-api",
+      "name": "Bluesky Public AppView API",
+      "sector_ids": [
+        "social-media"
+      ],
+      "kind": "public-social-posts-and-feed-data",
+      "base_url": "https://public.api.bsky.app/xrpc",
+      "docs": "https://docs.bsky.app/docs/category/http-reference",
+      "scope": "Public posts and feed data only for user-requested public-topic research and aggregate trends; exclude account enumeration, identity resolution, sensitive inference, contact extraction and individual profiling.",
+      "authentication": "Many public read endpoints do not require authentication; other operations require user-authorized OAuth",
+      "license": "AT Protocol and service terms apply; user-generated content remains subject to creator rights and platform policy",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "mastodon-public-api",
+      "name": "Mastodon Public Data API",
+      "sector_ids": [
+        "social-media"
+      ],
+      "kind": "public-instance-timeline-data",
+      "base_url": "https://{instance}/api/v1",
+      "docs": "https://docs.joinmastodon.org/client/public/",
+      "scope": "Public instance timelines and public posts only when enabled by the instance; aggregate or user-specified topic analysis only, with no account enumeration, relationship mapping or personal profiling.",
+      "authentication": "Public timeline access may be unauthenticated and can be disabled by instance administrators; other endpoints require authorization",
+      "license": "Instance terms and individual post rights apply; honor instance policies, deletion and visibility settings",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "deepl-api",
+      "name": "DeepL API",
+      "sector_ids": [
+        "language-translation"
+      ],
+      "kind": "machine-translation-service",
+      "base_url": "https://api-free.deepl.com/v2",
+      "docs": "https://developers.deepl.com/docs/getting-started",
+      "scope": "Translate user-submitted text or content the user is authorized to process; do not use translation as a way to enrich private personal records.",
+      "authentication": "DeepL API authentication key required; Free and Pro endpoints/plans differ",
+      "license": "DeepL API terms, privacy and retention terms, and plan limits apply",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "google-cloud-language",
+      "name": "Google Cloud Natural Language API",
+      "sector_ids": [
+        "text-analysis"
+      ],
+      "kind": "text-linguistic-and-sentiment-analysis",
+      "base_url": "https://language.googleapis.com/v1",
+      "docs": "https://cloud.google.com/natural-language/docs",
+      "scope": "Analyze text supplied by the user or otherwise authorized for sentiment, entities and syntax; do not infer sensitive traits or score private individuals.",
+      "authentication": "Google Cloud project and credentials required; billing and quotas apply",
+      "license": "Google Cloud service terms, data processing and retention terms apply",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "hud-user-data",
+      "name": "HUD USER Data API",
+      "sector_ids": [
+        "real-estate"
+      ],
+      "kind": "public-housing-and-market-statistics",
+      "base_url": "https://www.huduser.gov/hudapi/public",
+      "docs": "https://www.huduser.gov/portal/dataset/fmr-api.html",
+      "scope": "Public U.S. housing program, fair-market-rent and aggregate housing-market statistics; no property-owner, tenant or resident lookup.",
+      "authentication": "HUD USER API token required",
+      "license": "U.S. government data and dataset-specific notices apply; verify each dataset's reuse terms",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "meta-ads-library",
+      "name": "Meta Ad Library API",
+      "sector_ids": [
+        "advertising-intelligence"
+      ],
+      "kind": "public-ad-transparency-records",
+      "base_url": "https://graph.facebook.com",
+      "docs": "https://www.facebook.com/ads/library/api/",
+      "scope": "Public ad-transparency records within Meta's documented eligibility and access scope; limit use to ad research and transparency, not individual profiling or sensitive targeting.",
+      "authentication": "Meta developer account, app/token and eligibility/permissions may be required; political/social-issue ad access has additional controls",
+      "license": "Meta Platform Terms, Ad Library terms and applicable data-use restrictions apply",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
     {
+      "sector_id": "advertising-intelligence",
+      "provider_ids": [
+        "meta-ads-library"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
       "sector_id": "apps-programs",
       "provider_ids": [
         "github-rest"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "archives",
+      "provider_ids": [
+        "internet-archive-cdx"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "audio",
+      "provider_ids": [
+        "openverse",
+        "musicbrainz"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "bank-intelligence",
+      "provider_ids": [
+        "fdic-bankfind"
       ],
       "status": "source-mapped-not-implemented"
     },
@@ -405,7 +666,15 @@
       "provider_ids": [
         "cisa-kev",
         "osv-api",
-        "github-rest"
+        "github-rest",
+        "nvd-api"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "commerce",
+      "provider_ids": [
+        "open-food-facts"
       ],
       "status": "source-mapped-not-implemented"
     },
@@ -458,6 +727,34 @@
       "status": "source-mapped-not-implemented"
     },
     {
+      "sector_id": "fact-checking",
+      "provider_ids": [
+        "google-fact-check"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "image-search",
+      "provider_ids": [
+        "openverse"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "iot",
+      "provider_ids": [
+        "nvd-api"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "language-translation",
+      "provider_ids": [
+        "deepl-api"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
       "sector_id": "maintainer-projects",
       "provider_ids": [
         "github-rest"
@@ -484,6 +781,13 @@
       "status": "source-mapped-not-implemented"
     },
     {
+      "sector_id": "real-estate",
+      "provider_ids": [
+        "hud-user-data"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
       "sector_id": "science",
       "provider_ids": [
         "noaa-cdo",
@@ -494,6 +798,22 @@
         "gbif",
         "data-gov-v4",
         "govinfo-api"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "search-engines",
+      "provider_ids": [
+        "gdelt-docs",
+        "common-crawl-index"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "social-media",
+      "provider_ids": [
+        "bluesky-public-api",
+        "mastodon-public-api"
       ],
       "status": "source-mapped-not-implemented"
     },
@@ -515,9 +835,24 @@
       "status": "source-mapped-not-implemented"
     },
     {
+      "sector_id": "text-analysis",
+      "provider_ids": [
+        "google-cloud-language"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "toolkits",
+      "provider_ids": [
+        "nvd-api"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
       "sector_id": "trends-news",
       "provider_ids": [
-        "govinfo-api"
+        "govinfo-api",
+        "gdelt-docs"
       ],
       "status": "source-mapped-not-implemented"
     },
@@ -527,13 +862,28 @@
         "tmdb"
       ],
       "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "video",
+      "provider_ids": [
+        "openverse"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "web-capture",
+      "provider_ids": [
+        "internet-archive-cdx",
+        "common-crawl-index"
+      ],
+      "status": "source-mapped-not-implemented"
     }
   ],
   "totals": {
-    "provider_records": 23,
+    "provider_records": 38,
     "existing_adapters": 6,
-    "reference_only": 17,
-    "sectors_with_provider_records": 15,
+    "reference_only": 32,
+    "sectors_with_provider_records": 31,
     "production_approved": 0
   }
 }
