@@ -807,11 +807,13 @@
         "spdx-spec"
       ],
       "existing_adapters": [
-        "apache-tika-metadata"
+        "apache-tika-metadata",
+        "apache-arrow-ipc"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
-        "doc-files-1"
+        "doc-files-1",
+        "doc-files-arrow"
       ],
       "documentation_state": "documented",
       "provider_ids": [
@@ -1192,12 +1194,14 @@
         "data-gov-api"
       ],
       "existing_adapters": [
-        "duckdb-analytics"
+        "duckdb-analytics",
+        "apache-arrow-ipc"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-data-analysis-1",
-        "doc-data-analysis-duckdb"
+        "doc-data-analysis-duckdb",
+        "doc-data-analysis-arrow"
       ],
       "documentation_state": "documented",
       "provider_ids": [
