@@ -32,9 +32,10 @@
     "existing_adapters": [
       "authorized-https-header-inspection",
       "verified-tls-certificate-inspection",
-      "playwright-static-audit"
+      "playwright-static-audit",
+      "chrome-devtools-local-metadata"
     ],
-    "adapter_porting": "Verified TLS inspection, authorized HTTPS header inspection and optional Playwright static rendering diagnostics are implemented.",
+    "adapter_porting": "Verified TLS and HTTPS header inspection, constrained Playwright static diagnostics and loopback-only Chrome DevTools protocol metadata inventory are implemented",
     "source_reference_ids": [
       "playwright-browser-automation",
       "chrome-devtools-protocol"
@@ -44,9 +45,10 @@
   "documentation_reference_ids": [
     "doc-browser-analysis-1",
     "doc-browser-analysis-tls",
-    "doc-browser-analysis-playwright"
+    "doc-browser-analysis-playwright",
+    "doc-browser-analysis-cdp"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "The browser-analysis sector supports HTTPS response-header inspection for owned/authorized hosts and tls:HOST verified TLS certificate inspection on port 443. TLS mode rejects non-public DNS resolution, uses the system trust store and returns certificate/protocol metadata only; no port scanning or content scraping. Verified TLS inspection, authorized HTTPS header inspection and optional Playwright static rendering diagnostics are implemented."
+  "implementation_note": "The browser-analysis sector supports HTTPS response-header inspection for owned/authorized hosts and tls:HOST verified TLS certificate inspection on port 443. TLS mode rejects non-public DNS resolution, uses the system trust store and returns certificate/protocol metadata only; no port scanning or content scraping. Verified TLS inspection, authorized HTTPS header inspection and optional Playwright static rendering diagnostics are implemented. Optional `cdp:inventory` and `cdp:protocol` query only localhost `/json/version` and `/json/protocol`; they never enumerate tabs or connect to debugger WebSockets."
 }
