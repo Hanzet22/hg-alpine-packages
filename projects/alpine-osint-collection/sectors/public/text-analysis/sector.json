@@ -29,8 +29,10 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "existing_adapters": [
+      "local-text-profiler"
+    ],
+    "adapter_porting": "Local text profiling includes sentence/paragraph counts, lexical diversity, n-grams and privacy-safe contact-pattern counts",
     "source_reference_ids": [],
     "source_discovery": "not-yet-reviewed"
   },
@@ -39,5 +41,5 @@
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
+  "implementation_note": "The text-analysis sector processes inline text or a local text file up to 5 MiB. It returns counts, lexical diversity, average word length, top terms/bigrams/trigrams and counts of email/URL/phone-like patterns without extracting contact values."
 }
