@@ -20,7 +20,7 @@ Only inventory devices on networks the operator owns or is authorized to assess.
 - Pipeline: source discovery → provenance and license capture → bounded acquisition → normalization → minimization/redaction → local export.
 - Canonical record: [shared record contract](../../_shared/RECORD.schema.json)
 - Provider manifest: [provider manifest contract](../../_shared/PROVIDER-MANIFEST.schema.json)
-- Existing AOC adapters: none assigned to this sector yet
+- Existing AOC adapters: `cisa-kev`, `nvd-api`
 
 ## Source references
 
@@ -28,12 +28,14 @@ Only inventory devices on networks the operator owns or is authorized to assess.
 
 ## Documentation references
 
+- [NIST NVD API 2.0 — Vulnerabilities](https://nvd.nist.gov/developers/vulnerabilities) — Read-only CVE search and defensive vulnerability metadata; no exploit retrieval or execution.
+
 - [NISTIR 8259A IoT Device Cybersecurity Capability Core Baseline](https://doi.org/10.6028/NIST.IR.8259A) — Owned/authorized IoT device cybersecurity capabilities, including identification, configuration, data protection, access control, updates, and security state awareness; no third-party device discovery or tracking.
 
 These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
 
 ## Porting notes
 
-This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
+This module is part of the public sector tree. NVD supports nvd:KEYWORDS and cve:CVE-ID selectors for defensive vulnerability awareness. The integration returns CVE descriptions, dates, CVSS metrics and CWE identifiers only; it does not discover devices, scan networks or retrieve exploits. Query syntax: `nvd:KEYWORDS` or `cve:CVE-ID`. Optional `NVD_API_KEY` raises the documented API rate limit; unauthenticated access is rate-limited.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.
