@@ -30,12 +30,14 @@ See `data/provider-porting.json` for source scope, authentication, licensing not
 
 ## Documentation references
 
+- [OpenSea API v2 Overview](https://docs.opensea.io/reference/api-overview) — Collection metadata and aggregate market statistics; API key required.
+
 - [ERC-721 Non-Fungible Token Standard](https://eips.ethereum.org/EIPS/eip-721) — Ethereum smart-contract interface for NFT ownership, transfers, approvals, receiver handling, and optional metadata and enumeration extensions.
 
 These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
 
 ## Porting notes
 
-This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
+This module is part of the public sector tree. Query syntax: `opensea:collection:SLUG` or `opensea:stats:SLUG`. Set `OPENSEA_API_KEY`; the adapter returns collection-level public metadata and aggregate volume/floor statistics only. It does not query wallets, owners or holders.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.
