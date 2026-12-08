@@ -454,9 +454,38 @@ def _remote(cap,q,n):
         u="https://api.osv.dev/v1/query"
         return "OSV vulnerability API",u,_json(u,body,{"Content-Type":"application/json"}).get("vulns",[])[:n]
     if cap=="sec":
+        query=q.strip()
+        headers={"User-Agent":os.getenv("AOC_SEC_USER_AGENT",UA),"Accept-Encoding":"gzip, deflate"}
+        if query.lower().startswith(("cik:","ticker:")):
+            selector,value=query.split(":",1)
+            value=value.strip()
+            if selector.lower()=="cik":
+                if not re.fullmatch(r"[0-9]{1,10}",value): raise RuntimeError("use cik: followed by a numeric SEC CIK (up to 10 digits)")
+                cik=value.zfill(10)
+            else:
+                if not re.fullmatch(r"[A-Za-z0-9.-]{1,12}",value): raise RuntimeError("use ticker: followed by one public company ticker")
+                ticker_rows=list(_json("https://www.sec.gov/files/company_tickers.json",headers=headers).values())
+                match=next((x for x in ticker_rows if str(x.get("ticker","")).casefold()==value.casefold()),None)
+                if not match: raise RuntimeError("SEC ticker was not found in the current company ticker map")
+                cik=str(match.get("cik_str","")).zfill(10)
+            u="https://data.sec.gov/submissions/CIK"+cik+".json"
+            company=_json(u,headers=headers)
+            recent=company.get("filings",{}).get("recent",{})
+            accession=recent.get("accessionNumber",[]) if isinstance(recent,dict) else []
+            keys=("filingDate","reportDate","form","primaryDocument","primaryDocDescription","fileNumber","items")
+            filings=[]
+            for i,accession_number in enumerate(accession[:n]):
+                row={"accession_number":accession_number}
+                for key in keys:
+                    values=recent.get(key,[])
+                    if isinstance(values,list) and i<len(values) and values[i] not in (None,""):
+                        row[key]=values[i]
+                filings.append(row)
+            profile={key:company.get(key) for key in ("cik","name","entityType","sic","sicDescription","tickers","exchanges","category","fiscalYearEnd","stateOfIncorporation","stateOfIncorporationDescription") if company.get(key) is not None}
+            return "SEC EDGAR Company Submissions API",u,{"company":profile,"recent_filings":filings,"filings_available":len(accession)}
         u="https://www.sec.gov/files/company_tickers.json"
-        rows=list(_json(u,headers={"User-Agent":os.getenv("AOC_SEC_USER_AGENT",UA)}).values())
-        return "SEC EDGAR issuer metadata",u,[x for x in rows if q.casefold() in (str(x.get("title",""))+" "+str(x.get("ticker",""))).casefold()][:n]
+        rows=list(_json(u,headers=headers).values())
+        return "SEC EDGAR issuer metadata",u,[x for x in rows if query.casefold() in (str(x.get("title",""))+" "+str(x.get("ticker",""))).casefold()][:n]
     if cap=="fdic":
         u=_url("https://banks.data.fdic.gov/api/institutions",{"filters":"NAME:"+q,"limit":_limit(n),"format":"json"})
         return "FDIC BankFind API",u,_json(u).get("data",[])
