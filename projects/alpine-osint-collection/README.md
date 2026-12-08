@@ -59,6 +59,7 @@ osint sector run maps-geolocation-transport 'nws:forecast:37.77,-122.42' --limit
 osint sector run maps-geolocation-transport 'openmeteo:37.77,-122.42|2026-11-01,2026-11-07' --limit 7
 osint sector run datasets 'govinfo:federal API' --limit 10
 osint sector run files 'tika:/path/to/document.pdf' --limit 10
+osint sector run data-analysis 'duckdb:/path/to/data.csv' --limit 20
 osint sector run datasets 'census:2023/acs/acs5|NAME,B01003_001E|state:*' --limit 10
 osint sector run maps-geolocation-transport 'fema:state:TX' --limit 10
 osint sector run datasets 'noaa:datasets' --limit 10
@@ -188,3 +189,6 @@ Open-Meteo data is licensed under CC BY 4.0; retain the returned attribution whe
 
 
 File parsing: Apache Tika is an optional local parser. The `tika:` selector sends user-provided file bytes only to a localhost/loopback Tika server, never a public endpoint. The server must not be exposed to a LAN or the internet because Tika does not provide authentication by default.
+
+
+DuckDB analytics: install the optional `duckdb` Python package to use `duckdb:/path/to/data.csv`. It profiles one exact local CSV up to 5 MiB in an in-memory database, returns aggregate column statistics only, and does not accept arbitrary SQL or persist a database.
