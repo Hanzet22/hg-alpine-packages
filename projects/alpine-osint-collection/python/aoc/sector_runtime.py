@@ -873,7 +873,7 @@ def run_sector(sector_id,query,limit=20):
     n=_limit(limit); cap=CAP[sector_id]
     if sector_id in {"audio","video"} and query.strip().lower().startswith("file:"):
         provider="AOC local ffprobe media metadata"; records=_local("media",sector_id+":"+query.strip()[5:],n); source=None
-    elif sector_id in {"os-emulators","virtual-machines"} and query.strip().lower().startswith("tools"):
+    elif sector_id in {"os-emulators","virtual-machines"} and (query.strip().lower()=="tools" or query.strip().lower().startswith("tools:")):
         provider="AOC local virtualization tool discovery"; records=_local("tools",query,n); source=None
     elif cap in {"file","text","csv","vega","workflow","password","redact","aliases","phone","email","secrets","aggregate","privacy","tools","web","image","translation"}:
         provider="AOC local/optional adapter"; records=_local(cap,query,n); source=None
