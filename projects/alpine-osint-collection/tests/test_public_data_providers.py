@@ -92,3 +92,68 @@ def test_cli_exposes_public_data_provider_commands(monkeypatch):
         with pytest.raises(SystemExit) as error:
             cli.main()
         assert error.value.code == 0
+
+
+def test_whoafro_indicator_catalog_is_public_and_bounded(monkeypatch):
+    from aoc import sector_runtime
+
+    monkeypatch.setattr(sector_runtime, "_json", lambda url, **_kwargs: [
+        {"indicator_code": "MALARIA_CONF_CASES", "dataset_table": "dpc_who_gho_malaria", "indicator_name": "Confirmed malaria cases"},
+        {"indicator_code": "OTHER", "dataset_table": "other", "indicator_name": "Other indicator"},
+    ])
+    provider, url, result = sector_runtime._remote("crossref", "whoafro:indicators:malaria", 1)
+    assert provider == "WHO AFRO Regional Data Hub indicator catalog"
+    assert url == "https://data.afro.who.int/api/indicators"
+    assert result["match_count"] == 1
+    assert result["results"][0]["indicator_code"] == "MALARIA_CONF_CASES"
+
+
+def test_whoafro_data_period_path_is_validated_and_bounded(monkeypatch):
+    from aoc import sector_runtime
+
+    captured = {}
+    def fake_json(url, **_kwargs):
+        captured["url"] = url
+        return [{"ADMIN_0_ISO3_CODE": "GHA", "YEAR": 2024, "MALARIA_CONF_CASES": 10}]
+
+    monkeypatch.setattr(sector_runtime, "_json", fake_json)
+    provider, url, result = sector_runtime._remote("crossref", "whoafro:data:dpc_who_gho_malaria|MALARIA_CONF_CASES|Y/2020/2024", 1)
+    assert provider == "WHO AFRO Regional Data Hub public indicator API"
+    assert url.endswith("/api/data/ck/ic/dpc_who_gho_malaria/Y/2020/2024/MALARIA_CONF_CASES.json")
+    assert result["returned_rows"] == 1
+    assert result["rows"][0]["ADMIN_0_ISO3_CODE"] == "GHA"
+
+
+def test_whoafro_rejects_invalid_dataset_and_period_before_network(monkeypatch):
+    from aoc import sector_runtime
+    monkeypatch.setattr(sector_runtime, "_json", lambda *_a, **_k: pytest.fail("invalid selector must not call network"))
+    with pytest.raises(RuntimeError, match="letters, digits and underscores"):
+        sector_runtime._remote("crossref", "whoafro:data:../private|MALARIA_CONF_CASES", 5)
+    with pytest.raises(RuntimeError, match="period must use"):
+        sector_runtime._remote("crossref", "whoafro:data:dataset|INDICATOR|bad-period", 5)
+
+
+def test_usaspending_award_search_omits_recipient_identity_fields(monkeypatch):
+    from aoc import sector_runtime
+    captured = {}
+    def fake_json(url, data=None, headers=None):
+        captured["url"] = url
+        captured["body"] = json.loads(data.decode("utf-8"))
+        return {"results": [{"Award ID": "AWARD-1", "Description": "Public bridge repair", "Award Amount": 1000, "Awarding Agency": "Agency", "Recipient Name": "Must not be returned", "Recipient UEI": "PRIVATE-ID", "Place of Performance City Code": "00000"}], "page_metadata": {"page": 1}}
+
+    monkeypatch.setattr(sector_runtime, "_json", fake_json)
+    provider, url, result = sector_runtime._remote("openc", "usaspending:bridge repair", 3)
+    assert provider == "USAspending.gov public award search API"
+    assert captured["url"] == "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+    assert captured["body"]["limit"] == 3
+    assert "Recipient Name" not in captured["body"]["fields"]
+    assert "Recipient UEI" not in captured["body"]["fields"]
+    assert result["results"] == [{"Award ID": "AWARD-1", "Description": "Public bridge repair", "Award Amount": 1000, "Awarding Agency": "Agency"}]
+    assert "recipient names" in result["note"]
+
+
+def test_usaspending_rejects_oversized_keyword_before_network(monkeypatch):
+    from aoc import sector_runtime
+    monkeypatch.setattr(sector_runtime, "_json", lambda *_a, **_k: pytest.fail("invalid query must not call network"))
+    with pytest.raises(RuntimeError, match="1-200 characters"):
+        sector_runtime._remote("openc", "usaspending:" + "x" * 201, 5)
