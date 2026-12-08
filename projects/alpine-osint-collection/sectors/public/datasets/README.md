@@ -29,6 +29,8 @@ Use public, aggregate, organization-level, or user-provided data with documented
 
 ## Documentation references
 
+- [GovInfo API Search Service](https://api.govinfo.gov/docs/) — Official government publication metadata search; API key required.
+
 - [GBIF Taxon API v2](https://techdocs.gbif.org/en/openapi/v2/taxon) — Current taxonomic search and matching API; no occurrence locations requested.
 
 - [U.S. Census Bureau Data API User Guide](https://www.census.gov/data/developers/guidance/api-user-guide.html) — Aggregate data query variables and geography predicates.
@@ -47,6 +49,8 @@ This module is part of the public sector tree. Individual providers still requir
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.
 
 ## Executable provider selectors
+
+- `govinfo:QUERY` — bounded official U.S. government publication search
 
 - `census:DATASET|VARIABLES|FOR[,IN]` — aggregate Census API query, for example `census:2023/acs/acs5|NAME,B01003_001E|state:*`
 - `fema:disasters`, `fema:state:TX`, or `fema:number:1491` — public disaster declaration summaries
