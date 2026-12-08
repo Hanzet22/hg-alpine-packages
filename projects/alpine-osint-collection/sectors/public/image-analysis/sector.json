@@ -32,8 +32,10 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; source references mapped but new adapters not implemented",
+    "existing_adapters": [
+      "exiftool-metadata"
+    ],
+    "adapter_porting": "Optional local ExifTool metadata extraction with sensitive GPS and identity fields excluded; built-in image header parsing remains available",
     "source_reference_ids": [
       "opencv-image-processing",
       "exiftool-metadata"
@@ -41,9 +43,10 @@
     "source_discovery": "references-attached"
   },
   "documentation_reference_ids": [
-    "doc-image-analysis-1"
+    "doc-image-analysis-1",
+    "doc-image-analysis-2"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Analyze user-supplied or authorized images for non-biometric metadata and editing information. Avoid identifying people or exposing sensitive location metadata.",
-  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
+  "implementation_note": "The local image-analysis runtime computes a file hash and image dimensions; when ExifTool is installed it also extracts an allowlisted set of non-sensitive technical tags. GPS coordinates, serial numbers, owner names, comments and file paths are omitted. Images remain local and are never uploaded."
 }
