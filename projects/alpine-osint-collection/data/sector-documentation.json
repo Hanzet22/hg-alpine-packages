@@ -1166,6 +1166,18 @@
       "license_note": "Follow USGS data-use and attribution guidance and any collection-specific source terms.",
       "safety_rationale": "Catalogue-only integration; does not retrieve monitoring-site records, sensor observations, or individual activity.",
       "status": "executable-provider-adapter"
+    },
+    {
+      "id": "doc-science-eurostat",
+      "sector_id": "science",
+      "source_name": "Eurostat Statistics API (JSON-stat 2.0)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data",
+      "documentation_url": "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started/api",
+      "scope": "Read-only public European statistical datasets in JSON-stat 2.0 format, defaulting to European aggregate geography and the latest five time periods. Explicit country-level filters and a maximum ten-year time range are supported; fine-grained NUTS and microdata access are excluded.",
+      "access_expectation": "Public HTTPS REST API; no API key required; JSON-stat response is capped by the runtime 5 MiB response limit.",
+      "license_note": "Follow Eurostat dataset-specific reuse conditions and European Commission reuse notices; preserve dataset source and update metadata.",
+      "safety_rationale": "Aggregate public statistics only. The adapter does not expose microdata or fine-grained regional NUTS selectors.",
+      "status": "executable-provider-adapter"
     }
   ],
   "sector_coverage": [
@@ -1313,7 +1325,8 @@
         "doc-science-census",
         "doc-science-gbif",
         "doc-science-govinfo",
-        "doc-science-who-afro"
+        "doc-science-who-afro",
+        "doc-science-eurostat"
       ],
       "status": "documented"
     },
