@@ -745,9 +745,26 @@ def _local(cap,q,n):
         base.update({"metadata_reader":"ffprobe","format":{k:v for k,v in (parsed.get("format") or {}).items() if k in {"format_name","duration","size","bit_rate"}},"streams":selected[:_limit(n)],"note":"local technical media metadata only; embedded tags, GPS, creator identity and media content are not extracted"})
         return [base]
     if cap=="file":
-        p=Path(q).expanduser()
+        archive_mode=q.strip().lower().startswith("archive:")
+        filename=q.split(":",1)[1].strip() if archive_mode else q
+        p=Path(filename).expanduser()
         if not p.is_file() or p.stat().st_size>MAX_BYTES: raise RuntimeError("provide one local file up to 5 MiB")
-        b=p.read_bytes(); return [{"name":p.name,"bytes":len(b),"mime":mimetypes.guess_type(p.name)[0],"sha256":hashlib.sha256(b).hexdigest(),"note":"local-only; no upload"}]
+        b=p.read_bytes()
+        if archive_mode:
+            try:
+                with zipfile.ZipFile(p) as archive:
+                    infos=archive.infolist()
+            except (zipfile.BadZipFile,OSError):
+                raise RuntimeError("archive: requires a valid ZIP file; archive contents are never extracted") from None
+            if len(infos)>10000: raise RuntimeError("ZIP central directory exceeds the 10,000-entry metadata limit")
+            entries=[]
+            for info in infos[:n]:
+                name=re.sub(r"[\\x00-\\x1f\\x7f]","?",info.filename)[:240]
+                parts=Path(name).parts
+                entries.append({"name":name,"bytes":info.file_size,"compressed_bytes":info.compress_size,"compression":info.compress_type,"directory":info.is_dir(),"encrypted":bool(info.flag_bits&1),"path_traversal_name":name.startswith("/") or ".." in parts})
+            total_uncompressed=sum(info.file_size for info in infos)
+            return [{"file":p.name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"archive_format":"ZIP","entry_count":len(infos),"total_uncompressed_bytes":total_uncompressed,"entries":entries,"entries_truncated":len(infos)>n,"note":"central-directory metadata only; no archive entry is extracted or executed"}]
+        return [{"name":p.name,"bytes":len(b),"mime":mimetypes.guess_type(p.name)[0],"sha256":hashlib.sha256(b).hexdigest(),"note":"local-only; no upload"}]
     if cap=="text":
         t=Path(q).read_text(encoding="utf-8",errors="replace") if Path(q).is_file() else q
         words=re.findall(r"\b[\w'-]+\b",t.casefold())
