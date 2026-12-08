@@ -2569,9 +2569,10 @@
       "https://www.openstreetmap.org/",
       "https://earthquake.usgs.gov/fdsnws/event/1/",
       "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
-      "https://datahelpdesk.worldbank.org/knowledgebase/articles/898581"
+      "https://datahelpdesk.worldbank.org/knowledgebase/articles/898581",
+      "https://open-meteo.com/en/docs/historical-weather-api"
     ],
-    "entry_count": 17,
+    "entry_count": 18,
     "directory_references": [
       {
         "name": "Cyber Detective OSINT tools collection",
@@ -2602,7 +2603,7 @@
     "rewritten_entry_count": 144,
     "added_entries": 0,
     "removed_entries": 0,
-    "method": "Per-entry description rewrite plus explicit access and integration metadata; provider/API requirements are identified only where supported by source documentation. Two bounded read-only public-data adapters were added for USGS earthquake events and World Bank country indicators.",
+    "method": "Per-entry description rewrite plus explicit access and integration metadata; provider/API requirements are identified only where supported by source documentation. Two bounded read-only public-data adapters were added for USGS earthquake events and World Bank country indicators. A bounded read-only Open-Meteo historical weather adapter was added with attribution metadata and a 31-day request window.",
     "research_sources": [
       "https://docs.urlscan.io/pages/api-intro",
       "https://docs.urlscan.io/pages/api-rate-limits",

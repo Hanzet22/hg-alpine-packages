@@ -16,7 +16,7 @@ Version **0.7.0** contains **156 entries** across six categories, including the 
 | Public web archives | 34 |
 | User-provided media and content analysis | 21 |
 | Open public datasets and research | 29 |
-| Environmental and scientific information | 60 |
+| Environmental and scientific information | 61 |
 | Public-data visualization and web capture | 9 |
 | **Total** | **156** |
 

@@ -122,6 +122,7 @@ jobs:
               "$stage/usr/bin/osint" provider nws forecast --help >/dev/null
               "$stage/usr/bin/osint" provider usgs-earthquake events --help >/dev/null
               "$stage/usr/bin/osint" provider world-bank indicator --help >/dev/null
+              "$stage/usr/bin/osint" provider open-meteo historical --help >/dev/null
               "$stage/usr/bin/osint" catalog search domain
               "$stage/usr/bin/osint" catalog search environment --category environment --limit 5 --json | python3 -m json.tool >/dev/null
               "$stage/usr/bin/osint" catalog search climate --format csv | head -n 2 | grep -q "score,id,name"

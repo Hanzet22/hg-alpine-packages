@@ -16,7 +16,7 @@ class FakeResponse:
         self.payload = json.dumps(payload).encode()
     def __enter__(self): return self
     def __exit__(self, *_args): return False
-    def read(self): return self.payload
+    def read(self, size=-1): return self.payload if size < 0 else self.payload[:size]
 
 
 def test_noaa_dataset_request_uses_token_and_pagination(monkeypatch):
