@@ -20,6 +20,8 @@ ALLOWED_SCOPES = {
     "user-provided-media",
     "public-datasets",
     "public-environment-data",
+    "aggregate-public-health-data",
+    "public-award-metadata",
 }
 
 
