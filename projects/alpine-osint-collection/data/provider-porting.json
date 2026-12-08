@@ -133,10 +133,10 @@
       "kind": "aggregate-statistics",
       "base_url": "https://api.census.gov/data",
       "docs": "https://www.census.gov/data/developers/guidance/api-user-guide.html",
-      "scope": "Public aggregate demographic, economic, geographic and commodity-flow statistics; avoid re-identification and small-cell inference.",
-      "authentication": "Many datasets allow public access; key increases limits",
+      "scope": "Read-only aggregate Census Data API queries for bounded variable lists and geography predicates. Individual-level records and re-identification workflows are excluded.",
+      "authentication": "Public datasets may be queried without a key; optional CENSUS_API_KEY increases limits",
       "license": "U.S. government data generally public domain unless noted; verify each dataset",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -149,10 +149,10 @@
       "kind": "public-disaster-data",
       "base_url": "https://www.fema.gov/api/open",
       "docs": "https://www.fema.gov/about/openfema/api",
-      "scope": "Read-only public disaster, assistance-program and hazard datasets; avoid using records to target disaster survivors.",
-      "authentication": "No subscription or API key",
+      "scope": "Read-only OpenFEMA disaster declaration summaries by dataset, U.S. state or disaster number. Individual/household assistance and survivor records are excluded.",
+      "authentication": "Public API; no API key; honor 200 requests per 5 minutes and concurrency limits",
       "license": "Review dataset-level notices and FEMA terms",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -1408,8 +1408,8 @@
   ],
   "totals": {
     "provider_records": 66,
-    "executable_integrations": 47,
-    "reference_only": 19,
+    "executable_integrations": 49,
+    "reference_only": 17,
     "production_approved": 0
   }
 }
