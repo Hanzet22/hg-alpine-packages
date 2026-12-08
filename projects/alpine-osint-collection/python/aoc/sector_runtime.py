@@ -12,16 +12,16 @@ MAX_BYTES=5*1024*1024
 RESTRICTED={"passwords","ids","nicknames","phone-numbers","contact-and-leak-search","sock-puppets","device-identifiers"}
 CAP={
 "maps-geolocation-transport":"osm","social-media":"bluesky","messengers":"matrix","domain-ip-links":"dns",
-"text-analysis":"text","audio":"openverse-audio","video":"archive-video","image-search":"openverse","image-analysis":"image",
+"text-analysis":"text","audio":"musicbrainz","video":"youtube","image-search":"openverse","image-analysis":"image",
 "cryptocurrency":"coingecko","code":"github","search-engines":"gdelt","iot":"kev","archives":"wayback-cdx",
 "fact-checking":"factcheck","datasets":"ckan","science":"openalex","passwords":"password","emails":"email",
 "ids":"redact","nicknames":"aliases","phone-numbers":"phone","contact-and-leak-search":"secrets",
-"sock-puppets":"aggregate","language-translation":"translation","noosint":"privacy","visualization":"csv",
-"web-capture":"wayback-cdx","automation":"file","browser-analysis":"web","files":"file","device-identifiers":"redact",
-"nft":"coingecko","trends-news":"gdelt","apps-programs":"github","real-estate":"ckan",
-"company-intelligence":"sec","advertising-intelligence":"gdelt","bank-intelligence":"fdic","brand-trademark":"sec",
-"tender-shipment":"openc","commerce":"food","movies":"wikidata","streaming":"archive-video","tv-radio":"archive-video",
-"data-analysis":"csv","os-emulators":"tools","virtual-machines":"tools","toolkits":"osv","maintainer-projects":"github"
+"sock-puppets":"aggregate","language-translation":"translation","noosint":"privacy","visualization":"vega",
+"web-capture":"wayback-cdx","automation":"workflow","browser-analysis":"web","files":"file","device-identifiers":"redact",
+"nft":"coingecko","trends-news":"gdelt","apps-programs":"github","real-estate":"hud",
+"company-intelligence":"sec","advertising-intelligence":"meta-ads","bank-intelligence":"fdic","brand-trademark":"sec",
+"tender-shipment":"openc","commerce":"food","movies":"tmdb-movie","streaming":"tmdb-tv","tv-radio":"youtube",
+"data-analysis":"csv","os-emulators":"github","virtual-machines":"github","toolkits":"osv","maintainer-projects":"github"
 }
 def _get(url, data=None, headers=None):
     h={"User-Agent":UA,"Accept":"application/json"}; h.update(headers or {})
@@ -45,6 +45,36 @@ def _remote(cap,q,n):
     if cap=="gdelt":
         u=_url("https://api.gdeltproject.org/api/v2/doc/doc",{"query":q,"mode":"ArtList","format":"json","maxrecords":_limit(n),"sort":"HybridRel"})
         return "GDELT DOC API",u,_json(u).get("articles",[])
+    if cap=="musicbrainz":
+        u=_url("https://musicbrainz.org/ws/2/recording/",{"query":q,"fmt":"json","limit":_limit(n)})
+        return "MusicBrainz recording search API",u,_json(u).get("recordings",[])
+    if cap=="youtube":
+        key=os.getenv("YOUTUBE_API_KEY")
+        if not key: raise RuntimeError("set YOUTUBE_API_KEY for public YouTube video search")
+        u=_url("https://youtube.googleapis.com/youtube/v3/search",{"part":"snippet","type":"video","q":q,"maxResults":_limit(n),"key":key,"safeSearch":"strict"})
+        return "YouTube Data API v3",u.split("&key=")[0],_json(u).get("items",[])
+    if cap in {"tmdb-movie","tmdb-tv"}:
+        token=os.getenv("TMDB_READ_TOKEN")
+        if not token: raise RuntimeError("set TMDB_READ_TOKEN for optional TMDB metadata search")
+        kind="movie" if cap=="tmdb-movie" else "tv"
+        u=_url("https://api.themoviedb.org/3/search/"+kind,{"query":q,"include_adult":"false","page":1})
+        return "TMDB "+kind+" metadata API",u,_json(u,headers={"Authorization":"Bearer "+token,"Accept":"application/json"}).get("results",[])[:n]
+    if cap=="meta-ads":
+        token=os.getenv("META_AD_LIBRARY_TOKEN")
+        if not token: raise RuntimeError("set META_AD_LIBRARY_TOKEN for read-only public Meta Ad Library queries")
+        country=os.getenv("AOC_META_AD_COUNTRY","US").upper()
+        if not re.fullmatch(r"[A-Z]{2}",country): raise RuntimeError("AOC_META_AD_COUNTRY must be a two-letter country code")
+        fields="id,page_name,ad_creation_time,ad_creative_bodies,ad_creative_link_titles,ad_delivery_start_time,ad_delivery_stop_time,publisher_platforms"
+        u=_url("https://graph.facebook.com/v27.0/ads_archive",{"search_terms":q,"ad_reached_countries":country,"ad_type":"ALL","fields":fields,"limit":_limit(n),"access_token":token})
+        return "Meta Ad Library Ads Archive API",u.split("&access_token=")[0],_json(u).get("data",[])
+    if cap=="hud":
+        token=os.getenv("HUD_USER_API_KEY")
+        if not token: raise RuntimeError("set HUD_USER_API_KEY for HUD Fair Market Rent data")
+        state=q.strip().upper()
+        if not re.fullmatch(r"[A-Z]{2}",state): raise RuntimeError("HUD Fair Market Rent query requires a two-letter US state code")
+        year=os.getenv("AOC_HUD_YEAR","2026")
+        u="https://www.huduser.gov/hudapi/public/fmr/statedata/"+state+"?"+urllib.parse.urlencode({"year":year})
+        return "HUD USER Fair Market Rent API",u,_json(u,headers={"Authorization":"Bearer "+token})
     if cap=="bluesky":
         u=_url("https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts",{"q":q,"limit":_limit(n)})
         return "Bluesky public API",u,_json(u).get("posts",[])
@@ -123,7 +153,39 @@ def _remote(cap,q,n):
         u="https://overpass-api.de/api/interpreter"; body=urllib.parse.urlencode({"data":ql}).encode()
         return "OpenStreetMap Overpass API",u,_json(u,body,{"Content-Type":"application/x-www-form-urlencoded"}).get("elements",[])
     raise RuntimeError("unknown remote adapter")
+def _is_number(value):
+    try: float(value); return True
+    except (TypeError,ValueError): return False
+
 def _local(cap,q,n):
+    if cap=="vega":
+        p=Path(q).expanduser()
+        if not p.is_file() or p.stat().st_size>MAX_BYTES: raise RuntimeError("provide a local CSV file up to 5 MiB")
+        with p.open(encoding="utf-8-sig",newline="") as f: rows=list(csv.DictReader(f))
+        cols=list(rows[0]) if rows else []
+        if len(cols)<2: raise RuntimeError("Vega-Lite requires at least two CSV columns")
+        values=rows[:500]
+        numeric=all((not x.get(cols[1])) or _is_number(x.get(cols[1])) for x in values)
+        return [{"$schema":"https://vega.github.io/schema/vega-lite/v5.json","description":"AOC local CSV visualization; review source and licensing before sharing.","data":{"values":values},"mark":"bar" if numeric else "point","encoding":{"x":{"field":cols[0],"type":"nominal"},"y":{"field":cols[1],"type":"quantitative" if numeric else "nominal"}}}]
+    if cap=="workflow":
+        p=Path(q).expanduser()
+        if not p.is_file() or p.stat().st_size>MAX_BYTES: raise RuntimeError("provide a local declarative workflow JSON up to 5 MiB")
+        spec=json.loads(p.read_text(encoding="utf-8"))
+        steps=spec.get("steps",[]) if isinstance(spec,dict) else []
+        if not isinstance(steps,list) or not 1<=len(steps)<=10: raise RuntimeError("workflow must contain 1-10 declarative steps")
+        results=[]
+        for step in steps:
+            op=step.get("op") if isinstance(step,dict) else None
+            target=(p.parent/str(step.get("path",""))).resolve() if isinstance(step,dict) else p
+            if p.parent.resolve() not in target.parents and target!=p.parent.resolve(): raise RuntimeError("workflow input paths must remain inside the workflow directory")
+            if op=="sha256" and target.is_file() and target.stat().st_size<=MAX_BYTES: results.append({"op":op,"path":target.name,"sha256":hashlib.sha256(target.read_bytes()).hexdigest()})
+            elif op=="text-stats" and target.is_file() and target.stat().st_size<=MAX_BYTES:
+                txt=target.read_text(encoding="utf-8",errors="replace"); words=re.findall(r"\\b[\\w'-]+\\b",txt.casefold()); results.append({"op":op,"path":target.name,"characters":len(txt),"words":len(words)})
+            elif op=="csv-profile" and target.is_file() and target.stat().st_size<=MAX_BYTES:
+                with target.open(encoding="utf-8-sig",newline="") as f: rows=list(csv.DictReader(f))
+                results.append({"op":op,"path":target.name,"rows":len(rows),"columns":list(rows[0]) if rows else []})
+            else: raise RuntimeError("unsupported workflow step or unreadable local input: "+str(op))
+        return [{"workflow":p.name,"steps":results,"execution":"local declarative operations only"}]
     if cap=="file":
         p=Path(q).expanduser()
         if not p.is_file() or p.stat().st_size>MAX_BYTES: raise RuntimeError("provide one local file up to 5 MiB")
@@ -213,7 +275,7 @@ def run_sector(sector_id,query,limit=20):
     if sector_id not in CAP: raise RuntimeError("unknown sector: "+sector_id)
     if not query.strip(): raise RuntimeError("query/input cannot be empty")
     n=_limit(limit); cap=CAP[sector_id]
-    if cap in {"file","text","csv","password","redact","aliases","phone","email","secrets","aggregate","privacy","tools","web","dns","image","translation"}:
+    if cap in {"file","text","csv","vega","workflow","password","redact","aliases","phone","email","secrets","aggregate","privacy","tools","web","dns","image","translation"}:
         provider="AOC local/optional adapter"; records=_local(cap,query,n); source=None
     else: provider,source,records=_remote(cap,query,n)
     return {"sector":sector_id,"provider":provider,"source_url":source,"collected_at":dt.datetime.now(dt.timezone.utc).isoformat(),
