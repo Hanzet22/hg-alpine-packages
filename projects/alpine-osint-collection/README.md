@@ -58,6 +58,7 @@ osint sector run maps-geolocation-transport 'usgs:2026-11-01,2026-12-01,4.0' --l
 osint sector run maps-geolocation-transport 'nws:forecast:37.77,-122.42' --limit 5
 osint sector run maps-geolocation-transport 'openmeteo:37.77,-122.42|2026-11-01,2026-11-07' --limit 7
 osint sector run datasets 'govinfo:federal API' --limit 10
+osint sector run files 'tika:/path/to/document.pdf' --limit 10
 osint sector run datasets 'census:2023/acs/acs5|NAME,B01003_001E|state:*' --limit 10
 osint sector run maps-geolocation-transport 'fema:state:TX' --limit 10
 osint sector run datasets 'noaa:datasets' --limit 10
@@ -184,3 +185,6 @@ See the repository-level [Code of Conduct](../../CODE_OF_CONDUCT.md) for partici
 ## Alpine package status
 
 Open-Meteo data is licensed under CC BY 4.0; retain the returned attribution when redistributing displayed data. The APKBUILD is a packaging candidate. CI builds for aarch64 and x86_64; no public APK repository or release is created by this branch.
+
+
+File parsing: Apache Tika is an optional local parser. The `tika:` selector sends user-provided file bytes only to a localhost/loopback Tika server, never a public endpoint. The server must not be exposed to a LAN or the internet because Tika does not provide authentication by default.
