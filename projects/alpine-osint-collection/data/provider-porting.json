@@ -714,10 +714,10 @@
       "kind": "authorized-browser-testing-and-analysis",
       "base_url": "https://playwright.dev/docs/",
       "docs": "https://playwright.dev/docs/intro",
-      "scope": "Browser testing, diagnostics and analysis against applications and sessions the user owns or is authorized to test; no stealth, credential harvesting, or third-party account automation.",
-      "authentication": "Local tooling; authenticated test sessions must be explicitly authorized.",
+      "scope": "Optional Playwright static rendering/diagnostics for an owned or authorized public HTTPS origin. Uses an ephemeral unauthenticated context, pins DNS to a validated public IPv4 address, disables JavaScript, blocks cross-origin/XHR/fetch/scripts/forms/POST/downloads/images/media/WebSockets and exports only page metrics and security headers.",
+      "authentication": "Optional local Playwright Python package and Chromium; no login, cookies, browser profile or credentials are used",
       "license": "Apache-2.0; browser binaries and third-party dependencies retain their own terms.",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -1408,8 +1408,8 @@
   ],
   "totals": {
     "provider_records": 66,
-    "executable_integrations": 63,
-    "reference_only": 3,
+    "executable_integrations": 64,
+    "reference_only": 2,
     "production_approved": 0
   }
 }
