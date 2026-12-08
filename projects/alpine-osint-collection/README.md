@@ -65,6 +65,7 @@ osint sector run tender-shipment 'findtender:stage:tender' --limit 20
 osint sector run automation 'n8n:workflows' --limit 20
 osint sector run os-emulators 'qemu:inventory' --limit 20
 osint sector run virtual-machines 'libvirt:inventory' --limit 20
+osint sector run text-analysis 'google-nlp:This is an example sentence.' --limit 5
 osint sector run datasets 'census:2023/acs/acs5|NAME,B01003_001E|state:*' --limit 10
 osint sector run maps-geolocation-transport 'fema:state:TX' --limit 10
 osint sector run datasets 'noaa:datasets' --limit 10
@@ -209,3 +210,6 @@ Arrow IPC conversion: install the optional PyArrow package and use `arrow:INPUT.
 
 
 Local virtualization inventory: `qemu:inventory` reports QEMU binary versions and supported machine types without launching a guest. `libvirt:inventory` uses only the local `qemu:///system` connection and returns version, host resource summary and aggregate domain count; guest names and VM lifecycle operations are excluded.
+
+
+Google Cloud Natural Language: set `GOOGLE_CLOUD_LANGUAGE_API_KEY` to enable `google-nlp:TEXT`. The adapter sends up to 10,000 UTF-8 bytes to Google Cloud and returns sentiment scores only. It does not return sentence text or entities; do not submit personal/sensitive data or use it to score private individuals.
