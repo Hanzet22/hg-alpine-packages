@@ -759,8 +759,8 @@ def _local(cap,q,n):
             if len(infos)>10000: raise RuntimeError("ZIP central directory exceeds the 10,000-entry metadata limit")
             entries=[]
             for info in infos[:n]:
-                name=re.sub(r"[\\x00-\\x1f\\x7f]","?",info.filename)[:240]
-                parts=Path(name).parts
+                name=re.sub(r"[\x00-\x1f\x7f]","?",info.filename)[:240]
+                parts=name.replace("\\","/").split("/")
                 entries.append({"name":name,"bytes":info.file_size,"compressed_bytes":info.compress_size,"compression":info.compress_type,"directory":info.is_dir(),"encrypted":bool(info.flag_bits&1),"path_traversal_name":name.startswith("/") or ".." in parts})
             total_uncompressed=sum(info.file_size for info in infos)
             return [{"file":p.name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"archive_format":"ZIP","entry_count":len(infos),"total_uncompressed_bytes":total_uncompressed,"entries":entries,"entries_truncated":len(infos)>n,"note":"central-directory metadata only; no archive entry is extracted or executed"}]
