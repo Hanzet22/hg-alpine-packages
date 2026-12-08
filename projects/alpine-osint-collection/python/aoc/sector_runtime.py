@@ -140,6 +140,24 @@ def _spdx_search(query,n):
     matches.sort(key=lambda row:(row.get("licenseId","").casefold()!=needle,row.get("licenseId","").casefold()))
     return "SPDX License List JSON",url,{"license_list_version":payload.get("licenseListVersion"),"total_licenses":len(licenses),"match_count":len(matches),"results":matches[:_limit(n)],"note":"license identifiers and summary metadata only; this does not determine legal compatibility or replace review of the full license text"}
  
+def _scorecard_lookup(query):
+    match=re.fullmatch(r"([A-Za-z0-9_.-]{1,100})/([A-Za-z0-9_.-]{1,100})",query.strip())
+    if not match: raise RuntimeError("use scorecard:OWNER/REPOSITORY for a public GitHub repository")
+    owner,repo=match.groups()
+    if owner in {".",".."} or repo in {".",".."}:
+        raise RuntimeError("provide a valid GitHub owner/repository pair")
+    url="https://api.scorecard.dev/projects/"+urllib.parse.quote("github.com/"+owner+"/"+repo,safe="/.")
+    payload=_json(url)
+    if not isinstance(payload,dict): raise RuntimeError("OpenSSF Scorecard returned an unexpected response")
+    project=payload.get("repo",{}) if isinstance(payload.get("repo"),dict) else {}
+    scorecard=payload.get("scorecard",{}) if isinstance(payload.get("scorecard"),dict) else {}
+    checks=[]
+    for item in payload.get("checks",[]) if isinstance(payload.get("checks"),list) else []:
+        if not isinstance(item,dict): continue
+        documentation=item.get("documentation",{}) if isinstance(item.get("documentation"),dict) else {}
+        checks.append({key:item[key] for key in ("name","score","reason","details") if key in item} | {"documentation":{key:documentation[key] for key in ("url","short") if key in documentation}})
+    return "OpenSSF Scorecard public results API",url,[{"repository":project.get("name"),"analyzed_commit":project.get("commit"),"scan_date":payload.get("date"),"scorecard_version":scorecard.get("version"),"scorecard_engine_commit":scorecard.get("commit"),"aggregate_score":payload.get("score"),"checks":checks,"interpretation":"heuristic supply-chain signals, not a security verdict; weekly public scans omit selected cost-intensive checks"}]
+
 def _census_search(query,n):
     fields=query.split("|")
     if len(fields) not in (3,4): raise RuntimeError("use census:DATASET|VARIABLES|FOR[,IN]")
@@ -917,6 +935,7 @@ def _remote(cap,q,n):
         return "CISA KEV public catalog",u,[x for x in rows if q.casefold() in json.dumps(x).casefold()][:n]
     if cap=="osv":
         if q.strip().lower().startswith("spdx:"): return _spdx_search(q.strip()[len("spdx:"):],n)
+        if q.strip().lower().startswith("scorecard:"): return _scorecard_lookup(q.strip()[len("scorecard:"):])
         if q.strip().lower().startswith(("nvd:","cve:")): return _nvd_search(q.strip(),n)
         body=json.dumps({"package":{"name":q,"ecosystem":"PyPI"}}).encode()
         u="https://api.osv.dev/v1/query"
