@@ -32,9 +32,11 @@
       "local-storage-or-export"
     ],
     "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
-    "source_reference_ids": [],
-    "source_discovery": "not-yet-reviewed"
+    "adapter_porting": "existing-adapters-only; source references mapped but new adapters not implemented",
+    "source_reference_ids": [
+      "email-rfc-standards"
+    ],
+    "source_discovery": "references-attached"
   },
   "documentation_reference_ids": [
     "doc-emails-1",

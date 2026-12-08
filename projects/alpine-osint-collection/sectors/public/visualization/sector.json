@@ -30,10 +30,11 @@
       "local-storage-or-export"
     ],
     "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "adapter_porting": "existing-adapters-only; source references mapped but new adapters not implemented",
     "source_reference_ids": [
       "geoboundaries-api",
-      "natural-earth"
+      "natural-earth",
+      "vega-lite"
     ],
     "source_discovery": "references-attached"
   },
