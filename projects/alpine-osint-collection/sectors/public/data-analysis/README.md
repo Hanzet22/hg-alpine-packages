@@ -32,6 +32,9 @@ See `data/provider-porting.json` for source scope, authentication, licensing not
 
 ## Documentation references
 
+- [DuckDB Python API](https://duckdb.org/docs/1.4/clients/python/overview.html) — Optional local in-memory analytical engine.
+- [DuckDB CSV Import](https://duckdb.org/docs/1.4/data/csv/overview.html) — CSV schema inference and import behavior.
+
 - [Python sqlite3 / DB-API documentation](https://docs.python.org/3/library/sqlite3.html) — Python sqlite3 interface for local SQLite databases, SQL queries, transactions, and DB-API 2.0.
 
 These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
@@ -39,5 +42,7 @@ These references describe APIs, standards, formats, libraries, or policies. They
 ## Porting notes
 
 This module is part of the public sector tree. The data-analysis sector performs local CSV profiling on files up to 5 MiB. It returns schema, inferred column types, null/distinct counts, numeric min/max/mean/median/standard deviation, and duplicate-row counts. Raw row values are never returned or uploaded.
+
+Optional DuckDB usage: install the `duckdb` Python package and run `osint sector run data-analysis 'duckdb:/path/to/data.csv' --limit 20`. It reads one exact local CSV up to 5 MiB, returns aggregate column statistics, and does not accept arbitrary SQL or return raw rows.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.
