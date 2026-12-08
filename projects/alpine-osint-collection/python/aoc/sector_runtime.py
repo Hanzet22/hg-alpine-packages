@@ -741,9 +741,9 @@ def _local(cap,q,n):
     if cap=="image":
         p=Path(q).expanduser()
         if not p.is_file() or p.stat().st_size>MAX_BYTES: raise RuntimeError("provide one local image up to 5 MiB")
-        b=p.read_bytes(); dims=None
-        if b.startswith(b"\\x89PNG\\r\\n\\x1a\\n") and len(b)>=24: dims={"width":int.from_bytes(b[16:20],"big"),"height":int.from_bytes(b[20:24],"big")}
-        elif b[:2]==b"\\xff\\xd8":
+        b=p.read_bytes(); dims=None; metadata={}; reader="built-in image header parser"
+        if b.startswith(b"\x89PNG\r\n\x1a\n") and len(b)>=24: dims={"width":int.from_bytes(b[16:20],"big"),"height":int.from_bytes(b[20:24],"big")}
+        elif b[:2]==b"\xff\xd8":
             i=2
             while i+9<len(b):
                 if b[i]!=255: i+=1; continue
@@ -751,7 +751,23 @@ def _local(cap,q,n):
                 if marker in (192,193,194,195,197,198,199,201,202,203,205,206,207): dims={"height":int.from_bytes(b[i+5:i+7],"big"),"width":int.from_bytes(b[i+7:i+9],"big")}; break
                 if size<2: break
                 i+=2+size
-        return [{"file":p.name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"dimensions":dims,"note":"local non-biometric image metadata only"}]
+        exiftool=shutil.which("exiftool")
+        if exiftool:
+            try:
+                result=subprocess.run([exiftool,"-j","-n","-G1",str(p.resolve())],capture_output=True,text=True,timeout=10,check=False)
+            except subprocess.TimeoutExpired:
+                raise RuntimeError("ExifTool exceeded the 10-second local processing limit") from None
+            if result.returncode!=0: raise RuntimeError("ExifTool could not read the supplied image")
+            try: parsed=json.loads(result.stdout)
+            except json.JSONDecodeError: raise RuntimeError("ExifTool returned invalid JSON metadata") from None
+            if isinstance(parsed,list) and parsed and isinstance(parsed[0],dict):
+                allowed={"FileType","MIMEType","ImageWidth","ImageHeight","Orientation","Make","Model","LensModel","Software","ColorSpace","Compression","Megapixels","Duration","FrameRate"}
+                for key,value in parsed[0].items():
+                    name=key.rsplit(":",1)[-1]
+                    if name in allowed and isinstance(value,(str,int,float,bool)):
+                        metadata[name]=str(value)[:200] if isinstance(value,str) else value
+                reader="ExifTool (GPS, serial numbers, owner names, comments and file paths omitted)"
+        return [{"file":p.name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"dimensions":dims,"metadata_reader":reader,"metadata":metadata,"note":"local non-biometric image metadata only; sensitive location and identity fields are excluded"}]
     if cap=="web":
         u=urllib.parse.urlparse(q)
         if u.scheme!="https" or not u.hostname: raise RuntimeError("requires HTTPS URL for a domain you own or are authorized to assess")
