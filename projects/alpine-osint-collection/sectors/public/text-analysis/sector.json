@@ -30,16 +30,18 @@
       "local-storage-or-export"
     ],
     "existing_adapters": [
-      "local-text-profiler"
+      "local-text-profiler",
+      "google-cloud-sentiment"
     ],
-    "adapter_porting": "Local text profiling includes sentence/paragraph counts, lexical diversity, n-grams and privacy-safe contact-pattern counts",
+    "adapter_porting": "Local text profiling and optional Google Cloud Natural Language sentiment-only analysis are implemented",
     "source_reference_ids": [],
     "source_discovery": "not-yet-reviewed"
   },
   "documentation_reference_ids": [
-    "doc-text-analysis-1"
+    "doc-text-analysis-1",
+    "doc-text-google-language"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "The text-analysis sector processes inline text or a local text file up to 5 MiB. It returns counts, lexical diversity, average word length, top terms/bigrams/trigrams and counts of email/URL/phone-like patterns without extracting contact values."
+  "implementation_note": "The text-analysis sector processes inline text or a local text file up to 5 MiB. It returns counts, lexical diversity, average word length, top terms/bigrams/trigrams and counts of email/URL/phone-like patterns without extracting contact values. Optional `google-nlp:TEXT` sends user-supplied text to Google Cloud for sentiment-only scoring, capped at 10,000 UTF-8 bytes. Sentence text and entity extraction are excluded; email/private-key patterns are blocked."
 }
