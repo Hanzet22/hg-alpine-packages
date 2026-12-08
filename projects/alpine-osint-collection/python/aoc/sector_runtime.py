@@ -205,7 +205,7 @@ def _remote(cap,q,n):
                 raise RuntimeError("Common Crawl collection list is unavailable")
             collection=collections[0]["id"]
         pathpart=parsed.path or "/"
-        params={"url":host+(pathpart if pathpart!="/" else ""),"output":"json","filter":["status:200","mime:text/html"],"limit":_limit(n)}
+        params={"url":host+(pathpart if pathpart!="/" else ""),"output":"json","filter":"status:200","limit":_limit(n)}
         if pathpart!="/": params["matchType"]="prefix"
         else: params["matchType"]="domain"
         u=_url("https://index.commoncrawl.org/"+collection+"-index",params)
@@ -259,13 +259,13 @@ def _remote(cap,q,n):
         headers={"User-Agent":UA}
         contact=os.getenv("CROSSREF_MAILTO") or os.getenv("AOC_CONTACT_EMAIL")
         if contact:
-            if not re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+",contact):
+            if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+",contact):
                 raise RuntimeError("CROSSREF_MAILTO must be a valid contact email address")
             headers["User-Agent"]=UA+" mailto:"+contact
         fields="DOI,title,author,published,container-title,type,URL,is-referenced-by-count,license,created,updated"
         if query.lower().startswith("doi:"):
             doi=query.split(":",1)[1].strip()
-            if not re.fullmatch(r"10\\.\\d{4,9}/[^\\s]+",doi):
+            if not re.fullmatch(r"10\.\d{4,9}/[^\s]+",doi):
                 raise RuntimeError("Crossref DOI query must use doi:10.xxxx/suffix")
             u="https://api.crossref.org/works/"+urllib.parse.quote(doi,safe="")
             message=_json(u,headers=headers).get("message",{})
