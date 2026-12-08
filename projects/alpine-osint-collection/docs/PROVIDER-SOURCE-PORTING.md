@@ -18,7 +18,7 @@ Seven restricted identity/credential/contact/deception taxonomy modules remain d
 
 ## Current source mapping
 
-The machine-readable registry is `data/provider-porting.json`. At the current branch checkpoint it records **73 source records** across **43 public sectors**: **72 executable adapter integrations** and **one reference-only source**. No provider is Production-approved. The two newest environmental integrations are NASA EONET v3 and USGS Water Data OGC API; both are exposed as bounded, read-only collection/event catalogue selectors through the maps/geolocation/transport runtime. Their outputs are public natural-event metadata or water-data collection metadata, not person-level location records.
+The machine-readable registry is `data/provider-porting.json`. At the current branch checkpoint it records **74 source records** across **43 public sectors**: **73 executable adapter integrations** and **one reference-only source**. No provider is Production-approved. The two newest environmental integrations are NASA EONET v3 and USGS Water Data OGC API; both are exposed as bounded, read-only collection/event catalogue selectors through the maps/geolocation/transport runtime. Their outputs are public natural-event metadata or water-data collection metadata, not person-level location records.
 
 ## Coverage and maturity
 
@@ -35,3 +35,15 @@ osint sector run science 'eurostat:nama_10_gdp|geo=DE|since=2020|until=2024' --l
 ```
 
 The default geography is European aggregate data and the default period is the latest five time positions. Explicit geography is limited to a single validated code; `geoLevel` is restricted to `aggregate` or `country`. Time windows require both start and end years and are capped at ten years, or `last=1..10`. Fine-grained NUTS selectors and microdata are not exposed. Responses must be valid JSON-stat datasets and remain subject to the shared 5 MiB response cap. Dataset-specific reuse conditions and source/update metadata must be retained.
+
+
+## Macrostrat Public Geoscience API
+
+The science sector exposes Macrostrat API v2 for bounded geological-column searches and allowlisted lexicon dictionaries:
+
+```sh
+osint sector run science 'macrostrat:columns|interval_name=Permian|lith_type=carbonate' --limit 10
+osint sector run science macrostrat:defs:lithologies --limit 10
+```
+
+Column filters are restricted to chronostratigraphic interval, age, lithology and environment. Coordinate/location selectors are intentionally unavailable. Returned records are capped at 1-50 and retain Macrostrat's CC-BY 4.0 attribution and source references.
