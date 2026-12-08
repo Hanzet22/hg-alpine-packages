@@ -29,17 +29,21 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "existing_adapters": [
+      "open-contracting-data",
+      "find-tender-uk"
+    ],
+    "adapter_porting": "Open Contracting Data Registry release datasets and UK Find a Tender public OCDS release-package API are implemented",
     "source_reference_ids": [
       "open-contracting-data"
     ],
     "source_discovery": "references-attached"
   },
   "documentation_reference_ids": [
-    "doc-tender-shipment-1"
+    "doc-tender-shipment-1",
+    "doc-tender-find-tender"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public procurement notices and aggregate logistics statistics. Avoid sensitive live shipment tracking or operational route targeting.",
-  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
+  "implementation_note": "The sector supports Open Contracting Data Registry publication discovery and bounded OCDS release downloads, plus UK Find a Tender feed/stage/update-window/notice/OCID lookups. The scope is public procurement notices and aggregate data only; live shipment tracking and private submissions are excluded."
 }
