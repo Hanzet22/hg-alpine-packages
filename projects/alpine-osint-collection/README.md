@@ -63,6 +63,8 @@ osint sector run files 'arrow:/path/to/input.csv|/path/to/output.arrow' --limit 
 osint sector run data-analysis 'duckdb:/path/to/data.csv' --limit 20
 osint sector run tender-shipment 'findtender:stage:tender' --limit 20
 osint sector run automation 'n8n:workflows' --limit 20
+osint sector run os-emulators 'qemu:inventory' --limit 20
+osint sector run virtual-machines 'libvirt:inventory' --limit 20
 osint sector run datasets 'census:2023/acs/acs5|NAME,B01003_001E|state:*' --limit 10
 osint sector run maps-geolocation-transport 'fema:state:TX' --limit 10
 osint sector run datasets 'noaa:datasets' --limit 10
@@ -204,3 +206,6 @@ Automation: set `N8N_API_KEY` and optionally `AOC_N8N_URL` (default `http://127.
 
 
 Arrow IPC conversion: install the optional PyArrow package and use `arrow:INPUT.csv|OUTPUT.arrow` from either `files` or `data-analysis`. It reads one local CSV up to 5 MiB, caps output dimensions, creates a new `.arrow` file beside the input, and refuses overwrites and symlink targets.
+
+
+Local virtualization inventory: `qemu:inventory` reports QEMU binary versions and supported machine types without launching a guest. `libvirt:inventory` uses only the local `qemu:///system` connection and returns version, host resource summary and aggregate domain count; guest names and VM lifecycle operations are excluded.
