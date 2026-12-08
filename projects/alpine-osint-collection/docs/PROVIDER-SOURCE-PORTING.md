@@ -4,8 +4,8 @@ This registry separates source discovery from adapter implementation and Product
 
 ## Status semantics
 
-- `implemented-existing`: an adapter already exists in this repository; this does not certify runtime health or Production approval.
-- `reference-only`: authoritative provider/API/data documentation is mapped, but no adapter is claimed.
+- `implemented-existing`: an adapter is present in the repository; runtime health and Production approval are not implied.
+- `reference-only`: authoritative provider/API/data documentation is mapped, but no executable adapter is claimed.
 - `production_status: not-assessed`: authentication, rate limits, licensing, privacy, retention, geographic coverage and operational behavior still require review.
 
 ## Porting boundaries
@@ -18,12 +18,8 @@ Seven restricted identity/credential/contact/deception taxonomy modules remain d
 
 ## Current source mapping
 
-The registry now contains **53 source records** across **43 public sectors**: **6 existing adapters** and **47 reference-only sources**. No provider is Production-approved.
+The machine-readable registry is `data/provider-porting.json`. At the current branch checkpoint it records **72 source records** across **43 public sectors**: **71 executable adapter integrations** and **one reference-only source**. No provider is Production-approved. The two newest environmental integrations are NASA EONET v3 and USGS Water Data OGC API; both are exposed as bounded, read-only collection/event catalogue selectors through the maps/geolocation/transport runtime. Their outputs are public natural-event metadata or water-data collection metadata, not person-level location records.
 
-The additional source families in this pass cover Matrix public room-directory metadata; email protocol standards; local image and file analysis; privacy self-defense guidance; visualization; authorized workflow and browser automation; NFT catalogue metadata; local SQL and columnar data tooling; OS emulation; and authorized virtualization management.
+## Coverage and maturity
 
-## Coverage
-
-The machine-readable registry is `data/provider-porting.json`. Its `sector_coverage` array records mapped source references. Absence of a provider entry means a sector remains taxonomy/documentation-only. Reference-only records are not executable adapters.
-
-This pass completes source-reference mapping for all **43 public taxonomy sectors**. It does not implement the 47 reference-only adapters, validate endpoints, approve licenses, run smoke tests, or mark any source Production-ready.
+The `sector_coverage` array records mapped source references. Absence of a provider entry means a sector remains taxonomy/documentation-only. Reference-only records are not executable adapters. Executable wiring is not endpoint validation, license approval, or Production readiness. Runtime validation and smoke tests remain separate release gates and must not be inferred from registry counts.
