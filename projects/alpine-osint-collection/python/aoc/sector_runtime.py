@@ -886,6 +886,53 @@ def _remote(cap,q,n):
         if q.strip().lower().startswith(("nvd:","cve:")): return _nvd_search(q.strip(),n)
         u=_url("https://api.github.com/search/repositories",{"q":q,"per_page":_limit(n),"sort":"updated"})
         return "GitHub REST API",u,_json(u,headers={"Accept":"application/vnd.github+json"}).get("items",[])
+    if cap=="crossref" and q.strip().lower().startswith("macrostrat:"):
+        spec=q.strip()[len("macrostrat:"):]
+        if spec.lower().startswith("defs:"):
+            name=spec.split(":",1)[1].strip().lower()
+            allowed_defs={"lithologies","lithology_attributes","environments","intervals","timescales","strat_names","minerals","projects","refs"}
+            if name not in allowed_defs:
+                raise RuntimeError("Macrostrat definitions are limited to lithologies, lithology_attributes, environments, intervals, timescales, strat_names, minerals, projects, or refs")
+            url="https://macrostrat.org/api/v2/defs/"+name
+            payload=_json(url,headers={"Accept":"application/json"})
+        else:
+            parts=[part.strip() for part in spec.split("|")]
+            route=parts[0].split(":",1)[0].lower() if parts else ""
+            if route!="columns":
+                raise RuntimeError("use macrostrat:columns|interval_name=Permian|lith_type=carbonate or macrostrat:defs:lithologies")
+            filters={}
+            allowed={"interval_name","age","age_top","age_bottom","lith","lith_type","lith_class","environ","environ_type","environ_class","status_code"}
+            for part in parts[1:]:
+                key,sep,value=part.partition("=")
+                key=key.strip().lower(); value=value.strip()
+                if not sep or key not in allowed or key in filters or not value or len(value)>80:
+                    raise RuntimeError("Macrostrat column filters allow one each of interval_name, age, age_top, age_bottom, lith, lith_type, lith_class, environ, environ_type, environ_class, or status_code")
+                filters[key]=value
+            if not filters:
+                raise RuntimeError("Macrostrat columns require at least one bounded geology filter; coordinate and location queries are not exposed")
+            if ("age_top" in filters) != ("age_bottom" in filters):
+                raise RuntimeError("Macrostrat age_top and age_bottom must be supplied together")
+            for key in ("age","age_top","age_bottom"):
+                if key in filters:
+                    try: number=float(filters[key])
+                    except ValueError: raise RuntimeError("Macrostrat age filters must be numeric") from None
+                    if not 0<=number<=4600: raise RuntimeError("Macrostrat age filters must be between 0 and 4600 Ma")
+            if "age_top" in filters and float(filters["age_top"])>=float(filters["age_bottom"]):
+                raise RuntimeError("Macrostrat age_top must be younger than age_bottom")
+            if filters.get("status_code","active") not in {"active","in process","obsolete"}:
+                raise RuntimeError("Macrostrat status_code must be active, in process, or obsolete")
+            filters["response"]="short"; filters["format"]="json"
+            url=_url("https://macrostrat.org/api/v2/columns",filters)
+            payload=_json(url,headers={"Accept":"application/json"})
+        if not isinstance(payload,dict) or "success" not in payload:
+            raise RuntimeError("Macrostrat returned an unexpected API response")
+        result=payload.get("success",{})
+        if isinstance(result,dict) and isinstance(result.get("data"),list):
+            records=result["data"]
+            result["data"]=records[:_limit(n)]
+            result["returned_records"]=min(len(records),_limit(n))
+            result["source_record_count"]=len(records)
+        return "Macrostrat public geology API v2",url,{"response":payload,"license":"CC-BY 4.0","note":"public geological reference data; coordinate filters are not exposed; cite Macrostrat and record-level source references"}
     if cap=="crossref" and q.strip().lower().startswith("eurostat:"):
         spec=q.strip()[len("eurostat:"):]
         parts=[part.strip() for part in spec.split("|")]
