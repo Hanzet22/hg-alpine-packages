@@ -224,3 +224,37 @@ def test_public_data_adapters_are_registered():
     assert entries["usgs-earthquake-catalog"]["access"]["adapter"] == "usgs-earthquake.events"
     assert entries["world-bank-open-data"]["access"]["integration_status"] == "implemented"
     assert entries["world-bank-open-data"]["access"]["adapter"] == "world-bank.indicator"
+
+
+def test_package_policy_and_full_sector_taxonomy_are_shipped():
+    project_root = Path(__file__).parents[1]
+    policy = json.loads((project_root / "data" / "safety-policy.json").read_text(encoding="utf-8"))
+    sectors = json.loads((project_root / "data" / "sectors.json").read_text(encoding="utf-8"))
+
+    assert policy["default_mode"] == "conservative"
+    assert policy["catalog_presence_is_authorization"] is False
+    assert policy["execution_default"] == "deny-until-reviewed"
+    assert "private_person_tracking" in policy["prohibited_capabilities"]
+    assert "credential_theft_or_validation" in policy["prohibited_capabilities"]
+    assert policy["policy_document"] == "CoC.md"
+
+    sector_ids = {item["id"] for item in sectors["sectors"]}
+    assert len(sector_ids) >= 40
+    assert {
+        "maps-geolocation-transport", "social-media", "messengers",
+        "domain-ip-links", "image-analysis", "cryptocurrency", "code",
+        "search-engines", "iot", "archives", "fact-checking", "datasets",
+        "science", "passwords", "emails", "ids", "nicknames",
+        "phone-numbers", "automation", "browser-analysis", "files",
+        "real-estate", "company-intelligence", "brand-trademark",
+        "data-analysis", "toolkits",
+    } <= sector_ids
+    assert all(item["default_state"] == "review-required" for item in sectors["sectors"])
+    assert (project_root / "CoC.md").is_file()
+
+
+def test_apkbuild_installs_policy_and_sector_metadata():
+    apkbuild = (Path(__file__).parents[3] / "aports" / "testing" / "alpine-osint-collection" / "APKBUILD").read_text(encoding="utf-8")
+    assert 'data/sectors.json" "$pkgdir/usr/share/aoc/sectors.json"' in apkbuild
+    assert 'data/safety-policy.json" "$pkgdir/usr/share/aoc/safety-policy.json"' in apkbuild
+    assert 'CoC.md" "$pkgdir/usr/share/doc/$pkgname/CoC.md"' in apkbuild
