@@ -1129,6 +1129,22 @@
       "license": "USGS data-use and attribution guidance applies; review collection-specific metadata and source terms before redistribution.",
       "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "eurostat-statistics-api",
+      "name": "Eurostat Statistics API (JSON-stat 2.0)",
+      "sector_ids": [
+        "science",
+        "datasets"
+      ],
+      "kind": "aggregate-european-statistical-data",
+      "base_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data",
+      "docs": "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started/api",
+      "scope": "Read-only public statistical datasets in JSON-stat 2.0 format. Adapter defaults to European aggregate geography and the latest five time periods; explicit country filters and periods are bounded to at most ten years. NUTS regional granularity and individual/microdata access are not exposed.",
+      "authentication": "Public API; no API key or account required",
+      "license": "Eurostat dataset-specific reuse conditions and European Commission reuse notices apply; preserve source, update and dataset metadata.",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
