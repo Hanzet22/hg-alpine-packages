@@ -1046,6 +1046,18 @@
       "license_note": "libvirt is licensed under LGPL-2.1-or-later; inspect third-party component licenses.",
       "safety_rationale": "The adapter never exposes guest names, disks, snapshots or console output and never performs VM lifecycle operations.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-text-google-language",
+      "sector_id": "text-analysis",
+      "source_name": "Google Cloud Natural Language API — analyzeSentiment",
+      "url": "https://language.googleapis.com/v1/documents:analyzeSentiment",
+      "documentation_url": "https://docs.cloud.google.com/natural-language/docs/reference/rest/v1/documents/analyzeSentiment",
+      "scope": "Opt-in sentiment scores for user-supplied plain text only; AOC does not request entities, sentence content or person profiles.",
+      "access_expectation": "GOOGLE_CLOUD_LANGUAGE_API_KEY in X-Goog-Api-Key header; Google Cloud billing, supported-language and quota constraints apply.",
+      "license_note": "Google Cloud API terms, pricing and data processing terms apply; text must be authorized for cloud processing.",
+      "safety_rationale": "The adapter is explicitly opt-in, limits text to 10,000 UTF-8 bytes, blocks obvious email/private-key patterns, returns scores only and excludes entity extraction or sensitive-trait inference.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -1090,7 +1102,8 @@
     {
       "sector_id": "text-analysis",
       "reference_ids": [
-        "doc-text-analysis-1"
+        "doc-text-analysis-1",
+        "doc-text-google-language"
       ],
       "status": "documented"
     },
