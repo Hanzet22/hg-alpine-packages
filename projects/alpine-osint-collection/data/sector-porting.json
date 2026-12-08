@@ -12,10 +12,10 @@
     "provider_adapters_existing": 6,
     "documented_sectors": 50,
     "documentation_references": 52,
-    "provider_source_records": 23,
-    "sectors_with_provider_records": 15,
+    "provider_source_records": 38,
+    "sectors_with_provider_records": 31,
     "existing_adapters": 6,
-    "reference_only_providers": 17,
+    "reference_only_providers": 32,
     "production_approved_providers": 0
   },
   "status_legend": {
@@ -51,6 +51,7 @@
         "nws",
         "usgs-earthquake",
         "open-meteo",
+        "openfema",
         "gbif"
       ],
       "provider_source_state": "source-mapped-not-implemented"
@@ -71,8 +72,11 @@
         "doc-social-media-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "bluesky-public-api",
+        "mastodon-public-api"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "messengers",
@@ -134,8 +138,10 @@
         "doc-text-analysis-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "google-cloud-language"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "audio",
@@ -154,8 +160,11 @@
         "doc-audio-2"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "openverse",
+        "musicbrainz"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "video",
@@ -173,8 +182,10 @@
         "doc-video-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "openverse"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "image-search",
@@ -192,8 +203,10 @@
         "doc-image-search-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "openverse"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "image-analysis",
@@ -258,7 +271,8 @@
       "provider_ids": [
         "cisa-kev",
         "osv-api",
-        "github-rest"
+        "github-rest",
+        "nvd-api"
       ],
       "provider_source_state": "source-mapped-not-implemented"
     },
@@ -278,8 +292,11 @@
         "doc-search-engines-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "gdelt-docs",
+        "common-crawl-index"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "iot",
@@ -297,8 +314,10 @@
         "doc-iot-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "nvd-api"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "archives",
@@ -318,8 +337,10 @@
         "doc-archives-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "internet-archive-cdx"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "fact-checking",
@@ -339,8 +360,10 @@
         "doc-fact-checking-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "google-fact-check"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "datasets",
@@ -375,9 +398,15 @@
         "usgs-earthquake",
         "world-bank",
         "open-meteo",
+        "sec-edgar",
         "census-api",
         "openfema",
         "cisa-kev",
+        "openalex",
+        "crossref",
+        "gbif",
+        "open-contracting",
+        "find-tender-uk",
         "data-gov-v4",
         "ckan-action-api",
         "govinfo-api",
@@ -412,6 +441,7 @@
         "openalex",
         "crossref",
         "gbif",
+        "data-gov-v4",
         "govinfo-api"
       ],
       "provider_source_state": "source-mapped-not-implemented"
@@ -566,8 +596,10 @@
         "doc-language-translation-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "deepl-api"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "noosint",
@@ -628,8 +660,11 @@
         "doc-web-capture-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "internet-archive-cdx",
+        "common-crawl-index"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "automation",
@@ -749,7 +784,8 @@
       ],
       "documentation_state": "documented",
       "provider_ids": [
-        "govinfo-api"
+        "govinfo-api",
+        "gdelt-docs"
       ],
       "provider_source_state": "source-mapped-not-implemented"
     },
@@ -797,8 +833,10 @@
         "doc-real-estate-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "hud-user-data"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "company-intelligence",
@@ -840,8 +878,10 @@
         "doc-advertising-intelligence-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "meta-ads-library"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "bank-intelligence",
@@ -859,8 +899,10 @@
         "doc-bank-intelligence-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "fdic-bankfind"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "brand-trademark",
@@ -929,8 +971,10 @@
         "doc-commerce-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "open-food-facts"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "movies",
@@ -1076,8 +1120,10 @@
         "doc-toolkits-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "nvd-api"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "maintainer-projects",
