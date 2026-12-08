@@ -806,6 +806,30 @@
       "license_note": "ExifTool license and distribution conditions apply; user-provided image rights remain with their owners.",
       "safety_rationale": "AOC allowlists non-sensitive technical tags and omits GPS coordinates, serial numbers, owner names, comments and file paths to reduce privacy exposure.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-audio-ffprobe",
+      "sector_id": "audio",
+      "source_name": "FFprobe Documentation",
+      "url": "https://ffmpeg.org/ffprobe.html",
+      "documentation_url": "https://ffmpeg.org/ffprobe.html",
+      "scope": "Local inspection of media container and stream metadata including format, codecs, dimensions, frame rate, sample rate and channel layout.",
+      "access_expectation": "Optional local ffprobe executable; no network service or credentials are required.",
+      "license_note": "FFmpeg/FFprobe licensing and distribution conditions apply; source media rights remain with the user or rights holder.",
+      "safety_rationale": "AOC only returns technical stream metadata and excludes embedded tags, GPS, creator identity, transcripts, biometric recognition and media content.",
+      "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-video-ffprobe",
+      "sector_id": "video",
+      "source_name": "FFprobe Documentation",
+      "url": "https://ffmpeg.org/ffprobe.html",
+      "documentation_url": "https://ffmpeg.org/ffprobe.html",
+      "scope": "Local inspection of media container and stream metadata including format, codecs, dimensions, frame rate, sample rate and channel layout.",
+      "access_expectation": "Optional local ffprobe executable; no network service or credentials are required.",
+      "license_note": "FFmpeg/FFprobe licensing and distribution conditions apply; source media rights remain with the user or rights holder.",
+      "safety_rationale": "AOC only returns technical stream metadata and excludes embedded tags, GPS, creator identity, transcripts, biometric recognition and media content.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -856,14 +880,16 @@
       "sector_id": "audio",
       "reference_ids": [
         "doc-audio-1",
-        "doc-audio-2"
+        "doc-audio-2",
+        "doc-audio-ffprobe"
       ],
       "status": "documented"
     },
     {
       "sector_id": "video",
       "reference_ids": [
-        "doc-video-1"
+        "doc-video-1",
+        "doc-video-ffprobe"
       ],
       "status": "documented"
     },
