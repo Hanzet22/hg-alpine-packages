@@ -1069,6 +1069,36 @@
       "license": "OpenSSF Scorecard public API data is licensed under CDLA Permissive 2.0; review upstream notices",
       "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "who-afro-regional-data-hub",
+      "name": "WHO AFRO Regional Data Hub Public API",
+      "sector_ids": [
+        "science"
+      ],
+      "kind": "aggregate-public-health-indicator-data",
+      "base_url": "https://data.afro.who.int/api",
+      "docs": "https://data.afro.who.int/guides/api",
+      "scope": "Read-only search of the public indicator catalogue and bounded JSON retrieval of aggregate WHO African Region health indicators by dataset, indicator and supported reporting period. No patient-level or individual health records are queried.",
+      "authentication": "Public anonymous API; no key or account",
+      "license": "Dataset-specific source and catalogue licences apply; cite the Data Hub and source attribution carried by each dataset",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "usaspending-award-search-api",
+      "name": "USAspending.gov Award Search API",
+      "sector_ids": [
+        "tender-shipment"
+      ],
+      "kind": "public-federal-award-metadata",
+      "base_url": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
+      "docs": "https://api.usaspending.gov/docs/endpoints",
+      "scope": "Bounded read-only keyword search of public U.S. federal award records. Returns award IDs, descriptions, dates, amounts and agency metadata; recipient names and individual-recipient searches are excluded.",
+      "authentication": "Public API; no authorization required",
+      "license": "USAspending.gov data and source agency terms apply; preserve source attribution and dataset caveats",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1335,7 +1365,8 @@
         "crossref",
         "gbif",
         "data-gov-v4",
-        "govinfo-api"
+        "govinfo-api",
+        "who-afro-regional-data-hub"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
@@ -1369,7 +1400,8 @@
         "open-contracting",
         "find-tender-uk",
         "ckan-action-api",
-        "data-gov-v4"
+        "data-gov-v4",
+        "usaspending-award-search-api"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
@@ -1437,8 +1469,8 @@
     }
   ],
   "totals": {
-    "provider_records": 68,
-    "executable_integrations": 67,
+    "provider_records": 70,
+    "executable_integrations": 69,
     "reference_only": 1,
     "production_approved": 0
   }
