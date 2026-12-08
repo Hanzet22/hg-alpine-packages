@@ -794,6 +794,18 @@
       "license_note": "Review each provider's terms, attribution requirements and dataset-level license before redistribution.",
       "safety_rationale": "Public environmental, hazard, weather or country-aggregate information only; no private-person tracking or individual profiling.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-image-analysis-2",
+      "sector_id": "image-analysis",
+      "source_name": "ExifTool Documentation",
+      "url": "https://exiftool.org/",
+      "documentation_url": "https://exiftool.org/",
+      "scope": "Local extraction of image and file metadata, including technical image dimensions, format, camera and lens model tags.",
+      "access_expectation": "Optional local executable; no external service credentials or upload required.",
+      "license_note": "ExifTool license and distribution conditions apply; user-provided image rights remain with their owners.",
+      "safety_rationale": "AOC allowlists non-sensitive technical tags and omits GPS coordinates, serial numbers, owner names, comments and file paths to reduce privacy exposure.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -865,7 +877,8 @@
     {
       "sector_id": "image-analysis",
       "reference_ids": [
-        "doc-image-analysis-1"
+        "doc-image-analysis-1",
+        "doc-image-analysis-2"
       ],
       "status": "documented"
     },
