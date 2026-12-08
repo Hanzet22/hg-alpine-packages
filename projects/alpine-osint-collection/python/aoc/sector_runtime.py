@@ -1303,10 +1303,14 @@ def _local(cap,q,n):
         duplicate_excess=sum(count-1 for count in row_counts.values() if count>1)
         return [{"file":p.name,"bytes":p.stat().st_size,"rows":len(rows),"columns":cols,"duplicate_rows":duplicate_excess,"column_profiles":profiles,"privacy_note":"aggregate statistics only; row values are not returned"}]
     if cap=="password":
-        classes=[r"[a-z]",r"[A-Z]",r"\d",r"[^A-Za-z0-9]"]; count=sum(bool(re.search(x,q)) for x in classes)
-        pool=sum(v for p,v in zip(classes,[26,26,10,33]) if re.search(p,q))
-        entropy=len(q)*math.log2(max(1,pool))
-        return [{"length":len(q),"character_classes":count,"estimated_entropy_bits":round(entropy,1),"assessment":"weak" if len(q)<12 or count<3 else "review uniqueness"}]
+        if not q.strip().lower().startswith("sample:"):
+            raise RuntimeError("use sample:TEST_ONLY_VALUE with a synthetic sample; never paste a real password or credential")
+        sample=q.split(":",1)[1]
+        if not sample: raise RuntimeError("provide a non-empty synthetic sample after sample:")
+        classes=[r"[a-z]",r"[A-Z]",r"\d",r"[^A-Za-z0-9]"]; count=sum(bool(re.search(x,sample)) for x in classes)
+        pool=sum(v for p,v in zip(classes,[26,26,10,33]) if re.search(p,sample))
+        entropy=len(sample)*math.log2(max(1,pool))
+        return [{"length":len(sample),"character_classes":count,"estimated_entropy_bits":round(entropy,1),"assessment":"weak" if len(sample)<12 or count<3 else "review uniqueness","note":"offline estimate on a synthetic sample only; no password validation, reuse checks, remote lookup, cracking or credential testing"}]
     if cap=="redact":
         return [{"redacted":q[:2]+"…"+q[-2:] if len(q)>4 else "••••","sha256_prefix":hashlib.sha256(q.encode()).hexdigest()[:12]}]
     if cap=="aliases":
