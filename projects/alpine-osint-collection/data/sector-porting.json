@@ -1222,7 +1222,9 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "qemu-local-inventory"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-os-emulators-1"
@@ -1231,7 +1233,7 @@
       "provider_ids": [
         "qemu-system-emulation"
       ],
-      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "github",
       "runtime_state": "implemented-unvalidated"
     },
@@ -1245,16 +1247,19 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "libvirt-local-inventory"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
-        "doc-virtual-machines-1"
+        "doc-virtual-machines-1",
+        "doc-virtual-machines-libvirt"
       ],
       "documentation_state": "documented",
       "provider_ids": [
         "libvirt-virtualization-api"
       ],
-      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "github",
       "runtime_state": "implemented-unvalidated"
     },
