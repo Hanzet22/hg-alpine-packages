@@ -30,15 +30,19 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "existing_adapters": [
+      "youtube-data-api",
+      "ffprobe-media-metadata"
+    ],
+    "adapter_porting": "YouTube public video search and optional local ffprobe video/audio stream inspection are implemented",
     "source_reference_ids": [],
     "source_discovery": "not-yet-reviewed"
   },
   "documentation_reference_ids": [
-    "doc-video-1"
+    "doc-video-1",
+    "doc-video-ffprobe"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
+  "implementation_note": "YouTube provides public video metadata search. Local video files can be inspected with file:/path/to/video using optional ffprobe; only container, codec, duration, dimensions, frame rate and audio-stream metadata are returned. No video content, subtitles, face recognition, person tracking or identity inference is performed."
 }
