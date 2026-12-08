@@ -688,6 +688,33 @@ def _local(cap,q,n):
                 results.append({"op":op,"path":target.name,"rows":len(rows),"columns":list(rows[0]) if rows else []})
             else: raise RuntimeError("unsupported workflow step or unreadable local input: "+str(op))
         return [{"workflow":p.name,"steps":results,"execution":"local declarative operations only"}]
+    if cap=="media":
+        kind,sep,filename=q.partition(":")
+        kind=kind.lower()
+        if kind not in {"audio","video"} or not sep: raise RuntimeError("local media query must specify audio:FILE or video:FILE")
+        p=Path(filename).expanduser()
+        if not p.is_file() or p.stat().st_size>MAX_BYTES: raise RuntimeError("provide one local media file up to 5 MiB")
+        base={"file":p.name,"bytes":p.stat().st_size,"mime":mimetypes.guess_type(p.name)[0],"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
+        ffprobe=shutil.which("ffprobe")
+        if not ffprobe:
+            base["metadata_reader"]="ffprobe unavailable"
+            base["note"]="install the ffmpeg package to inspect codec and stream metadata; no media content is uploaded"
+            return [base]
+        entries="format=format_name,duration,size,bit_rate:stream=codec_type,codec_name,profile,width,height,sample_rate,channels,channel_layout,avg_frame_rate,r_frame_rate,pix_fmt,sample_fmt,bits_per_sample,bits_per_raw_sample,level"
+        try:
+            result=subprocess.run([ffprobe,"-v","error","-show_entries",entries,"-of","json",str(p.resolve())],capture_output=True,text=True,timeout=10,check=False)
+        except subprocess.TimeoutExpired:
+            raise RuntimeError("ffprobe exceeded the 10-second local processing limit") from None
+        if result.returncode!=0: raise RuntimeError("ffprobe could not parse the supplied media file")
+        try: parsed=json.loads(result.stdout)
+        except json.JSONDecodeError: raise RuntimeError("ffprobe returned invalid JSON metadata") from None
+        streams=parsed.get("streams",[]) if isinstance(parsed,dict) else []
+        wanted="audio" if kind=="audio" else "video"
+        selected=[{k:v for k,v in item.items() if k in {"codec_type","codec_name","profile","width","height","sample_rate","channels","channel_layout","avg_frame_rate","r_frame_rate","pix_fmt","sample_fmt","bits_per_sample","bits_per_raw_sample","level"}} for item in streams if isinstance(item,dict) and item.get("codec_type") in ({"audio"} if kind=="audio" else {"audio","video"})]
+        if not any(item.get("codec_type")==wanted for item in selected):
+            raise RuntimeError("supplied file does not contain the requested "+kind+" stream")
+        base.update({"metadata_reader":"ffprobe","format":{k:v for k,v in (parsed.get("format") or {}).items() if k in {"format_name","duration","size","bit_rate"}},"streams":selected[:_limit(n)],"note":"local technical media metadata only; embedded tags, GPS, creator identity and media content are not extracted"})
+        return [base]
     if cap=="file":
         p=Path(q).expanduser()
         if not p.is_file() or p.stat().st_size>MAX_BYTES: raise RuntimeError("provide one local file up to 5 MiB")
@@ -786,7 +813,9 @@ def run_sector(sector_id,query,limit=20):
     if sector_id not in CAP: raise RuntimeError("unknown sector: "+sector_id)
     if not query.strip(): raise RuntimeError("query/input cannot be empty")
     n=_limit(limit); cap=CAP[sector_id]
-    if cap in {"file","text","csv","vega","workflow","password","redact","aliases","phone","email","secrets","aggregate","privacy","tools","web","image","translation"}:
+    if sector_id in {"audio","video"} and query.strip().lower().startswith("file:"):
+        provider="AOC local ffprobe media metadata"; records=_local("media",sector_id+":"+query.strip()[5:],n); source=None
+    elif cap in {"file","text","csv","vega","workflow","password","redact","aliases","phone","email","secrets","aggregate","privacy","tools","web","image","translation"}:
         provider="AOC local/optional adapter"; records=_local(cap,query,n); source=None
     else: provider,source,records=_remote(cap,query,n)
     return {"sector":sector_id,"provider":provider,"source_url":source,"collected_at":dt.datetime.now(dt.timezone.utc).isoformat(),
