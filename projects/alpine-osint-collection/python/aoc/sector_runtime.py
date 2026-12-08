@@ -151,14 +151,14 @@ def _census_search(query,n):
 def _fema_search(query,n):
     parts=query.split(":")
     params={"$top":_limit(n),"$orderby":"declarationDate desc"}
-    if len(parts)==2 and parts[1].lower()=="disasters":
+    if len(parts)==1 and parts[0].lower()=="disasters":
         pass
-    elif len(parts)==3 and parts[1].lower()=="state":
-        state=parts[2].strip().upper()
+    elif len(parts)==2 and parts[0].lower()=="state":
+        state=parts[1].strip().upper()
         if not re.fullmatch(r"[A-Z]{2}",state): raise RuntimeError("use fema:state:US_STATE_CODE")
         params["$filter"]="state eq '"+state+"'"
-    elif len(parts)==3 and parts[1].lower()=="number":
-        number=parts[2].strip()
+    elif len(parts)==2 and parts[0].lower()=="number":
+        number=parts[1].strip()
         if not re.fullmatch(r"[0-9]{1,6}",number): raise RuntimeError("use fema:number:DISASTER_NUMBER")
         params["$filter"]="disasterNumber eq "+number
     else:
