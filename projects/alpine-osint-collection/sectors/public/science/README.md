@@ -20,7 +20,7 @@ Use public, aggregate, organization-level, or user-provided data with documented
 - Pipeline: source discovery → provenance and license capture → bounded acquisition → normalization → minimization/redaction → local export.
 - Canonical record: [shared record contract](../../_shared/RECORD.schema.json)
 - Provider manifest: [provider manifest contract](../../_shared/PROVIDER-MANIFEST.schema.json)
-- Existing AOC adapters: none assigned to this sector yet
+- Existing AOC adapters: `crossref`, `openalex`, `world-bank`
 
 ## Source references
 
@@ -29,6 +29,8 @@ Use public, aggregate, organization-level, or user-provided data with documented
 - `gbif-api`
 
 ## Documentation references
+
+- [World Bank Indicators API v2](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation) — Aggregate country-level development indicators for research.
 
 - [NASA Scientific Information Policy for the Science Mission Directorate (SPD-41a)](https://science.nasa.gov/wp-content/uploads/2023/08/smd-information-policy-spd-41a.pdf) — Scientific data management, FAIR principles, machine-readable/open formats, metadata, repository access, provenance, security, and licensing for NASA SMD-funded data; no person tracking/profiling.
 
@@ -39,3 +41,12 @@ These references describe APIs, standards, formats, libraries, or policies. They
 This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.
+
+## Executable research selectors
+
+- Bare query — Crossref bibliographic search
+- `openalex:QUERY` — OpenAlex scholarly works search
+- `doi:10.xxxx/...` — exact Crossref DOI lookup
+- `worldbank:ISO3,INDICATOR_CODE,START_YEAR,END_YEAR` — aggregate national indicator series
+
+World Bank data are country-level aggregates; the adapter does not infer individual attributes or profiles.
