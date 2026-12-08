@@ -215,7 +215,9 @@ def _tika_local_metadata(path):
         loopback=False
     if parsed.scheme!="http" or not loopback or parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.path not in ("","/"):
         raise RuntimeError("AOC_TIKA_URL must be an HTTP loopback URL such as http://127.0.0.1:9998")
-    raw=p.read_bytes()
+    with p.open("rb") as source_file:
+        raw=source_file.read(MAX_BYTES+1)
+    if len(raw)>MAX_BYTES: raise RuntimeError("Apache Tika accepts one local file up to 5 MiB")
     content_type=mimetypes.guess_type(p.name)[0] or "application/octet-stream"
     try:
         metadata=_local_json(base+"/meta",{"User-Agent":UA,"Accept":"application/json","Content-Type":content_type,"Content-Disposition":"attachment; filename="+re.sub(r"[^A-Za-z0-9._-]","_",p.name)[:180]},data=raw,method="PUT")
@@ -366,7 +368,9 @@ def _arrow_convert(spec):
     except ImportError:
         raise RuntimeError("install the optional PyArrow package to use arrow:INPUT.csv|OUTPUT.arrow") from None
     try:
-        table=pacsv.read_csv(str(source.resolve()))
+        source_bytes=source.read_bytes()
+        if len(source_bytes)>MAX_BYTES: raise RuntimeError("Arrow conversion accepts one local CSV up to 5 MiB")
+        table=pacsv.read_csv(pa.BufferReader(source_bytes))
         if table.num_columns>200 or table.num_rows>1000000:
             raise RuntimeError("Arrow conversion is limited to 200 columns and 1,000,000 rows")
         with pa.OSFile(str(target.resolve()),"wb") as sink:
