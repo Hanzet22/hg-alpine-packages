@@ -19,7 +19,7 @@ CAP={
 "sock-puppets":"aggregate","language-translation":"translation","noosint":"privacy","visualization":"vega",
 "web-capture":"wayback-cdx","automation":"workflow","browser-analysis":"web","files":"file","device-identifiers":"redact",
 "nft":"coingecko","trends-news":"gdelt","apps-programs":"github","real-estate":"hud",
-"company-intelligence":"sec","advertising-intelligence":"meta-ads","bank-intelligence":"fdic","brand-trademark":"sec",
+"company-intelligence":"sec","advertising-intelligence":"meta-ads","bank-intelligence":"fdic","brand-trademark":"wikidata",
 "tender-shipment":"openc","commerce":"food","movies":"tmdb-movie","streaming":"tmdb-tv","tv-radio":"youtube",
 "data-analysis":"csv","os-emulators":"github","virtual-machines":"github","toolkits":"osv","maintainer-projects":"github"
 }
