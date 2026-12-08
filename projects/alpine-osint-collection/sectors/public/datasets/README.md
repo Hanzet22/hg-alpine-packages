@@ -29,6 +29,8 @@ Use public, aggregate, organization-level, or user-provided data with documented
 
 ## Documentation references
 
+- [GBIF Taxon API v2](https://techdocs.gbif.org/en/openapi/v2/taxon) — Current taxonomic search and matching API; no occurrence locations requested.
+
 - [U.S. Census Bureau Data API User Guide](https://www.census.gov/data/developers/guidance/api-user-guide.html) — Aggregate data query variables and geography predicates.
 
 - [NOAA NCEI Climate Data Online API v2](https://www.ncei.noaa.gov/cdo-web/webservices/v2) — Climate dataset, station and historical observation metadata; requires `NOAA_CDO_TOKEN`.
