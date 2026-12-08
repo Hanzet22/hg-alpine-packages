@@ -28,8 +28,10 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "existing_adapters": [
+      "local-alias-normalization"
+    ],
+    "adapter_porting": "Local normalization and duplicate detection among aliases explicitly supplied together by the user; no cross-platform search or identity resolution.",
     "source_reference_ids": [],
     "source_discovery": "not-yet-reviewed"
   },
@@ -37,6 +39,6 @@
     "doc-nicknames-1"
   ],
   "documentation_state": "documented",
-  "capability_boundary": "Restricted taxonomy module only; no username-to-person correlation, cross-platform identity resolution, or profile enumeration.",
-  "implementation_note": "Repository representation and defensive documentation only. No operational private-person, credential, identity, leak-search, or deception workflow is provided."
+  "capability_boundary": "Restricted taxonomy module with local normalization of user-supplied alias strings only; no username-to-person correlation, cross-platform identity resolution or profile enumeration.",
+  "implementation_note": "Local normalization and duplicate detection among aliases explicitly supplied together by the user; no cross-platform search or identity resolution."
 }
