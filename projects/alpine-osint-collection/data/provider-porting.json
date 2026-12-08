@@ -1099,6 +1099,22 @@
       "license": "USAspending.gov data and source agency terms apply; preserve source attribution and dataset caveats",
       "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "nasa-eonet-v3",
+      "name": "NASA Earth Observatory Natural Event Tracker API v3",
+      "sector_ids": [
+        "maps-geolocation-transport",
+        "datasets"
+      ],
+      "kind": "public-natural-event-and-environmental-hazard-metadata",
+      "base_url": "https://eonet.gsfc.nasa.gov/api/v3",
+      "docs": "https://eonet.gsfc.nasa.gov/docs/v3",
+      "scope": "Read-only discovery of curated natural-event metadata, event categories, sources, status and source-reported GeoJSON geometries. Bounded event and geometry results; no individual tracking or sensor/device targeting. Event metadata and coordinates may be approximate or stale and are not an emergency alert or ground-truth boundary.",
+      "authentication": "Public API; no API key documented",
+      "license": "Review NASA EONET disclaimer and attribution/source terms for each event and linked dataset before redistribution.",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1306,7 +1322,8 @@
         "open-meteo",
         "openfema",
         "gbif",
-        "openstreetmap-overpass"
+        "openstreetmap-overpass",
+        "nasa-eonet-v3"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
@@ -1469,8 +1486,8 @@
     }
   ],
   "totals": {
-    "provider_records": 70,
-    "executable_integrations": 69,
+    "provider_records": 71,
+    "executable_integrations": 70,
     "reference_only": 1,
     "production_approved": 0
   }
