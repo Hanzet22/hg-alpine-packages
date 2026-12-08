@@ -37,9 +37,10 @@
       "world-bank",
       "open-meteo",
       "census-api",
-      "openfema"
+      "openfema",
+      "gbif-taxonomy-api"
     ],
-    "adapter_porting": "CKAN/Data.gov/HDX, NOAA CDO, World Bank aggregate indicators, Census aggregate queries and OpenFEMA disaster declarations are implemented",
+    "adapter_porting": "CKAN, NOAA CDO, World Bank, Census, OpenFEMA and GBIF taxonomic dataset discovery are implemented.",
     "source_reference_ids": [
       "data-gov-api",
       "world-bank-api"
@@ -50,9 +51,10 @@
     "doc-datasets-1",
     "doc-datasets-noaa",
     "doc-datasets-worldbank",
-    "doc-datasets-census"
+    "doc-datasets-census",
+    "doc-datasets-gbif"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "The sector supports Data.gov/HDX CKAN search, NOAA CDO, World Bank country indicators, Census aggregate statistics and OpenFEMA disaster declarations. Census uses bounded variables/geography; OpenFEMA only returns public disaster summaries. NOAA_CDO_TOKEN and optional CENSUS_API_KEY are read from environment."
+  "implementation_note": "CKAN, NOAA CDO, World Bank, Census, OpenFEMA and GBIF taxonomic dataset discovery are implemented. GBIF selectors use gbif:search:QUERY or gbif:match:SCIENTIFIC_NAME and return taxonomy metadata only, never occurrence coordinates."
 }
