@@ -20,7 +20,7 @@ Use public, aggregate, organization-level, or user-provided data with documented
 - Pipeline: source discovery → provenance and license capture → bounded acquisition → normalization → minimization/redaction → local export.
 - Canonical record: [shared record contract](../../_shared/RECORD.schema.json)
 - Provider manifest: [provider manifest contract](../../_shared/PROVIDER-MANIFEST.schema.json)
-- Existing AOC adapters: none assigned to this sector yet
+- Existing AOC adapters: `local-csv-profiler`
 
 ## Source references
 
@@ -38,6 +38,6 @@ These references describe APIs, standards, formats, libraries, or policies. They
 
 ## Porting notes
 
-This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
+This module is part of the public sector tree. The data-analysis sector performs local CSV profiling on files up to 5 MiB. It returns schema, inferred column types, null/distinct counts, numeric min/max/mean/median/standard deviation, and duplicate-row counts. Raw row values are never returned or uploaded.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.
