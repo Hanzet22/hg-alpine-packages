@@ -28,8 +28,10 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "existing_adapters": [
+      "local-identifier-redaction"
+    ],
+    "adapter_porting": "Local masking and digest-prefix generation for one user-supplied identifier; no document lookup, identity validation or identity resolution.",
     "source_reference_ids": [],
     "source_discovery": "not-yet-reviewed"
   },
@@ -37,6 +39,6 @@
     "doc-ids-1"
   ],
   "documentation_state": "documented",
-  "capability_boundary": "Restricted taxonomy module only; no identity-document lookup, extraction for identification, validation, or identity resolution.",
-  "implementation_note": "Repository representation and defensive documentation only. No operational private-person, credential, identity, leak-search, or deception workflow is provided."
+  "capability_boundary": "Restricted taxonomy module with local redaction only; no identity-document lookup, extraction for identification, validation or identity resolution.",
+  "implementation_note": "Local masking and digest-prefix generation for one user-supplied identifier; no document lookup, identity validation or identity resolution."
 }
