@@ -16,11 +16,11 @@ Represent the complete 50-sector upstream taxonomy in AOC while keeping reposito
 
 ## Porting state
 
-Every sector is marked `ported-scaffold` when its dedicated module, taxonomy metadata, documentation, and ingestion contract are present. This state does not mean all upstream resources have been imported or that an adapter exists.
+The index distinguishes `functional-runtime-wired` for 43 public modules from `restricted-local-runtime-implemented` for 7 isolated modules. All 50 have executable sector entry points, sector metadata, documentation and ingestion contracts. These states do not mean every upstream resource is imported, every provider has a dedicated adapter, or any integration is Production-approved.
 
 ## Provider source porting
 
-The provider registry currently records 38 provider/source entries across 31 public sectors: 6 adapters already present in the repository and 32 additional documentation-backed references. The 32 references are not executable adapters. No provider is marked Production-approved; licensing, authentication, quotas, privacy controls, and runtime behavior remain unassessed. New source families include public web archives, news and fact-check indexes, openly licensed media, defensive vulnerability catalogs, public institution and housing statistics, product catalogs, translation and text-analysis services, public social-media data, and advertising transparency records. See `data/provider-porting.json` and the sector-level links in `data/sector-porting.json`.
+The provider registry currently records **66 provider/source entries across 43 public sectors**: **65 executable adapter integrations** and **1 reference-only source**. The remaining reference-only source is EFF Surveillance Self-Defense, a defensive privacy education resource rather than an executable API or software adapter. No provider is marked Production-approved. Adapter implementation status is not equivalent to endpoint validation, test coverage, license approval, or production readiness. The registry covers public procurement, scholarly and scientific data, open datasets, media catalogs, security advisories, local document/data processing, browser diagnostics, and local virtualization inventory. See `data/provider-porting.json` and the sector-level mappings in `data/sector-porting.json`.
 
 ## Restricted modules
 
