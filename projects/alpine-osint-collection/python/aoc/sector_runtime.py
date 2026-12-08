@@ -411,6 +411,79 @@ def _google_sentiment(text):
         sentences.append({"score":score.get("score"),"magnitude":score.get("magnitude")})
     return [{"provider":"Google Cloud Natural Language API v1","language":payload.get("language"),"document_sentiment":{"score":sentiment.get("score"),"magnitude":sentiment.get("magnitude")},"sentence_sentiments":sentences,"sentence_count":len(raw_sentences),"note":"sentiment scores only; sentence text and entities are not returned. Text is sent to Google Cloud. Do not submit personal/sensitive data or use sentiment to score private individuals"}]
 
+def _playwright_audit(target):
+    parsed=urllib.parse.urlsplit(target if "://" in target else "https://"+target)
+    if parsed.scheme!="https" or not parsed.hostname or parsed.username or parsed.password or parsed.port not in (None,443):
+        raise RuntimeError("use playwright:https://PUBLIC_HOST for a site you own or are authorized to assess")
+    host=parsed.hostname.encode("idna").decode("ascii").lower().rstrip(".")
+    try:
+        addresses={ipaddress.ip_address(item[4][0]) for item in socket.getaddrinfo(host,443,type=socket.SOCK_STREAM)}
+    except OSError:
+        raise RuntimeError("Playwright target DNS lookup failed") from None
+    if not addresses or any(not address.is_global for address in addresses):
+        raise RuntimeError("Playwright is restricted to globally routable public hosts")
+    ipv4=next((address for address in addresses if address.version==4),None)
+    if ipv4 is None: raise RuntimeError("Playwright audit currently requires a public IPv4 address to pin the browser connection")
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        raise RuntimeError("install the optional Playwright Python package and Chromium browser to use playwright:") from None
+    request_state={"seen":0,"blocked":0}
+    with sync_playwright() as playwright:
+        browser=None
+        context=None
+        try:
+            browser=playwright.chromium.launch(headless=True,args=["--host-resolver-rules=MAP "+host+" "+str(ipv4)])
+            context=browser.new_context(java_script_enabled=True,accept_downloads=False,service_workers="block",ignore_https_errors=False)
+            page=context.new_page()
+            page.set_default_timeout(5000)
+            console_errors=[]
+            page_errors=[]
+            page.on("console",lambda msg: console_errors.append(1) if msg.type=="error" and len(console_errors)<100 else None)
+            page.on("pageerror",lambda exc: page_errors.append(1) if len(page_errors)<100 else None)
+            origin="https://"+host
+            def guard(route):
+                request_state["seen"]+=1
+                req=route.request
+                current=urllib.parse.urlsplit(req.url)
+                allowed=(request_state["seen"]<=50 and req.method in {"GET","HEAD"} and current.scheme=="https" and (current.hostname or "").lower()==host and current.port in (None,443) and req.resource_type not in {"image","media","websocket","eventsource"})
+                if allowed:
+                    route.continue_()
+                else:
+                    request_state["blocked"]+=1
+                    route.abort()
+            page.route("**/*",guard)
+            response=page.goto(parsed.geturl(),wait_until="domcontentloaded",timeout=12000)
+            if response is None: raise RuntimeError("Playwright navigation returned no HTTP response")
+            metrics=page.evaluate("""() => {
+              const one = (selector) => document.querySelector(selector);
+              const meta = one('meta[name="description"]');
+              const canonical = one('link[rel="canonical"]');
+              return {
+                title: (document.title || '').slice(0, 240),
+                description: (meta?.content || '').slice(0, 500),
+                canonical: canonical?.href || null,
+                language: document.documentElement?.lang || null,
+                headings: document.querySelectorAll('h1,h2,h3,h4,h5,h6').length,
+                links: document.querySelectorAll('a[href]').length,
+                forms: document.forms.length,
+                inputs: document.querySelectorAll('input,textarea,select,button').length,
+                images: document.images.length,
+                scripts: document.scripts.length,
+                text_characters: (document.body?.innerText || '').length
+              };
+            }""")
+            allowed_headers={"content-type","content-security-policy","strict-transport-security","x-content-type-options","x-frame-options","referrer-policy","permissions-policy","cache-control"}
+            headers={key:value[:1000] for key,value in response.headers.items() if key.lower() in allowed_headers}
+            return [{"host":host,"status":response.status,"final_url_same_origin":urllib.parse.urlsplit(page.url).hostname==host,"page":metrics,"security_headers":headers,"console_error_count":len(console_errors),"page_error_count":len(page_errors),"requests_seen":request_state["seen"],"requests_blocked":request_state["blocked"],"scope":"ephemeral unauthenticated browser context; same-origin HTTPS GET/HEAD only; external origins, forms/POST, downloads, images, media, WebSockets and service workers blocked; no cookies, storage state or page content exported"}]
+        except RuntimeError:
+            raise
+        except Exception as exc:
+            raise RuntimeError("Playwright could not complete the constrained public-site audit: "+type(exc).__name__) from None
+        finally:
+            if context is not None: context.close()
+            if browser is not None: browser.close()
+
 def _remote(cap,q,n):
     if cap=="uspto-trademark":
         key=os.getenv("USPTO_ODP_API_KEY")
@@ -1327,6 +1400,8 @@ def _local(cap,q,n):
         except Exception:
             opencv_metrics={"status":"opencv-analysis-unavailable"}
         return [{"file":p.name,"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"dimensions":dims,"metadata_reader":reader,"metadata":metadata,"opencv_metrics":opencv_metrics,"note":"local non-biometric image metadata and quality metrics only; sensitive location and identity fields are excluded"}]
+    if cap=="web" and q.strip().lower().startswith("playwright:"):
+        return _playwright_audit(q.strip().split(":",1)[1])
     if cap=="web" and q.strip().lower().startswith("tls:"):
         target=q.strip().split(":",1)[1].strip()
         parsed=urllib.parse.urlparse(target if "://" in target else "https://"+target)
