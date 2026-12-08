@@ -11,11 +11,16 @@ Represent the complete 50-sector upstream taxonomy in AOC while keeping reposito
 - `sectors/_shared/`: common normalized record and provider manifest contracts.
 - `data/sector-porting.json`: machine-readable 50-sector index.
 - `data/sector-references.json`: reviewed provider documentation references.
+- `data/provider-porting.json`: provider-level source registry, sector mappings, access expectations, license notes, and adapter status.
 - `data/ingestion-standards.json`: shared metadata/provenance/API/license standards.
 
 ## Porting state
 
 Every sector is marked `ported-scaffold` when its dedicated module, taxonomy metadata, documentation, and ingestion contract are present. This state does not mean all upstream resources have been imported or that an adapter exists.
+
+## Provider source porting
+
+The provider registry currently records 23 provider/source entries across 15 public sectors: 6 adapters already present in the repository and 17 additional documentation-backed references. The 17 references are not executable adapters. No provider is marked Production-approved; licensing, authentication, quotas, privacy controls, and runtime behavior remain unassessed. See `data/provider-porting.json` and the sector-level links in `data/sector-porting.json`.
 
 ## Restricted modules
 
