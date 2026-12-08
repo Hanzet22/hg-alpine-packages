@@ -60,6 +60,7 @@ osint sector run maps-geolocation-transport 'openmeteo:37.77,-122.42|2026-11-01,
 osint sector run datasets 'govinfo:federal API' --limit 10
 osint sector run files 'tika:/path/to/document.pdf' --limit 10
 osint sector run data-analysis 'duckdb:/path/to/data.csv' --limit 20
+osint sector run tender-shipment 'findtender:stage:tender' --limit 20
 osint sector run datasets 'census:2023/acs/acs5|NAME,B01003_001E|state:*' --limit 10
 osint sector run maps-geolocation-transport 'fema:state:TX' --limit 10
 osint sector run datasets 'noaa:datasets' --limit 10
@@ -192,3 +193,6 @@ File parsing: Apache Tika is an optional local parser. The `tika:` selector send
 
 
 DuckDB analytics: install the optional `duckdb` Python package to use `duckdb:/path/to/data.csv`. It profiles one exact local CSV up to 5 MiB in an in-memory database, returns aggregate column statistics only, and does not accept arbitrary SQL or persist a database.
+
+
+UK procurement: `findtender:feed`, `findtender:stage:tender`, `findtender:updated:FROM|TO[|STAGE]`, `findtender:notice:NNNNNN-YYYY`, and `findtender:ocid:OCID` use the public Find a Tender OCDS release-package API. It is distinct from the authenticated eSender submission API. The adapter returns bounded public procurement summaries and a pagination pointer; respect provider `Retry-After` responses.
