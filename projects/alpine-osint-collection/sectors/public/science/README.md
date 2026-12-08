@@ -30,6 +30,8 @@ Use public, aggregate, organization-level, or user-provided data with documented
 
 ## Documentation references
 
+- [U.S. Census Bureau Data API User Guide](https://www.census.gov/data/developers/guidance/api-user-guide.html) — Aggregate demographic and economic statistics for public research.
+
 - [World Bank Indicators API v2](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation) — Aggregate country-level development indicators for research.
 
 - [NASA Scientific Information Policy for the Science Mission Directorate (SPD-41a)](https://science.nasa.gov/wp-content/uploads/2023/08/smd-information-policy-spd-41a.pdf) — Scientific data management, FAIR principles, machine-readable/open formats, metadata, repository access, provenance, security, and licensing for NASA SMD-funded data; no person tracking/profiling.
@@ -48,5 +50,6 @@ The sector module is a porting unit, not proof that every upstream link or provi
 - `openalex:QUERY` — OpenAlex scholarly works search
 - `doi:10.xxxx/...` — exact Crossref DOI lookup
 - `worldbank:ISO3,INDICATOR_CODE,START_YEAR,END_YEAR` — aggregate national indicator series
+- `census:DATASET|VARIABLES|FOR[,IN]` — aggregate Census dataset query
 
 World Bank data are country-level aggregates; the adapter does not infer individual attributes or profiles.
