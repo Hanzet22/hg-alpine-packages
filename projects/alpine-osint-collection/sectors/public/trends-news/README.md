@@ -28,12 +28,14 @@ Use public, aggregate, organization-level, or user-provided data with documented
 
 ## Documentation references
 
+- [GovInfo API Search Service](https://api.govinfo.gov/docs/) — Official government publication search; API key required.
+
 - [Google Trends](https://trends.google.com/trends/) — Public aggregate Google Trends search-interest data; no individual-level search histories or profiling.
 
 These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
 
 ## Porting notes
 
-This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
+This module is part of the public sector tree. Use `govinfo:QUERY` with `GOVINFO_API_KEY` for official U.S. government publication search. GDELT remains the default current-news/event search.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.
