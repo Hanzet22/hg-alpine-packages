@@ -30,8 +30,11 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "existing_adapters": [
+      "cisa-kev",
+      "nvd-api"
+    ],
+    "adapter_porting": "CISA KEV catalog filtering and NVD API 2.0 defensive CVE metadata search are implemented",
     "source_reference_ids": [],
     "source_discovery": "not-yet-reviewed"
   },
@@ -40,5 +43,5 @@
   ],
   "documentation_state": "documented",
   "capability_boundary": "Only inventory devices on networks the operator owns or is authorized to assess. No internet-wide device targeting or access attempts.",
-  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
+  "implementation_note": "NVD supports nvd:KEYWORDS and cve:CVE-ID selectors for defensive vulnerability awareness. The integration returns CVE descriptions, dates, CVSS metrics and CWE identifiers only; it does not discover devices, scan networks or retrieve exploits."
 }
