@@ -29,17 +29,20 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "existing_adapters": [
+      "govinfo-api"
+    ],
+    "adapter_porting": "GDELT public news/event search and GovInfo official government publication search are implemented",
     "source_reference_ids": [
       "gdelt-docs"
     ],
     "source_discovery": "references-attached"
   },
   "documentation_reference_ids": [
-    "doc-trends-news-1"
+    "doc-trends-news-1",
+    "doc-trends-news-govinfo"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
+  "implementation_note": "GDELT remains the default news/event search. The govinfo:QUERY selector searches official U.S. government publications and returns bounded package metadata and links; GOVINFO_API_KEY is required."
 }
