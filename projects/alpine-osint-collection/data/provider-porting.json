@@ -457,10 +457,10 @@
       "kind": "defensive-vulnerability-catalog",
       "base_url": "https://services.nvd.nist.gov/rest/json",
       "docs": "https://nvd.nist.gov/developers",
-      "scope": "Public CVE and product-vulnerability metadata for defensive inventory, patch prioritization and remediation; no exploit execution or target discovery.",
-      "authentication": "Public access; API key increases rate limits; current request limits must be respected",
+      "scope": "Read-only NVD API 2.0 CVE metadata search and exact CVE lookup for defensive inventory, patch prioritization and remediation; no exploit execution, target discovery or proof-of-concept retrieval.",
+      "authentication": "Public access subject to 5 requests per rolling 30 seconds; optional NVD_API_KEY raises the documented limit to 50 requests per rolling 30 seconds",
       "license": "NIST NVD data use and attribution guidance applies; review upstream CVE record notices",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -1377,8 +1377,8 @@
   ],
   "totals": {
     "provider_records": 64,
-    "executable_integrations": 43,
-    "reference_only": 21,
+    "executable_integrations": 44,
+    "reference_only": 20,
     "production_approved": 0
   }
 }
