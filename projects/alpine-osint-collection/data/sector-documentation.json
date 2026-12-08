@@ -710,6 +710,90 @@
       "license_note": "NVD data use, attribution and upstream CVE record notices apply; CVE records may carry separate notices.",
       "safety_rationale": "Defensive vulnerability awareness and patch prioritization only. AOC omits exploit references and proof-of-concept content and does not execute exploits, scan targets or perform device discovery.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-maps-geo-usgs",
+      "sector_id": "maps-geolocation-transport",
+      "source_name": "USGS FDSN Event Web Service",
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "documentation_url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "scope": "Bounded public earthquake event GeoJSON queries by date range and minimum magnitude.",
+      "access_expectation": "Read-only public API. Authentication and request quotas are provider-specific; secrets are read from environment variables and never included in output.",
+      "license_note": "Review each provider's terms, attribution requirements and dataset-level license before redistribution.",
+      "safety_rationale": "Public environmental, hazard, weather or country-aggregate information only; no private-person tracking or individual profiling.",
+      "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-maps-geo-nws",
+      "sector_id": "maps-geolocation-transport",
+      "source_name": "National Weather Service API",
+      "url": "https://api.weather.gov/",
+      "documentation_url": "https://www.weather.gov/documentation/services-web-api",
+      "scope": "Point forecasts, hourly forecasts and active alerts for U.S. forecast zones/states.",
+      "access_expectation": "Read-only public API. Authentication and request quotas are provider-specific; secrets are read from environment variables and never included in output.",
+      "license_note": "Review each provider's terms, attribution requirements and dataset-level license before redistribution.",
+      "safety_rationale": "Public environmental, hazard, weather or country-aggregate information only; no private-person tracking or individual profiling.",
+      "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-maps-geo-openmeteo",
+      "sector_id": "maps-geolocation-transport",
+      "source_name": "Open-Meteo Historical Weather API",
+      "url": "https://archive-api.open-meteo.com/v1/archive",
+      "documentation_url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "scope": "Bounded historical weather observations by WGS84 point and date range; CC BY 4.0 attribution required.",
+      "access_expectation": "Read-only public API. Authentication and request quotas are provider-specific; secrets are read from environment variables and never included in output.",
+      "license_note": "Review each provider's terms, attribution requirements and dataset-level license before redistribution.",
+      "safety_rationale": "Public environmental, hazard, weather or country-aggregate information only; no private-person tracking or individual profiling.",
+      "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-maps-geo-openaq",
+      "sector_id": "maps-geolocation-transport",
+      "source_name": "OpenAQ API v3",
+      "url": "https://api.openaq.org/v3",
+      "documentation_url": "https://docs.openaq.org/",
+      "scope": "Public air-quality monitoring locations and sensor measurements; API key and upstream attribution/license metadata required.",
+      "access_expectation": "Read-only public API. Authentication and request quotas are provider-specific; secrets are read from environment variables and never included in output.",
+      "license_note": "Review each provider's terms, attribution requirements and dataset-level license before redistribution.",
+      "safety_rationale": "Public environmental, hazard, weather or country-aggregate information only; no private-person tracking or individual profiling.",
+      "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-datasets-noaa",
+      "sector_id": "datasets",
+      "source_name": "NOAA NCEI Climate Data Online API v2",
+      "url": "https://www.ncei.noaa.gov/cdo-web/api/v2",
+      "documentation_url": "https://www.ncei.noaa.gov/cdo-web/webservices/v2",
+      "scope": "Climate datasets, station metadata and bounded historical observations; NOAA CDO token required.",
+      "access_expectation": "Read-only public API. Authentication and request quotas are provider-specific; secrets are read from environment variables and never included in output.",
+      "license_note": "Review each provider's terms, attribution requirements and dataset-level license before redistribution.",
+      "safety_rationale": "Public environmental, hazard, weather or country-aggregate information only; no private-person tracking or individual profiling.",
+      "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-datasets-worldbank",
+      "sector_id": "datasets",
+      "source_name": "World Bank Indicators API v2",
+      "url": "https://api.worldbank.org/v2",
+      "documentation_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation",
+      "scope": "Aggregate country-level indicators over bounded year ranges.",
+      "access_expectation": "Read-only public API. Authentication and request quotas are provider-specific; secrets are read from environment variables and never included in output.",
+      "license_note": "Review each provider's terms, attribution requirements and dataset-level license before redistribution.",
+      "safety_rationale": "Public environmental, hazard, weather or country-aggregate information only; no private-person tracking or individual profiling.",
+      "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-science-worldbank",
+      "sector_id": "science",
+      "source_name": "World Bank Indicators API v2",
+      "url": "https://api.worldbank.org/v2",
+      "documentation_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation",
+      "scope": "Aggregate country-level development indicators for research; not individual-level data.",
+      "access_expectation": "Read-only public API. Authentication and request quotas are provider-specific; secrets are read from environment variables and never included in output.",
+      "license_note": "Review each provider's terms, attribution requirements and dataset-level license before redistribution.",
+      "safety_rationale": "Public environmental, hazard, weather or country-aggregate information only; no private-person tracking or individual profiling.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -719,7 +803,11 @@
         "doc-maps-geolocation-transport-1",
         "doc-maps-geolocation-transport-2",
         "doc-maps-geolocation-transport-3",
-        "doc-maps-geolocation-transport-4"
+        "doc-maps-geolocation-transport-4",
+        "doc-maps-geo-usgs",
+        "doc-maps-geo-nws",
+        "doc-maps-geo-openmeteo",
+        "doc-maps-geo-openaq"
       ],
       "status": "documented"
     },
@@ -828,14 +916,17 @@
     {
       "sector_id": "datasets",
       "reference_ids": [
-        "doc-datasets-1"
+        "doc-datasets-1",
+        "doc-datasets-noaa",
+        "doc-datasets-worldbank"
       ],
       "status": "documented"
     },
     {
       "sector_id": "science",
       "reference_ids": [
-        "doc-science-1"
+        "doc-science-1",
+        "doc-science-worldbank"
       ],
       "status": "documented"
     },
