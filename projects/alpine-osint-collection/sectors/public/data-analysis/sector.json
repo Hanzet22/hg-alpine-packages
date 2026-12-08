@@ -30,10 +30,12 @@
       "local-storage-or-export"
     ],
     "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "adapter_porting": "existing-adapters-only; source references mapped but new adapters not implemented",
     "source_reference_ids": [
       "world-bank-api",
-      "data-gov-api"
+      "data-gov-api",
+      "duckdb-analytics",
+      "apache-arrow"
     ],
     "source_discovery": "references-attached"
   },

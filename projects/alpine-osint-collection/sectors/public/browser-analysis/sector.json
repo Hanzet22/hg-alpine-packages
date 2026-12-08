@@ -30,9 +30,12 @@
       "local-storage-or-export"
     ],
     "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
-    "source_reference_ids": [],
-    "source_discovery": "not-yet-reviewed"
+    "adapter_porting": "existing-adapters-only; source references mapped but new adapters not implemented",
+    "source_reference_ids": [
+      "playwright-browser-automation",
+      "chrome-devtools-protocol"
+    ],
+    "source_discovery": "references-attached"
   },
   "documentation_reference_ids": [
     "doc-browser-analysis-1"

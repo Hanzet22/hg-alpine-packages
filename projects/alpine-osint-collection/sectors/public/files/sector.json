@@ -29,9 +29,12 @@
       "local-storage-or-export"
     ],
     "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "adapter_porting": "existing-adapters-only; source references mapped but new adapters not implemented",
     "source_reference_ids": [
-      "spdx-spec"
+      "spdx-spec",
+      "exiftool-metadata",
+      "apache-tika",
+      "apache-arrow"
     ],
     "source_discovery": "references-attached"
   },
