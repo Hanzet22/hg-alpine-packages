@@ -157,3 +157,44 @@ def test_usaspending_rejects_oversized_keyword_before_network(monkeypatch):
     monkeypatch.setattr(sector_runtime, "_json", lambda *_a, **_k: pytest.fail("invalid query must not call network"))
     with pytest.raises(RuntimeError, match="1-200 characters"):
         sector_runtime._remote("openc", "usaspending:" + "x" * 201, 5)
+
+
+def test_eurostat_uses_jsonstat_and_aggregate_geo_by_default(monkeypatch):
+    from aoc import sector_runtime
+    captured = {}
+    def fake_json(url, data=None, headers=None):
+        captured["url"] = url
+        captured["headers"] = headers
+        return {"class": "dataset", "id": ["geo", "time"], "size": [1, 2], "value": [10, 12]}
+    monkeypatch.setattr(sector_runtime, "_json", fake_json)
+    provider, url, result = sector_runtime._remote("crossref", "eurostat:demo_r_d3dens", 5)
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+    assert provider == "Eurostat Statistics API (JSON-stat 2.0)"
+    assert query == {"format": ["JSON"], "lang": ["EN"], "geoLevel": ["aggregate"], "lastTimePeriod": ["5"]}
+    assert captured["headers"]["Accept"] == "application/json"
+    assert result["dataset"]["class"] == "dataset"
+
+
+def test_eurostat_accepts_bounded_country_and_year_filters(monkeypatch):
+    from aoc import sector_runtime
+    captured = {}
+    def fake_json(url, **_kwargs):
+        captured["url"] = url
+        return {"class": "dataset", "id": ["geo", "time"], "size": [1, 2], "value": [1, 2]}
+    monkeypatch.setattr(sector_runtime, "_json", fake_json)
+    sector_runtime._remote("crossref", "eurostat:nama_10_gdp|geo=DE|since=2020|until=2024", 5)
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(captured["url"]).query)
+    assert query["geo"] == ["DE"]
+    assert query["sinceTimePeriod"] == ["2020"]
+    assert query["untilTimePeriod"] == ["2024"]
+
+
+def test_eurostat_rejects_unbounded_or_fine_geography_before_network(monkeypatch):
+    from aoc import sector_runtime
+    monkeypatch.setattr(sector_runtime, "_json", lambda *_a, **_k: pytest.fail("invalid selector must not call network"))
+    with pytest.raises(RuntimeError, match="no wider than 10 years"):
+        sector_runtime._remote("crossref", "eurostat:demo_r_d3dens|since=2000|until=2020", 5)
+    with pytest.raises(RuntimeError, match="aggregate or country"):
+        sector_runtime._remote("crossref", "eurostat:demo_r_d3dens|geoLevel=nuts3", 5)
+    with pytest.raises(RuntimeError, match="mutually exclusive"):
+        sector_runtime._remote("crossref", "eurostat:demo_r_d3dens|geo=DE|geoLevel=country", 5)
