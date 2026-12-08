@@ -31,9 +31,10 @@
     ],
     "existing_adapters": [
       "local-csv-profiler",
-      "duckdb-analytics"
+      "duckdb-analytics",
+      "apache-arrow-ipc"
     ],
-    "adapter_porting": "Local Python CSV profiling and optional DuckDB in-memory aggregate analytics are implemented",
+    "adapter_porting": "Local CSV profiling, optional DuckDB aggregate analytics, and PyArrow IPC conversion are implemented.",
     "source_reference_ids": [
       "world-bank-api",
       "data-gov-api",
@@ -44,9 +45,10 @@
   },
   "documentation_reference_ids": [
     "doc-data-analysis-1",
-    "doc-data-analysis-duckdb"
+    "doc-data-analysis-duckdb",
+    "doc-data-analysis-arrow"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "The data-analysis sector performs local CSV profiling on files up to 5 MiB. The default Python profiler returns schema, inferred types, null/distinct counts, numeric summaries and duplicate-row counts. The optional `duckdb:/path/to/file.csv` selector uses DuckDB in-memory to return aggregate schema/null/distinct/numeric statistics only. Raw rows are never returned, no database is persisted, and arbitrary SQL is not accepted."
+  "implementation_note": "The data-analysis sector performs local CSV profiling on files up to 5 MiB. The default Python profiler returns schema, inferred types, null/distinct counts, numeric summaries and duplicate-row counts. The optional `duckdb:/path/to/file.csv` selector uses DuckDB in-memory to return aggregate schema/null/distinct/numeric statistics only. Raw rows are never returned, no database is persisted, and arbitrary SQL is not accepted. Local CSV profiling, optional DuckDB aggregate analytics, and PyArrow IPC conversion are implemented. Arrow conversion is explicit (`arrow:INPUT.csv|OUTPUT.arrow`), local-only, bounded and non-overwriting."
 }
