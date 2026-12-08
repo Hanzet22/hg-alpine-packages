@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "source": "https://github.com/cipher387/osint_stuff_tool_collection",
+  "purpose": "Full upstream sector taxonomy for planning and classifying AOC coverage. This is a taxonomy map, not a claim that every source has been imported or implemented.",
+  "default_entry_state": "review-required",
+  "sectors": [
+    {
+      "id": "maps-geolocation-transport",
+      "name": "Maps, Geolocation and Transport",
+      "subsectors": [
+        "social-media-and-photos",
+        "nature",
+        "aviation",
+        "maritime",
+        "railway",
+        "routes",
+        "politics-conflicts-crisis",
+        "worldwide-events",
+        "urban-industrial-infrastructure",
+        "sport-maps",
+        "culture",
+        "street-webcams",
+        "AI-geolocation",
+        "transport",
+        "communications-internet-technologies",
+        "anomalies-lost-places",
+        "street-view",
+        "satellite-aerial-imagery",
+        "military-tracking",
+        "military-visualisation",
+        "other"
+      ],
+      "review_class": "sensitive-location-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "social-media",
+      "name": "Social Media",
+      "subsectors": [
+        "platform-specific public content",
+        "video platforms",
+        "forums and communities",
+        "professional networks",
+        "creator platforms",
+        "gaming communities",
+        "open-source communities"
+      ],
+      "review_class": "privacy-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "messengers",
+      "name": "Messengers",
+      "subsectors": [
+        "Telegram",
+        "WhatsApp",
+        "WeChat",
+        "Kik",
+        "Slack",
+        "Skype",
+        "Gravatar"
+      ],
+      "review_class": "privacy-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "domain-ip-links",
+      "name": "Domain, IP and Links",
+      "subsectors": [
+        "authorized dorks and security research",
+        "APK analysis",
+        "searchers-scrapers-extractors-parsers",
+        "wordlist utilities",
+        "redirect lookup",
+        "cookie analysis",
+        "file metadata and downloads",
+        "backlink analysis",
+        "website analysis",
+        "favicon search",
+        "domain and IP research",
+        "subdomain inventory",
+        "cloud infrastructure",
+        "domain databases",
+        "traffic and technology lookup",
+        "directory discovery",
+        "source analysis",
+        "broken-link checking",
+        "URL unshortening"
+      ],
+      "review_class": "authorization-required",
+      "default_state": "review-required"
+    },
+    {
+      "id": "text-analysis",
+      "name": "Text Analysis",
+      "subsectors": [],
+      "review_class": "standard-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "audio",
+      "name": "Sound Identification and Analysis",
+      "subsectors": [],
+      "review_class": "user-supplied-media",
+      "default_state": "review-required"
+    },
+    {
+      "id": "video",
+      "name": "Video Editing and Analysis",
+      "subsectors": [
+        "video search engines and tools"
+      ],
+      "review_class": "user-supplied-media",
+      "default_state": "review-required"
+    },
+    {
+      "id": "image-search",
+      "name": "Image Search",
+      "subsectors": [
+        "reverse image search engines and automation",
+        "video search tools",
+        "image editing tools"
+      ],
+      "review_class": "privacy-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "image-analysis",
+      "name": "Image Analysis",
+      "subsectors": [
+        "EXIF analysis and editing",
+        "face recognition and search",
+        "font identification"
+      ],
+      "review_class": "privacy-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "cryptocurrency",
+      "name": "Cryptocurrencies",
+      "subsectors": [],
+      "review_class": "financial-and-privacy-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "code",
+      "name": "Code",
+      "subsectors": [],
+      "review_class": "standard-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "search-engines",
+      "name": "Search Engines",
+      "subsectors": [
+        "open directories",
+        "universal search",
+        "darknet and deep-web search",
+        "public bucket discovery",
+        "authorized bug-bounty and vulnerability search",
+        "file-sharing search",
+        "DuckDuckGo tools",
+        "Google tools"
+      ],
+      "review_class": "source-and-content-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "iot",
+      "name": "Internet of Things",
+      "subsectors": [
+        "public device search engines"
+      ],
+      "review_class": "authorization-required",
+      "default_state": "review-required"
+    },
+    {
+      "id": "archives",
+      "name": "Archives",
+      "subsectors": [
+        "web archives",
+        "document and newspaper archives",
+        "WARC and WACZ tooling"
+      ],
+      "review_class": "public-content-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "fact-checking",
+      "name": "Fact-checking",
+      "subsectors": [],
+      "review_class": "standard-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "datasets",
+      "name": "Datasets",
+      "subsectors": [],
+      "review_class": "public-data-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "science",
+      "name": "Science",
+      "subsectors": [],
+      "review_class": "public-research-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "passwords",
+      "name": "Passwords",
+      "subsectors": [],
+      "review_class": "credential-risk",
+      "default_state": "review-required"
+    },
+    {
+      "id": "emails",
+      "name": "Emails",
+      "subsectors": [
+        "MBOX files"
+      ],
+      "review_class": "privacy-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "ids",
+      "name": "IDs",
+      "subsectors": [],
+      "review_class": "identity-risk",
+      "default_state": "review-required"
+    },
+    {
+      "id": "nicknames",
+      "name": "Nicknames",
+      "subsectors": [],
+      "review_class": "identity-risk",
+      "default_state": "review-required"
+    },
+    {
+      "id": "phone-numbers",
+      "name": "Phone Numbers",
+      "subsectors": [],
+      "review_class": "private-contact-risk",
+      "default_state": "review-required"
+    },
+    {
+      "id": "contact-and-leak-search",
+      "name": "Universal Contact Search and Leaks Search",
+      "subsectors": [],
+      "review_class": "prohibited-capability-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "sock-puppets",
+      "name": "Sock Puppets",
+      "subsectors": [],
+      "review_class": "deception-risk",
+      "default_state": "review-required"
+    },
+    {
+      "id": "language-translation",
+      "name": "Language and Translation Tools",
+      "subsectors": [],
+      "review_class": "standard-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "noosint",
+      "name": "NOOSINT Tools",
+      "subsectors": [],
+      "review_class": "standard-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "visualization",
+      "name": "Visualization Tools",
+      "subsectors": [],
+      "review_class": "standard-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "web-capture",
+      "name": "Web Capturing Tools",
+      "subsectors": [],
+      "review_class": "authorization-and-privacy-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "automation",
+      "name": "Routine and Data Extraction Automation",
+      "subsectors": [],
+      "review_class": "authorization-and-privacy-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "browser-analysis",
+      "name": "Browser Analysis",
+      "subsectors": [],
+      "review_class": "privacy-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "files",
+      "name": "Files",
+      "subsectors": [],
+      "review_class": "user-supplied-content",
+      "default_state": "review-required"
+    },
+    {
+      "id": "device-identifiers",
+      "name": "IMEI and Serial Numbers",
+      "subsectors": [],
+      "review_class": "identity-risk",
+      "default_state": "review-required"
+    },
+    {
+      "id": "nft",
+      "name": "NFT",
+      "subsectors": [],
+      "review_class": "financial-and-public-data-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "trends-news",
+      "name": "Keywords, Trends and News Analytics",
+      "subsectors": [],
+      "review_class": "public-content-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "apps-programs",
+      "name": "Apps and Programs",
+      "subsectors": [],
+      "review_class": "standard-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "real-estate",
+      "name": "Real Estate",
+      "subsectors": [],
+      "review_class": "privacy-and-sensitive-location-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "company-intelligence",
+      "name": "Company Information Search",
+      "subsectors": [],
+      "review_class": "public-organization-data",
+      "default_state": "review-required"
+    },
+    {
+      "id": "advertising-intelligence",
+      "name": "Advertising Intelligence",
+      "subsectors": [],
+      "review_class": "public-organization-data",
+      "default_state": "review-required"
+    },
+    {
+      "id": "bank-intelligence",
+      "name": "Bank Information Search",
+      "subsectors": [],
+      "review_class": "financial-and-privacy-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "brand-trademark",
+      "name": "Brand and Trademark Information",
+      "subsectors": [],
+      "review_class": "public-organization-data",
+      "default_state": "review-required"
+    },
+    {
+      "id": "tender-shipment",
+      "name": "Tender and Shipment Information",
+      "subsectors": [],
+      "review_class": "privacy-and-sensitive-location-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "commerce",
+      "name": "Amazon and E-commerce",
+      "subsectors": [],
+      "review_class": "public-commerce-data",
+      "default_state": "review-required"
+    },
+    {
+      "id": "movies",
+      "name": "Movies",
+      "subsectors": [],
+      "review_class": "copyright-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "streaming",
+      "name": "Netflix and Streaming",
+      "subsectors": [],
+      "review_class": "copyright-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "tv-radio",
+      "name": "TV and Radio",
+      "subsectors": [],
+      "review_class": "public-content-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "data-analysis",
+      "name": "Databases and Data Analysis",
+      "subsectors": [],
+      "review_class": "data-governance-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "os-emulators",
+      "name": "Online OS Emulators",
+      "subsectors": [],
+      "review_class": "standard-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "virtual-machines",
+      "name": "Virtual Machines and Linux Distributions",
+      "subsectors": [],
+      "review_class": "standard-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "toolkits",
+      "name": "Tools Collections and Toolkits",
+      "subsectors": [
+        "online toolkits",
+        "command-line toolkits"
+      ],
+      "review_class": "capability-review",
+      "default_state": "review-required"
+    },
+    {
+      "id": "maintainer-projects",
+      "name": "Upstream Maintainer Projects",
+      "subsectors": [],
+      "review_class": "source-and-license-review",
+      "default_state": "review-required"
+    }
+  ]
+}
