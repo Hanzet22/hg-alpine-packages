@@ -1010,6 +1010,30 @@
       "license_note": "n8n Sustainable Use License and applicable service terms apply.",
       "safety_rationale": "No workflow mutation or execution; nodes, credentials, secrets and execution payloads are never retrieved; API key is sent only to loopback.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-files-arrow",
+      "sector_id": "files",
+      "source_name": "Apache Arrow and PyArrow IPC",
+      "url": "https://arrow.apache.org/docs/",
+      "documentation_url": "https://arrow.apache.org/docs/python/ipc.html",
+      "scope": "Local columnar interchange and Arrow IPC file format for user-supplied tabular data.",
+      "access_expectation": "Optional local PyArrow package; no service credentials or remote upload.",
+      "license_note": "Apache Arrow libraries are Apache License 2.0; source-data rights remain with the data owner.",
+      "safety_rationale": "AOC converts one exact local CSV up to 5 MiB to a new same-directory Arrow IPC file, limits schema dimensions, refuses overwrites and symlink targets, and returns only output metadata.",
+      "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-data-analysis-arrow",
+      "sector_id": "data-analysis",
+      "source_name": "Apache Arrow and PyArrow IPC",
+      "url": "https://arrow.apache.org/docs/",
+      "documentation_url": "https://arrow.apache.org/docs/python/ipc.html",
+      "scope": "Local columnar interchange and Arrow IPC file format for user-supplied tabular data.",
+      "access_expectation": "Optional local PyArrow package; no service credentials or remote upload.",
+      "license_note": "Apache Arrow libraries are Apache License 2.0; source-data rights remain with the data owner.",
+      "safety_rationale": "AOC converts one exact local CSV up to 5 MiB to a new same-directory Arrow IPC file, limits schema dimensions, refuses overwrites and symlink targets, and returns only output metadata.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -1254,7 +1278,8 @@
     {
       "sector_id": "files",
       "reference_ids": [
-        "doc-files-1"
+        "doc-files-1",
+        "doc-files-arrow"
       ],
       "status": "documented"
     },
@@ -1364,7 +1389,8 @@
       "sector_id": "data-analysis",
       "reference_ids": [
         "doc-data-analysis-1",
-        "doc-data-analysis-duckdb"
+        "doc-data-analysis-duckdb",
+        "doc-data-analysis-arrow"
       ],
       "status": "documented"
     },
