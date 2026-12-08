@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "alpine-osint-collection"
-version = "0.7.0"
-description = "Online-capable public-source registry and research CLI for Alpine Linux"
+version = "0.8.0"
+description = "Functional public-source OSINT sector research and local analysis suite for Alpine Linux"
 requires-python = ">=3.10"
 license = "AGPL-3.0-only"
 dependencies = []
