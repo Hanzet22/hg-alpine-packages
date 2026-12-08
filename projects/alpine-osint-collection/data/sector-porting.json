@@ -12,10 +12,10 @@
     "provider_adapters_existing": 6,
     "documented_sectors": 50,
     "documentation_references": 52,
-    "provider_source_records": 38,
-    "sectors_with_provider_records": 31,
+    "provider_source_records": 53,
+    "sectors_with_provider_records": 43,
     "existing_adapters": 6,
-    "reference_only_providers": 32,
+    "reference_only_providers": 47,
     "production_approved_providers": 0
   },
   "status_legend": {
@@ -94,8 +94,10 @@
         "doc-messengers-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "matrix-public-room-directory"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "domain-ip-links",
@@ -224,8 +226,11 @@
         "doc-image-analysis-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "exiftool-metadata",
+        "opencv-image-processing"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "cryptocurrency",
@@ -482,8 +487,10 @@
         "doc-emails-2"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "email-rfc-standards"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "ids",
@@ -617,8 +624,10 @@
         "doc-noosint-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "eff-surveillance-self-defense"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "visualization",
@@ -639,8 +648,10 @@
         "doc-visualization-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "vega-lite"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "web-capture",
@@ -684,8 +695,11 @@
         "doc-automation-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "n8n-workflow-api",
+        "playwright-browser-automation"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "browser-analysis",
@@ -703,8 +717,11 @@
         "doc-browser-analysis-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "chrome-devtools-protocol",
+        "playwright-browser-automation"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "files",
@@ -724,8 +741,12 @@
         "doc-files-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "apache-arrow",
+        "apache-tika",
+        "exiftool-metadata"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "device-identifiers",
@@ -762,8 +783,10 @@
         "doc-nft-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "opensea-marketplace-api"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "trends-news",
@@ -1060,8 +1083,11 @@
         "doc-data-analysis-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "apache-arrow",
+        "duckdb-analytics"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "os-emulators",
@@ -1079,8 +1105,10 @@
         "doc-os-emulators-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "qemu-system-emulation"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "virtual-machines",
@@ -1098,8 +1126,10 @@
         "doc-virtual-machines-1"
       ],
       "documentation_state": "documented",
-      "provider_ids": [],
-      "provider_source_state": "no-provider-records-yet"
+      "provider_ids": [
+        "libvirt-virtualization-api"
+      ],
+      "provider_source_state": "source-mapped-not-implemented"
     },
     {
       "sector_id": "toolkits",

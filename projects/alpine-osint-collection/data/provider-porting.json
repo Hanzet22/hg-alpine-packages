@@ -615,6 +615,234 @@
       "license": "Meta Platform Terms, Ad Library terms and applicable data-use restrictions apply",
       "adapter_status": "reference-only",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "matrix-public-room-directory",
+      "name": "Matrix Client-Server Public Room Directory API",
+      "sector_ids": [
+        "messengers"
+      ],
+      "kind": "public-messaging-protocol-directory",
+      "base_url": "https://matrix.org/_matrix/client/v3",
+      "docs": "https://spec.matrix.org/latest/client-server-api/",
+      "scope": "Protocol documentation and explicitly published public room-directory metadata only; do not enumerate users, infer identities, collect private-room data or access private messages.",
+      "authentication": "Public room-directory reads may be unauthenticated; other endpoints require user authorization and homeserver policy compliance.",
+      "license": "Matrix specification is openly published; server content and platform terms remain independently applicable.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "email-rfc-standards",
+      "name": "IETF Email Format and SMTP Standards",
+      "sector_ids": [
+        "emails"
+      ],
+      "kind": "email-format-and-transport-standards",
+      "base_url": "https://www.rfc-editor.org/",
+      "docs": "https://www.rfc-editor.org/info/rfc5321/",
+      "scope": "RFC 5321/5322/6531 standards for parsing and validating user-supplied email archives and message formats locally; no address discovery, mailbox probing, account enumeration or message access.",
+      "authentication": "Standards documents are public; mail server access is outside this record.",
+      "license": "RFC Editor publication terms apply; RFC standards are freely readable.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "opencv-image-processing",
+      "name": "OpenCV Image Processing",
+      "sector_ids": [
+        "image-analysis"
+      ],
+      "kind": "local-user-supplied-image-processing",
+      "base_url": "https://docs.opencv.org/",
+      "docs": "https://docs.opencv.org/4.x/d7/dbd/group__imgproc.html",
+      "scope": "Local processing of user-supplied or authorized images for non-identifying transformations, quality analysis and image metadata handling; no face recognition or person identification.",
+      "authentication": "Local library; no service credentials.",
+      "license": "OpenCV license and bundled third-party notices apply.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "exiftool-metadata",
+      "name": "ExifTool Metadata Reader and Writer",
+      "sector_ids": [
+        "image-analysis",
+        "files"
+      ],
+      "kind": "user-supplied-media-metadata",
+      "base_url": "https://exiftool.org/",
+      "docs": "https://exiftool.org/",
+      "scope": "Inspect and edit metadata in user-supplied files; sensitive location fields must be minimized or redacted before sharing. No geolocation of people.",
+      "authentication": "Local tool; no service credentials.",
+      "license": "ExifTool license and distribution conditions apply.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "eff-surveillance-self-defense",
+      "name": "EFF Surveillance Self-Defense",
+      "sector_ids": [
+        "noosint"
+      ],
+      "kind": "privacy-and-digital-self-defense-guidance",
+      "base_url": "https://ssd.eff.org/",
+      "docs": "https://ssd.eff.org/",
+      "scope": "Defensive privacy education, threat modeling and user protection guidance; not an operational collection or surveillance source.",
+      "authentication": "Public documentation.",
+      "license": "EFF site content terms and attribution requirements apply.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "vega-lite",
+      "name": "Vega-Lite Visualization Grammar",
+      "sector_ids": [
+        "visualization"
+      ],
+      "kind": "declarative-data-visualization",
+      "base_url": "https://vega.github.io/vega-lite/",
+      "docs": "https://vega.github.io/vega-lite/docs/",
+      "scope": "Visualize public, aggregate or user-authorized datasets; preserve source attribution and avoid exposing personal or sensitive records in charts.",
+      "authentication": "Open-source local library; no service credentials.",
+      "license": "Vega-Lite project license applies.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "n8n-workflow-api",
+      "name": "n8n Workflow Automation API",
+      "sector_ids": [
+        "automation"
+      ],
+      "kind": "authorized-workflow-automation",
+      "base_url": "https://docs.n8n.io/api/",
+      "docs": "https://docs.n8n.io/connect/n8n-api/",
+      "scope": "Automate workflows on an instance owned or explicitly administered by the user; require scoped API credentials, least privilege and explicit approval for external side effects.",
+      "authentication": "Instance API key with least-privilege scopes; self-hosted and cloud API availability differs.",
+      "license": "n8n Sustainable Use License and applicable service terms apply.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "playwright-browser-automation",
+      "name": "Playwright Browser Automation",
+      "sector_ids": [
+        "browser-analysis",
+        "automation"
+      ],
+      "kind": "authorized-browser-testing-and-analysis",
+      "base_url": "https://playwright.dev/docs/",
+      "docs": "https://playwright.dev/docs/intro",
+      "scope": "Browser testing, diagnostics and analysis against applications and sessions the user owns or is authorized to test; no stealth, credential harvesting, or third-party account automation.",
+      "authentication": "Local tooling; authenticated test sessions must be explicitly authorized.",
+      "license": "Apache-2.0; browser binaries and third-party dependencies retain their own terms.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "chrome-devtools-protocol",
+      "name": "Chrome DevTools Protocol",
+      "sector_ids": [
+        "browser-analysis"
+      ],
+      "kind": "browser-debugging-protocol",
+      "base_url": "https://chromedevtools.github.io/devtools-protocol/",
+      "docs": "https://chromedevtools.github.io/devtools-protocol/",
+      "scope": "Inspect and debug the user's own browser or authorized test targets; do not attach to third-party sessions or collect private browsing data.",
+      "authentication": "Local debugging endpoint; access must be restricted to trusted local clients.",
+      "license": "Chromium project license and component notices apply.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "apache-tika",
+      "name": "Apache Tika",
+      "sector_ids": [
+        "files"
+      ],
+      "kind": "local-file-format-detection-and-extraction",
+      "base_url": "https://tika.apache.org/",
+      "docs": "https://tika.apache.org/",
+      "scope": "Identify file formats and extract text/metadata from user-provided files in a bounded local processing workflow; handle untrusted files in isolation and minimize extracted personal data.",
+      "authentication": "Local library/service; no upstream API credentials.",
+      "license": "Apache License 2.0; parsers may have additional third-party licenses.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "opensea-marketplace-api",
+      "name": "OpenSea Marketplace API",
+      "sector_ids": [
+        "nft"
+      ],
+      "kind": "public-nft-collection-and-token-metadata",
+      "base_url": "https://api.opensea.io/api/v2",
+      "docs": "https://docs.opensea.io/reference",
+      "scope": "Public NFT collection, token and marketplace metadata for catalogue research; do not profile wallet owners, deanonymize individuals or infer sensitive traits.",
+      "authentication": "API key required for current API access; quotas and terms apply.",
+      "license": "OpenSea API terms and underlying creator/content rights apply.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "duckdb-analytics",
+      "name": "DuckDB Analytics Engine",
+      "sector_ids": [
+        "data-analysis"
+      ],
+      "kind": "local-analytical-database-engine",
+      "base_url": "https://duckdb.org/docs/",
+      "docs": "https://duckdb.org/docs/stable/",
+      "scope": "Local SQL analytics over public, aggregate or user-authorized datasets; enforce data minimization and access controls.",
+      "authentication": "Local embedded engine; no service credentials.",
+      "license": "MIT license; extension and bundled dependencies may have separate terms.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "apache-arrow",
+      "name": "Apache Arrow Columnar Data Format",
+      "sector_ids": [
+        "data-analysis",
+        "files"
+      ],
+      "kind": "columnar-data-interchange-format",
+      "base_url": "https://arrow.apache.org/docs/",
+      "docs": "https://arrow.apache.org/docs/",
+      "scope": "Interchange and processing of user-authorized tabular/columnar data; preserve schema, provenance and data-governance constraints.",
+      "authentication": "Open-source libraries; no service credentials.",
+      "license": "Apache License 2.0.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "qemu-system-emulation",
+      "name": "QEMU System Emulation",
+      "sector_ids": [
+        "os-emulators"
+      ],
+      "kind": "local-operating-system-emulation",
+      "base_url": "https://www.qemu.org/docs/master/",
+      "docs": "https://www.qemu.org/docs/master/system/",
+      "scope": "Run operating systems and software in local, isolated emulation environments for compatibility and education; no use to bypass access controls or execute unauthorized payloads.",
+      "authentication": "Local software; no service credentials.",
+      "license": "GNU GPL and component-specific licenses; review build configuration and bundled components.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "libvirt-virtualization-api",
+      "name": "libvirt Virtualization API",
+      "sector_ids": [
+        "virtual-machines"
+      ],
+      "kind": "authorized-local-virtualization-management",
+      "base_url": "https://libvirt.org/docs.html",
+      "docs": "https://libvirt.org/docs.html",
+      "scope": "Manage virtual machines and hypervisors the user owns or administers; require explicit authorization and least-privilege host access.",
+      "authentication": "Local or remote hypervisor credentials; secure transport and host policy required.",
+      "license": "LGPL 2.1 or later; bindings and drivers may have additional terms.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -648,6 +876,14 @@
       "status": "source-mapped-not-implemented"
     },
     {
+      "sector_id": "automation",
+      "provider_ids": [
+        "n8n-workflow-api",
+        "playwright-browser-automation"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
       "sector_id": "bank-intelligence",
       "provider_ids": [
         "fdic-bankfind"
@@ -658,6 +894,14 @@
       "sector_id": "brand-trademark",
       "provider_ids": [
         "usp-to-tsdr"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "browser-analysis",
+      "provider_ids": [
+        "chrome-devtools-protocol",
+        "playwright-browser-automation"
       ],
       "status": "source-mapped-not-implemented"
     },
@@ -690,6 +934,14 @@
       "sector_id": "cryptocurrency",
       "provider_ids": [
         "coingecko"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "data-analysis",
+      "provider_ids": [
+        "apache-arrow",
+        "duckdb-analytics"
       ],
       "status": "source-mapped-not-implemented"
     },
@@ -727,9 +979,33 @@
       "status": "source-mapped-not-implemented"
     },
     {
+      "sector_id": "emails",
+      "provider_ids": [
+        "email-rfc-standards"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
       "sector_id": "fact-checking",
       "provider_ids": [
         "google-fact-check"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "files",
+      "provider_ids": [
+        "apache-arrow",
+        "apache-tika",
+        "exiftool-metadata"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "image-analysis",
+      "provider_ids": [
+        "exiftool-metadata",
+        "opencv-image-processing"
       ],
       "status": "source-mapped-not-implemented"
     },
@@ -774,9 +1050,37 @@
       "status": "source-mapped-not-implemented"
     },
     {
+      "sector_id": "messengers",
+      "provider_ids": [
+        "matrix-public-room-directory"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
       "sector_id": "movies",
       "provider_ids": [
         "tmdb"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "nft",
+      "provider_ids": [
+        "opensea-marketplace-api"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "noosint",
+      "provider_ids": [
+        "eff-surveillance-self-defense"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "os-emulators",
+      "provider_ids": [
+        "qemu-system-emulation"
       ],
       "status": "source-mapped-not-implemented"
     },
@@ -871,6 +1175,20 @@
       "status": "source-mapped-not-implemented"
     },
     {
+      "sector_id": "virtual-machines",
+      "provider_ids": [
+        "libvirt-virtualization-api"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
+      "sector_id": "visualization",
+      "provider_ids": [
+        "vega-lite"
+      ],
+      "status": "source-mapped-not-implemented"
+    },
+    {
       "sector_id": "web-capture",
       "provider_ids": [
         "internet-archive-cdx",
@@ -880,10 +1198,10 @@
     }
   ],
   "totals": {
-    "provider_records": 38,
+    "provider_records": 53,
     "existing_adapters": 6,
-    "reference_only": 32,
-    "sectors_with_provider_records": 31,
+    "reference_only": 47,
+    "sectors_with_provider_records": 43,
     "production_approved": 0
   }
 }
