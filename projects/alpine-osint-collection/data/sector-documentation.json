@@ -626,13 +626,52 @@
       "license_note": "Repository and artifact licenses remain project-specific; API documentation does not grant rights to source content.",
       "safety_rationale": "Project-level metadata and release discovery only; no personal-profile enumeration or private account access.",
       "status": "documentation-only"
+    },
+    {
+      "id": "doc-maps-geolocation-transport-2",
+      "sector_id": "maps-geolocation-transport",
+      "source_name": "Transitland v2 REST API — Feeds",
+      "url": "https://transit.land/api/v2/rest/feeds",
+      "documentation_url": "https://www.transit.land/documentation/rest-api/feeds",
+      "scope": "Read-only discovery of public GTFS, GTFS-Realtime, GBFS and MDS feed metadata, feed versions, geographic filters, feed URLs, license and authorization metadata.",
+      "access_expectation": "Transitland API key required in apikey header; API quotas depend on plan. This adapter only performs bounded GET requests and never stores the key in output.",
+      "license_note": "Feed licenses vary by publisher and are returned as source metadata; inspect each feed's license and attribution instructions before reuse.",
+      "safety_rationale": "Only public feed catalog metadata and publisher-provided transport data are queried. No private-person location, vehicle tracking, route prediction or precise individual movement inference.",
+      "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-maps-geolocation-transport-3",
+      "sector_id": "maps-geolocation-transport",
+      "source_name": "General Transit Feed Specification — Schedule Reference",
+      "url": "https://gtfs.org/documentation/schedule/reference/",
+      "documentation_url": "https://gtfs.org/documentation/schedule/reference/",
+      "scope": "Canonical data model and required/optional files for static public transport schedules, stops, routes, trips and service calendars.",
+      "access_expectation": "Specification documentation is public; each GTFS dataset remains subject to its publisher's license and access policy.",
+      "license_note": "Specification documentation does not grant rights to individual transit datasets.",
+      "safety_rationale": "Used to classify and interpret publisher-provided public schedule feeds; do not infer a private person's movements.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-maps-geolocation-transport-4",
+      "sector_id": "maps-geolocation-transport",
+      "source_name": "General Transit Feed Specification — Realtime Reference",
+      "url": "https://gtfs.org/documentation/realtime/reference/",
+      "documentation_url": "https://gtfs.org/documentation/realtime/reference/",
+      "scope": "Canonical GTFS-Realtime entity and field reference for service alerts, trip updates and vehicle position messages.",
+      "access_expectation": "Specification documentation is public; individual realtime feed access and use are governed by publisher policy and feed license.",
+      "license_note": "Specification documentation does not grant rights to individual realtime datasets.",
+      "safety_rationale": "Reference-only for understanding public feed schemas; AOC does not collect or expose live vehicle positions in this integration.",
+      "status": "documentation-only"
     }
   ],
   "sector_coverage": [
     {
       "sector_id": "maps-geolocation-transport",
       "reference_ids": [
-        "doc-maps-geolocation-transport-1"
+        "doc-maps-geolocation-transport-1",
+        "doc-maps-geolocation-transport-2",
+        "doc-maps-geolocation-transport-3",
+        "doc-maps-geolocation-transport-4"
       ],
       "status": "documented"
     },

@@ -53,7 +53,8 @@
         "open-meteo",
         "openfema",
         "gbif",
-        "openstreetmap-overpass"
+        "openstreetmap-overpass",
+        "transitland-rest-api"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "osm",

@@ -38,7 +38,7 @@ Use coarse/public geographic layers and aggregate transport or hazard datasets. 
 - Pipeline: source discovery → provenance and license capture → bounded acquisition → normalization → minimization/redaction → local export.
 - Canonical record: [shared record contract](../../_shared/RECORD.schema.json)
 - Provider manifest: [provider manifest contract](../../_shared/PROVIDER-MANIFEST.schema.json)
-- Existing AOC adapters: `usgs-earthquake`
+- Existing AOC adapters: `usgs-earthquake`, `openstreetmap-overpass`, `transitland-rest-api`
 
 ## Source references
 
@@ -48,12 +48,16 @@ Use coarse/public geographic layers and aggregate transport or hazard datasets. 
 
 ## Documentation references
 
+- [Transitland v2 REST API — Feeds](https://www.transit.land/documentation/rest-api/feeds) — Read-only catalog discovery for GTFS, GTFS-Realtime, GBFS and MDS feeds, including geographic search, stable Onestop IDs, feed URLs, feed versions and publisher-provided license metadata. Requires a Transitland API key.
+- [GTFS Schedule Reference](https://gtfs.org/documentation/schedule/reference/) — Static transit feed data model.
+- [GTFS Realtime Reference](https://gtfs.org/documentation/realtime/reference/) — Realtime feed schema reference; AOC does not expose live vehicle tracking through this integration.
+
 - [OpenStreetMap Nominatim Usage Policy](https://nominatim.org/release-docs/latest/api/Search/) — Forward geocoding of places, POIs, natural features and transport-related map objects; use aggregate/environmental data only, never people or personal data.
 
 These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
 
 ## Porting notes
 
-This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
+This module is part of the public sector tree. Transitland feed discovery is implemented but unvalidated and requires `TRANSITLAND_API_KEY`. The adapter only returns public feed metadata and publisher-supplied license/authentication information; it does not download GTFS archives or collect vehicle positions. Individual feeds still require license and attribution review before reuse.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.

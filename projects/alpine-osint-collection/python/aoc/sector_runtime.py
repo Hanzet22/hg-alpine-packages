@@ -401,6 +401,71 @@ def _remote(cap,q,n):
                 rows.append(item)
                 if len(rows)>=_limit(n): break
         return "Open Contracting Partnership Data Registry",registry+"/publications.json",rows
+    if cap=="osm" and q.strip().lower().startswith("transit:"):
+        api_key=os.getenv("TRANSITLAND_API_KEY")
+        if not api_key:
+            raise RuntimeError("set TRANSITLAND_API_KEY for Transitland v2 feed discovery; the API requires an API key")
+        query=q.strip()[len("transit:"):].strip()
+        params={"limit":_limit(n),"spec":"gtfs","format":"json"}
+        if query.lower().startswith("search:"):
+            params["search"]=query.split(":",1)[1].strip()
+        elif query.lower().startswith("onestop:"):
+            onestop=query.split(":",1)[1].strip()
+            if not re.fullmatch(r"[A-Za-z0-9~-]{3,100}",onestop):
+                raise RuntimeError("Transitland Onestop ID must be a valid feed identifier")
+            params["onestop_id"]=onestop
+        elif query.lower().startswith("spec:"):
+            selector,_,term=query.partition("|")
+            spec=selector.split(":",1)[1].strip().lower()
+            if spec not in {"gtfs","gtfs-rt","gbfs","mds"}:
+                raise RuntimeError("Transitland spec must be gtfs, gtfs-rt, gbfs, or mds")
+            params["spec"]=spec
+            if term.strip(): params["search"]=term.strip()
+        elif query.lower().startswith("near:"):
+            selector,_,term=query.partition("|")
+            try: lat,lon,radius=map(float,selector.split(":",1)[1].split(","))
+            except (TypeError,ValueError): raise RuntimeError("use transit:near:LAT,LON,RADIUS_METERS|optional search text") from None
+            if not (-90<=lat<=90 and -180<=lon<=180 and 0<radius<=100000):
+                raise RuntimeError("Transitland near query requires valid WGS84 coordinates and a radius up to 100 km")
+            params.update({"lat":lat,"lon":lon,"radius":int(radius)})
+            if term.strip(): params["search"]=term.strip()
+        elif query.lower().startswith("bbox:"):
+            selector,_,term=query.partition("|")
+            try: west,south,east,north=map(float,selector.split(":",1)[1].split(","))
+            except (TypeError,ValueError): raise RuntimeError("use transit:bbox:WEST,SOUTH,EAST,NORTH|optional search text") from None
+            if not (-180<=west<east<=180 and -90<=south<north<=90):
+                raise RuntimeError("Transitland bbox requires WEST,SOUTH,EAST,NORTH WGS84 bounds")
+            params["bbox"]=",".join(str(x) for x in (west,south,east,north))
+            if term.strip(): params["search"]=term.strip()
+        else:
+            params["search"]=query
+        if not params.get("search") and not params.get("onestop_id") and not any(k in params for k in ("lat","bbox")):
+            raise RuntimeError("provide a Transitland search term, Onestop ID, near point, or bounding box")
+        u=_url("https://transit.land/api/v2/rest/feeds",params)
+        payload=_json(u,headers={"apikey":api_key,"Accept":"application/json"})
+        feeds=payload.get("feeds",[]) if isinstance(payload,dict) else []
+        if not isinstance(feeds,list):
+            raise RuntimeError("Transitland returned an unexpected feeds response")
+        fields=("id","onestop_id","spec","name","languages","tags","urls")
+        rows=[]
+        for feed in feeds[:n]:
+            if not isinstance(feed,dict): continue
+            item={k:feed[k] for k in fields if k in feed}
+            license_data=feed.get("license")
+            if isinstance(license_data,dict):
+                item["license"]={k:license_data[k] for k in ("spdx_identifier","url","use_without_attribution","create_derived_product","redistribution_allowed","commercial_use_allowed","share_alike_optional","attribution_text","attribution_instructions") if k in license_data}
+            state=feed.get("feed_state")
+            if isinstance(state,dict) and isinstance(state.get("feed_version"),dict):
+                version=state["feed_version"]
+                item["active_feed_version"]={k:version[k] for k in ("id","sha1","url","fetched_at","earliest_calendar_date","latest_calendar_date") if k in version}
+            versions=feed.get("feed_versions")
+            if isinstance(versions,list):
+                item["recent_feed_versions"]=[{k:v[k] for k in ("id","sha1","url","fetched_at","earliest_calendar_date","latest_calendar_date") if k in v} for v in versions[:3] if isinstance(v,dict)]
+            authorization=feed.get("authorization")
+            if isinstance(authorization,dict):
+                item["feed_authorization"]={k:authorization[k] for k in ("type","info_url") if k in authorization}
+            rows.append(item)
+        return "Transitland v2 REST API (GTFS, GTFS-Realtime and GBFS feed registry)",u,rows
     if cap=="osm":
         p=[x.strip() for x in q.split(",")]
         if len(p)!=4: raise RuntimeError("map query requires south,west,north,east WGS84 bounding box")

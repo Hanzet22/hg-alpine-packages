@@ -50,9 +50,10 @@
       "local-storage-or-export"
     ],
     "existing_adapters": [
-      "usgs-earthquake"
+      "usgs-earthquake",
+      "transitland-rest-api"
     ],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "adapter_porting": "OpenStreetMap Overpass and Transitland feed-catalog discovery implemented; additional map and transport providers remain to be ported",
     "source_reference_ids": [
       "geoboundaries-api",
       "openstreetmap-api",
@@ -65,5 +66,5 @@
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use coarse/public geographic layers and aggregate transport or hazard datasets. Never derive or expose a private person's precise location, routes, routines, or tactical positioning.",
-  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
+  "implementation_note": "The runtime supports bounded OpenStreetMap amenity queries and Transitland public feed-catalog discovery for GTFS, GTFS-Realtime, GBFS and MDS. Transitland requires TRANSITLAND_API_KEY; the adapter returns feed metadata, URLs and publisher license/authorization metadata only. It does not download feeds or track vehicles. Remaining subsectors require separate provider implementations."
 }

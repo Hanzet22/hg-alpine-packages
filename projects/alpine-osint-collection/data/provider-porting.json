@@ -992,6 +992,22 @@
       "license": "Per-dataset license; do not infer reuse rights from catalog presence",
       "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "transitland-rest-api",
+      "name": "Transitland v2 REST API and Atlas feed registry",
+      "sector_ids": [
+        "maps-geolocation-transport",
+        "datasets"
+      ],
+      "kind": "public-transit-and-mobility-feed-catalog",
+      "base_url": "https://transit.land/api/v2/rest/feeds",
+      "docs": "https://www.transit.land/documentation/rest-api/feeds",
+      "scope": "Read-only discovery of public GTFS, GTFS-Realtime, GBFS and MDS feed metadata, geographic feed search, stable Onestop IDs, feed URLs and publisher-provided license/authorization metadata. Feed payloads are not downloaded by this adapter.",
+      "authentication": "Transitland API key required via TRANSITLAND_API_KEY header",
+      "license": "Feed-specific licenses are returned as metadata; Transitland API and Atlas terms apply",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1360,10 +1376,9 @@
     }
   ],
   "totals": {
-    "provider_records": 63,
-    "existing_adapters": 41,
+    "provider_records": 64,
+    "executable_integrations": 42,
     "reference_only": 22,
-    "sectors_with_provider_records": 43,
     "production_approved": 0
   }
 }
