@@ -381,11 +381,11 @@
       "source_name": "W3C Model for Tabular Data and Metadata on the Web",
       "url": "https://www.w3.org/TR/tabular-data-model/",
       "documentation_url": "https://www.w3.org/TR/tabular-data-model/",
-      "scope": "Model and processing guidance for annotated tabular data, including tables, rows, columns, cells, metadata, validation, conversion, and CSV practices.",
-      "access_expectation": "Publicly accessible W3C Recommendation document.",
+      "scope": "Local Apache Tika metadata-only parsing for user-supplied files up to 5 MiB through a loopback-only server. Personal author/creator fields and embedded content are excluded.",
+      "access_expectation": "AOC_TIKA_URL defaults to http://127.0.0.1:9998; server must remain bound to loopback. Tika server does not provide authentication or authorization.",
       "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
-      "safety_rationale": "Tabular-data interoperability and processing reference; no personal-data lookup functionality.",
-      "status": "documentation-only"
+      "safety_rationale": "Document bytes remain local; requests are restricted to loopback, metadata response is bounded, only an allowlist of technical fields is returned, and no archive entries are extracted.",
+      "status": "adapter-implemented-unvalidated"
     },
     {
       "id": "doc-device-identifiers-1",
