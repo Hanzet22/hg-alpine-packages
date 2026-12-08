@@ -938,6 +938,42 @@
       "license_note": "OpenSea API terms and underlying collection/content rights apply.",
       "safety_rationale": "AOC excludes wallet, owner, account and holder lookups; only collection-level public metadata and aggregate statistics are returned.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-datasets-govinfo",
+      "sector_id": "datasets",
+      "source_name": "GovInfo API Search Service",
+      "url": "https://api.govinfo.gov/search",
+      "documentation_url": "https://api.govinfo.gov/docs/",
+      "scope": "Read-only search of official U.S. government publication/package metadata with bounded result counts and direct public document links.",
+      "access_expectation": "GOVINFO_API_KEY required in X-Api-Key header; respect api.data.gov rate limits.",
+      "license_note": "GovInfo public-domain and copyright notices apply; inspect package/granule-level rights and attribution.",
+      "safety_rationale": "Official public government publications only; no individual account, wallet or private-person lookup.",
+      "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-science-govinfo",
+      "sector_id": "science",
+      "source_name": "GovInfo API Search Service",
+      "url": "https://api.govinfo.gov/search",
+      "documentation_url": "https://api.govinfo.gov/docs/",
+      "scope": "Read-only search of official U.S. government publication/package metadata with bounded result counts and direct public document links.",
+      "access_expectation": "GOVINFO_API_KEY required in X-Api-Key header; respect api.data.gov rate limits.",
+      "license_note": "GovInfo public-domain and copyright notices apply; inspect package/granule-level rights and attribution.",
+      "safety_rationale": "Official public government publications only; no individual account, wallet or private-person lookup.",
+      "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-trends-news-govinfo",
+      "sector_id": "trends-news",
+      "source_name": "GovInfo API Search Service",
+      "url": "https://api.govinfo.gov/search",
+      "documentation_url": "https://api.govinfo.gov/docs/",
+      "scope": "Read-only search of official U.S. government publication/package metadata with bounded result counts and direct public document links.",
+      "access_expectation": "GOVINFO_API_KEY required in X-Api-Key header; respect api.data.gov rate limits.",
+      "license_note": "GovInfo public-domain and copyright notices apply; inspect package/granule-level rights and attribution.",
+      "safety_rationale": "Official public government publications only; no individual account, wallet or private-person lookup.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -1069,7 +1105,8 @@
         "doc-datasets-noaa",
         "doc-datasets-worldbank",
         "doc-datasets-census",
-        "doc-datasets-gbif"
+        "doc-datasets-gbif",
+        "doc-datasets-govinfo"
       ],
       "status": "documented"
     },
@@ -1079,7 +1116,8 @@
         "doc-science-1",
         "doc-science-worldbank",
         "doc-science-census",
-        "doc-science-gbif"
+        "doc-science-gbif",
+        "doc-science-govinfo"
       ],
       "status": "documented"
     },
@@ -1201,7 +1239,8 @@
     {
       "sector_id": "trends-news",
       "reference_ids": [
-        "doc-trends-news-1"
+        "doc-trends-news-1",
+        "doc-trends-news-govinfo"
       ],
       "status": "documented"
     },
