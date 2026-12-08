@@ -180,7 +180,7 @@ def _local(cap,q,n):
             if p.parent.resolve() not in target.parents and target!=p.parent.resolve(): raise RuntimeError("workflow input paths must remain inside the workflow directory")
             if op=="sha256" and target.is_file() and target.stat().st_size<=MAX_BYTES: results.append({"op":op,"path":target.name,"sha256":hashlib.sha256(target.read_bytes()).hexdigest()})
             elif op=="text-stats" and target.is_file() and target.stat().st_size<=MAX_BYTES:
-                txt=target.read_text(encoding="utf-8",errors="replace"); words=re.findall(r"\\b[\\w'-]+\\b",txt.casefold()); results.append({"op":op,"path":target.name,"characters":len(txt),"words":len(words)})
+                txt=target.read_text(encoding="utf-8",errors="replace"); words=re.findall(r"\b[\w'-]+\b",txt.casefold()); results.append({"op":op,"path":target.name,"characters":len(txt),"words":len(words)})
             elif op=="csv-profile" and target.is_file() and target.stat().st_size<=MAX_BYTES:
                 with target.open(encoding="utf-8-sig",newline="") as f: rows=list(csv.DictReader(f))
                 results.append({"op":op,"path":target.name,"rows":len(rows),"columns":list(rows[0]) if rows else []})
