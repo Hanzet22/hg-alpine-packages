@@ -372,8 +372,7 @@
       "name": "The Movie Database API",
       "sector_ids": [
         "movies",
-        "streaming",
-        "tv-radio"
+        "streaming"
       ],
       "kind": "entertainment-catalog-metadata",
       "base_url": "https://api.themoviedb.org/3",
@@ -381,7 +380,7 @@
       "scope": "Movie, television and entertainment catalogue metadata; avoid person-profile enrichment.",
       "authentication": "API credential required",
       "license": "TMDB attribution and API terms apply; not an open content license",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -598,7 +597,7 @@
       "scope": "Public U.S. housing program, fair-market-rent and aggregate housing-market statistics; no property-owner, tenant or resident lookup.",
       "authentication": "HUD USER API token required",
       "license": "U.S. government data and dataset-specific notices apply; verify each dataset's reuse terms",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -613,7 +612,7 @@
       "scope": "Public ad-transparency records within Meta's documented eligibility and access scope; limit use to ad research and transparency, not individual profiling or sensitive targeting.",
       "authentication": "Meta developer account, app/token and eligibility/permissions may be required; political/social-issue ad access has additional controls",
       "license": "Meta Platform Terms, Ad Library terms and applicable data-use restrictions apply",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -874,6 +873,37 @@
       "license": "ODbL attribution and share-alike terms apply",
       "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "youtube-data-api",
+      "name": "YouTube Data API v3",
+      "sector_ids": [
+        "video",
+        "tv-radio"
+      ],
+      "kind": "public-video-metadata",
+      "base_url": "https://youtube.googleapis.com/youtube/v3/search",
+      "docs": "https://developers.google.com/youtube/data/reference/rest/v3/search/list",
+      "scope": "Public video search metadata only; safeSearch strict and no private video/account access.",
+      "authentication": "User-supplied API key",
+      "license": "YouTube API Services Terms and Developer Policies apply",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "musicbrainz-api",
+      "name": "MusicBrainz Web Service",
+      "sector_ids": [
+        "audio"
+      ],
+      "kind": "public-audio-recording-metadata",
+      "base_url": "https://musicbrainz.org/ws/2/recording/",
+      "docs": "https://musicbrainz.org/doc/MusicBrainz_API/Search",
+      "scope": "Public recording and release metadata; one request per second per client and meaningful User-Agent required.",
+      "authentication": "Public search; no API key for read-only search",
+      "license": "MusicBrainz data licensing and attribution terms apply",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -882,7 +912,7 @@
       "provider_ids": [
         "meta-ads-library"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "apps-programs",
@@ -902,7 +932,8 @@
       "sector_id": "audio",
       "provider_ids": [
         "openverse",
-        "musicbrainz"
+        "musicbrainz",
+        "musicbrainz-api"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
@@ -927,7 +958,7 @@
         "usp-to-tsdr",
         "wikidata-query-service"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "browser-analysis",
@@ -1080,7 +1111,7 @@
         "gbif",
         "openstreetmap-overpass"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "messengers",
@@ -1096,7 +1127,7 @@
         "wikidata-query-service",
         "internet-archive-cdx"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "nft",
@@ -1125,7 +1156,7 @@
         "hud-user-data",
         "data-gov-v4"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "science",
@@ -1163,7 +1194,7 @@
         "tmdb",
         "internet-archive-cdx"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "tender-shipment",
@@ -1189,7 +1220,7 @@
         "nvd-api",
         "osv-api"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "trends-news",
@@ -1203,15 +1234,17 @@
       "sector_id": "tv-radio",
       "provider_ids": [
         "tmdb",
-        "internet-archive-cdx"
+        "internet-archive-cdx",
+        "youtube-data-api"
       ],
-      "status": "source-mapped-not-implemented"
+      "status": "runtime-adapter-implemented-unvalidated"
     },
     {
       "sector_id": "video",
       "provider_ids": [
         "openverse",
-        "internet-archive-cdx"
+        "internet-archive-cdx",
+        "youtube-data-api"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
@@ -1239,9 +1272,9 @@
     }
   ],
   "totals": {
-    "provider_records": 55,
-    "existing_adapters": 26,
-    "reference_only": 29,
+    "provider_records": 57,
+    "existing_adapters": 31,
+    "reference_only": 26,
     "sectors_with_provider_records": 43,
     "production_approved": 0
   }
