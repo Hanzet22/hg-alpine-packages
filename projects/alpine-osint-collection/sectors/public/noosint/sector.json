@@ -29,8 +29,10 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; source references mapped but new adapters not implemented",
+    "existing_adapters": [
+      "local-privacy-checklist"
+    ],
+    "adapter_porting": "Local defensive privacy checklist for account security, app permissions, updates and data minimization; no collection or tracking.",
     "source_reference_ids": [
       "eff-surveillance-self-defense"
     ],
@@ -40,6 +42,6 @@
     "doc-noosint-1"
   ],
   "documentation_state": "documented",
-  "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
+  "capability_boundary": "Defensive privacy education and checklist only; no private-person lookup, surveillance, tracking, identity inference or data collection.",
+  "implementation_note": "Local defensive privacy checklist for account security, app permissions, updates and data minimization; no collection or tracking."
 }
