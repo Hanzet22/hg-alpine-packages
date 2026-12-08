@@ -959,8 +959,7 @@
       ],
       "documentation_state": "documented",
       "provider_ids": [
-        "sec-edgar",
-        "usp-to-tsdr"
+        "sec-edgar"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "sec",

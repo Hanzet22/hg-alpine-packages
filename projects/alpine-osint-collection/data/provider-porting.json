@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "Alpine OSINT Collection",
   "purpose": "Provider-level source and executable-adapter registry for public, aggregate, scholarly, environmental, government and authorized project metadata. Provider integration is distinct from Production approval.",
-  "source_method": "Existing adapters plus executable sector-runtime integrations researched against official provider documentation through Exa, Firecrawl and QuanticData; runtime validation remains deferred.",
+  "source_method": "Existing adapters plus executable sector-runtime integrations researched against official provider documentation through Exa, Firecrawl, Parallel and QuanticData; runtime validation remains deferred.",
   "status_legend": {
     "implemented-existing": "Executable adapter exists in the sector runtime or provider module; runtime validation and Production approval are not implied.",
     "reference-only": "Provider/API documentation mapped; no executable adapter implementation is claimed.",
@@ -1061,8 +1061,7 @@
     {
       "sector_id": "company-intelligence",
       "provider_ids": [
-        "sec-edgar",
-        "usp-to-tsdr"
+        "sec-edgar"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
