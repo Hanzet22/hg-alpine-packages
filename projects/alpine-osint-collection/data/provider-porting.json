@@ -805,10 +805,10 @@
       "kind": "local-operating-system-emulation",
       "base_url": "https://www.qemu.org/docs/master/",
       "docs": "https://www.qemu.org/docs/master/system/",
-      "scope": "Run operating systems and software in local, isolated emulation environments for compatibility and education; no use to bypass access controls or execute unauthorized payloads.",
-      "authentication": "Local software; no service credentials.",
+      "scope": "Read-only local QEMU executable/version and supported machine-type inventory. No guest is started, no disk image is opened or modified, and no payload is executed.",
+      "authentication": "Local QEMU binaries; no service credentials",
       "license": "GNU GPL and component-specific licenses; review build configuration and bundled components.",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -820,10 +820,10 @@
       "kind": "authorized-local-virtualization-management",
       "base_url": "https://libvirt.org/docs.html",
       "docs": "https://libvirt.org/docs.html",
-      "scope": "Manage virtual machines and hypervisors the user owns or administers; require explicit authorization and least-privilege host access.",
-      "authentication": "Local or remote hypervisor credentials; secure transport and host policy required.",
+      "scope": "Read-only local libvirt inventory through virsh qemu:///system: version, host resource summary and aggregate defined-domain count. Guest names, disks, snapshots, consoles and VM lifecycle operations are excluded.",
+      "authentication": "Local virsh/libvirt system socket permissions; no remote URI or remote host connection",
       "license": "LGPL 2.1 or later; bindings and drivers may have additional terms.",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -1408,8 +1408,8 @@
   ],
   "totals": {
     "provider_records": 66,
-    "executable_integrations": 60,
-    "reference_only": 6,
+    "executable_integrations": 62,
+    "reference_only": 4,
     "production_approved": 0
   }
 }
