@@ -30,9 +30,10 @@
     ],
     "existing_adapters": [
       "musicbrainz-api",
-      "ffprobe-media-metadata"
+      "ffprobe-media-metadata",
+      "acoustid-web-service"
     ],
-    "adapter_porting": "MusicBrainz public recording metadata search and optional local ffprobe audio stream inspection are implemented",
+    "adapter_porting": "MusicBrainz recording search, AcoustID fingerprint matching and optional local ffprobe audio stream inspection are implemented",
     "source_reference_ids": [],
     "source_discovery": "not-yet-reviewed"
   },
@@ -43,5 +44,5 @@
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "MusicBrainz supports public recording/artist/release metadata lookup. Local audio files can be inspected with file:/path/to/audio using optional ffprobe; only technical codec, duration, sample rate and channel metadata are returned. Embedded tags, creator identity, transcripts and biometric voice identification are excluded."
+  "implementation_note": "MusicBrainz supports recording metadata search. AcoustID supports acoustid:file:/path/to/audio using local fpcalc or a supplied DURATION|FINGERPRINT; only the fingerprint and duration are sent to the API. ACOUSTID_CLIENT_KEY is required, and ACOUSTID_USER_KEY becomes mandatory on 2027-01-01. No speaker identification or voice biometrics are supported."
 }
