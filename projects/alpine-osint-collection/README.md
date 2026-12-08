@@ -47,7 +47,13 @@ osint sector run data-analysis ./public-dataset.csv
 osint sector run contact-and-leak-search ./my-owned-repository-file
 osint sector run audio "ambient electronic recording" --limit 10
 osint sector run video "public science lecture" --limit 10
-osint sector run real-estate CA --limit 10\nosint sector run real-estate hud:CA --limit 10\nosint sector run brand-trademark "markLiteralText:EXAMPLE" --limit 10\nosint sector run streaming movie:Arrival@ID --limit 10\nosint sector run streaming tv:Severance@US --limit 10\nosint sector run tv-radio "name:ambient" --limit 10\nosint sector run domain-ip-links example.org --limit 10
+osint sector run real-estate CA --limit 10
+osint sector run real-estate hud:CA --limit 10
+osint sector run brand-trademark "markLiteralText:EXAMPLE" --limit 10
+osint sector run streaming movie:Arrival@ID --limit 10
+osint sector run streaming tv:Severance@US --limit 10
+osint sector run tv-radio "name:ambient" --limit 10
+osint sector run domain-ip-links example.org --limit 10
 osint sector run advertising-intelligence "public health campaign" --limit 10
 osint sector run visualization ./public-dataset.csv
 ```
