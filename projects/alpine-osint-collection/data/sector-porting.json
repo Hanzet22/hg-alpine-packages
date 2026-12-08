@@ -9,13 +9,13 @@
     "public_modules": 43,
     "restricted_modules": 7,
     "ported_modules": 50,
-    "provider_adapters_existing": 6,
+    "provider_adapters_existing": 26,
     "documented_sectors": 50,
     "documentation_references": 52,
-    "provider_source_records": 53,
+    "provider_source_records": 55,
     "sectors_with_provider_records": 43,
-    "existing_adapters": 6,
-    "reference_only_providers": 47,
+    "existing_adapters": 26,
+    "reference_only_providers": 29,
     "production_approved_providers": 0
   },
   "status_legend": {
@@ -31,7 +31,7 @@
       "module_path": "sectors/public/maps-geolocation-transport",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 19,
       "reference_ids": [
         "geoboundaries-api",
@@ -41,7 +41,7 @@
       "existing_adapters": [
         "usgs-earthquake"
       ],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-maps-geolocation-transport-1"
       ],
@@ -52,9 +52,12 @@
         "usgs-earthquake",
         "open-meteo",
         "openfema",
-        "gbif"
+        "gbif",
+        "openstreetmap-overpass"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "osm",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "social-media",
@@ -63,11 +66,11 @@
       "module_path": "sectors/public/social-media",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 7,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-social-media-1"
       ],
@@ -76,7 +79,9 @@
         "bluesky-public-api",
         "mastodon-public-api"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "bluesky",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "messengers",
@@ -85,11 +90,11 @@
       "module_path": "sectors/public/messengers",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 7,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-messengers-1"
       ],
@@ -97,7 +102,9 @@
       "provider_ids": [
         "matrix-public-room-directory"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "matrix",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "domain-ip-links",
@@ -106,14 +113,14 @@
       "module_path": "sectors/public/domain-ip-links",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 19,
       "reference_ids": [
         "osv-api",
         "github-rest-api"
       ],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-domain-ip-links-1"
       ],
@@ -122,7 +129,9 @@
         "cisa-kev",
         "osv-api"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "dns",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "text-analysis",
@@ -131,11 +140,11 @@
       "module_path": "sectors/public/text-analysis",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-text-analysis-1"
       ],
@@ -143,7 +152,9 @@
       "provider_ids": [
         "google-cloud-language"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "runtime_capability": "text",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "audio",
@@ -152,11 +163,11 @@
       "module_path": "sectors/public/audio",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-audio-1",
         "doc-audio-2"
@@ -166,7 +177,9 @@
         "openverse",
         "musicbrainz"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "openverse-audio",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "video",
@@ -175,19 +188,22 @@
       "module_path": "sectors/public/video",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 1,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-video-1"
       ],
       "documentation_state": "documented",
       "provider_ids": [
-        "openverse"
+        "openverse",
+        "internet-archive-cdx"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "archive-video",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "image-search",
@@ -196,11 +212,11 @@
       "module_path": "sectors/public/image-search",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 3,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-image-search-1"
       ],
@@ -208,7 +224,9 @@
       "provider_ids": [
         "openverse"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "openverse",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "image-analysis",
@@ -217,11 +235,11 @@
       "module_path": "sectors/public/image-analysis",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 2,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-image-analysis-1"
       ],
@@ -230,7 +248,9 @@
         "exiftool-metadata",
         "opencv-image-processing"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "runtime_capability": "image",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "cryptocurrency",
@@ -239,11 +259,11 @@
       "module_path": "sectors/public/cryptocurrency",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-cryptocurrency-1"
       ],
@@ -251,7 +271,9 @@
       "provider_ids": [
         "coingecko"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "coingecko",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "code",
@@ -260,7 +282,7 @@
       "module_path": "sectors/public/code",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [
         "github-rest-api",
@@ -268,7 +290,7 @@
         "spdx-spec"
       ],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-code-1"
       ],
@@ -279,7 +301,9 @@
         "github-rest",
         "nvd-api"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "github",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "search-engines",
@@ -288,11 +312,11 @@
       "module_path": "sectors/public/search-engines",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 8,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-search-engines-1"
       ],
@@ -301,7 +325,9 @@
         "gdelt-docs",
         "common-crawl-index"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "gdelt",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "iot",
@@ -310,11 +336,11 @@
       "module_path": "sectors/public/iot",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 1,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-iot-1"
       ],
@@ -322,7 +348,9 @@
       "provider_ids": [
         "nvd-api"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "runtime_capability": "kev",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "archives",
@@ -331,13 +359,13 @@
       "module_path": "sectors/public/archives",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 3,
       "reference_ids": [
         "internet-archive-cdx"
       ],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-archives-1"
       ],
@@ -345,7 +373,9 @@
       "provider_ids": [
         "internet-archive-cdx"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "wayback-cdx",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "fact-checking",
@@ -354,13 +384,13 @@
       "module_path": "sectors/public/fact-checking",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [
         "gdelt-docs"
       ],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-fact-checking-1"
       ],
@@ -368,7 +398,9 @@
       "provider_ids": [
         "google-fact-check"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "factcheck",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "datasets",
@@ -377,7 +409,7 @@
       "module_path": "sectors/public/datasets",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [
         "data-gov-api",
@@ -391,7 +423,7 @@
         "world-bank",
         "open-meteo"
       ],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-datasets-1"
       ],
@@ -417,7 +449,9 @@
         "govinfo-api",
         "coingecko"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "ckan",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "science",
@@ -426,7 +460,7 @@
       "module_path": "sectors/public/science",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [
         "crossref-rest-api",
@@ -434,7 +468,7 @@
         "gbif-api"
       ],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-science-1"
       ],
@@ -449,7 +483,9 @@
         "data-gov-v4",
         "govinfo-api"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "openalex",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "passwords",
@@ -458,17 +494,19 @@
       "module_path": "sectors/restricted/passwords",
       "distribution": "restricted",
       "production_default": false,
-      "porting_state": "ported-scaffold",
+      "porting_state": "restricted-local-runtime-implemented",
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "restricted-module-design-review",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-passwords-1"
       ],
       "documentation_state": "documented",
       "provider_ids": [],
-      "provider_source_state": "restricted-no-operational-providers"
+      "provider_source_state": "local-defensive-runtime-implemented-unvalidated",
+      "runtime_capability": "password",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "emails",
@@ -477,11 +515,11 @@
       "module_path": "sectors/public/emails",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 1,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-emails-1",
         "doc-emails-2"
@@ -490,7 +528,9 @@
       "provider_ids": [
         "email-rfc-standards"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "email",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "ids",
@@ -499,17 +539,19 @@
       "module_path": "sectors/restricted/ids",
       "distribution": "restricted",
       "production_default": false,
-      "porting_state": "ported-scaffold",
+      "porting_state": "restricted-local-runtime-implemented",
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "restricted-module-design-review",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-ids-1"
       ],
       "documentation_state": "documented",
       "provider_ids": [],
-      "provider_source_state": "restricted-no-operational-providers"
+      "provider_source_state": "local-defensive-runtime-implemented-unvalidated",
+      "runtime_capability": "redact",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "nicknames",
@@ -518,17 +560,19 @@
       "module_path": "sectors/restricted/nicknames",
       "distribution": "restricted",
       "production_default": false,
-      "porting_state": "ported-scaffold",
+      "porting_state": "restricted-local-runtime-implemented",
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "restricted-module-design-review",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-nicknames-1"
       ],
       "documentation_state": "documented",
       "provider_ids": [],
-      "provider_source_state": "restricted-no-operational-providers"
+      "provider_source_state": "local-defensive-runtime-implemented-unvalidated",
+      "runtime_capability": "aliases",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "phone-numbers",
@@ -537,17 +581,19 @@
       "module_path": "sectors/restricted/phone-numbers",
       "distribution": "restricted",
       "production_default": false,
-      "porting_state": "ported-scaffold",
+      "porting_state": "restricted-local-runtime-implemented",
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "restricted-module-design-review",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-phone-numbers-1"
       ],
       "documentation_state": "documented",
       "provider_ids": [],
-      "provider_source_state": "restricted-no-operational-providers"
+      "provider_source_state": "local-defensive-runtime-implemented-unvalidated",
+      "runtime_capability": "phone",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "contact-and-leak-search",
@@ -556,17 +602,19 @@
       "module_path": "sectors/restricted/contact-and-leak-search",
       "distribution": "restricted",
       "production_default": false,
-      "porting_state": "ported-scaffold",
+      "porting_state": "restricted-local-runtime-implemented",
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "restricted-module-design-review",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-contact-and-leak-search-1"
       ],
       "documentation_state": "documented",
       "provider_ids": [],
-      "provider_source_state": "restricted-no-operational-providers"
+      "provider_source_state": "local-defensive-runtime-implemented-unvalidated",
+      "runtime_capability": "secrets",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "sock-puppets",
@@ -575,17 +623,19 @@
       "module_path": "sectors/restricted/sock-puppets",
       "distribution": "restricted",
       "production_default": false,
-      "porting_state": "ported-scaffold",
+      "porting_state": "restricted-local-runtime-implemented",
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "restricted-module-design-review",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-sock-puppets-1"
       ],
       "documentation_state": "documented",
       "provider_ids": [],
-      "provider_source_state": "restricted-no-operational-providers"
+      "provider_source_state": "local-defensive-runtime-implemented-unvalidated",
+      "runtime_capability": "aggregate",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "language-translation",
@@ -594,11 +644,11 @@
       "module_path": "sectors/public/language-translation",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-language-translation-1"
       ],
@@ -606,7 +656,9 @@
       "provider_ids": [
         "deepl-api"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "translation",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "noosint",
@@ -615,11 +667,11 @@
       "module_path": "sectors/public/noosint",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-noosint-1"
       ],
@@ -627,7 +679,9 @@
       "provider_ids": [
         "eff-surveillance-self-defense"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "runtime_capability": "privacy",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "visualization",
@@ -636,14 +690,14 @@
       "module_path": "sectors/public/visualization",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [
         "geoboundaries-api",
         "natural-earth"
       ],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-visualization-1"
       ],
@@ -651,7 +705,9 @@
       "provider_ids": [
         "vega-lite"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "runtime_capability": "csv",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "web-capture",
@@ -660,13 +716,13 @@
       "module_path": "sectors/public/web-capture",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [
         "internet-archive-cdx"
       ],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-web-capture-1"
       ],
@@ -675,7 +731,9 @@
         "internet-archive-cdx",
         "common-crawl-index"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "wayback-cdx",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "automation",
@@ -684,13 +742,13 @@
       "module_path": "sectors/public/automation",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [
         "github-rest-api"
       ],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-automation-1"
       ],
@@ -699,7 +757,9 @@
         "n8n-workflow-api",
         "playwright-browser-automation"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "runtime_capability": "file",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "browser-analysis",
@@ -708,11 +768,11 @@
       "module_path": "sectors/public/browser-analysis",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-browser-analysis-1"
       ],
@@ -721,7 +781,9 @@
         "chrome-devtools-protocol",
         "playwright-browser-automation"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "runtime_capability": "web",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "files",
@@ -730,13 +792,13 @@
       "module_path": "sectors/public/files",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [
         "spdx-spec"
       ],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-files-1"
       ],
@@ -746,7 +808,9 @@
         "apache-tika",
         "exiftool-metadata"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "runtime_capability": "file",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "device-identifiers",
@@ -755,17 +819,19 @@
       "module_path": "sectors/restricted/device-identifiers",
       "distribution": "restricted",
       "production_default": false,
-      "porting_state": "ported-scaffold",
+      "porting_state": "restricted-local-runtime-implemented",
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "restricted-module-design-review",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-device-identifiers-1"
       ],
       "documentation_state": "documented",
       "provider_ids": [],
-      "provider_source_state": "restricted-no-operational-providers"
+      "provider_source_state": "local-defensive-runtime-implemented-unvalidated",
+      "runtime_capability": "redact",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "nft",
@@ -774,11 +840,11 @@
       "module_path": "sectors/public/nft",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-nft-1"
       ],
@@ -786,7 +852,9 @@
       "provider_ids": [
         "opensea-marketplace-api"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "runtime_capability": "coingecko",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "trends-news",
@@ -795,13 +863,13 @@
       "module_path": "sectors/public/trends-news",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [
         "gdelt-docs"
       ],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-trends-news-1"
       ],
@@ -810,7 +878,9 @@
         "govinfo-api",
         "gdelt-docs"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "gdelt",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "apps-programs",
@@ -819,7 +889,7 @@
       "module_path": "sectors/public/apps-programs",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [
         "osv-api",
@@ -827,7 +897,7 @@
         "spdx-spec"
       ],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-apps-programs-1"
       ],
@@ -835,7 +905,9 @@
       "provider_ids": [
         "github-rest"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "github",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "real-estate",
@@ -844,22 +916,25 @@
       "module_path": "sectors/public/real-estate",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [
         "geoboundaries-api",
         "natural-earth"
       ],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-real-estate-1"
       ],
       "documentation_state": "documented",
       "provider_ids": [
-        "hud-user-data"
+        "hud-user-data",
+        "data-gov-v4"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "runtime_capability": "ckan",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "company-intelligence",
@@ -868,13 +943,13 @@
       "module_path": "sectors/public/company-intelligence",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [
         "open-contracting-data"
       ],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-company-intelligence-1"
       ],
@@ -883,7 +958,9 @@
         "sec-edgar",
         "usp-to-tsdr"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "sec",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "advertising-intelligence",
@@ -892,11 +969,11 @@
       "module_path": "sectors/public/advertising-intelligence",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-advertising-intelligence-1"
       ],
@@ -904,7 +981,9 @@
       "provider_ids": [
         "meta-ads-library"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "runtime_capability": "gdelt",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "bank-intelligence",
@@ -913,11 +992,11 @@
       "module_path": "sectors/public/bank-intelligence",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-bank-intelligence-1"
       ],
@@ -925,7 +1004,9 @@
       "provider_ids": [
         "fdic-bankfind"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "fdic",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "brand-trademark",
@@ -934,21 +1015,24 @@
       "module_path": "sectors/public/brand-trademark",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [
         "spdx-spec"
       ],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-brand-trademark-1"
       ],
       "documentation_state": "documented",
       "provider_ids": [
-        "usp-to-tsdr"
+        "usp-to-tsdr",
+        "wikidata-query-service"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "runtime_capability": "wikidata",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "tender-shipment",
@@ -957,13 +1041,13 @@
       "module_path": "sectors/public/tender-shipment",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [
         "open-contracting-data"
       ],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-tender-shipment-1"
       ],
@@ -972,9 +1056,12 @@
         "census-api",
         "open-contracting",
         "find-tender-uk",
-        "ckan-action-api"
+        "ckan-action-api",
+        "data-gov-v4"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "openc",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "commerce",
@@ -983,13 +1070,13 @@
       "module_path": "sectors/public/commerce",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [
         "open-food-facts-api"
       ],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-commerce-1"
       ],
@@ -997,7 +1084,9 @@
       "provider_ids": [
         "open-food-facts"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "food",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "movies",
@@ -1006,19 +1095,23 @@
       "module_path": "sectors/public/movies",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-movies-1"
       ],
       "documentation_state": "documented",
       "provider_ids": [
-        "tmdb"
+        "tmdb",
+        "wikidata-query-service",
+        "internet-archive-cdx"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "runtime_capability": "wikidata",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "streaming",
@@ -1027,19 +1120,22 @@
       "module_path": "sectors/public/streaming",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-streaming-1"
       ],
       "documentation_state": "documented",
       "provider_ids": [
-        "tmdb"
+        "tmdb",
+        "internet-archive-cdx"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "runtime_capability": "archive-video",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "tv-radio",
@@ -1048,21 +1144,24 @@
       "module_path": "sectors/public/tv-radio",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [
         "gdelt-docs"
       ],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-tv-radio-1"
       ],
       "documentation_state": "documented",
       "provider_ids": [
-        "tmdb"
+        "tmdb",
+        "internet-archive-cdx"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "runtime_capability": "archive-video",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "data-analysis",
@@ -1071,14 +1170,14 @@
       "module_path": "sectors/public/data-analysis",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [
         "world-bank-api",
         "data-gov-api"
       ],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-data-analysis-1"
       ],
@@ -1087,7 +1186,9 @@
         "apache-arrow",
         "duckdb-analytics"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "runtime_capability": "csv",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "os-emulators",
@@ -1096,11 +1197,11 @@
       "module_path": "sectors/public/os-emulators",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-os-emulators-1"
       ],
@@ -1108,7 +1209,9 @@
       "provider_ids": [
         "qemu-system-emulation"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "runtime_capability": "tools",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "virtual-machines",
@@ -1117,11 +1220,11 @@
       "module_path": "sectors/public/virtual-machines",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-virtual-machines-1"
       ],
@@ -1129,7 +1232,9 @@
       "provider_ids": [
         "libvirt-virtualization-api"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "runtime_capability": "tools",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "toolkits",
@@ -1138,22 +1243,25 @@
       "module_path": "sectors/public/toolkits",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 2,
       "reference_ids": [
         "spdx-spec",
         "osv-api"
       ],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-toolkits-1"
       ],
       "documentation_state": "documented",
       "provider_ids": [
-        "nvd-api"
+        "nvd-api",
+        "osv-api"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "runtime_capability": "osv",
+      "runtime_state": "implemented-unvalidated"
     },
     {
       "sector_id": "maintainer-projects",
@@ -1162,13 +1270,13 @@
       "module_path": "sectors/public/maintainer-projects",
       "distribution": "public",
       "production_default": true,
-      "porting_state": "ported-scaffold",
+      "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [
         "github-rest-api"
       ],
       "existing_adapters": [],
-      "next_stage": "provider-source-porting",
+      "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-maintainer-projects-1"
       ],
@@ -1176,7 +1284,9 @@
       "provider_ids": [
         "github-rest"
       ],
-      "provider_source_state": "source-mapped-not-implemented"
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
+      "runtime_capability": "github",
+      "runtime_state": "implemented-unvalidated"
     }
   ]
 }
