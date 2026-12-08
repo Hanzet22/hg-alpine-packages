@@ -986,6 +986,18 @@
       "license_note": "DuckDB is MIT-licensed; verify optional dependency and user-data licensing.",
       "safety_rationale": "One exact user-supplied CSV up to 5 MiB is processed in memory; no raw rows are returned, no database is persisted, and SQL text is not user-controlled.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-tender-find-tender",
+      "sector_id": "tender-shipment",
+      "source_name": "UK Find a Tender OCDS Release Package API",
+      "url": "https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages",
+      "documentation_url": "https://www.find-tender.service.gov.uk/apidocumentation/1.0/GET-ocdsReleasePackages",
+      "scope": "Public UK procurement notices in OCDS release-package format; supports bounded notice/process lookup, stages and updated-date filters.",
+      "access_expectation": "Public read API without credentials; 1-100 results per page; observe 429/503 Retry-After responses and do not retry before the specified delay.",
+      "license_note": "Open Government Licence v3.0 except where otherwise stated in individual notices.",
+      "safety_rationale": "Procurement notice and buyer-organization information only; no authenticated eSender submissions, private account records or live shipment tracking.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -1302,7 +1314,8 @@
     {
       "sector_id": "tender-shipment",
       "reference_ids": [
-        "doc-tender-shipment-1"
+        "doc-tender-shipment-1",
+        "doc-tender-find-tender"
       ],
       "status": "documented"
     },
