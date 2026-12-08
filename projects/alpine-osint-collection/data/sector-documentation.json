@@ -830,6 +830,18 @@
       "license_note": "FFmpeg/FFprobe licensing and distribution conditions apply; source media rights remain with the user or rights holder.",
       "safety_rationale": "AOC only returns technical stream metadata and excludes embedded tags, GPS, creator identity, transcripts, biometric recognition and media content.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-company-intelligence-sec-submissions",
+      "sector_id": "company-intelligence",
+      "source_name": "SEC EDGAR Company Submissions API",
+      "url": "https://data.sec.gov/submissions/",
+      "documentation_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "scope": "Public issuer submissions history, company identifiers, exchange/ticker metadata, and recent filing index by 10-digit CIK.",
+      "access_expectation": "No API key required. Declare a descriptive User-Agent and comply with SEC fair-access guidance; keep request volume low.",
+      "license_note": "SEC EDGAR data and individual filing documents have source-specific terms and notices; review filing-level rights before redistribution.",
+      "safety_rationale": "Company- and issuer-level public records only; this integration does not resolve private individuals, scrape personal data or retrieve exploit material.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -1106,7 +1118,8 @@
     {
       "sector_id": "company-intelligence",
       "reference_ids": [
-        "doc-company-intelligence-1"
+        "doc-company-intelligence-1",
+        "doc-company-intelligence-sec-submissions"
       ],
       "status": "documented"
     },
