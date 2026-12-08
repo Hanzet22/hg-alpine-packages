@@ -842,6 +842,18 @@
       "license_note": "SEC EDGAR data and individual filing documents have source-specific terms and notices; review filing-level rights before redistribution.",
       "safety_rationale": "Company- and issuer-level public records only; this integration does not resolve private individuals, scrape personal data or retrieve exploit material.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-browser-analysis-tls",
+      "sector_id": "browser-analysis",
+      "source_name": "Python SSL/TLS Client Documentation",
+      "url": "https://docs.python.org/3/library/ssl.html",
+      "documentation_url": "https://docs.python.org/3/library/ssl.html",
+      "scope": "Verified TLS client connections, peer certificate validation, negotiated protocol/cipher and public certificate metadata.",
+      "access_expectation": "Local Python standard library; one verified TCP/TLS handshake to the supplied public hostname on port 443.",
+      "license_note": "No external dataset is redistributed; certificate metadata is public protocol metadata.",
+      "safety_rationale": "Passive TLS configuration inspection only. The adapter rejects non-public IP resolution, does not scan ports or probe application paths, and verifies certificates using the system trust store.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -1069,7 +1081,8 @@
     {
       "sector_id": "browser-analysis",
       "reference_ids": [
-        "doc-browser-analysis-1"
+        "doc-browser-analysis-1",
+        "doc-browser-analysis-tls"
       ],
       "status": "documented"
     },
