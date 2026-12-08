@@ -249,7 +249,9 @@ def test_package_policy_and_full_sector_taxonomy_are_shipped():
         "real-estate", "company-intelligence", "brand-trademark",
         "data-analysis", "toolkits",
     } <= sector_ids
-    assert all(item["default_state"] == "review-required" for item in sectors["sectors"])
+    states = {item["id"]: item["default_state"] for item in sectors["sectors"]}
+    assert all(state in {"review-required", "disabled"} for state in states.values())
+    assert {"passwords", "ids", "nicknames", "phone-numbers", "contact-and-leak-search", "sock-puppets", "device-identifiers"} <= {key for key, value in states.items() if value == "disabled"}
     assert (project_root / "CoC.md").is_file()
 
 
