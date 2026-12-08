@@ -242,6 +242,38 @@ def _tika_local_metadata(path):
             else: safe[key]=str(value)[:500]
     return [{"name":p.name,"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"tika_server":"loopback","metadata":safe,"note":"local Apache Tika metadata-only parsing; author, creator, GPS, comments, embedded content and personal identity fields are excluded"}]
 
+def _duckdb_csv_profile(filename):
+    p=Path(filename).expanduser()
+    if not p.is_file() or p.stat().st_size>MAX_BYTES:
+        raise RuntimeError("DuckDB profiling accepts one local CSV up to 5 MiB")
+    try:
+        import duckdb
+    except ImportError:
+        raise RuntimeError("install the optional DuckDB Python package to use duckdb:/path/to/file.csv") from None
+    con=None
+    try:
+        con=duckdb.connect(database=":memory:",config={"memory_limit":"256MB","threads":"2"})
+        safe_path=str(p.resolve()).replace("'","''")
+        con.execute("CREATE TEMP TABLE aoc_input AS SELECT * FROM read_csv_auto('"+safe_path+"', header=true)")
+        schema=con.execute("DESCRIBE aoc_input").fetchall()
+        row_count=con.execute("SELECT COUNT(*) FROM aoc_input").fetchone()[0]
+        columns=[]
+        for name,kind,*_ in schema[:200]:
+            identifier='"'+str(name).replace('"','""')+'"'
+            stats=con.execute("SELECT COUNT("+identifier+"), COUNT(DISTINCT "+identifier+") FROM aoc_input").fetchone()
+            item={"column":str(name)[:160],"duckdb_type":str(kind)[:80],"nonempty":stats[0],"nulls":max(0,row_count-stats[0]),"distinct_values":stats[1]}
+            if re.match(r"^(TINYINT|SMALLINT|INTEGER|BIGINT|HUGEINT|UTINYINT|USMALLINT|UINTEGER|UBIGINT|FLOAT|DOUBLE|DECIMAL)",str(kind).upper()):
+                numeric=con.execute("SELECT MIN("+identifier+"), MAX("+identifier+"), AVG("+identifier+"), MEDIAN("+identifier+") FROM aoc_input").fetchone()
+                item["numeric_summary"]={"min":numeric[0],"max":numeric[1],"mean":round(float(numeric[2]),8) if numeric[2] is not None else None,"median":numeric[3]}
+            columns.append(item)
+        return [{"file":p.name,"bytes":p.stat().st_size,"engine":"DuckDB in-memory","rows":row_count,"column_count":len(schema),"columns_truncated":len(schema)>200,"column_profiles":columns,"privacy_note":"aggregate column statistics only; raw rows and text values are never returned or persisted"}]
+    except RuntimeError:
+        raise
+    except Exception as exc:
+        raise RuntimeError("DuckDB could not profile the supplied CSV: "+type(exc).__name__) from None
+    finally:
+        if con is not None: con.close()
+
 def _remote(cap,q,n):
     if cap=="uspto-trademark":
         key=os.getenv("USPTO_ODP_API_KEY")
@@ -983,6 +1015,8 @@ def _local(cap,q,n):
         phones=len(re.findall(r"(?<!\w)(?:\+?\d[\d(). -]{5,}\d)(?!\w)",t))
         return [{"file":filename,"characters":len(t),"lines":len(t.splitlines()),"paragraphs":len([x for x in re.split(r"\n\s*\n",t) if x.strip()]),"sentences":len(re.findall(r"[.!?]+",t)),"words":len(words),"unique_words":len(set(words)),"lexical_diversity":round(len(set(words))/len(words),4) if words else 0.0,"average_word_length":round(sum(map(len,words))/len(words),2) if words else 0.0,"top_terms":Counter(x for x in words if len(x)>2).most_common(20),"top_bigrams":[{"terms":" ".join(k),"count":v} for k,v in bigrams.most_common(10)],"top_trigrams":[{"terms":" ".join(k),"count":v} for k,v in trigrams.most_common(10)],"contact_pattern_counts":{"email_like":emails,"url_like":urls,"phone_like":phones},"sha256":hashlib.sha256(t.encode()).hexdigest(),"privacy_note":"aggregate text statistics and pattern counts only; no contact values are extracted"}]
     if cap=="csv":
+        if q.strip().lower().startswith("duckdb:"):
+            return _duckdb_csv_profile(q.split(":",1)[1].strip())
         p=Path(q).expanduser()
         if not p.is_file() or p.stat().st_size>MAX_BYTES: raise RuntimeError("provide a local CSV up to 5 MiB")
         with p.open(encoding="utf-8-sig",newline="") as f: rows=list(csv.DictReader(f))
