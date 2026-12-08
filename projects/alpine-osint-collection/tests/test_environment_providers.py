@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "python"))
-from aoc.providers import noaa_cdo, nws
+from aoc.providers import noaa_cdo, nws, open_meteo
 
 
 class FakeResponse:
@@ -82,3 +82,58 @@ def test_cli_exposes_all_new_provider_commands(monkeypatch):
         with pytest.raises(SystemExit) as error:
             cli.main()
         assert error.value.code == 0
+
+
+
+def test_open_meteo_builds_bounded_historical_request(monkeypatch):
+    captured = {}
+    def fake(request, timeout):
+        captured["url"] = request.full_url
+        captured["timeout"] = timeout
+        return FakeResponse({
+            "latitude": 1.5,
+            "longitude": 103.8,
+            "hourly": {"time": ["2025-01-01T00:00"], "temperature_2m": [27.1]},
+            "daily": {"time": ["2025-01-01"], "precipitation_sum": [2.5]},
+        })
+    monkeypatch.setattr(urllib.request, "urlopen", fake)
+    result = open_meteo.get_historical_weather(
+        1.5, 103.8, start_date="2025-01-01", end_date="2025-01-02",
+        hourly="temperature_2m", daily="precipitation_sum", timezone="Asia/Kuala_Lumpur",
+    )
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(captured["url"]).query)
+    assert urllib.parse.urlsplit(captured["url"]).netloc == "archive-api.open-meteo.com"
+    assert query["start_date"] == ["2025-01-01"]
+    assert query["end_date"] == ["2025-01-02"]
+    assert query["hourly"] == ["temperature_2m"]
+    assert query["daily"] == ["precipitation_sum"]
+    assert query["timezone"] == ["Asia/Kuala_Lumpur"]
+    assert result["license"] == "CC BY 4.0"
+    assert result["data"]["hourly"]["temperature_2m"] == [27.1]
+
+
+def test_open_meteo_rejects_invalid_coordinates_and_date_range(monkeypatch):
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *_a, **_k: pytest.fail("must not call network"))
+    with pytest.raises(open_meteo.ProviderError, match="coordinates"):
+        open_meteo.get_historical_weather(91, 0, start_date="2025-01-01", end_date="2025-01-01")
+    with pytest.raises(open_meteo.ProviderError, match="31 days"):
+        open_meteo.get_historical_weather(0, 0, start_date="2025-01-01", end_date="2025-02-01")
+
+
+def test_open_meteo_rejects_unlisted_variables_and_future_dates(monkeypatch):
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *_a, **_k: pytest.fail("must not call network"))
+    with pytest.raises(open_meteo.ProviderError, match="unsupported"):
+        open_meteo.get_historical_weather(
+            0, 0, start_date="2025-01-01", end_date="2025-01-01", hourly="private_lookup", daily=None,
+        )
+    future = (open_meteo.dt.date.today() + open_meteo.dt.timedelta(days=1)).isoformat()
+    with pytest.raises(open_meteo.ProviderError, match="future"):
+        open_meteo.get_historical_weather(0, 0, start_date=future, end_date=future)
+
+
+def test_cli_exposes_open_meteo_historical_command(monkeypatch):
+    from aoc import cli
+    monkeypatch.setattr(sys, "argv", ["osint", "provider", "open-meteo", "historical", "--help"])
+    with pytest.raises(SystemExit) as error:
+        cli.main()
+    assert error.value.code == 0

@@ -255,6 +255,19 @@ def main() -> int:
     events.add_argument("--limit", type=int, default=100, help="Maximum events (1-2000)")
     events.add_argument("--offset", type=int, default=1, help="One-based result offset")
 
+    open_meteo = provider_sub.add_parser("open-meteo", help="Open-Meteo global historical weather API")
+    open_meteo_sub = open_meteo.add_subparsers(dest="provider_command", required=True)
+    historical = open_meteo_sub.add_parser("historical", help="Fetch bounded historical weather data")
+    historical.add_argument("latitude", type=float)
+    historical.add_argument("longitude", type=float)
+    historical.add_argument("--start-date", required=True, help="Start date (YYYY-MM-DD)")
+    historical.add_argument("--end-date", required=True, help="End date (YYYY-MM-DD)")
+    historical.add_argument("--hourly", default="temperature_2m,precipitation,wind_speed_10m",
+                            help="Comma-separated hourly variables")
+    historical.add_argument("--daily", default="temperature_2m_max,temperature_2m_min,precipitation_sum",
+                            help="Comma-separated daily variables")
+    historical.add_argument("--timezone", default="UTC", help="IANA timezone (default: UTC)")
+
     world_bank = provider_sub.add_parser("world-bank", help="World Bank public country indicators API v2")
     world_bank_sub = world_bank.add_subparsers(dest="provider_command", required=True)
     indicator = world_bank_sub.add_parser("indicator", help="Fetch one indicator for one ISO-3 country code")
@@ -314,6 +327,18 @@ def main() -> int:
                 min_magnitude=args.min_magnitude,
                 limit=args.limit,
                 offset=args.offset,
+            )
+        if args.provider_name == "open-meteo" and args.provider_command == "historical":
+            from aoc.providers import open_meteo
+            return open_meteo.print_result(
+                open_meteo.get_historical_weather,
+                args.latitude,
+                args.longitude,
+                start_date=args.start_date,
+                end_date=args.end_date,
+                hourly=args.hourly,
+                daily=args.daily,
+                timezone=args.timezone,
             )
         if args.provider_name == "world-bank" and args.provider_command == "indicator":
             from aoc.providers import world_bank

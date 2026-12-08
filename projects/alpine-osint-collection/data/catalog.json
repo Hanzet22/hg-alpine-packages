@@ -2,7 +2,7 @@
   "schema_version": 1,
   "catalog_name": "Alpine OSINT Collection",
   "catalog_version": "0.7.0",
-  "catalog_policy": "Online-capable registry of public-source research services, documented APIs, upstream CLI/libraries, and local media or archive utilities. AOC records access modes and provider requirements; it does not claim external integrations are implemented unless explicitly marked. Use only public sources and assets you are authorized to assess; do not use the collection for private-person tracking, identity inference, credential discovery, or targeting.",
+  "catalog_policy": "Online-capable registry of public-source research services, documented APIs, upstream CLI/libraries, and local media or archive utilities. AOC records access modes and provider requirements; it does not claim external integrations are implemented unless explicitly marked. Use only public sources and assets you are authorized to assess; do not use the collection for private-person tracking, identity inference, credential discovery, or targeting. The Open-Meteo adapter is limited to bounded historical weather queries and returns attribution and license metadata.",
   "upstream": {
     "repository": "https://github.com/cipher387/osint_stuff_tool_collection",
     "commit": "bc0d81924d678b4fb5347e5fed86947098d866e1",
@@ -2522,6 +2522,23 @@
         "authentication": "public",
         "execution": "remote-provider",
         "integration_status": "catalog-reference-only"
+      }
+    },
+    {
+      "id": "open-meteo-historical-weather",
+      "name": "Open-Meteo Historical Weather API",
+      "category": "environment",
+      "description": "Retrieve bounded, location-specific historical weather observations and reanalysis data from the official Open-Meteo archive API for climate, environmental, and scientific research. Queries are limited to one coordinate pair and a maximum 31-day interval; outputs include provider attribution and CC BY 4.0 data licensing.",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "scope": "public-environment-data",
+      "upstream_section": "Environmental and scientific information",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "not-required-for-non-commercial-use",
+        "execution": "remote-provider",
+        "integration_status": "implemented",
+        "adapter": "python/aoc/providers/open_meteo.py"
       }
     }
   ],

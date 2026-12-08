@@ -8,7 +8,7 @@ Alpine OSINT Collection (AOC) is an online-capable registry of public-source res
 
 ## Ported catalog
 
-Version **0.7.0** contains **155 entries** across six categories, including the retained upstream-derived set and a new curated public-data extension:
+Version **0.7.0** contains **156 entries** across six categories, including the retained upstream-derived set and a new curated public-data extension:
 
 | Category | Entries |
 | --- | ---: |
@@ -18,7 +18,7 @@ Version **0.7.0** contains **155 entries** across six categories, including the 
 | Open public datasets and research | 29 |
 | Environmental and scientific information | 60 |
 | Public-data visualization and web capture | 9 |
-| **Total** | **155** |
+| **Total** | **156** |
 
 The original 144 retained IDs remain unchanged; the NWS API and ten additional curated public-data entries are supplemental. Every record has been rewritten and classified by access mode, network requirement, authentication expectation, execution location, and current AOC integration status. The registry distinguishes provider-hosted web services and APIs from upstream CLI/libraries, browser extensions, desktop software, and local file-processing utilities. The catalog covers authorized web assets, public archives, user-provided media, environmental data, open research datasets, and visualization. The new curated extension adds earthquake event data, forest and protected-area datasets, country-level statistics, scholarly metadata, research repositories, and general-purpose map data. Provider services remain online sources; their APIs, credentials, quotas, terms, and availability are controlled by each provider.
 
@@ -29,6 +29,9 @@ AOC is a source registry and research utility, not an automated private-person s
 ## Commands
 
 ```sh
+# Open-Meteo global historical weather (maximum 31-day window; CC BY 4.0)
+osint provider open-meteo historical 1.5 103.8 --start-date 2025-01-01 --end-date 2025-01-07 --timezone Asia/Kuala_Lumpur
+
 # USGS public earthquake events (maximum 366-day window; GeoJSON)
 osint provider usgs-earthquake events --start-date 2026-01-01 --end-date 2026-01-31 --min-magnitude 4.5 --limit 100
 
@@ -72,7 +75,7 @@ osint provider openaq locations --coordinates 3.75,101.25 --radius 10000 --limit
 osint provider openaq measurements 3917 --datetime-from 2026-01-01 --datetime-to 2026-01-31 --limit 1000
 ```
 
-Search uses deterministic relevance scoring over names, identifiers, categories, descriptions, and access metadata. Results sort by score and then name for stable output. JSON, CSV and readable TXT output can be written to stdout or a local file. Export supports the full catalog or one category. The registry identifies online-capable sources and provider requirements; only entries marked `implemented` have a live AOC adapter. OpenAQ requests use the user's own `OPENAQ_API_KEY`, sent in the `X-API-Key` header; credentials are never stored in the catalog or printed. AOC's current CLI searches and exports its registry locally, while network retrieval is performed by the selected upstream provider or tool. AOC 0.7.0 includes five live provider adapters: OpenAQ v3 location discovery and sensor measurements; NOAA NCEI CDO v2 dataset, station and observation queries; NWS point forecasts, hourly forecasts and active alerts; USGS earthquake event GeoJSON queries; and World Bank country-indicator queries. NOAA CDO requires a user-supplied NOAA_CDO_TOKEN; NWS is public and requires no API key. The NWS API covers the United States only. Other catalog entries remain reference-only until a real adapter is shipped for them.
+Search uses deterministic relevance scoring over names, identifiers, categories, descriptions, and access metadata. Results sort by score and then name for stable output. JSON, CSV and readable TXT output can be written to stdout or a local file. Export supports the full catalog or one category. The registry identifies online-capable sources and provider requirements; only entries marked `implemented` have a live AOC adapter. OpenAQ requests use the user's own `OPENAQ_API_KEY`, sent in the `X-API-Key` header; credentials are never stored in the catalog or printed. AOC's current CLI searches and exports its registry locally, while network retrieval is performed by the selected upstream provider or tool. AOC 0.7.0 includes six live provider adapters: OpenAQ v3 location discovery and sensor measurements; NOAA NCEI CDO v2 dataset, station and observation queries; NWS point forecasts, hourly forecasts and active alerts; USGS earthquake event GeoJSON queries; World Bank country-indicator queries; and Open-Meteo global historical weather queries (one coordinate pair, maximum 31-day window, CC BY 4.0 attribution). NOAA CDO requires a user-supplied NOAA_CDO_TOKEN; NWS is public and requires no API key. The NWS API covers the United States only. Other catalog entries remain reference-only until a real adapter is shipped for them.
 
 ## Additional directory references and safety
 
@@ -87,7 +90,7 @@ The catalog retains upstream repository, commit, license, sync date, and curatio
 - Python CLI: `python/aoc`
 - Catalog: `data/catalog.json`
 - Rust search/export core: `rust-core`
-- Provider adapters: `python/aoc/providers` (OpenAQ v3, NOAA NCEI CDO v2, US NWS, USGS Earthquake Catalog and World Bank Indicators API v2)
+- Provider adapters: `python/aoc/providers` (OpenAQ v3, NOAA NCEI CDO v2, US NWS, USGS Earthquake Catalog, World Bank Indicators API v2 and Open-Meteo Historical Weather API)
 - Catalog tests: `tests`
 - Project logo: `assets/logo.png`
 
@@ -99,4 +102,4 @@ See the repository-level [Code of Conduct](../../CODE_OF_CONDUCT.md) for partici
 
 ## Alpine package status
 
-The APKBUILD is a packaging candidate. CI builds for aarch64 and x86_64; no public APK repository or release is created by this branch.
+Open-Meteo data is licensed under CC BY 4.0; retain the returned attribution when redistributing displayed data. The APKBUILD is a packaging candidate. CI builds for aarch64 and x86_64; no public APK repository or release is created by this branch.
