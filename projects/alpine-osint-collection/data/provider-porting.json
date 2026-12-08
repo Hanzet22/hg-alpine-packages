@@ -1054,6 +1054,21 @@
       "license": "SPDX License List data and repository terms; preserve source references and verify current notices",
       "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "openssf-scorecard-public-api",
+      "name": "OpenSSF Scorecard Public Results API",
+      "sector_ids": [
+        "toolkits"
+      ],
+      "kind": "open-source-supply-chain-security-posture",
+      "base_url": "https://api.scorecard.dev/projects/github.com",
+      "docs": "https://github.com/ossf/scorecard",
+      "scope": "Read-only retrieval of published Scorecard results for public GitHub repositories. Returns aggregate and per-check heuristic supply-chain signals; does not scan targets or access private repositories.",
+      "authentication": "Public precomputed results; no credentials",
+      "license": "OpenSSF Scorecard public API data is licensed under CDLA Permissive 2.0; review upstream notices",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1422,8 +1437,8 @@
     }
   ],
   "totals": {
-    "provider_records": 66,
-    "executable_integrations": 65,
+    "provider_records": 68,
+    "executable_integrations": 67,
     "reference_only": 1,
     "production_approved": 0
   }
