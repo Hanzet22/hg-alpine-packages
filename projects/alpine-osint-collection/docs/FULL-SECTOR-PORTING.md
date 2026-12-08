@@ -24,7 +24,7 @@ The provider registry currently records **66 provider/source entries across 43 p
 
 ## Restricted modules
 
-Restricted modules are retained in the source tree for taxonomy completeness and fork-level customization. Their current contents are descriptive schemas and policy boundaries only. They do not include operational private-person search, identity resolution, credential discovery, leaked-data lookup, covert tracking, or deceptive-account workflows. They are excluded from Production by default.
+Restricted modules are retained in the source tree for taxonomy completeness and provide local-only defensive utilities: synthetic-sample password-strength estimation, identifier redaction, supplied-alias normalization, offline phone-format redaction, owned-file secret hygiene, aggregate content-fingerprint counts, and device-identifier redaction. These utilities do not include private-person search, identity resolution, credential-source access, leaked-data lookup, subscriber discovery, covert tracking, or deceptive-account workflows. They are excluded from Production by default.
 
 ## Shared record model
 
