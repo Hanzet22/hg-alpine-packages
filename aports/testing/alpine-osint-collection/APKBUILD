@@ -25,9 +25,9 @@ build() {
 
 check() {
 	cargo test --frozen --manifest-path "$builddir/rust-core/Cargo.toml"
-	python3 -m venv --clear --system-site-packages "$builddir/.testenv"
-	"$builddir/.testenv/bin/python3" -m installer "$builddir"/.dist/*.whl
-	AOC_CATALOG="$builddir/data/catalog.json" "$builddir/.testenv/bin/python3" -m pytest "$builddir/tests"
+	python3 -m venv --clear --system-site-packages "$builddir/.venv"
+	"$builddir/.venv/bin/python3" -m installer "$builddir"/.dist/*.whl
+	AOC_CATALOG="$builddir/data/catalog.json" "$builddir/.venv/bin/python3" -m pytest "$builddir/tests"
 }
 
 package() {
