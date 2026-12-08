@@ -276,6 +276,58 @@ def _duckdb_csv_profile(filename):
     finally:
         if con is not None: con.close()
 
+def _findtender(query,n):
+    spec=query.strip()
+    if not spec: raise RuntimeError("use findtender:feed, findtender:stage:STAGE, findtender:updated:FROM|TO[|STAGE], findtender:notice:NNNNNN-YYYY, or findtender:ocid:OCID")
+    base="https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages"
+    params={"limit":_limit(n)}
+    exact=False
+    if spec.lower()=="feed":
+        pass
+    elif spec.lower().startswith("stage:"):
+        stage=spec.split(":",1)[1].strip().lower()
+        if stage not in {"planning","tender","award"}: raise RuntimeError("Find a Tender stage must be planning, tender, or award")
+        params["stages"]=stage
+    elif spec.lower().startswith("updated:"):
+        fields=spec.split(":",1)[1].split("|")
+        if len(fields) not in (2,3): raise RuntimeError("use updated:YYYY-MM-DDTHH:MM:SS|YYYY-MM-DDTHH:MM:SS[|STAGE]")
+        start,end=(x.strip() for x in fields[:2])
+        try:
+            first=dt.datetime.strptime(start,"%Y-%m-%dT%H:%M:%S")
+            last=dt.datetime.strptime(end,"%Y-%m-%dT%H:%M:%S")
+        except ValueError: raise RuntimeError("Find a Tender update dates must use YYYY-MM-DDTHH:MM:SS") from None
+        if last<first: raise RuntimeError("updatedTo must not precede updatedFrom")
+        params.update({"updatedFrom":start,"updatedTo":end})
+        if len(fields)==3 and fields[2].strip():
+            stage=fields[2].strip().lower()
+            if stage not in {"planning","tender","award"}: raise RuntimeError("Find a Tender stage must be planning, tender, or award")
+            params["stages"]=stage
+    elif spec.lower().startswith("notice:"):
+        notice=spec.split(":",1)[1].strip()
+        if not re.fullmatch(r"[0-9]{6}-(?:19|20)[0-9]{2}",notice): raise RuntimeError("notice ID must use NNNNNN-YYYY")
+        base+="/"+notice
+        exact=True
+    elif spec.lower().startswith("ocid:"):
+        ocid=spec.split(":",1)[1].strip()
+        if not re.fullmatch(r"ocds-[a-z0-9-]{6,120}",ocid): raise RuntimeError("provide one valid public OCDS procurement process ID")
+        base+="/"+ocid
+        exact=True
+    else:
+        raise RuntimeError("unsupported Find a Tender selector; use feed, stage, updated, notice, or ocid")
+    url=_url(base,params) if not exact else base
+    payload=_json(url,headers={"Accept":"application/json"})
+    releases=payload.get("releases",[]) if isinstance(payload,dict) else []
+    notices=[]
+    for release in releases[:n]:
+        if not isinstance(release,dict): continue
+        tender=release.get("tender",{}) if isinstance(release.get("tender"),dict) else {}
+        classification=tender.get("classification",{}) if isinstance(tender.get("classification"),dict) else {}
+        buyer=release.get("buyer",{}) if isinstance(release.get("buyer"),dict) else {}
+        value=tender.get("value",{}) if isinstance(tender.get("value"),dict) else {}
+        notices.append({"ocid":release.get("ocid"),"release_id":release.get("id"),"date":release.get("date"),"stage":release.get("tag"),"title":tender.get("title"),"description":str(tender.get("description") or "")[:1200],"status":tender.get("status"),"procurement_category":tender.get("mainProcurementCategory"),"classification":{"scheme":classification.get("scheme"),"id":classification.get("id"),"description":classification.get("description")},"value":{"amount":value.get("amount"),"currency":value.get("currency")},"buyer":str(buyer.get("name") or "")[:300]})
+    links=payload.get("links",{}) if isinstance(payload,dict) else {}
+    return "UK Find a Tender OCDS Release Package API",url,{"license":payload.get("license") if isinstance(payload,dict) else None,"published_date":payload.get("publishedDate") if isinstance(payload,dict) else None,"release_count":len(releases),"notices":notices,"next_page":links.get("next") if isinstance(links,dict) else None,"note":"public UK procurement notices only; bounded OCDS release-package results; no private submission or supplier account data"}
+
 def _remote(cap,q,n):
     if cap=="uspto-trademark":
         key=os.getenv("USPTO_ODP_API_KEY")
@@ -735,6 +787,8 @@ def _remote(cap,q,n):
         if not key: raise RuntimeError("set GOOGLE_FACTCHECK_API_KEY for the optional Fact Check API")
         u=_url("https://factchecktools.googleapis.com/v1alpha1/claims:search",{"query":q,"pageSize":_limit(n),"key":key})
         return "Google Fact Check Tools API",u.split("&key=")[0],_json(u).get("claims",[])
+    if cap=="openc" and q.strip().lower().startswith("findtender:"):
+        return _findtender(q.strip()[len("findtender:"):],n)
     if cap=="openc":
         query=q.strip()
         registry="https://data.open-contracting.org"
