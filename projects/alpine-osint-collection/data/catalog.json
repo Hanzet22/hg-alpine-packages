@@ -2574,6 +2574,23 @@
         "integration_status": "implemented",
         "adapter": "python/aoc/sector_runtime.py"
       }
+    },
+    {
+      "id": "eurostat-statistics-api",
+      "name": "Eurostat Statistics API",
+      "category": "public-data",
+      "description": "Read-only retrieval of public Eurostat statistical datasets in JSON-stat 2.0 format. Supports bounded aggregate or country-level geography filters and a maximum ten-year period window; no individual-level or microdata access is exposed.",
+      "url": "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started/api",
+      "scope": "public-datasets",
+      "upstream_section": "Supplemental official European statistical data portals",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-no-key",
+        "execution": "remote-provider",
+        "integration_status": "implemented",
+        "adapter": "python/aoc/sector_runtime.py"
+      }
     }
   ],
   "supplemental_sources": {
@@ -2604,9 +2621,10 @@
       "https://earthquake.usgs.gov/fdsnws/event/1/",
       "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
       "https://datahelpdesk.worldbank.org/knowledgebase/articles/898581",
-      "https://open-meteo.com/en/docs/historical-weather-api"
+      "https://open-meteo.com/en/docs/historical-weather-api",
+      "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started/api"
     ],
-    "entry_count": 18,
+    "entry_count": 19,
     "directory_references": [
       {
         "name": "Cyber Detective OSINT tools collection",
