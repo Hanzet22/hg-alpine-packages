@@ -28,8 +28,10 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "existing_adapters": [
+      "local-aggregate-content-fingerprints"
+    ],
+    "adapter_porting": "Aggregate duplicate content-fingerprint counts by user-supplied time bucket in a local dataset; no persona creation, impersonation or evasion.",
     "source_reference_ids": [],
     "source_discovery": "not-yet-reviewed"
   },
@@ -37,6 +39,6 @@
     "doc-sock-puppets-1"
   ],
   "documentation_state": "documented",
-  "capability_boundary": "Restricted taxonomy module only; no deceptive persona creation, impersonation, coordinated inauthentic behavior, or evasion.",
-  "implementation_note": "Repository representation and defensive documentation only. No operational private-person, credential, identity, leak-search, or deception workflow is provided."
+  "capability_boundary": "Restricted taxonomy module with aggregate duplicate-content analysis of user-supplied local datasets only; no deceptive persona creation, impersonation, coordinated inauthentic behavior or evasion.",
+  "implementation_note": "Aggregate duplicate content-fingerprint counts by user-supplied time bucket in a local dataset; no persona creation, impersonation or evasion."
 }
