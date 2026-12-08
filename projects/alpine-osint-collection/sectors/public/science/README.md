@@ -30,6 +30,8 @@ Use public, aggregate, organization-level, or user-provided data with documented
 
 ## Documentation references
 
+- [GovInfo API Search Service](https://api.govinfo.gov/docs/) — Official government publication metadata search; API key required.
+
 - [GBIF Taxon API v2](https://techdocs.gbif.org/en/openapi/v2/taxon) — Current taxonomic search and matching API; no occurrence locations requested.
 
 - [U.S. Census Bureau Data API User Guide](https://www.census.gov/data/developers/guidance/api-user-guide.html) — Aggregate demographic and economic statistics for public research.
