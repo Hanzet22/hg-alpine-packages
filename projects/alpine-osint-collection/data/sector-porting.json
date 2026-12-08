@@ -9,13 +9,13 @@
     "public_modules": 43,
     "restricted_modules": 7,
     "ported_modules": 50,
-    "provider_adapters_existing": 26,
+    "provider_adapters_existing": 31,
     "documented_sectors": 50,
     "documentation_references": 52,
-    "provider_source_records": 55,
+    "provider_source_records": 57,
     "sectors_with_provider_records": 43,
-    "existing_adapters": 26,
-    "reference_only_providers": 29,
+    "existing_adapters": 31,
+    "reference_only_providers": 26,
     "production_approved_providers": 0
   },
   "status_legend": {
@@ -175,10 +175,11 @@
       "documentation_state": "documented",
       "provider_ids": [
         "openverse",
-        "musicbrainz"
+        "musicbrainz",
+        "musicbrainz-api"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
-      "runtime_capability": "openverse-audio",
+      "runtime_capability": "musicbrainz",
       "runtime_state": "implemented-unvalidated"
     },
     {
@@ -199,10 +200,11 @@
       "documentation_state": "documented",
       "provider_ids": [
         "openverse",
-        "internet-archive-cdx"
+        "internet-archive-cdx",
+        "youtube-data-api"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
-      "runtime_capability": "archive-video",
+      "runtime_capability": "youtube",
       "runtime_state": "implemented-unvalidated"
     },
     {
@@ -706,7 +708,7 @@
         "vega-lite"
       ],
       "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
-      "runtime_capability": "csv",
+      "runtime_capability": "vega",
       "runtime_state": "implemented-unvalidated"
     },
     {
@@ -758,7 +760,7 @@
         "playwright-browser-automation"
       ],
       "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
-      "runtime_capability": "file",
+      "runtime_capability": "workflow",
       "runtime_state": "implemented-unvalidated"
     },
     {
@@ -933,7 +935,7 @@
         "data-gov-v4"
       ],
       "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
-      "runtime_capability": "ckan",
+      "runtime_capability": "hud",
       "runtime_state": "implemented-unvalidated"
     },
     {
@@ -982,7 +984,7 @@
         "meta-ads-library"
       ],
       "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
-      "runtime_capability": "gdelt",
+      "runtime_capability": "meta-ads",
       "runtime_state": "implemented-unvalidated"
     },
     {
@@ -1110,7 +1112,7 @@
         "internet-archive-cdx"
       ],
       "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
-      "runtime_capability": "wikidata",
+      "runtime_capability": "tmdb-movie",
       "runtime_state": "implemented-unvalidated"
     },
     {
@@ -1134,7 +1136,7 @@
         "internet-archive-cdx"
       ],
       "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
-      "runtime_capability": "archive-video",
+      "runtime_capability": "tmdb-tv",
       "runtime_state": "implemented-unvalidated"
     },
     {
@@ -1157,10 +1159,11 @@
       "documentation_state": "documented",
       "provider_ids": [
         "tmdb",
-        "internet-archive-cdx"
+        "internet-archive-cdx",
+        "youtube-data-api"
       ],
       "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
-      "runtime_capability": "archive-video",
+      "runtime_capability": "youtube",
       "runtime_state": "implemented-unvalidated"
     },
     {
@@ -1210,7 +1213,7 @@
         "qemu-system-emulation"
       ],
       "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
-      "runtime_capability": "tools",
+      "runtime_capability": "github",
       "runtime_state": "implemented-unvalidated"
     },
     {
@@ -1233,7 +1236,7 @@
         "libvirt-virtualization-api"
       ],
       "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
-      "runtime_capability": "tools",
+      "runtime_capability": "github",
       "runtime_state": "implemented-unvalidated"
     },
     {
