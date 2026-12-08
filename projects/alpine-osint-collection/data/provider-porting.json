@@ -1115,6 +1115,22 @@
       "license": "Review NASA EONET disclaimer and attribution/source terms for each event and linked dataset before redistribution.",
       "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "usgs-water-ogc-api",
+      "name": "USGS Water Data OGC API",
+      "sector_ids": [
+        "maps-geolocation-transport",
+        "datasets"
+      ],
+      "kind": "public-hydrological-data-collection-catalogue",
+      "base_url": "https://api.waterdata.usgs.gov/ogcapi/v1",
+      "docs": "https://api.waterdata.usgs.gov/docs/ogcapi/",
+      "scope": "Read-only discovery of public USGS water-data collection metadata, including collection identifiers, descriptions, keywords, extents and links. This adapter is catalogue-only and does not query monitoring-site records, sensor observations or individual activity.",
+      "authentication": "Public HTTPS API; API keys are available for higher rate limits but are not required for basic catalogue discovery",
+      "license": "USGS data-use and attribution guidance applies; review collection-specific metadata and source terms before redistribution.",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1323,7 +1339,8 @@
         "openfema",
         "gbif",
         "openstreetmap-overpass",
-        "nasa-eonet-v3"
+        "nasa-eonet-v3",
+        "usgs-water-ogc-api"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
@@ -1486,8 +1503,8 @@
     }
   ],
   "totals": {
-    "provider_records": 71,
-    "executable_integrations": 70,
+    "provider_records": 72,
+    "executable_integrations": 71,
     "reference_only": 1,
     "production_approved": 0
   }
