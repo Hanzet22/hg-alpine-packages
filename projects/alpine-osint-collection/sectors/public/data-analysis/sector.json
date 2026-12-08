@@ -30,9 +30,10 @@
       "local-storage-or-export"
     ],
     "existing_adapters": [
-      "local-csv-profiler"
+      "local-csv-profiler",
+      "duckdb-analytics"
     ],
-    "adapter_porting": "Local CSV profiling now includes inferred column types, null/distinct counts, numeric summaries and duplicate-row detection",
+    "adapter_porting": "Local Python CSV profiling and optional DuckDB in-memory aggregate analytics are implemented",
     "source_reference_ids": [
       "world-bank-api",
       "data-gov-api",
@@ -42,9 +43,10 @@
     "source_discovery": "references-attached"
   },
   "documentation_reference_ids": [
-    "doc-data-analysis-1"
+    "doc-data-analysis-1",
+    "doc-data-analysis-duckdb"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "The data-analysis sector performs local CSV profiling on files up to 5 MiB. It returns schema, inferred column types, null/distinct counts, numeric min/max/mean/median/standard deviation, and duplicate-row counts. Raw row values are never returned or uploaded."
+  "implementation_note": "The data-analysis sector performs local CSV profiling on files up to 5 MiB. The default Python profiler returns schema, inferred types, null/distinct counts, numeric summaries and duplicate-row counts. The optional `duckdb:/path/to/file.csv` selector uses DuckDB in-memory to return aggregate schema/null/distinct/numeric statistics only. Raw rows are never returned, no database is persisted, and arbitrary SQL is not accepted."
 }
