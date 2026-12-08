@@ -59,6 +59,7 @@ osint sector run maps-geolocation-transport 'nws:forecast:37.77,-122.42' --limit
 osint sector run maps-geolocation-transport 'openmeteo:37.77,-122.42|2026-11-01,2026-11-07' --limit 7
 osint sector run datasets 'govinfo:federal API' --limit 10
 osint sector run files 'tika:/path/to/document.pdf' --limit 10
+osint sector run files 'arrow:/path/to/input.csv|/path/to/output.arrow' --limit 10
 osint sector run data-analysis 'duckdb:/path/to/data.csv' --limit 20
 osint sector run tender-shipment 'findtender:stage:tender' --limit 20
 osint sector run automation 'n8n:workflows' --limit 20
@@ -200,3 +201,6 @@ UK procurement: `findtender:feed`, `findtender:stage:tender`, `findtender:update
 
 
 Automation: set `N8N_API_KEY` and optionally `AOC_N8N_URL` (default `http://127.0.0.1:5678`) to query your own local n8n instance using `n8n:workflows` or `n8n:executions[:STATUS]`. Only read-only GET metadata is returned. The key is never sent to non-loopback hosts, and workflow mutation/execution is not supported.
+
+
+Arrow IPC conversion: install the optional PyArrow package and use `arrow:INPUT.csv|OUTPUT.arrow` from either `files` or `data-analysis`. It reads one local CSV up to 5 MiB, caps output dimensions, creates a new `.arrow` file beside the input, and refuses overwrites and symlink targets.
