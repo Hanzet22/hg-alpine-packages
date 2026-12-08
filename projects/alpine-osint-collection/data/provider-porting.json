@@ -653,10 +653,10 @@
       "kind": "user-supplied-media-metadata",
       "base_url": "https://exiftool.org/",
       "docs": "https://exiftool.org/",
-      "scope": "Inspect and edit metadata in user-supplied files; sensitive location fields must be minimized or redacted before sharing. No geolocation of people.",
-      "authentication": "Local tool; no service credentials.",
-      "license": "ExifTool license and distribution conditions apply.",
-      "adapter_status": "reference-only",
+      "scope": "Local metadata extraction for user-supplied images via optional ExifTool. The AOC adapter allowlists non-sensitive technical tags and omits GPS, serial numbers, owner names, comments and file paths; no person identification or geolocation.",
+      "authentication": "Local optional exiftool executable; no service credentials",
+      "license": "ExifTool license and distribution conditions apply; user-supplied image rights and privacy obligations remain",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -1377,8 +1377,8 @@
   ],
   "totals": {
     "provider_records": 64,
-    "executable_integrations": 44,
-    "reference_only": 20,
+    "executable_integrations": 45,
+    "reference_only": 19,
     "production_approved": 0
   }
 }
