@@ -14,6 +14,8 @@ ALLOWED_SCOPES = {
     "user-provided-media",
     "public-datasets",
     "public-environment-data",
+    "aggregate-public-health-data",
+    "public-award-metadata",
 }
 
 
@@ -32,7 +34,7 @@ def test_catalog_schema_and_provenance():
 
 def test_full_safe_port_has_broad_catalog_coverage():
     data = load_catalog()
-    assert len(data["entries"]) == 156
+    assert len(data["entries"]) == 158
     assert {item["id"] for item in data["categories"]} >= {
         "authorized-assets", "archives", "media", "public-data",
         "environment", "visualization",
@@ -182,7 +184,7 @@ def test_supplemental_public_data_sources_are_present():
 def test_rewrite_preserves_exact_entry_set_and_online_capabilities():
     data = load_catalog()
     assert len(data["entries"]) == 156
-    assert len({entry["id"] for entry in data["entries"]}) == 156
+    assert len({entry["id"] for entry in data["entries"]}) == 158
     assert any(entry["access"]["network"] for entry in data["entries"])
     assert any(not entry["access"]["network"] for entry in data["entries"])
     assert data["rewrite_metadata"]["rewritten_entry_count"] == 144
