@@ -20,7 +20,7 @@ Use public, aggregate, organization-level, or user-provided data with documented
 - Pipeline: source discovery → provenance and license capture → bounded acquisition → normalization → minimization/redaction → local export.
 - Canonical record: [shared record contract](../../_shared/RECORD.schema.json)
 - Provider manifest: [provider manifest contract](../../_shared/PROVIDER-MANIFEST.schema.json)
-- Existing AOC adapters: `local-file-hash`, `zip-central-directory-inspector`
+- Existing AOC adapters: `local-file-hash`, `zip-central-directory-inspector`, `apache-tika-metadata`
 
 ## Source references
 
@@ -33,12 +33,14 @@ See `data/provider-porting.json` for source scope, authentication, licensing not
 
 ## Documentation references
 
+- [Apache Tika Server — official documentation](https://tika.apache.org/docs/4.2.x/using-tika/server/index.html) — Local HTTP parsing and metadata endpoints. Tika has no built-in authentication; keep it on loopback and expose it only to trusted local callers.
+
 - [W3C Model for Tabular Data and Metadata on the Web](https://www.w3.org/TR/tabular-data-model/) — Model and processing guidance for annotated tabular data, including tables, rows, columns, cells, metadata, validation, conversion, and CSV practices.
 
 These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
 
 ## Porting notes
 
-This module is part of the public sector tree. The files sector computes SHA-256 and MIME metadata for user-supplied files up to 5 MiB. The archive: selector inspects ZIP central-directory names, sizes, compression, encryption flags and path-traversal names without extracting or executing entries. Use `archive:/path/to/file.zip` for ZIP metadata inspection. Output is bounded by `--limit` and the 10,000-entry metadata ceiling.
+This module is part of the public sector tree. The files sector computes SHA-256 and MIME metadata for user-supplied files up to 5 MiB. The archive: selector inspects ZIP central-directory names, sizes, compression, encryption flags and path-traversal names without extracting or executing entries. Use `archive:/path/to/file.zip` for ZIP metadata inspection. Output is bounded by `--limit` and the 10,000-entry metadata ceiling. For optional Apache Tika metadata parsing, use `tika:/path/to/file.pdf`; install and run a local Tika server bound to `127.0.0.1:9998` (or set `AOC_TIKA_URL` to another loopback HTTP URL). The request is limited to 5 MiB and only technical metadata fields are returned. Tika is unauthenticated by default, so never bind it to a public or shared network interface.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.
