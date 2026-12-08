@@ -1,7 +1,7 @@
 """Executable OSINT sector runtime. Public-source requests are read-only and bounded;
 restricted sectors expose local privacy/defensive processing only."""
 from __future__ import annotations
-import csv, datetime as dt, hashlib, ipaddress, json, math, mimetypes, os, re, shutil, socket, urllib.error, urllib.parse, urllib.request
+import csv, datetime as dt, gzip, hashlib, ipaddress, io, json, math, mimetypes, os, re, shutil, socket, urllib.error, urllib.parse, urllib.request
 from collections import Counter
 from email.utils import parseaddr
 from pathlib import Path
@@ -13,8 +13,8 @@ RESTRICTED={"passwords","ids","nicknames","phone-numbers","contact-and-leak-sear
 CAP={
 "maps-geolocation-transport":"osm","social-media":"bluesky","messengers":"matrix","domain-ip-links":"domain-intel",
 "text-analysis":"text","audio":"musicbrainz","video":"youtube","image-search":"openverse","image-analysis":"image",
-"cryptocurrency":"coingecko","code":"github","search-engines":"gdelt","iot":"kev","archives":"wayback-cdx",
-"fact-checking":"factcheck","datasets":"ckan","science":"openalex","passwords":"password","emails":"email",
+"cryptocurrency":"coingecko","code":"github","search-engines":"commoncrawl","iot":"kev","archives":"wayback-cdx",
+"fact-checking":"factcheck","datasets":"ckan","science":"crossref","passwords":"password","emails":"email",
 "ids":"redact","nicknames":"aliases","phone-numbers":"phone","contact-and-leak-search":"secrets",
 "sock-puppets":"aggregate","language-translation":"translation","noosint":"privacy","visualization":"vega",
 "web-capture":"wayback-cdx","automation":"workflow","browser-analysis":"web","files":"file","device-identifiers":"redact",
@@ -178,6 +178,46 @@ def _remote(cap,q,n):
         u="https://rdap.org/"
         return "RDAP + Cloudflare DNS-over-HTTPS",u,_domain_intel(q)
 
+    if cap=="commoncrawl":
+        raw=q.strip()
+        collection=None
+        if "@" in raw:
+            raw,collection=raw.rsplit("@",1)
+            if not re.fullmatch(r"CC-MAIN-[0-9]{4}-[0-9]{2}",collection):
+                raise RuntimeError("Common Crawl collection suffix must look like @CC-MAIN-2025-43")
+        parsed=urllib.parse.urlparse(raw if "://" in raw else "https://"+raw)
+        if parsed.scheme not in {"http","https"} or not parsed.hostname or parsed.username or parsed.password:
+            raise RuntimeError("provide one public website domain or URL path, optionally followed by @CC-MAIN-YYYY-NN")
+        host=parsed.hostname.encode("idna").decode("ascii").lower().rstrip(".")
+        try:
+            ipaddress.ip_address(host)
+            raise RuntimeError("Common Crawl lookup accepts public domain names, not IP addresses")
+        except ValueError:
+            pass
+        labels=host.split(".")
+        if len(labels)<2 or any(not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?",x) for x in labels):
+            raise RuntimeError("provide a valid public DNS domain name")
+        if host.endswith((".local",".localhost",".internal")):
+            raise RuntimeError("local and internal hostnames are not supported")
+        if not collection:
+            collections=_json("https://index.commoncrawl.org/collinfo.json")
+            if not isinstance(collections,list) or not collections or not collections[0].get("id"):
+                raise RuntimeError("Common Crawl collection list is unavailable")
+            collection=collections[0]["id"]
+        pathpart=parsed.path or "/"
+        params={"url":host+(pathpart if pathpart!="/" else ""),"output":"json","filter":["status:200","mime:text/html"],"limit":_limit(n)}
+        if pathpart!="/": params["matchType"]="prefix"
+        else: params["matchType"]="domain"
+        u=_url("https://index.commoncrawl.org/"+collection+"-index",params)
+        raw_result=_get(u).decode("utf-8","replace")
+        rows=[]
+        for line in raw_result.splitlines():
+            if not line.strip(): continue
+            try: rows.append(json.loads(line))
+            except ValueError: continue
+            if len(rows)>=n: break
+        return "Common Crawl CDXJ URL Index",u,rows
+
     if cap=="gdelt":
         u=_url("https://api.gdeltproject.org/api/v2/doc/doc",{"query":q,"mode":"ArtList","format":"json","maxrecords":_limit(n),"sort":"HybridRel"})
         return "GDELT DOC API",u,_json(u).get("articles",[])
@@ -214,6 +254,34 @@ def _remote(cap,q,n):
     if cap=="github":
         u=_url("https://api.github.com/search/repositories",{"q":q,"per_page":_limit(n),"sort":"updated"})
         return "GitHub REST API",u,_json(u,headers={"Accept":"application/vnd.github+json"}).get("items",[])
+    if cap=="crossref":
+        query=q.strip()
+        headers={"User-Agent":UA}
+        contact=os.getenv("CROSSREF_MAILTO") or os.getenv("AOC_CONTACT_EMAIL")
+        if contact:
+            if not re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+",contact):
+                raise RuntimeError("CROSSREF_MAILTO must be a valid contact email address")
+            headers["User-Agent"]=UA+" mailto:"+contact
+        fields="DOI,title,author,published,container-title,type,URL,is-referenced-by-count,license,created,updated"
+        if query.lower().startswith("doi:"):
+            doi=query.split(":",1)[1].strip()
+            if not re.fullmatch(r"10\\.\\d{4,9}/[^\\s]+",doi):
+                raise RuntimeError("Crossref DOI query must use doi:10.xxxx/suffix")
+            u="https://api.crossref.org/works/"+urllib.parse.quote(doi,safe="")
+            message=_json(u,headers=headers).get("message",{})
+            return "Crossref REST API",u,[{k:message.get(k) for k in fields.split(",") if k in message}]
+        year_filter={}
+        if query.lower().startswith("year:") and "|" in query:
+            selector,query=query.split("|",1)
+            year=selector.split(":",1)[1].strip()
+            if not re.fullmatch(r"19[0-9]{2}|20[0-9]{2}",year):
+                raise RuntimeError("Crossref year filter must be year:YYYY|search terms")
+            year_filter["filter"]="from-pub-date:"+year+"-01-01,until-pub-date:"+year+"-12-31"
+        params={"query.bibliographic":query.strip(),"rows":_limit(n),"select":fields}
+        params.update(year_filter)
+        u=_url("https://api.crossref.org/works",params)
+        payload=_json(u,headers=headers).get("message",{})
+        return "Crossref REST API",u,payload.get("items",[])[:n]
     if cap=="openalex":
         u=_url("https://api.openalex.org/works",{"search":q,"per-page":_limit(n)})
         return "OpenAlex API",u,_json(u).get("results",[])
@@ -227,8 +295,23 @@ def _remote(cap,q,n):
         u=_url("https://archive.org/advancedsearch.php",{"q":q+" AND mediatype:movies","fl[]":["identifier","title","date","mediatype"],"rows":_limit(n),"output":"json"})
         return "Internet Archive moving-image metadata",u,_json(u).get("response",{}).get("docs",[])
     if cap=="ckan":
-        u=_url("https://catalog.data.gov/api/3/action/package_search",{"q":q,"rows":_limit(n)})
-        return "Data.gov CKAN catalog API",u,_json(u).get("result",{}).get("results",[])
+        query=q.strip()
+        if query.lower().startswith("hdx:"):
+            query=query.split(":",1)[1].strip()
+            host="https://data.humdata.org"
+            provider="Humanitarian Data Exchange CKAN API"
+        elif query.lower().startswith("datagov:"):
+            query=query.split(":",1)[1].strip()
+            host="https://catalog.data.gov"
+            provider="Data.gov CKAN API"
+        else:
+            host="https://catalog.data.gov"
+            provider="Data.gov CKAN API"
+        if not query: raise RuntimeError("provide search terms after hdx: or datagov:")
+        u=_url(host+"/api/3/action/package_search",{"q":query,"rows":_limit(n)})
+        payload=_json(u)
+        if not payload.get("success",False): raise RuntimeError("CKAN catalog returned an unsuccessful package_search response")
+        return provider,u,payload.get("result",{}).get("results",[])
     if cap=="archive":
         u=_url("https://archive.org/advancedsearch.php",{"q":q,"fl[]":["identifier","title","mediatype","date"],"rows":_limit(n),"output":"json"})
         return "Internet Archive Advanced Search",u,_json(u).get("response",{}).get("docs",[])
@@ -270,8 +353,46 @@ def _remote(cap,q,n):
         u=_url("https://factchecktools.googleapis.com/v1alpha1/claims:search",{"query":q,"pageSize":_limit(n),"key":key})
         return "Google Fact Check Tools API",u.split("&key=")[0],_json(u).get("claims",[])
     if cap=="openc":
-        u=_url("https://api.open-contracting.org/1.1/releases/",{"q":q,"limit":_limit(n)})
-        return "Open Contracting API",u,_json(u)
+        query=q.strip()
+        registry="https://data.open-contracting.org"
+        if query.lower().startswith("release:"):
+            spec=query.split(":",1)[1]
+            selector,sep,keyword=spec.partition("|")
+            match=re.fullmatch(r"([0-9]{1,6})@((?:19|20)[0-9]{2})",selector.strip())
+            if not match:
+                raise RuntimeError("use release:PUBLICATION_ID@YEAR|optional keyword, e.g. release:68@2024|solar")
+            publication_id,year=match.groups()
+            download=_url(registry+"/en/publication/"+publication_id+"/download",{"name":year+".jsonl.gz"})
+            compressed=_get(download)
+            try:
+                with gzip.GzipFile(fileobj=io.BytesIO(compressed)) as stream:
+                    raw=stream.read(MAX_BYTES+1)
+            except (OSError,EOFError):
+                raise RuntimeError("OCP publication download was not a valid gzip JSONL file") from None
+            if len(raw)>MAX_BYTES:
+                raise RuntimeError("decompressed OCDS release exceeds the 5 MiB processing limit; use a smaller publication/year")
+            rows=[]
+            needle=keyword.strip().casefold()
+            for line in raw.splitlines():
+                if not line.strip(): continue
+                try: record=json.loads(line.decode("utf-8"))
+                except (ValueError,UnicodeDecodeError): continue
+                if needle and needle not in json.dumps(record,ensure_ascii=False,default=str).casefold(): continue
+                rows.append(record)
+                if len(rows)>=_limit(n): break
+            return "OCP Data Registry compiled OCDS releases",download,rows
+        needle=query.split(":",1)[1].strip() if query.lower().startswith("dataset:") else query
+        metadata=_json(registry+"/publications.json")
+        if not isinstance(metadata,list): raise RuntimeError("OCP Data Registry returned an unexpected publications catalog")
+        terms=needle.casefold()
+        rows=[]
+        for item in metadata:
+            if not isinstance(item,dict): continue
+            haystack=" ".join(str(item.get(k,"")) for k in ("title","country","region","source_id","source_url","language","description")).casefold()
+            if not terms or terms in haystack:
+                rows.append(item)
+                if len(rows)>=_limit(n): break
+        return "Open Contracting Partnership Data Registry",registry+"/publications.json",rows
     if cap=="osm":
         p=[x.strip() for x in q.split(",")]
         if len(p)!=4: raise RuntimeError("map query requires south,west,north,east WGS84 bounding box")
