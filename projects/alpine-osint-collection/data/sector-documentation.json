@@ -854,6 +854,42 @@
       "license_note": "No external dataset is redistributed; certificate metadata is public protocol metadata.",
       "safety_rationale": "Passive TLS configuration inspection only. The adapter rejects non-public IP resolution, does not scan ports or probe application paths, and verifies certificates using the system trust store.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-datasets-census",
+      "sector_id": "datasets",
+      "source_name": "U.S. Census Bureau Data API",
+      "url": "https://api.census.gov/data",
+      "documentation_url": "https://www.census.gov/data/developers/guidance/api-user-guide.html",
+      "scope": "Aggregate demographic, economic and geographic statistics through bounded variable and geography predicates.",
+      "access_expectation": "Read-only public API; OpenFEMA requires no key and is rate-limited. Census keys are optional for public datasets and increase request limits.",
+      "license_note": "Respect provider terms and attribution; use aggregate datasets only.",
+      "safety_rationale": "No individual or household assistance records are queried; avoid re-identification, small-cell inference or targeting disaster survivors.",
+      "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-science-census",
+      "sector_id": "science",
+      "source_name": "U.S. Census Bureau Data API",
+      "url": "https://api.census.gov/data",
+      "documentation_url": "https://www.census.gov/data/developers/guidance/api-user-guide.html",
+      "scope": "Aggregate U.S. demographic and economic statistics for public research.",
+      "access_expectation": "Read-only public API; OpenFEMA requires no key and is rate-limited. Census keys are optional for public datasets and increase request limits.",
+      "license_note": "Respect provider terms and attribution; use aggregate datasets only.",
+      "safety_rationale": "No individual or household assistance records are queried; avoid re-identification, small-cell inference or targeting disaster survivors.",
+      "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-maps-openfema",
+      "sector_id": "maps-geolocation-transport",
+      "source_name": "OpenFEMA Disaster Declarations API",
+      "url": "https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries",
+      "documentation_url": "https://www.fema.gov/about/openfema/api",
+      "scope": "Public disaster declaration summaries and aggregate hazard context by state or disaster number.",
+      "access_expectation": "Read-only public API; OpenFEMA requires no key and is rate-limited. Census keys are optional for public datasets and increase request limits.",
+      "license_note": "Respect provider terms and attribution; use aggregate datasets only.",
+      "safety_rationale": "No individual or household assistance records are queried; avoid re-identification, small-cell inference or targeting disaster survivors.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -867,7 +903,8 @@
         "doc-maps-geo-usgs",
         "doc-maps-geo-nws",
         "doc-maps-geo-openmeteo",
-        "doc-maps-geo-openaq"
+        "doc-maps-geo-openaq",
+        "doc-maps-openfema"
       ],
       "status": "documented"
     },
@@ -981,7 +1018,8 @@
       "reference_ids": [
         "doc-datasets-1",
         "doc-datasets-noaa",
-        "doc-datasets-worldbank"
+        "doc-datasets-worldbank",
+        "doc-datasets-census"
       ],
       "status": "documented"
     },
@@ -989,7 +1027,8 @@
       "sector_id": "science",
       "reference_ids": [
         "doc-science-1",
-        "doc-science-worldbank"
+        "doc-science-worldbank",
+        "doc-science-census"
       ],
       "status": "documented"
     },
