@@ -15,8 +15,8 @@ Catalog baseline **0.7.0** contains **158 entries** across six categories, inclu
 | Authorized domain and web assets | 2 |
 | Public web archives | 34 |
 | User-provided media and content analysis | 21 |
-| Open public datasets and research | 29 |
-| Environmental and scientific information | 61 |
+| Open public datasets and research | 30 |
+| Environmental and scientific information | 62 |
 | Public-data visualization and web capture | 9 |
 | **Total** | **158** |
 
@@ -34,10 +34,15 @@ The shared ingestion model uses W3C DCAT 3 for cross-catalog metadata, PROV-O fo
 
 ## Executable sector runtime (0.8.0)
 
-All 50 sector IDs now have executable entry points. Run `osint sector list` or `osint sector run <sector-id> <query> --limit 20`. For software license metadata, use `osint sector run toolkits spdx:MIT --limit 10` or search by license name with `spdx:Apache`. For published public-repository supply-chain posture, use `osint sector run toolkits scorecard:ossf/scorecard`
-`osint sector run science whoafro:indicators:malaria --limit 10`
-`osint sector run science 'whoafro:data:dpc_who_gho_malaria|MALARIA_CONF_CASES|Y/2020/2024' --limit 10
-`osint sector run tender-shipment 'usaspending:renewable energy' --limit 10; Scorecard values are heuristic signals, not a security verdict. Public-source adapters use bounded, read-only API requests and preserve provider payloads. Local analysis accepts user-supplied files and records provenance, UTC collection time, and a query digest.
+All 50 sector IDs now have executable entry points. Run `osint sector list` or `osint sector run <sector-id> <query> --limit 20`. For software license metadata, use `osint sector run toolkits spdx:MIT --limit 10` or search by license name with `spdx:Apache`. For published public-repository supply-chain posture, use `osint sector run toolkits scorecard:ossf/scorecard`; Scorecard values are heuristic signals, not a security verdict. The runtime includes bounded, read-only public API adapters and preserves provider provenance. Local analysis accepts user-supplied files and records UTC collection time and a query digest.
+
+WHO AFRO aggregate health indicators and USAspending public award metadata are now available through these selectors:
+
+```sh
+osint sector run science whoafro:indicators:malaria --limit 10
+osint sector run science 'whoafro:data:dpc_who_gho_malaria|MALARIA_CONF_CASES|Y/2020/2024' --limit 10
+osint sector run tender-shipment 'usaspending:renewable energy' --limit 10
+```
 
 Examples:
 
@@ -228,4 +233,4 @@ Playwright browser audit: install the optional Playwright Python package and Chr
 Local Chrome DevTools Protocol: `cdp:inventory` or `cdp:protocol` queries only `AOC_CDP_URL` (default `http://127.0.0.1:9222`) for browser version/protocol metadata. It never enumerates tabs, opens debugger WebSockets, or reads page content/cookies/storage. Keep the unauthenticated endpoint bound to loopback.
 
 
-The current provider registry contains 66 source records: 65 executable adapter integrations and one reference-only defensive privacy education source (EFF Surveillance Self-Defense). None is Production-approved. The sector index maps every provider record to its sector and separates implemented adapters from reference-only references. Local Tika, n8n and CDP endpoints are loopback-only; DuckDB and PyArrow operate on local files; Playwright performs constrained static diagnostics only; QEMU/libvirt inventory is read-only.
+The current provider registry contains 70 source records: 69 executable adapter integrations and one reference-only defensive privacy education source (EFF Surveillance Self-Defense). None is Production-approved. The sector index maps every provider record to its sector and separates implemented adapters from reference-only references. Local Tika, n8n and CDP endpoints are loopback-only; DuckDB and PyArrow operate on local files; Playwright performs constrained static diagnostics only; QEMU/libvirt inventory is read-only.
