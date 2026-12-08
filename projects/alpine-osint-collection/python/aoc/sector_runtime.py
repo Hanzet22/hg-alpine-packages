@@ -13,15 +13,15 @@ RESTRICTED={"passwords","ids","nicknames","phone-numbers","contact-and-leak-sear
 CAP={
 "maps-geolocation-transport":"osm","social-media":"bluesky","messengers":"matrix","domain-ip-links":"dns",
 "text-analysis":"text","audio":"openverse-audio","video":"archive-video","image-search":"openverse","image-analysis":"image",
-"cryptocurrency":"coingecko","code":"github","search-engines":"gdelt","iot":"kev","archives":"archive",
+"cryptocurrency":"coingecko","code":"github","search-engines":"gdelt","iot":"kev","archives":"wayback-cdx",
 "fact-checking":"factcheck","datasets":"ckan","science":"openalex","passwords":"password","emails":"email",
 "ids":"redact","nicknames":"aliases","phone-numbers":"phone","contact-and-leak-search":"secrets",
 "sock-puppets":"aggregate","language-translation":"translation","noosint":"privacy","visualization":"csv",
-"web-capture":"archive","automation":"file","browser-analysis":"web","files":"file","device-identifiers":"redact",
+"web-capture":"wayback-cdx","automation":"file","browser-analysis":"web","files":"file","device-identifiers":"redact",
 "nft":"coingecko","trends-news":"gdelt","apps-programs":"github","real-estate":"ckan",
 "company-intelligence":"sec","advertising-intelligence":"gdelt","bank-intelligence":"fdic","brand-trademark":"sec",
 "tender-shipment":"openc","commerce":"food","movies":"archive-video","streaming":"archive-video","tv-radio":"archive-video",
-"data-analysis":"csv","os-emulators":"tools","virtual-machines":"tools","toolkits":"kev","maintainer-projects":"github"
+"data-analysis":"csv","os-emulators":"tools","virtual-machines":"tools","toolkits":"osv","maintainer-projects":"github"
 }
 def _get(url, data=None, headers=None):
     h={"User-Agent":UA,"Accept":"application/json"}; h.update(headers or {})
@@ -74,6 +74,13 @@ def _remote(cap,q,n):
     if cap=="archive":
         u=_url("https://archive.org/advancedsearch.php",{"q":q,"fl[]":["identifier","title","mediatype","date"],"rows":_limit(n),"output":"json"})
         return "Internet Archive Advanced Search",u,_json(u).get("response",{}).get("docs",[])
+    if cap=="wayback-cdx":
+        parsed=urllib.parse.urlparse(q if "://" in q else "https://"+q)
+        if parsed.scheme not in {"http","https"} or not parsed.hostname: raise RuntimeError("provide one public website URL for Wayback snapshot metadata")
+        target=urllib.parse.urlunparse(parsed)
+        u=_url("https://web.archive.org/cdx/search/cdx",{"url":target,"output":"json","filter":"statuscode:200","collapse":"digest","fl": "timestamp,original,statuscode,mimetype,digest","limit":_limit(n)})
+        rows=_json(u)
+        return "Internet Archive Wayback CDX API",u,rows[1:] if isinstance(rows,list) and rows else []
     if cap=="kev":
         u="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
         rows=_json(u).get("vulnerabilities",[])
