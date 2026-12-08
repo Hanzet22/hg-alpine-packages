@@ -2540,6 +2540,40 @@
         "integration_status": "implemented",
         "adapter": "python/aoc/providers/open_meteo.py"
       }
+    },
+    {
+      "id": "who-afro-regional-data-hub",
+      "name": "WHO AFRO Regional Data Hub API",
+      "category": "environment",
+      "description": "Public anonymous read-only API for aggregate regional health indicators and datasets. Supports indicator-catalogue discovery and bounded JSON retrieval with period filters; preserve source attribution and dataset licensing.",
+      "url": "https://data.afro.who.int/guides/api",
+      "scope": "aggregate-public-health-data",
+      "upstream_section": "Environmental and scientific information",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-no-key",
+        "execution": "remote-provider",
+        "integration_status": "implemented",
+        "adapter": "python/aoc/sector_runtime.py"
+      }
+    },
+    {
+      "id": "usaspending-award-search",
+      "name": "USAspending.gov Award Search API",
+      "category": "public-data",
+      "description": "Public read-only API for U.S. federal award metadata using bounded keyword filters. AOC excludes recipient names and individual-recipient searches and returns award identifiers, descriptions, dates, amounts and agency metadata.",
+      "url": "https://api.usaspending.gov/docs/endpoints",
+      "scope": "public-procurement-aggregate-metadata",
+      "upstream_section": "Open public datasets and research",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-no-key",
+        "execution": "remote-provider",
+        "integration_status": "implemented",
+        "adapter": "python/aoc/sector_runtime.py"
+      }
     }
   ],
   "supplemental_sources": {
