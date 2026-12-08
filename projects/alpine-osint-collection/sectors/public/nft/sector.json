@@ -29,17 +29,20 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; source references mapped but new adapters not implemented",
+    "existing_adapters": [
+      "opensea-marketplace-api"
+    ],
+    "adapter_porting": "CoinGecko NFT market search and OpenSea collection metadata/aggregate statistics are implemented",
     "source_reference_ids": [
       "opensea-marketplace-api"
     ],
     "source_discovery": "references-attached"
   },
   "documentation_reference_ids": [
-    "doc-nft-1"
+    "doc-nft-1",
+    "doc-nft-opensea-api"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
+  "implementation_note": "OpenSea supports opensea:collection:SLUG and opensea:stats:SLUG using OPENSEA_API_KEY. Only collection metadata and aggregate metrics are returned; wallet, owner, account and holder lookup is excluded."
 }
