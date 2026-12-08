@@ -48,6 +48,8 @@ Use coarse/public geographic layers and aggregate transport or hazard datasets. 
 
 ## Documentation references
 
+- [GBIF Taxon API v2](https://techdocs.gbif.org/en/openapi/v2/taxon) — Scientific-name taxonomy search only; no occurrence coordinates.
+
 - [USGS FDSN Event Web Service](https://earthquake.usgs.gov/fdsnws/event/1/) — Public earthquake event catalog.
 - [National Weather Service API](https://www.weather.gov/documentation/services-web-api) — Point forecasts and active U.S. weather alerts.
 - [Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api) — Bounded historical weather series with CC BY 4.0 attribution.
@@ -69,6 +71,8 @@ This module is part of the public sector tree. Transitland feed discovery is imp
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.
 
 ## Executable query selectors
+
+- `gbif:search:QUERY` or `gbif:match:SCIENTIFIC_NAME` — taxonomy metadata only
 
 - `fema:disasters`, `fema:state:TX`, or `fema:number:1491` — public disaster declaration summaries
 - `usgs:START_DATE,END_DATE[,MIN_MAGNITUDE]` — bounded earthquake event search
