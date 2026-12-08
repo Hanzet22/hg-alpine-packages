@@ -698,10 +698,10 @@
       "kind": "authorized-workflow-automation",
       "base_url": "https://docs.n8n.io/api/",
       "docs": "https://docs.n8n.io/connect/n8n-api/",
-      "scope": "Automate workflows on an instance owned or explicitly administered by the user; require scoped API credentials, least privilege and explicit approval for external side effects.",
-      "authentication": "Instance API key with least-privilege scopes; self-hosted and cloud API availability differs.",
+      "scope": "Read-only metadata access to workflows and execution summaries on the user's own loopback n8n instance. The adapter never creates, updates, activates, deactivates or executes workflows and never retrieves nodes, credentials or execution payload data.",
+      "authentication": "N8N_API_KEY or AOC_N8N_API_KEY sent as X-N8N-API-KEY; AOC_N8N_URL must be an HTTP loopback URL",
       "license": "n8n Sustainable Use License and applicable service terms apply.",
-      "adapter_status": "reference-only",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -1408,8 +1408,8 @@
   ],
   "totals": {
     "provider_records": 66,
-    "executable_integrations": 58,
-    "reference_only": 8,
+    "executable_integrations": 59,
+    "reference_only": 7,
     "production_approved": 0
   }
 }
