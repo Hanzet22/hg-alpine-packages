@@ -329,7 +329,7 @@
         "common-crawl-index"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
-      "runtime_capability": "gdelt",
+      "runtime_capability": "commoncrawl",
       "runtime_state": "implemented-unvalidated"
     },
     {
@@ -450,7 +450,8 @@
         "data-gov-v4",
         "ckan-action-api",
         "govinfo-api",
-        "coingecko"
+        "coingecko",
+        "hdx-ckan-api"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "ckan",
@@ -487,7 +488,7 @@
         "govinfo-api"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
-      "runtime_capability": "openalex",
+      "runtime_capability": "crossref",
       "runtime_state": "implemented-unvalidated"
     },
     {
