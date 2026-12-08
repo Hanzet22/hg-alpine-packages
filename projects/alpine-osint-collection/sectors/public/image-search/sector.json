@@ -9,7 +9,7 @@
   "distribution": {
     "class": "public",
     "production_default": true,
-    "reason": "Public/authorized/user-provided data scope; provider-specific review still applies."
+    "reason": "Public/authorized/user-provided scope; provider-specific review still applies."
   },
   "subsectors": [
     "reverse image search engines and automation",
@@ -18,11 +18,12 @@
   ],
   "ingestion": {
     "supported_modes": [
-      "public-aggregate-metadata",
-      "user-authorized-export"
+      "public-api",
+      "public-download",
+      "user-provided-data"
     ],
-    "canonical_record": "../_shared/RECORD.schema.json",
-    "provider_manifest": "../_shared/PROVIDER-MANIFEST.schema.json",
+    "canonical_record": "../../_shared/RECORD.schema.json",
+    "provider_manifest": "../../_shared/PROVIDER-MANIFEST.schema.json",
     "pipeline_stages": [
       "source-discovery",
       "provenance-capture",
@@ -37,6 +38,10 @@
     "source_reference_ids": [],
     "source_discovery": "not-yet-reviewed"
   },
+  "documentation_reference_ids": [
+    "doc-image-search-1"
+  ],
+  "documentation_state": "documented",
   "capability_boundary": "Use for public non-person imagery, product/brand assets, and user-owned media. No face search, biometric identification, or locating a person from an image.",
-  "implementation_note": "This module defines the sector ingestion contract and source scope. It does not claim every upstream tool has a live adapter."
+  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
 }

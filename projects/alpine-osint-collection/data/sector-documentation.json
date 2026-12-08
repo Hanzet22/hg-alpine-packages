@@ -1,0 +1,985 @@
+{
+  "schema_version": 1,
+  "purpose": "Official API, standard, format, policy, and library documentation references mapped to every AOC top-level sector. Documentation references are not dataset licenses, executable adapters, or authorization.",
+  "source_method": "Multi-source documentation research; all proposed sector identifiers reconciled against the repository's actual 50-sector taxonomy. Upstream subsection references are attached to their parent top-level sector.",
+  "documentation_references": [
+    {
+      "id": "doc-maps-geolocation-transport-1",
+      "sector_id": "maps-geolocation-transport",
+      "source_name": "OpenStreetMap Nominatim Usage Policy",
+      "url": "https://operations.osmfoundation.org/policies/nominatim/",
+      "documentation_url": "https://nominatim.org/release-docs/latest/api/Search/",
+      "scope": "Forward geocoding of places, POIs, natural features and transport-related map objects; use aggregate/environmental data only, never people or personal data.",
+      "access_expectation": "Public API; max 1 request/second, identifying User-Agent/Referer, caching and attribution required; no personal/confidential data.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Restrict to environmental, place and infrastructure facts; policy expressly says not to submit personal data and forbids systematic scraping/tracking uses.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-social-media-1",
+      "sector_id": "social-media",
+      "source_name": "Bluesky HTTP API Reference",
+      "url": "https://endpoints.bsky.app/",
+      "documentation_url": "https://bsky.network/docs/api-directory/",
+      "scope": "Public-content API reads for non-personal content research; no account correlation, person identification, tracking or profiling.",
+      "access_expectation": "Many GET endpoints are public without authentication at public.api.bsky.app; authenticated requests are required for private data and writes.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Use only public content API reads, not private data; no identification, tracking, profiling or targeting of private people.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-messengers-1",
+      "sector_id": "messengers",
+      "source_name": "Telegram Takeout API",
+      "url": "https://core.telegram.org/api/takeout",
+      "documentation_url": "https://core.telegram.org/import-export",
+      "scope": "Telegram account and chat data exported through the account holder's selected takeout session.",
+      "access_expectation": "User authentication and explicit user-selected export flags are required; process only user-provided exports and selected data.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Explicitly user-controlled export; do not access third-party private chats outside the user-provided export and do not identify or profile people.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-domain-ip-links-1",
+      "sector_id": "domain-ip-links",
+      "source_name": "RFC 9224 RDAP Bootstrap",
+      "url": "https://www.rfc-editor.org/rfc/rfc9224.pdf",
+      "documentation_url": "https://www.rfc-editor.org/rfc/rfc9224.pdf",
+      "scope": "Find authoritative RDAP services for domain names, IP addresses and AS numbers.",
+      "access_expectation": "Public standards-based lookup; use only domains/IPs owned or explicitly authorized by the operator; respect registry/RDAP terms and rate limits.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Limits collection to operator-owned/authorized infrastructure and technical registration data; no personal-person identification, tracking or targeting.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-text-analysis-1",
+      "sector_id": "text-analysis",
+      "source_name": "spaCy API Documentation",
+      "url": "https://spacy.io/api",
+      "documentation_url": "https://spacy.io/api/language/",
+      "scope": "Local tokenization, linguistic annotations, parsing, entity spans and document categorization on supplied text.",
+      "access_expectation": "Local library processing; input must be lawfully supplied and should be minimized/redacted where personal data is unnecessary.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Use for content/language analysis, not person identification, profiling, targeting, credential or leak discovery.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-audio-1",
+      "sector_id": "audio",
+      "source_name": "MusicBrainz API",
+      "url": "https://musicbrainz.org/doc/MusicBrainz_API",
+      "documentation_url": "https://musicbrainz.org/doc/MusicBrainz_API",
+      "scope": "Music metadata lookup/search by recording, artist, release, ISRC and related identifiers; non-biometric audio analysis.",
+      "access_expectation": "Public REST API; meaningful User-Agent required; authentication only for submissions or user information; commercial use requires checking provider plans.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Identify works/recordings and analyze metadata, never voices or people; no voice identification or person profiling.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-audio-2",
+      "sector_id": "audio",
+      "source_name": "AcoustID Web Service",
+      "url": "https://acoustid.org/webservice",
+      "documentation_url": "https://acoustid.org/chromaprint",
+      "scope": "Search supplied audio fingerprints and retrieve linked MusicBrainz recording metadata; near-identical audio matching.",
+      "access_expectation": "Application key required; user key for submissions (and required for lookups from 2027); non-commercial service, about 3 requests/second/user.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Restrict to song/file matching and technical audio fingerprints; never voice identification or speaker profiling.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-video-1",
+      "sector_id": "video",
+      "source_name": "FFmpeg Documentation",
+      "url": "https://ffmpeg.org/documentation.html",
+      "documentation_url": "https://www.ffmpeg.org/ffmpeg-filters.html",
+      "scope": "Local media conversion, editing, filtering, stream inspection and objective video/audio quality analysis.",
+      "access_expectation": "Local command-line/library processing of supplied media; operator must have rights to input media.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Use editing, codec, frame and signal analysis only; prohibit face/voice identification, tracking and profiling.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-image-search-1",
+      "sector_id": "image-search",
+      "source_name": "Wikimedia Commons MediaWiki API",
+      "url": "https://commons.wikimedia.org/wiki/Commons:API/MediaWiki",
+      "documentation_url": "https://commons.wikimedia.org/wiki/Commons:API",
+      "scope": "Search public Wikimedia Commons media and file metadata; exclude face matching, person identification and geolocation of people.",
+      "access_expectation": "Public MediaWiki API; respect API guidance, file-page restrictions and per-file license/attribution metadata.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Search public media by subject/category/metadata, not faces or private individuals; no identification or targeting.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-image-analysis-1",
+      "sector_id": "image-analysis",
+      "source_name": "OpenCV Image Processing API",
+      "url": "https://docs.opencv.org/4.12.0/d7/dbd/group__imgproc.html",
+      "documentation_url": "https://docs.opencv.org/4.12.0/d7/dbd/group__imgproc.html",
+      "scope": "Local image processing, geometric transforms, histograms, contours, segmentation and non-identifying computer vision operations.",
+      "access_expectation": "Local library; analyze only lawfully supplied media and disable or exclude face-recognition/identity workflows.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Permitted technical/image-content analysis while expressly excluding face identification, person tracking, profiling and targeting.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-cryptocurrency-1",
+      "sector_id": "cryptocurrency",
+      "source_name": "Bitcoin Core RPC API Reference",
+      "url": "https://developer.bitcoin.org/reference/rpc/",
+      "documentation_url": "https://developer.bitcoin.org/reference/rpc/",
+      "scope": "Own-node blockchain technical statistics and block data; exclude wallet-to-person attribution, profiling and transactional tracking of people.",
+      "access_expectation": "Prefer a self-operated or explicitly authorized node; protect RPC credentials and do not expose wallet/private-key operations.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Analyze public protocol and aggregate ledger data only; no deanonymization, person profiling, targeting or credential harvesting.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-code-1",
+      "sector_id": "code",
+      "source_name": "Tree-sitter Using Parsers",
+      "url": "https://tree-sitter.github.io/tree-sitter/using-parsers/",
+      "documentation_url": "https://tree-sitter.github.io/tree-sitter/using-parsers/2-basic-parsing.html",
+      "scope": "Parse supplied source code into concrete syntax trees for syntax and structural analysis.",
+      "access_expectation": "Local processing of user-supplied or authorized code; do not ingest leaked credentials, secrets or unauthorized repositories.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Supports code comprehension and static structure analysis without credential/leak sourcing, exploitation or person profiling.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-search-engines-1",
+      "sector_id": "search-engines",
+      "source_name": "Brave Search API Documentation",
+      "url": "https://api-dashboard.search.brave.com/documentation",
+      "documentation_url": "https://api-dashboard.search.brave.com/api-reference/web/search/get",
+      "scope": "Web, news, image, video and place search results from Brave's index.",
+      "access_expectation": "API key and applicable plan required; keep keys confidential; use SafeSearch and lawful public-source queries.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "General public-web discovery only; prohibit searches intended to identify, track, profile or target private people, or locate credentials/leaks.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-iot-1",
+      "sector_id": "iot",
+      "source_name": "NISTIR 8259A IoT Device Cybersecurity Capability Core Baseline",
+      "url": "https://csrc.nist.gov/pubs/ir/8259/a/final",
+      "documentation_url": "https://doi.org/10.6028/NIST.IR.8259A",
+      "scope": "Owned/authorized IoT device cybersecurity capabilities, including identification, configuration, data protection, access control, updates, and security state awareness; no third-party device discovery or tracking.",
+      "access_expectation": "Public web access; no account expected.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Defensive baseline for securing devices and device data, not an operational device lookup service.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-archives-1",
+      "sector_id": "archives",
+      "source_name": "Library of Congress PREMIS Data Dictionary v3",
+      "url": "https://www.loc.gov/standards/premis/v3/",
+      "documentation_url": "https://www.loc.gov/standards/premis/v3/",
+      "scope": "Preservation metadata, XML schemas, and digital-preservation implementation guidance for archival collections; no person tracking or profiling.",
+      "access_expectation": "Public web access; no account expected.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Supports preservation and interoperability of archive metadata rather than identity or person lookup.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-fact-checking-1",
+      "sector_id": "fact-checking",
+      "source_name": "IFCN Code of Principles",
+      "url": "https://www.ifcncodeofprinciples.poynter.org/the-commitments",
+      "documentation_url": "https://www.ifcncodeofprinciples.poynter.org/the-commitments",
+      "scope": "Nonpartisan fact-checking standards covering evidence, source transparency, methodology, funding, and corrections; no person tracking/profiling or lookup service.",
+      "access_expectation": "Public web access; no account expected.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Promotes reproducible, transparent evaluation of public-interest claims and explicitly protects source security where needed.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-datasets-1",
+      "sector_id": "datasets",
+      "source_name": "Dataverse User Guide: Metadata References",
+      "url": "https://guides.dataverse.org/en/latest/user/appendix.html",
+      "documentation_url": "https://guides.dataverse.org/en/latest/user/appendix.html",
+      "scope": "Standard-compliant dataset metadata and mappings including DDI, DataCite, Dublin Core, ISO 19115, and domain schemas; no personal-data lookup or profiling.",
+      "access_expectation": "Public web access; no account expected.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Documentation for dataset description, preservation, and interoperability, not a data-broker or identity-resolution service.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-science-1",
+      "sector_id": "science",
+      "source_name": "NASA Scientific Information Policy for the Science Mission Directorate (SPD-41a)",
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/08/smd-information-policy-spd-41a.pdf",
+      "documentation_url": "https://science.nasa.gov/wp-content/uploads/2023/08/smd-information-policy-spd-41a.pdf",
+      "scope": "Scientific data management, FAIR principles, machine-readable/open formats, metadata, repository access, provenance, security, and licensing for NASA SMD-funded data; no person tracking/profiling.",
+      "access_expectation": "Public PDF access; no account expected.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Research-data governance and reproducibility guidance with explicit privacy, confidentiality, and sensitive-data safeguards.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-passwords-1",
+      "sector_id": "passwords",
+      "source_name": "NIST SP 800-63B-4 Passwords and Authenticators",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b/passwords/",
+      "documentation_url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "scope": "Defensive password authentication requirements: length, blocklists, rate limiting, password managers, protected channels, and salted password hashing; no credential collection, cracking, or lookup.",
+      "access_expectation": "Public web access; no account expected.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Official authentication security guidance intended to reduce guessing, phishing, reuse, and offline attack risk.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-emails-1",
+      "sector_id": "emails",
+      "source_name": "RFC 5322 Internet Message Format",
+      "url": "https://www.rfc-editor.org/info/rfc5322/",
+      "documentation_url": "https://www.rfc-editor.org/info/rfc5322/",
+      "scope": "Syntax and semantics of Internet message contents, headers, addresses, and message IDs; message-format interoperability only, not contact discovery or address harvesting.",
+      "access_expectation": "Public web access; no account expected.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "A standards-track format specification, without identity-resolution or contact-discovery functionality.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-emails-2",
+      "sector_id": "emails",
+      "source_name": "RFC 4155 The application/mbox Media Type",
+      "url": "https://www.rfc-editor.org/info/rfc4155/",
+      "documentation_url": "https://www.rfc-editor.org/info/rfc4155/",
+      "scope": "mbox media type, default format, separators, encoding, interoperability, and security considerations; file-format handling only.",
+      "access_expectation": "Public web access; no account expected.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Passive file-format documentation; warns that sharing mbox data may expose unintended information.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-ids-1",
+      "sector_id": "ids",
+      "source_name": "NIST SP 800-63-4 Digital Identity Guidelines",
+      "url": "https://csrc.nist.gov/pubs/sp/800/63/4/final",
+      "documentation_url": "https://pages.nist.gov/800-63-4/sp800-63.html",
+      "scope": "Digital identity risk management, identity proofing, authentication, federation, privacy, and assurance guidance for online services; not person tracking, profiling, or credential lookup.",
+      "access_expectation": "Public web access; no account expected.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Official guidance supports privacy-protective identity services, including anonymous or pseudonymous accounts where appropriate.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-nicknames-1",
+      "sector_id": "nicknames",
+      "source_name": "RFC 8266 PRECIS: Nicknames",
+      "url": "https://www.rfc-editor.org/info/rfc8266/",
+      "documentation_url": "https://www.rfc-editor.org/info/rfc8266/",
+      "scope": "Unicode nickname preparation, enforcement, comparison, and confusable-handling rules; authentication and authorization must use underlying identity, not nickname.",
+      "access_expectation": "Public web access; no account expected.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "String-processing guidance reduces ambiguity and impersonation risk without resolving nicknames to people.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-phone-numbers-1",
+      "sector_id": "phone-numbers",
+      "source_name": "RFC 3966 The tel URI for Telephone Numbers",
+      "url": "https://www.rfc-editor.org/info/rfc3966/",
+      "documentation_url": "https://www.rfc-editor.org/info/rfc3966/",
+      "scope": "tel URI syntax, global and local telephone-number context, comparison, and normalization; no reverse lookup, dialing, contact discovery, or person identification.",
+      "access_expectation": "Public web access; no account expected.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Defines telephone-number identifiers and explicitly does not provide lookup or dialing semantics.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-contact-and-leak-search-1",
+      "sector_id": "contact-and-leak-search",
+      "source_name": "EU General Data Protection Regulation (Regulation (EU) 2016/679)",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679",
+      "documentation_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679",
+      "scope": "Rules and principles for personal-data processing, including lawfulness, purpose limitation, minimization, storage limitation, security, and data-subject rights; does not authorize contact discovery, breach searching, identity resolution, or profiling.",
+      "access_expectation": "Public official-law-text access; no account expected.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Provides a defensive privacy framework limiting unauthorized collection, disclosure, and lookup of personal data.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-sock-puppets-1",
+      "sector_id": "sock-puppets",
+      "source_name": "Meta Community Standard: Inauthentic Behavior",
+      "url": "https://transparency.meta.com/policies/community-standards/inauthentic-behavior/",
+      "documentation_url": "https://transparency.meta.com/policies/community-standards/inauthentic-behavior/",
+      "scope": "Meta policy prohibiting deceptive inauthentic assets, identity or audience misrepresentation, enforcement evasion, coordinated inauthentic behavior, and misuse of reporting systems; no impersonation tooling or account lookup.",
+      "access_expectation": "Public web access; no account expected.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Supports defensive understanding and prevention of deceptive networks and coordinated manipulation.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-language-translation-1",
+      "sector_id": "language-translation",
+      "source_name": "Google Cloud Translation API overview",
+      "url": "https://cloud.google.com/translate/docs/reference/api-overview",
+      "documentation_url": "https://cloud.google.com/translate/docs/reference/api-overview",
+      "scope": "Official documentation for Cloud Translation client libraries, REST, gRPC, and Basic and Advanced translation APIs.",
+      "access_expectation": "REST and gRPC require authentication; use requires the relevant Google Cloud setup, quotas, and applicable service terms or pricing.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Translates supplied text through documented APIs; no person-identification or private-data lookup is inherent.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-visualization-1",
+      "sector_id": "visualization",
+      "source_name": "Vega Documentation",
+      "url": "https://vega.github.io/vega/docs/",
+      "documentation_url": "https://vega.github.io/vega/docs/",
+      "scope": "Vega JSON visualization specifications, data loading and transforms, marks, scales, projections, signals, event streams, and JavaScript runtime APIs.",
+      "access_expectation": "Public documentation; local Vega use does not require an account.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Supports visualization of supplied data; does not inherently require person profiling.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-web-capture-1",
+      "sector_id": "web-capture",
+      "source_name": "Chrome DevTools Network panel reference",
+      "url": "https://developer.chrome.com/docs/devtools/network/reference",
+      "documentation_url": "https://developer.chrome.com/docs/devtools/network/reference",
+      "scope": "Recording and inspecting network requests, screenshots, request search and filtering, throttling, request editing, and related DevTools workflows.",
+      "access_expectation": "Public documentation; Chrome and DevTools are available locally. Use capture only on pages and assets the operator owns or is authorized to inspect.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Supports authorized debugging and analysis; captures may contain sensitive headers, cookies, payloads, or page content and require minimization.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-automation-1",
+      "sector_id": "automation",
+      "source_name": "MDN WebExtensions webRequest API",
+      "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/webRequest",
+      "documentation_url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/webRequest",
+      "scope": "WebExtension API for observing, filtering, modifying, redirecting, cancelling, and response-filtering HTTP and WebSocket requests with required permissions.",
+      "access_expectation": "Public documentation; execution requires an extension, relevant API and host permissions, and authorization for target hosts.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Permission-gated browser automation for authorized assets; must not be used to capture credentials, private data, or unauthorized traffic.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-browser-analysis-1",
+      "sector_id": "browser-analysis",
+      "source_name": "MDN Performance APIs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Performance_API",
+      "documentation_url": "https://developer.mozilla.org/en-US/docs/Web/API/Performance_API",
+      "scope": "Web APIs for measuring browser and worker performance using performance entries, observers, navigation, resource, paint, event, user-timing, and related metrics.",
+      "access_expectation": "Public documentation; supported browsers and workers expose the documented APIs in the current execution context.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Performance measurement for an authorized application or execution context; not an identity or people-profiling service.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-files-1",
+      "sector_id": "files",
+      "source_name": "W3C Model for Tabular Data and Metadata on the Web",
+      "url": "https://www.w3.org/TR/tabular-data-model/",
+      "documentation_url": "https://www.w3.org/TR/tabular-data-model/",
+      "scope": "Model and processing guidance for annotated tabular data, including tables, rows, columns, cells, metadata, validation, conversion, and CSV practices.",
+      "access_expectation": "Publicly accessible W3C Recommendation document.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Tabular-data interoperability and processing reference; no personal-data lookup functionality.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-device-identifiers-1",
+      "sector_id": "device-identifiers",
+      "source_name": "Apple User Privacy and Data Use",
+      "url": "https://developer.apple.com/app-store/user-privacy-and-data-use/",
+      "documentation_url": "https://developer.apple.com/app-store/user-privacy-and-data-use/",
+      "scope": "Apple privacy guidance covering App Tracking Transparency, advertising identifiers, IDFV limits, tracking definitions, and restrictions on fingerprinting or unique device identification.",
+      "access_expectation": "Public policy documentation; ATT implementation requires Apple platform development access.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Defensive privacy guidance for compliant identifier use; prohibits fingerprinting and unauthorized device or user identification.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-nft-1",
+      "sector_id": "nft",
+      "source_name": "ERC-721 Non-Fungible Token Standard",
+      "url": "https://eips.ethereum.org/EIPS/eip-721",
+      "documentation_url": "https://eips.ethereum.org/EIPS/eip-721",
+      "scope": "Ethereum smart-contract interface for NFT ownership, transfers, approvals, receiver handling, and optional metadata and enumeration extensions.",
+      "access_expectation": "Public standard; implementation requires compatible blockchain tooling and authorization for contract or asset operations.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Supports authorized NFT contract and asset operations; not a basis for wallet-owner profiling.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-trends-news-1",
+      "sector_id": "trends-news",
+      "source_name": "Google Trends",
+      "url": "https://trends.google.com/trends/",
+      "documentation_url": "https://trends.google.com/trends/",
+      "scope": "Public aggregate Google Trends search-interest data; no individual-level search histories or profiling.",
+      "access_expectation": "Public web interface; availability and export capabilities are controlled by Google.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Aggregated trend information, not individualized search histories or person identification.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-apps-programs-1",
+      "sector_id": "apps-programs",
+      "source_name": "Android app metadata schema",
+      "url": "https://developer.android.com/about/versions/14/features/app-metadata-schema",
+      "documentation_url": "https://developer.android.com/about/versions/14/features/app-metadata-schema",
+      "scope": "Android metadata-bundle schema for safety labels, data collection and sharing, security practices, verification, transparency, developer information, and app information.",
+      "access_expectation": "Public documentation; supplying metadata requires package-installer or system-image integration.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "App metadata and declared data-practice documentation; not a personal-profiling or identity-lookup service.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-real-estate-1",
+      "sector_id": "real-estate",
+      "source_name": "U.S. Census Bureau Rental Housing Finance Survey API",
+      "url": "https://www.census.gov/data/developers/data-sets/rhfs.html",
+      "documentation_url": "https://www.census.gov/data/developers/data-sets/rhfs.html",
+      "scope": "Census API for aggregate U.S. rental-housing financing, mortgage, debt, expense, and property-characteristic statistics.",
+      "access_expectation": "Public Census Data API; the documentation states that queries require an API key.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Aggregate rental-housing statistics; not residence, address, tenant, or individual profiling.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-company-intelligence-1",
+      "sector_id": "company-intelligence",
+      "source_name": "SEC EDGAR Application Programming Interfaces",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "documentation_url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "scope": "SEC APIs for filer submission histories and extracted XBRL company facts, concepts, and reporting frames.",
+      "access_expectation": "Public data.sec.gov APIs do not require authentication or API keys; automated access must follow SEC policies.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Public corporate filing and financial-reporting data; excludes private-person profiling and private-data lookup.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-advertising-intelligence-1",
+      "sector_id": "advertising-intelligence",
+      "source_name": "Google Ads Transparency Center / Researcher Engagement",
+      "url": "https://adstransparency.google.com/",
+      "documentation_url": "https://transparency.google/intl/en_us/researcher-engagement/",
+      "scope": "Public advertising-transparency information including ad content, format, topic, sponsor, publishing period, impressions, and audience criteria; separate researcher programs provide controlled access to specified datasets.",
+      "access_expectation": "Public ad-transparency access; researcher datasets may require eligibility, application, account, and acceptance of program terms.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Public advertising-transparency and authorized research use only; no private-person profiling or targeting.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-bank-intelligence-1",
+      "sector_id": "bank-intelligence",
+      "source_name": "Bank of Canada Valet API",
+      "url": "https://www.bankofcanada.ca/valet/",
+      "documentation_url": "https://www.bankofcanada.ca/valet/docs",
+      "scope": "Bank of Canada API for global financial time series, including exchange rates, series metadata, groups, and observations.",
+      "access_expectation": "The reviewed API documentation describes web access and does not state a registration or API-key requirement; request limits were not established.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Aggregate financial and economic series only; no customer, account, credential, or individual banking lookup.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-brand-trademark-1",
+      "sector_id": "brand-trademark",
+      "source_name": "USPTO Trademark Status and Document Retrieval (TSDR) API",
+      "url": "https://www.uspto.gov/trademarks/apply/check-status-view-documents/trademark-bulk-data",
+      "documentation_url": "https://developer.uspto.gov/api-catalog/tsdr-data-api",
+      "scope": "Trademark status and document retrieval through TSDR.",
+      "access_expectation": "API usage instructions and Swagger documentation are provided; specific authentication and limits not established.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Official trademark records and documents; no private-person profiling.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-tender-shipment-1",
+      "sector_id": "tender-shipment",
+      "source_name": "U.S. Census Commodity Flow Survey Public Use Microdata: Origin of Shipments",
+      "url": "https://catalog.data.gov/dataset/commodity-flow-survey-public-use-microdata-origin-of-shipments",
+      "documentation_url": "https://www.census.gov/developer/",
+      "scope": "Public-use Commodity Flow Survey statistics for aggregate freight analysis; no live shipment, vehicle or person tracking.",
+      "access_expectation": "Census API and microdata access documentation is available; dataset access method not established here.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Public statistical freight data; no private accounts or personal-record lookup.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-commerce-1",
+      "sector_id": "commerce",
+      "source_name": "Amazon Selling Partner API: authorization",
+      "url": "https://developer-docs.amazon/sp-api/docs/authorizing-selling-partner-api-applications",
+      "documentation_url": "https://developer-docs.amazon/sp-api/docs/authorizing-selling-partner-api-applications",
+      "scope": "Authorization for applications to call permitted SP-API operations on a selling partner’s behalf.",
+      "access_expectation": "Selling-partner authorization, application credentials, and operation-specific permissions may be required.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Owner- or seller-authorized API access; excludes unauthorized customer or account lookup.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-movies-1",
+      "sector_id": "movies",
+      "source_name": "The Movie Database (TMDB) API",
+      "url": "https://developer.themoviedb.org/reference/search-movie",
+      "documentation_url": "https://developer.themoviedb.org/reference/getting-started",
+      "scope": "Movie-title, release and catalogue metadata; exclude actor/person profiling.",
+      "access_expectation": "Credentials are required for API requests; exact account and key requirements are not detailed in the reviewed excerpt.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Entertainment metadata and images; no personal-record or behavioral-targeting function.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-streaming-1",
+      "sector_id": "streaming",
+      "source_name": "Netflix Help Center: request a copy of account information",
+      "url": "https://help.netflix.com/en/node/100624",
+      "documentation_url": "https://help.netflix.com/en/node/100624",
+      "scope": "Account-owner access to Netflix account information and a personal-data copy request.",
+      "access_expectation": "Identity verification is required; Netflix states fulfillment may take up to 30 days.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Limited to the requester’s own account or profile information; no third-party lookup.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-tv-radio-1",
+      "sector_id": "tv-radio",
+      "source_name": "BBC Developer APIs and Feeds",
+      "url": "https://www.bbc.co.uk/developer/technology/apis.html",
+      "documentation_url": "https://support.bbc.co.uk/platform/feeds/RadioandMusicFeeds.htm",
+      "scope": "BBC radio and music programme XML feeds, including downloadable programme content metadata.",
+      "access_expectation": "Feed availability and update schedule vary; feed terms apply.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Broadcaster programme feeds; no private-person data.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-data-analysis-1",
+      "sector_id": "data-analysis",
+      "source_name": "Python sqlite3 / DB-API documentation",
+      "url": "https://docs.python.org/3/library/sqlite3.html",
+      "documentation_url": "https://docs.python.org/3/library/sqlite3.html",
+      "scope": "Python sqlite3 interface for local SQLite databases, SQL queries, transactions, and DB-API 2.0.",
+      "access_expectation": "Local Python/SQLite use; the module may be optional in a CPython installation.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Local database tooling; does not itself provide access to private records.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-os-emulators-1",
+      "sector_id": "os-emulators",
+      "source_name": "QEMU System Emulation documentation",
+      "url": "https://www.qemu.org/docs/master/system/",
+      "documentation_url": "https://www.qemu.org/docs/master/system/introduction.html/",
+      "scope": "System emulation, virtualization accelerators, devices, storage, networking, and VM management interfaces.",
+      "access_expectation": "Public documentation; local QEMU installation and configuration are required.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Local emulation and virtualization documentation; no private-record access function.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-virtual-machines-1",
+      "sector_id": "virtual-machines",
+      "source_name": "Alpine Linux User Handbook",
+      "url": "https://docs.alpinelinux.org/user-handbook/0.1a/index.html",
+      "documentation_url": "https://docs.alpinelinux.org/user-handbook/0.1a/index.html",
+      "scope": "Alpine Linux installation guidance and information about system components.",
+      "access_expectation": "Public documentation for local Alpine Linux installation and administration.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "Operating-system documentation for local use; no personal-data access.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-toolkits-1",
+      "sector_id": "toolkits",
+      "source_name": "Sindre Sorhus Awesome collection",
+      "url": "https://github.com/sindresorhus/awesome",
+      "documentation_url": "https://github.com/sindresorhus/awesome/blob/main/license",
+      "scope": "Curated directory of software, tools, and technical resources.",
+      "access_expectation": "Public repository access; linked projects may impose separate requirements.",
+      "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
+      "safety_rationale": "General tool catalog; not a people-search, tracking, or private-record source.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-noosint-1",
+      "sector_id": "noosint",
+      "source_name": "NIST Privacy Framework",
+      "url": "https://www.nist.gov/privacy-framework",
+      "documentation_url": "https://www.nist.gov/privacy-framework",
+      "scope": "Privacy risk management guidance for organizations handling data; supports privacy-preserving and data-minimizing research practices.",
+      "access_expectation": "Public documentation; no account expected.",
+      "license_note": "No dataset reuse license implied; refer to NIST document notices.",
+      "safety_rationale": "Privacy governance reference only; no people-search, surveillance, or data-broker capability.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-maintainer-projects-1",
+      "sector_id": "maintainer-projects",
+      "source_name": "GitHub REST API documentation",
+      "url": "https://docs.github.com/en/rest",
+      "documentation_url": "https://docs.github.com/en/rest",
+      "scope": "Public project, repository, release, and maintainer-published artifact metadata; respect authentication, rate limits, and repository visibility.",
+      "access_expectation": "Public read endpoints may be unauthenticated; authenticated requests have higher rate limits and require a user-owned token.",
+      "license_note": "Repository and artifact licenses remain project-specific; API documentation does not grant rights to source content.",
+      "safety_rationale": "Project-level metadata and release discovery only; no personal-profile enumeration or private account access.",
+      "status": "documentation-only"
+    }
+  ],
+  "sector_coverage": [
+    {
+      "sector_id": "maps-geolocation-transport",
+      "reference_ids": [
+        "doc-maps-geolocation-transport-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "social-media",
+      "reference_ids": [
+        "doc-social-media-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "messengers",
+      "reference_ids": [
+        "doc-messengers-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "domain-ip-links",
+      "reference_ids": [
+        "doc-domain-ip-links-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "text-analysis",
+      "reference_ids": [
+        "doc-text-analysis-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "audio",
+      "reference_ids": [
+        "doc-audio-1",
+        "doc-audio-2"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "video",
+      "reference_ids": [
+        "doc-video-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "image-search",
+      "reference_ids": [
+        "doc-image-search-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "image-analysis",
+      "reference_ids": [
+        "doc-image-analysis-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "cryptocurrency",
+      "reference_ids": [
+        "doc-cryptocurrency-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "code",
+      "reference_ids": [
+        "doc-code-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "search-engines",
+      "reference_ids": [
+        "doc-search-engines-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "iot",
+      "reference_ids": [
+        "doc-iot-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "archives",
+      "reference_ids": [
+        "doc-archives-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "fact-checking",
+      "reference_ids": [
+        "doc-fact-checking-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "datasets",
+      "reference_ids": [
+        "doc-datasets-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "science",
+      "reference_ids": [
+        "doc-science-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "passwords",
+      "reference_ids": [
+        "doc-passwords-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "emails",
+      "reference_ids": [
+        "doc-emails-1",
+        "doc-emails-2"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "ids",
+      "reference_ids": [
+        "doc-ids-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "nicknames",
+      "reference_ids": [
+        "doc-nicknames-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "phone-numbers",
+      "reference_ids": [
+        "doc-phone-numbers-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "contact-and-leak-search",
+      "reference_ids": [
+        "doc-contact-and-leak-search-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "sock-puppets",
+      "reference_ids": [
+        "doc-sock-puppets-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "language-translation",
+      "reference_ids": [
+        "doc-language-translation-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "noosint",
+      "reference_ids": [
+        "doc-noosint-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "visualization",
+      "reference_ids": [
+        "doc-visualization-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "web-capture",
+      "reference_ids": [
+        "doc-web-capture-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "automation",
+      "reference_ids": [
+        "doc-automation-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "browser-analysis",
+      "reference_ids": [
+        "doc-browser-analysis-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "files",
+      "reference_ids": [
+        "doc-files-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "device-identifiers",
+      "reference_ids": [
+        "doc-device-identifiers-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "nft",
+      "reference_ids": [
+        "doc-nft-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "trends-news",
+      "reference_ids": [
+        "doc-trends-news-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "apps-programs",
+      "reference_ids": [
+        "doc-apps-programs-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "real-estate",
+      "reference_ids": [
+        "doc-real-estate-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "company-intelligence",
+      "reference_ids": [
+        "doc-company-intelligence-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "advertising-intelligence",
+      "reference_ids": [
+        "doc-advertising-intelligence-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "bank-intelligence",
+      "reference_ids": [
+        "doc-bank-intelligence-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "brand-trademark",
+      "reference_ids": [
+        "doc-brand-trademark-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "tender-shipment",
+      "reference_ids": [
+        "doc-tender-shipment-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "commerce",
+      "reference_ids": [
+        "doc-commerce-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "movies",
+      "reference_ids": [
+        "doc-movies-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "streaming",
+      "reference_ids": [
+        "doc-streaming-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "tv-radio",
+      "reference_ids": [
+        "doc-tv-radio-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "data-analysis",
+      "reference_ids": [
+        "doc-data-analysis-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "os-emulators",
+      "reference_ids": [
+        "doc-os-emulators-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "virtual-machines",
+      "reference_ids": [
+        "doc-virtual-machines-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "toolkits",
+      "reference_ids": [
+        "doc-toolkits-1"
+      ],
+      "status": "documented"
+    },
+    {
+      "sector_id": "maintainer-projects",
+      "reference_ids": [
+        "doc-maintainer-projects-1"
+      ],
+      "status": "documented"
+    }
+  ]
+}

@@ -24,10 +24,16 @@ Only inventory devices on networks the operator owns or is authorized to assess.
 
 ## Source references
 
-- No sector-specific source reference is attached yet; this sector is still represented in the porting matrix.
+- No sector-specific provider reference is attached in `data/sector-references.json` yet.
+
+## Documentation references
+
+- [NISTIR 8259A IoT Device Cybersecurity Capability Core Baseline](https://doi.org/10.6028/NIST.IR.8259A) — Owned/authorized IoT device cybersecurity capabilities, including identification, configuration, data protection, access control, updates, and security state awareness; no third-party device discovery or tracking.
+
+These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
 
 ## Porting notes
 
-This module is part of the public sector tree. Individual providers still require their own scope, license, authentication, and implementation review before becoming executable adapters.
+This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.

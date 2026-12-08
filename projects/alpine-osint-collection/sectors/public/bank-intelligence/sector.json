@@ -9,7 +9,7 @@
   "distribution": {
     "class": "public",
     "production_default": true,
-    "reason": "Public/authorized/user-provided data scope; provider-specific review still applies."
+    "reason": "Public/authorized/user-provided scope; provider-specific review still applies."
   },
   "subsectors": [],
   "ingestion": {
@@ -18,8 +18,8 @@
       "public-download",
       "user-provided-data"
     ],
-    "canonical_record": "../_shared/RECORD.schema.json",
-    "provider_manifest": "../_shared/PROVIDER-MANIFEST.schema.json",
+    "canonical_record": "../../_shared/RECORD.schema.json",
+    "provider_manifest": "../../_shared/PROVIDER-MANIFEST.schema.json",
     "pipeline_stages": [
       "source-discovery",
       "provenance-capture",
@@ -34,6 +34,10 @@
     "source_reference_ids": [],
     "source_discovery": "not-yet-reviewed"
   },
+  "documentation_reference_ids": [
+    "doc-bank-intelligence-1"
+  ],
+  "documentation_state": "documented",
   "capability_boundary": "Use official institution-level metadata and aggregate financial indicators only. No private account lookup, account validation, or personal financial profiling.",
-  "implementation_note": "This module defines the sector ingestion contract and source scope. It does not claim every upstream tool has a live adapter."
+  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
 }

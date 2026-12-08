@@ -16,7 +16,7 @@ Parse only user-provided mail archives for local organization, redaction, and se
 
 ## Ingestion contract
 
-- Supported modes: `public-aggregate-metadata`, `user-authorized-export`
+- Supported modes: `public-api`, `public-download`, `user-provided-data`
 - Pipeline: source discovery → provenance and license capture → bounded acquisition → normalization → minimization/redaction → local export.
 - Canonical record: [shared record contract](../../_shared/RECORD.schema.json)
 - Provider manifest: [provider manifest contract](../../_shared/PROVIDER-MANIFEST.schema.json)
@@ -24,10 +24,17 @@ Parse only user-provided mail archives for local organization, redaction, and se
 
 ## Source references
 
-- No sector-specific source reference is attached yet; this sector is still represented in the porting matrix.
+- No sector-specific provider reference is attached in `data/sector-references.json` yet.
+
+## Documentation references
+
+- [RFC 5322 Internet Message Format](https://www.rfc-editor.org/info/rfc5322/) — Syntax and semantics of Internet message contents, headers, addresses, and message IDs; message-format interoperability only, not contact discovery or address harvesting.
+- [RFC 4155 The application/mbox Media Type](https://www.rfc-editor.org/info/rfc4155/) — mbox media type, default format, separators, encoding, interoperability, and security considerations; file-format handling only.
+
+These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
 
 ## Porting notes
 
-This module is part of the public sector tree. Individual providers still require their own scope, license, authentication, and implementation review before becoming executable adapters.
+This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.

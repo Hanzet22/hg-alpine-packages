@@ -31,10 +31,16 @@ Use ordinary public web search and public directories for lawful research. Exclu
 
 ## Source references
 
-- No sector-specific source reference is attached yet; this sector is still represented in the porting matrix.
+- No sector-specific provider reference is attached in `data/sector-references.json` yet.
+
+## Documentation references
+
+- [Brave Search API Documentation](https://api-dashboard.search.brave.com/api-reference/web/search/get) — Web, news, image, video and place search results from Brave's index.
+
+These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
 
 ## Porting notes
 
-This module is part of the public sector tree. Individual providers still require their own scope, license, authentication, and implementation review before becoming executable adapters.
+This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.

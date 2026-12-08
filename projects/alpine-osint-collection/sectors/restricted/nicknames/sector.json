@@ -17,8 +17,8 @@
       "taxonomy-metadata",
       "documentation-only"
     ],
-    "canonical_record": "../_shared/RECORD.schema.json",
-    "provider_manifest": "../_shared/PROVIDER-MANIFEST.schema.json",
+    "canonical_record": "../../_shared/RECORD.schema.json",
+    "provider_manifest": "../../_shared/PROVIDER-MANIFEST.schema.json",
     "pipeline_stages": [
       "source-discovery",
       "provenance-capture",
@@ -33,6 +33,10 @@
     "source_reference_ids": [],
     "source_discovery": "not-yet-reviewed"
   },
+  "documentation_reference_ids": [
+    "doc-nicknames-1"
+  ],
+  "documentation_state": "documented",
   "capability_boundary": "Restricted taxonomy module only; no username-to-person correlation, cross-platform identity resolution, or profile enumeration.",
-  "implementation_note": "This module completes the sector's repository representation and schema placement only. It intentionally contains no operational lookup provider, execution recipe, or personal-data source list."
+  "implementation_note": "Repository representation and defensive documentation only. No operational private-person, credential, identity, leak-search, or deception workflow is provided."
 }

@@ -12,7 +12,7 @@ Use official institution-level metadata and aggregate financial indicators only.
 
 ## Upstream subsectors
 
-- No explicit upstream subsector labels; coverage is defined by the sector name and ingestion contract.
+- No explicit upstream subsector labels; scope is defined by the sector name and ingestion contract.
 
 ## Ingestion contract
 
@@ -24,10 +24,16 @@ Use official institution-level metadata and aggregate financial indicators only.
 
 ## Source references
 
-- No sector-specific source reference is attached yet; this sector is still represented in the porting matrix.
+- No sector-specific provider reference is attached in `data/sector-references.json` yet.
+
+## Documentation references
+
+- [Bank of Canada Valet API](https://www.bankofcanada.ca/valet/docs) — Bank of Canada API for global financial time series, including exchange rates, series metadata, groups, and observations.
+
+These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
 
 ## Porting notes
 
-This module is part of the public sector tree. Individual providers still require their own scope, license, authentication, and implementation review before becoming executable adapters.
+This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.

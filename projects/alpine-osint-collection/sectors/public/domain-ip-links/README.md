@@ -45,8 +45,14 @@ Security and infrastructure research is restricted to operator-owned or explicit
 - `osv-api`
 - `github-rest-api`
 
+## Documentation references
+
+- [RFC 9224 RDAP Bootstrap](https://www.rfc-editor.org/rfc/rfc9224.pdf) — Find authoritative RDAP services for domain names, IP addresses and AS numbers.
+
+These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
+
 ## Porting notes
 
-This module is part of the public sector tree. Individual providers still require their own scope, license, authentication, and implementation review before becoming executable adapters.
+This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.

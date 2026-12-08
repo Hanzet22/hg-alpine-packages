@@ -8,7 +8,7 @@
 
 ## Scope
 
-Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve source attribution, license, provenance, and access constraints; do not infer or expose private-person identity or sensitive personal information.
+Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.
 
 ## Upstream subsectors
 
@@ -24,10 +24,16 @@ Use public, aggregate, organization-level, or user-provided data with documented
 
 ## Source references
 
-- No sector-specific source reference is attached yet; this sector is still represented in the porting matrix.
+- No sector-specific provider reference is attached in `data/sector-references.json` yet.
+
+## Documentation references
+
+- [FFmpeg Documentation](https://www.ffmpeg.org/ffmpeg-filters.html) — Local media conversion, editing, filtering, stream inspection and objective video/audio quality analysis.
+
+These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
 
 ## Porting notes
 
-This module is part of the public sector tree. Individual providers still require their own scope, license, authentication, and implementation review before becoming executable adapters.
+This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.

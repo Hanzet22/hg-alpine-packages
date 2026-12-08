@@ -12,7 +12,7 @@ Restricted taxonomy module only; no username-to-person correlation, cross-platfo
 
 ## Upstream subsectors
 
-- No explicit upstream subsector labels; coverage is defined by the sector name and ingestion contract.
+- No explicit upstream subsector labels; scope is defined by the sector name and ingestion contract.
 
 ## Ingestion contract
 
@@ -24,10 +24,16 @@ Restricted taxonomy module only; no username-to-person correlation, cross-platfo
 
 ## Source references
 
-- No sector-specific source reference is attached yet; this sector is still represented in the porting matrix.
+- No sector-specific provider reference is attached in `data/sector-references.json` yet.
+
+## Documentation references
+
+- [RFC 8266 PRECIS: Nicknames](https://www.rfc-editor.org/info/rfc8266/) — Unicode nickname preparation, enforcement, comparison, and confusable-handling rules; authentication and authorization must use underlying identity, not nickname.
+
+These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
 
 ## Porting notes
 
-This sector is included in the repository under `sectors/restricted/` and excluded from Production by default. Its presence preserves taxonomy and extension points; it does not provide private-person, credential, identity, or deception workflows.
+This sector is included under `sectors/restricted/` and excluded from Production by default. Its module preserves taxonomy and defensive documentation without operational private-person, credential, identity, leak-search, or deception workflows.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.

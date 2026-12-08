@@ -40,3 +40,9 @@ Every future provider adapter should preserve the original provider payload whil
 5. Keep unreviewed or restricted capabilities isolated and out of default Production.
 
 Testing, endpoint verification, smoke checks, and CI expansion are intentionally scheduled after the current full-sector porting wave, per the active project instruction.
+
+## Sector documentation coverage
+
+The companion `data/sector-documentation.json` maps official API, standard, format, library, and policy references to all 50 top-level sector IDs. Upstream subsection references (such as MBOX and audio fingerprinting) are attached to their parent sector. Restricted sectors receive defensive standards and privacy/policy documentation only; they do not receive operational lookup sources. A documentation reference is not a dataset reuse license, adapter, or authorization.
+
+The research review includes data-ingestion interoperability, open-data quality, and government-catalog interoperability literature: [Sre24], [Vet16], and [Maa10].

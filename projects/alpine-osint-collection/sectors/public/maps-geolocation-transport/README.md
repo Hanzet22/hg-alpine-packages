@@ -46,8 +46,14 @@ Use coarse/public geographic layers and aggregate transport or hazard datasets. 
 - `openstreetmap-api`
 - `natural-earth`
 
+## Documentation references
+
+- [OpenStreetMap Nominatim Usage Policy](https://nominatim.org/release-docs/latest/api/Search/) — Forward geocoding of places, POIs, natural features and transport-related map objects; use aggregate/environmental data only, never people or personal data.
+
+These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
+
 ## Porting notes
 
-This module is part of the public sector tree. Individual providers still require their own scope, license, authentication, and implementation review before becoming executable adapters.
+This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.

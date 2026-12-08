@@ -9,7 +9,7 @@
   "distribution": {
     "class": "public",
     "production_default": true,
-    "reason": "Public/authorized/user-provided data scope; provider-specific review still applies."
+    "reason": "Public/authorized/user-provided scope; provider-specific review still applies."
   },
   "subsectors": [
     "EXIF analysis and editing",
@@ -17,11 +17,12 @@
   ],
   "ingestion": {
     "supported_modes": [
-      "public-aggregate-metadata",
-      "user-authorized-export"
+      "public-api",
+      "public-download",
+      "user-provided-data"
     ],
-    "canonical_record": "../_shared/RECORD.schema.json",
-    "provider_manifest": "../_shared/PROVIDER-MANIFEST.schema.json",
+    "canonical_record": "../../_shared/RECORD.schema.json",
+    "provider_manifest": "../../_shared/PROVIDER-MANIFEST.schema.json",
     "pipeline_stages": [
       "source-discovery",
       "provenance-capture",
@@ -36,6 +37,10 @@
     "source_reference_ids": [],
     "source_discovery": "not-yet-reviewed"
   },
+  "documentation_reference_ids": [
+    "doc-image-analysis-1"
+  ],
+  "documentation_state": "documented",
   "capability_boundary": "Analyze user-supplied or authorized images for non-biometric metadata and editing information. Avoid identifying people or exposing sensitive location metadata.",
-  "implementation_note": "This module defines the sector ingestion contract and source scope. It does not claim every upstream tool has a live adapter."
+  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
 }

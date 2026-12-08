@@ -12,7 +12,7 @@ Use public market-level and aggregate property data. No owner/person lookups, ho
 
 ## Upstream subsectors
 
-- No explicit upstream subsector labels; coverage is defined by the sector name and ingestion contract.
+- No explicit upstream subsector labels; scope is defined by the sector name and ingestion contract.
 
 ## Ingestion contract
 
@@ -27,8 +27,14 @@ Use public market-level and aggregate property data. No owner/person lookups, ho
 - `geoboundaries-api`
 - `natural-earth`
 
+## Documentation references
+
+- [U.S. Census Bureau Rental Housing Finance Survey API](https://www.census.gov/data/developers/data-sets/rhfs.html) — Census API for aggregate U.S. rental-housing financing, mortgage, debt, expense, and property-characteristic statistics.
+
+These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
+
 ## Porting notes
 
-This module is part of the public sector tree. Individual providers still require their own scope, license, authentication, and implementation review before becoming executable adapters.
+This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.

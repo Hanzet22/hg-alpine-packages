@@ -9,7 +9,7 @@
   "distribution": {
     "class": "public",
     "production_default": true,
-    "reason": "Public/authorized/user-provided data scope; provider-specific review still applies."
+    "reason": "Public/authorized/user-provided scope; provider-specific review still applies."
   },
   "subsectors": [],
   "ingestion": {
@@ -17,8 +17,8 @@
       "public-metadata",
       "authorized-owned-assets"
     ],
-    "canonical_record": "../_shared/RECORD.schema.json",
-    "provider_manifest": "../_shared/PROVIDER-MANIFEST.schema.json",
+    "canonical_record": "../../_shared/RECORD.schema.json",
+    "provider_manifest": "../../_shared/PROVIDER-MANIFEST.schema.json",
     "pipeline_stages": [
       "source-discovery",
       "provenance-capture",
@@ -35,6 +35,10 @@
     ],
     "source_discovery": "references-attached"
   },
-  "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve source attribution, license, provenance, and access constraints; do not infer or expose private-person identity or sensitive personal information.",
-  "implementation_note": "This module defines the sector ingestion contract and source scope. It does not claim every upstream tool has a live adapter."
+  "documentation_reference_ids": [
+    "doc-automation-1"
+  ],
+  "documentation_state": "documented",
+  "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
+  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
 }
