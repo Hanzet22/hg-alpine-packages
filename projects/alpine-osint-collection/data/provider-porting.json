@@ -774,10 +774,10 @@
       "kind": "local-analytical-database-engine",
       "base_url": "https://duckdb.org/docs/",
       "docs": "https://duckdb.org/docs/stable/",
-      "scope": "Local SQL analytics over public, aggregate or user-authorized datasets; enforce data minimization and access controls.",
-      "authentication": "Local embedded engine; no service credentials.",
-      "license": "MIT license; extension and bundled dependencies may have separate terms.",
-      "adapter_status": "reference-only",
+      "scope": "Optional local DuckDB in-memory profiling of one user-supplied CSV up to 5 MiB. Returns bounded aggregate schema/null/distinct/numeric statistics only; no arbitrary SQL, external URLs, globs, raw rows or persistent database writes.",
+      "authentication": "Optional local DuckDB Python package; no service credentials",
+      "license": "MIT License; verify licenses of optional dependencies and user-provided data",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -1408,8 +1408,8 @@
   ],
   "totals": {
     "provider_records": 66,
-    "executable_integrations": 56,
-    "reference_only": 10,
+    "executable_integrations": 57,
+    "reference_only": 9,
     "production_approved": 0
   }
 }
