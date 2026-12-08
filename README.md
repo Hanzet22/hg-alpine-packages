@@ -11,7 +11,7 @@ Custom Alpine Linux packages maintained by Hanzet22.
 
 ## Alpine OSINT Collection
 
-Alpine OSINT Collection (AOC) is a functional OSINT research suite for Alpine Linux with 50 sector entry points, 71 provider/source records, 70 executable adapter integrations, and one reference-only defensive privacy resource. Its Python runtime and Rust catalog core provide bounded read-only public-source collection, local document/data processing, provenance-aware output, catalog search and export. No provider is Production-approved until separately validated and reviewed.
+Alpine OSINT Collection (AOC) is a functional OSINT research suite for Alpine Linux with 50 sector entry points, 72 provider/source records, 71 executable adapter integrations, and one reference-only defensive privacy resource. Its Python runtime and Rust catalog core provide bounded read-only public-source collection, local document/data processing, provenance-aware output, catalog search and export. No provider is Production-approved until separately validated and reviewed.
 
 The catalog distinguishes remote services from local tools and records access, network, authentication, execution, and integration status. Seven high-risk taxonomy sectors remain isolated from Production by default; private-person lookup, credential discovery, leak searches, covert tracking, and deceptive-account workflows are excluded. Use only public sources and assets you own or are explicitly authorized to assess. AOC is not intended for private-person tracking, identity inference, credential discovery, leaked-data lookup, or targeting.
 
