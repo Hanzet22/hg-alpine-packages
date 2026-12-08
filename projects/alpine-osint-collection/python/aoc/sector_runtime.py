@@ -952,12 +952,23 @@ def _local(cap,q,n):
             raise RuntimeError("could not complete a verified TLS handshake with the requested public host") from None
     if cap=="web":
         u=urllib.parse.urlparse(q)
-        if u.scheme!="https" or not u.hostname: raise RuntimeError("requires HTTPS URL for a domain you own or are authorized to assess")
+        if u.scheme!="https" or not u.hostname or u.username or u.password or u.port not in (None,443):
+            raise RuntimeError("requires an HTTPS URL on port 443 for a domain you own or are authorized to assess")
         try:
-            with urllib.request.urlopen(urllib.request.Request(q,headers={"User-Agent":UA},method="HEAD"),timeout=15) as r:
+            addresses={ipaddress.ip_address(item[4][0]) for item in socket.getaddrinfo(u.hostname,443,type=socket.SOCK_STREAM)}
+        except OSError:
+            raise RuntimeError("authorized HTTPS hostname DNS lookup failed") from None
+        if not addresses or any(not address.is_global for address in addresses):
+            raise RuntimeError("browser analysis is restricted to globally routable public hosts")
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self,req,fp,code,msg,headers,newurl): return None
+        try:
+            opener=urllib.request.build_opener(NoRedirect)
+            request=urllib.request.Request(q,headers={"User-Agent":UA},method="HEAD")
+            with opener.open(request,timeout=15) as response:
                 allowed={"server","content-type","content-security-policy","strict-transport-security","x-content-type-options","x-frame-options","referrer-policy","permissions-policy"}
-                return [{"status":r.status,"headers":{k:v for k,v in r.headers.items() if k.lower() in allowed}}]
-        except Exception: raise RuntimeError("authorized HTTPS endpoint could not be inspected") from None
+                return [{"status":response.status,"headers":{k:v for k,v in response.headers.items() if k.lower() in allowed}}]
+        except Exception: raise RuntimeError("authorized HTTPS endpoint could not be inspected without following redirects") from None
     if cap=="translation":
         key=os.getenv("DEEPL_AUTH_KEY")
         if not key: raise RuntimeError("set DEEPL_AUTH_KEY for optional DeepL translation")
