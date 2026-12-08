@@ -123,6 +123,51 @@ def _nvd_search(query,n):
         rows.append({"cve_id":cve.get("id"),"published":cve.get("published"),"last_modified":cve.get("lastModified"),"vulnerability_status":cve.get("vulnStatus"),"description":description[:1800] if isinstance(description,str) else None,"cvss":metrics,"weaknesses":sorted(set(weaknesses))})
     return "NIST National Vulnerability Database API 2.0",url,rows
 
+def _census_search(query,n):
+    fields=query.split("|")
+    if len(fields) not in (3,4): raise RuntimeError("use census:DATASET|VARIABLES|FOR[,IN]")
+    dataset,variables,geography=fields[:3]
+    if not re.fullmatch(r"[0-9]{4}/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)?",dataset) or ".." in dataset:
+        raise RuntimeError("Census dataset must be a year/dataset path such as 2023/acs/acs5")
+    vars_list=[x.strip() for x in variables.split(",") if x.strip()]
+    if not 1<=len(vars_list)<=50 or any(not re.fullmatch(r"[A-Za-z0-9_]+",x) for x in vars_list):
+        raise RuntimeError("Census query requires 1 to 50 variable names")
+    if not re.fullmatch(r"[A-Za-z0-9_]+:[A-Za-z0-9_*,.-]+",geography.strip()):
+        raise RuntimeError("Census geography must use a safe FOR predicate such as state:* or county:001")
+    params={"get":",".join(vars_list),"for":geography.strip()}
+    if len(fields)==4 and fields[3].strip():
+        if not re.fullmatch(r"[A-Za-z0-9_]+:[A-Za-z0-9_*,.-]+",fields[3].strip()):
+            raise RuntimeError("Census IN predicate must use a geography code such as state:06")
+        params["in"]=fields[3].strip()
+    source=_url("https://api.census.gov/data/"+dataset,params)
+    request_params=dict(params)
+    api_key=os.getenv("CENSUS_API_KEY","").strip()
+    if api_key: request_params["key"]=api_key
+    payload=_json(_url("https://api.census.gov/data/"+dataset,request_params))
+    if not isinstance(payload,list) or not payload or not isinstance(payload[0],list):
+        raise RuntimeError("Census API returned an unexpected tabular response")
+    return "U.S. Census Bureau Data API",source,{"columns":payload[0],"rows":payload[1:_limit(n)+1],"row_count":len(payload)-1,"note":"aggregate statistical data only; no individual records are queried"}
+
+def _fema_search(query,n):
+    parts=query.split(":")
+    params={"$top":_limit(n),"$orderby":"declarationDate desc"}
+    if len(parts)==2 and parts[1].lower()=="disasters":
+        pass
+    elif len(parts)==3 and parts[1].lower()=="state":
+        state=parts[2].strip().upper()
+        if not re.fullmatch(r"[A-Z]{2}",state): raise RuntimeError("use fema:state:US_STATE_CODE")
+        params["$filter"]="state eq '"+state+"'"
+    elif len(parts)==3 and parts[1].lower()=="number":
+        number=parts[2].strip()
+        if not re.fullmatch(r"[0-9]{1,6}",number): raise RuntimeError("use fema:number:DISASTER_NUMBER")
+        params["$filter"]="disasterNumber eq "+number
+    else:
+        raise RuntimeError("use fema:disasters, fema:state:US_STATE_CODE, or fema:number:DISASTER_NUMBER")
+    url=_url("https://www.fema.gov/api/open/v2/DisasterDeclarationsSummaries",params)
+    payload=_json(url)
+    rows=payload.get("DisasterDeclarationsSummaries",[]) if isinstance(payload,dict) else []
+    return "OpenFEMA Disaster Declarations API",url,{"metadata":payload.get("metadata",{}) if isinstance(payload,dict) else {},"disasters":rows[:n],"count":len(rows),"note":"public disaster declaration summaries only; survivor and household records are not queried"}
+
 def _remote(cap,q,n):
     if cap=="uspto-trademark":
         key=os.getenv("USPTO_ODP_API_KEY")
@@ -377,6 +422,7 @@ def _remote(cap,q,n):
         if q.strip().lower().startswith(("nvd:","cve:")): return _nvd_search(q.strip(),n)
         u=_url("https://api.github.com/search/repositories",{"q":q,"per_page":_limit(n),"sort":"updated"})
         return "GitHub REST API",u,_json(u,headers={"Accept":"application/vnd.github+json"}).get("items",[])
+    if cap=="crossref" and q.strip().lower().startswith("census:"): return _census_search(q.strip()[len("census:"):],n)
     if cap=="crossref" and q.strip().lower().startswith("worldbank:"):
         fields=q.strip()[len("worldbank:"):].split(",")
         if len(fields)!=4: raise RuntimeError("use worldbank:ISO3,INDICATOR_CODE,START_YEAR,END_YEAR")
@@ -433,6 +479,8 @@ def _remote(cap,q,n):
     if cap=="archive-video":
         u=_url("https://archive.org/advancedsearch.php",{"q":q+" AND mediatype:movies","fl[]":["identifier","title","date","mediatype"],"rows":_limit(n),"output":"json"})
         return "Internet Archive moving-image metadata",u,_json(u).get("response",{}).get("docs",[])
+    if cap=="ckan" and q.strip().lower().startswith("census:"): return _census_search(q.strip()[len("census:"):],n)
+    if cap=="ckan" and q.strip().lower().startswith("fema:"): return _fema_search(q.strip()[len("fema:"):],n)
     if cap=="ckan" and q.strip().lower().startswith("noaa:"):
         query=q.strip()[len("noaa:"):]
         from aoc.providers import noaa_cdo
@@ -588,6 +636,7 @@ def _remote(cap,q,n):
                 rows.append(item)
                 if len(rows)>=_limit(n): break
         return "Open Contracting Partnership Data Registry",registry+"/publications.json",rows
+    if cap=="osm" and q.strip().lower().startswith("fema:"): return _fema_search(q.strip()[len("fema:"):],n)
     if cap=="osm" and q.strip().lower().startswith("usgs:"):
         parts=q.strip().split(":",1)[1].split(",")
         if len(parts) not in (2,3): raise RuntimeError("use usgs:START_DATE,END_DATE[,MIN_MAGNITUDE]")
