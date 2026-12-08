@@ -32,6 +32,8 @@ See `data/provider-porting.json` for source scope, authentication, licensing not
 
 ## Documentation references
 
+- [Playwright Python API](https://playwright.dev/python/docs/api/class-page) — Constrained browser rendering and static page diagnostics.
+
 - [n8n API documentation](https://docs.n8n.io/connect/n8n-api/) — Public REST API and authentication reference. The AOC adapter uses read-only endpoints on loopback only.
 
 - [MDN WebExtensions webRequest API](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/webRequest) — WebExtension API for observing, filtering, modifying, redirecting, cancelling, and response-filtering HTTP and WebSocket requests with required permissions.
@@ -39,6 +41,8 @@ See `data/provider-porting.json` for source scope, authentication, licensing not
 These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
 
 ## Porting notes
+
+Use `osint sector run automation 'playwright:https://example.org' --limit 10` for a site you own or are authorized to assess. This is static, unauthenticated diagnostics only: JavaScript and side-effecting requests are blocked, no browser profile/cookies are used, and page content is not exported.
 
 This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
 
