@@ -329,10 +329,10 @@
       "kind": "official-government-publications",
       "base_url": "https://api.govinfo.gov",
       "docs": "https://api.govinfo.gov/docs/",
-      "scope": "Official U.S. government publications, collections, package metadata and document granules.",
-      "authentication": "api.data.gov key",
-      "license": "Public domain and copyright notices vary by item; verify package notices",
-      "adapter_status": "reference-only",
+      "scope": "Read-only GovInfo Search Service for official U.S. government publication and package metadata. Search results are bounded; no account or filer data is queried.",
+      "authentication": "GOVINFO_API_KEY required via X-Api-Key header",
+      "license": "GovInfo public-domain and copyright notices apply; verify package/granule-specific rights and source attribution",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -1408,8 +1408,8 @@
   ],
   "totals": {
     "provider_records": 66,
-    "executable_integrations": 53,
-    "reference_only": 13,
+    "executable_integrations": 54,
+    "reference_only": 12,
     "production_approved": 0
   }
 }
