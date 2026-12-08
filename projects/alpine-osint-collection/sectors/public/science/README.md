@@ -30,6 +30,8 @@ Use public, aggregate, organization-level, or user-provided data with documented
 
 ## Documentation references
 
+- [GBIF Taxon API v2](https://techdocs.gbif.org/en/openapi/v2/taxon) — Current taxonomic search and matching API; no occurrence locations requested.
+
 - [U.S. Census Bureau Data API User Guide](https://www.census.gov/data/developers/guidance/api-user-guide.html) — Aggregate demographic and economic statistics for public research.
 
 - [World Bank Indicators API v2](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation) — Aggregate country-level development indicators for research.
@@ -45,6 +47,9 @@ This module is part of the public sector tree. Individual providers still requir
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.
 
 ## Executable research selectors
+
+- `gbif:search:QUERY` — taxon name search
+- `gbif:match:SCIENTIFIC_NAME` — taxonomic name matching
 
 - Bare query — Crossref bibliographic search
 - `openalex:QUERY` — OpenAlex scholarly works search
