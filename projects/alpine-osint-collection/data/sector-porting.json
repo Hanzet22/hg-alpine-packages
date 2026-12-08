@@ -14,7 +14,7 @@
     "documentation_references": 91,
     "provider_source_records": 66,
     "sectors_with_provider_records": 43,
-    "existing_adapters": 116,
+    "existing_adapters": 124,
     "reference_only_providers": 1,
     "production_approved_providers": 0
   },
@@ -582,7 +582,9 @@
       "porting_state": "restricted-local-runtime-implemented",
       "subsector_count": 0,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "local-synthetic-password-estimator"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-passwords-1"
@@ -629,7 +631,9 @@
       "porting_state": "restricted-local-runtime-implemented",
       "subsector_count": 0,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "local-identifier-redaction"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-ids-1"
@@ -650,7 +654,9 @@
       "porting_state": "restricted-local-runtime-implemented",
       "subsector_count": 0,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "local-alias-normalization"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-nicknames-1"
@@ -671,7 +677,9 @@
       "porting_state": "restricted-local-runtime-implemented",
       "subsector_count": 0,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "local-phone-format-redaction"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-phone-numbers-1"
@@ -692,7 +700,9 @@
       "porting_state": "restricted-local-runtime-implemented",
       "subsector_count": 0,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "local-owned-file-secret-hygiene"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-contact-and-leak-search-1"
@@ -713,7 +723,9 @@
       "porting_state": "restricted-local-runtime-implemented",
       "subsector_count": 0,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "local-aggregate-content-fingerprints"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-sock-puppets-1"
@@ -759,7 +771,9 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "local-privacy-checklist"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-noosint-1"
@@ -937,7 +951,9 @@
       "porting_state": "restricted-local-runtime-implemented",
       "subsector_count": 0,
       "reference_ids": [],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "local-device-identifier-redaction"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-device-identifiers-1"
