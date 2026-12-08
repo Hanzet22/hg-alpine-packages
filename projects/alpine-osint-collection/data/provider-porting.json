@@ -1104,8 +1104,7 @@
       "id": "nasa-eonet-v3",
       "name": "NASA Earth Observatory Natural Event Tracker API v3",
       "sector_ids": [
-        "maps-geolocation-transport",
-        "datasets"
+        "maps-geolocation-transport"
       ],
       "kind": "public-natural-event-and-environmental-hazard-metadata",
       "base_url": "https://eonet.gsfc.nasa.gov/api/v3",
@@ -1120,8 +1119,7 @@
       "id": "usgs-water-ogc-api",
       "name": "USGS Water Data OGC API",
       "sector_ids": [
-        "maps-geolocation-transport",
-        "datasets"
+        "maps-geolocation-transport"
       ],
       "kind": "public-hydrological-data-collection-catalogue",
       "base_url": "https://api.waterdata.usgs.gov/ogcapi/v1",
