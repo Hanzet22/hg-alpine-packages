@@ -924,7 +924,8 @@
     {
       "sector_id": "brand-trademark",
       "provider_ids": [
-        "usp-to-tsdr"
+        "usp-to-tsdr",
+        "wikidata-query-service"
       ],
       "status": "source-mapped-not-implemented"
     },
@@ -1076,7 +1077,8 @@
         "usgs-earthquake",
         "open-meteo",
         "openfema",
-        "gbif"
+        "gbif",
+        "openstreetmap-overpass"
       ],
       "status": "source-mapped-not-implemented"
     },
@@ -1090,7 +1092,9 @@
     {
       "sector_id": "movies",
       "provider_ids": [
-        "tmdb"
+        "tmdb",
+        "wikidata-query-service",
+        "internet-archive-cdx"
       ],
       "status": "source-mapped-not-implemented"
     },
@@ -1118,7 +1122,8 @@
     {
       "sector_id": "real-estate",
       "provider_ids": [
-        "hud-user-data"
+        "hud-user-data",
+        "data-gov-v4"
       ],
       "status": "source-mapped-not-implemented"
     },
@@ -1155,7 +1160,8 @@
     {
       "sector_id": "streaming",
       "provider_ids": [
-        "tmdb"
+        "tmdb",
+        "internet-archive-cdx"
       ],
       "status": "source-mapped-not-implemented"
     },
@@ -1165,7 +1171,8 @@
         "census-api",
         "open-contracting",
         "find-tender-uk",
-        "ckan-action-api"
+        "ckan-action-api",
+        "data-gov-v4"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
@@ -1179,7 +1186,8 @@
     {
       "sector_id": "toolkits",
       "provider_ids": [
-        "nvd-api"
+        "nvd-api",
+        "osv-api"
       ],
       "status": "source-mapped-not-implemented"
     },
@@ -1194,14 +1202,16 @@
     {
       "sector_id": "tv-radio",
       "provider_ids": [
-        "tmdb"
+        "tmdb",
+        "internet-archive-cdx"
       ],
       "status": "source-mapped-not-implemented"
     },
     {
       "sector_id": "video",
       "provider_ids": [
-        "openverse"
+        "openverse",
+        "internet-archive-cdx"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
