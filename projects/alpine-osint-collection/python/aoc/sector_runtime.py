@@ -189,6 +189,19 @@ def _gbif_taxon(query,n):
         return "GBIF Taxon API v2",url,{"match":row,"confidence":payload.get("confidence"),"note":"taxonomy match only; no occurrence records or location coordinates are requested"}
     raise RuntimeError("use gbif:search:QUERY or gbif:match:SCIENTIFIC_NAME")
 
+def _govinfo_search(query,n):
+    term=query.strip()
+    if not term: raise RuntimeError("provide search terms after govinfo:")
+    key=os.getenv("GOVINFO_API_KEY","").strip()
+    if not key: raise RuntimeError("set GOVINFO_API_KEY for GovInfo public document search")
+    url="https://api.govinfo.gov/search"
+    body=json.dumps({"query":term,"pageSize":str(_limit(n)),"offsetMark":"*","sorts":[{"field":"score","sortOrder":"DESC"}],"resultLevel":"package"}).encode()
+    payload=_json(url,body,{"Content-Type":"application/json","X-Api-Key":key})
+    results=payload.get("results",[]) if isinstance(payload,dict) else []
+    fields=("title","collectionCode","packageId","granuleId","dateIssued","lastModified","branch","docClass","congress","governmentAuthor","download","content","summary","relatedLink")
+    rows=[{k:item[k] for k in fields if k in item} for item in results[:n] if isinstance(item,dict)]
+    return "GovInfo API Search Service",url,{"count":payload.get("count"),"results":rows,"offset_mark":payload.get("offsetMark"),"note":"public government publication metadata and links only"}
+
 def _remote(cap,q,n):
     if cap=="uspto-trademark":
         key=os.getenv("USPTO_ODP_API_KEY")
@@ -319,6 +332,7 @@ def _remote(cap,q,n):
             if len(rows)>=n: break
         return "Common Crawl CDXJ URL Index",u,rows
 
+    if cap=="gdelt" and q.strip().lower().startswith("govinfo:"): return _govinfo_search(q.strip()[len("govinfo:"):],n)
     if cap=="gdelt":
         u=_url("https://api.gdeltproject.org/api/v2/doc/doc",{"query":q,"mode":"ArtList","format":"json","maxrecords":_limit(n),"sort":"HybridRel"})
         return "GDELT DOC API",u,_json(u).get("articles",[])
@@ -443,6 +457,7 @@ def _remote(cap,q,n):
         if q.strip().lower().startswith(("nvd:","cve:")): return _nvd_search(q.strip(),n)
         u=_url("https://api.github.com/search/repositories",{"q":q,"per_page":_limit(n),"sort":"updated"})
         return "GitHub REST API",u,_json(u,headers={"Accept":"application/vnd.github+json"}).get("items",[])
+    if cap=="crossref" and q.strip().lower().startswith("govinfo:"): return _govinfo_search(q.strip()[len("govinfo:"):],n)
     if cap=="crossref" and q.strip().lower().startswith("gbif:"): return _gbif_taxon(q.strip()[len("gbif:"):],n)
     if cap=="crossref" and q.strip().lower().startswith("census:"): return _census_search(q.strip()[len("census:"):],n)
     if cap=="crossref" and q.strip().lower().startswith("worldbank:"):
@@ -501,6 +516,7 @@ def _remote(cap,q,n):
     if cap=="archive-video":
         u=_url("https://archive.org/advancedsearch.php",{"q":q+" AND mediatype:movies","fl[]":["identifier","title","date","mediatype"],"rows":_limit(n),"output":"json"})
         return "Internet Archive moving-image metadata",u,_json(u).get("response",{}).get("docs",[])
+    if cap in {"ckan","crossref","gdelt"} and q.strip().lower().startswith("govinfo:"): return _govinfo_search(q.strip()[len("govinfo:"):],n)
     if cap=="ckan" and q.strip().lower().startswith("gbif:"): return _gbif_taxon(q.strip()[len("gbif:"):],n)
     if cap=="ckan" and q.strip().lower().startswith("census:"): return _census_search(q.strip()[len("census:"):],n)
     if cap=="ckan" and q.strip().lower().startswith("fema:"): return _fema_search(q.strip()[len("fema:"):],n)
