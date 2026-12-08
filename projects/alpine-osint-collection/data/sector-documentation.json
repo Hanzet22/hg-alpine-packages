@@ -118,10 +118,10 @@
       "url": "https://docs.opencv.org/4.12.0/d7/dbd/group__imgproc.html",
       "documentation_url": "https://docs.opencv.org/4.12.0/d7/dbd/group__imgproc.html",
       "scope": "Local image processing, geometric transforms, histograms, contours, segmentation and non-identifying computer vision operations.",
-      "access_expectation": "Local library; analyze only lawfully supplied media and disable or exclude face-recognition/identity workflows.",
+      "access_expectation": "Optional local OpenCV Python package; image analysis is bounded to known dimensions up to 40 megapixels and no network upload.",
       "license_note": "No reuse license established in this review; applicable provider, specification and dataset terms must be checked before redistribution.",
-      "safety_rationale": "Permitted technical/image-content analysis while expressly excluding face identification, person tracking, profiling and targeting.",
-      "status": "documentation-only"
+      "safety_rationale": "Permitted technical/image-quality analysis while expressly excluding face identification, person tracking, profiling and targeting.",
+      "status": "adapter-implemented-unvalidated"
     },
     {
       "id": "doc-cryptocurrency-1",
