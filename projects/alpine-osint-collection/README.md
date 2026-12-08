@@ -54,6 +54,14 @@ osint sector run streaming movie:Arrival@ID --limit 10
 osint sector run streaming tv:Severance@US --limit 10
 osint sector run tv-radio "name:ambient" --limit 10
 osint sector run domain-ip-links example.org --limit 10
+osint sector run search-engines example.org --limit 10
+osint sector run search-engines "https://example.org/research/" --limit 10
+osint sector run science "doi:10.1038/s41586-020-2649-2" --limit 1
+osint sector run science "openalex:perovskite solar cells" --limit 10
+osint sector run datasets "climate observations" --limit 10
+osint sector run datasets "hdx:food security" --limit 10
+osint sector run tender-shipment "dataset:Kenya" --limit 10
+osint sector run tender-shipment "release:68@2024|road" --limit 10
 osint sector run advertising-intelligence "public health campaign" --limit 10
 osint sector run visualization ./public-dataset.csv
 ```
