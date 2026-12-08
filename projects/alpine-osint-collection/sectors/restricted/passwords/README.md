@@ -32,6 +32,12 @@ Restricted taxonomy module only; no password collection, checking, recovery, val
 
 These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
 
+## Executable local boundary
+
+Offline strength estimate for an explicitly marked synthetic sample only; no real password validation, reuse checks, remote lookup, cracking or credential testing.
+
+This adapter is local-only and does not perform the restricted upstream collection workflow.
+
 ## Porting notes
 
 This sector is included under `sectors/restricted/` and excluded from Production by default. Its module preserves taxonomy and defensive documentation without operational private-person, credential, identity, leak-search, or deception workflows.
