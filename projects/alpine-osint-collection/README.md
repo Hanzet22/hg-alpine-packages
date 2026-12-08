@@ -22,6 +22,12 @@ Version **0.7.0** contains **156 entries** across six categories, including the 
 
 The original 144 retained IDs remain unchanged; the NWS API and ten additional curated public-data entries are supplemental. Every record has been rewritten and classified by access mode, network requirement, authentication expectation, execution location, and current AOC integration status. The registry distinguishes provider-hosted web services and APIs from upstream CLI/libraries, browser extensions, desktop software, and local file-processing utilities. The catalog covers authorized web assets, public archives, user-provided media, environmental data, open research datasets, and visualization. The new curated extension adds earthquake event data, forest and protected-area datasets, country-level statistics, scholarly metadata, research repositories, and general-purpose map data. Provider services remain online sources; their APIs, credentials, quotas, terms, and availability are controlled by each provider.
 
+## Full-sector roadmap
+
+The curated 156-entry catalog remains organized into six data-focused categories. Separately, `data/sectors.json` maps the broader upstream collection into a multi-sector taxonomy (49 top-level sectors and their subsectors) so the project can expand without pretending every upstream link has been imported, checked, or implemented. Every sector starts in `review-required`; a taxonomy entry is not a provider integration.
+
+Package defaults are defined in `data/safety-policy.json` and shipped at `/usr/share/aoc/safety-policy.json`. The package Code of Conduct and use policy is in [CoC.md](CoC.md) and is installed at `/usr/share/doc/alpine-osint-collection/CoC.md`. These are package assets, not merely repository guidance.
+
 ## Safety and scope
 
 AOC is a source registry and research utility, not an automated private-person search or surveillance suite. It excludes workflows for identifying or tracking private individuals, face recognition, credential discovery, leaked-data lookup, account access, and operational targeting. Domain research is limited to assets you own or are explicitly authorized to assess. Media analysis is limited to files supplied by the user or otherwise authorized media. Historical demographic sources are for aggregate archival research, not locating or profiling people. Respect source terms, privacy, sensitive-data restrictions, rate limits, and applicable law.
