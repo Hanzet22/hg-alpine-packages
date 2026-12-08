@@ -29,6 +29,8 @@ Use public, aggregate, organization-level, or user-provided data with documented
 
 ## Documentation references
 
+- [U.S. Census Bureau Data API User Guide](https://www.census.gov/data/developers/guidance/api-user-guide.html) — Aggregate data query variables and geography predicates.
+
 - [NOAA NCEI Climate Data Online API v2](https://www.ncei.noaa.gov/cdo-web/webservices/v2) — Climate dataset, station and historical observation metadata; requires `NOAA_CDO_TOKEN`.
 - [World Bank Indicators API v2](https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation) — Aggregate country-level development indicators.
 
@@ -44,10 +46,13 @@ The sector module is a porting unit, not proof that every upstream link or provi
 
 ## Executable provider selectors
 
+- `census:DATASET|VARIABLES|FOR[,IN]` — aggregate Census API query, for example `census:2023/acs/acs5|NAME,B01003_001E|state:*`
+- `fema:disasters`, `fema:state:TX`, or `fema:number:1491` — public disaster declaration summaries
+
 - `hdx:QUERY` and `datagov:QUERY` — CKAN dataset catalogs
 - `noaa:datasets` — NOAA CDO dataset catalog
 - `noaa:stations:DATASET_ID` — stations for one NOAA dataset
 - `noaa:data:DATASET_ID|START_DATE|END_DATE` — bounded historical observations
 - `worldbank:ISO3,INDICATOR_CODE,START_YEAR,END_YEAR` — country-level indicator series
 
-NOAA requests require `NOAA_CDO_TOKEN`. World Bank requests are public and limited to one indicator, one country code, and a maximum 30-year window.
+NOAA requests require `NOAA_CDO_TOKEN`. World Bank requests are public and limited to one indicator, one country code, and a maximum 30-year window. Census uses public aggregate data and an optional `CENSUS_API_KEY`; OpenFEMA requires no API key and follows FEMA rate limits.
