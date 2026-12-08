@@ -28,8 +28,11 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; source references mapped but new adapters not implemented",
+    "existing_adapters": [
+      "n8n-readonly-api",
+      "local-declarative-workflow"
+    ],
+    "adapter_porting": "Local declarative file workflows and loopback-only read-only n8n workflow/execution metadata are implemented",
     "source_reference_ids": [
       "github-rest-api",
       "n8n-workflow-api",
@@ -38,9 +41,10 @@
     "source_discovery": "references-attached"
   },
   "documentation_reference_ids": [
-    "doc-automation-1"
+    "doc-automation-1",
+    "doc-automation-n8n-api"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
+  "implementation_note": "The automation sector supports local declarative workflows (SHA-256, text statistics and CSV profiles) plus read-only metadata access to the user's own loopback n8n instance. n8n operations are GET-only; no workflow changes or execution are triggered and credentials/nodes/payloads are excluded."
 }
