@@ -790,10 +790,10 @@
       "kind": "columnar-data-interchange-format",
       "base_url": "https://arrow.apache.org/docs/",
       "docs": "https://arrow.apache.org/docs/",
-      "scope": "Interchange and processing of user-authorized tabular/columnar data; preserve schema, provenance and data-governance constraints.",
-      "authentication": "Open-source libraries; no service credentials.",
-      "license": "Apache License 2.0.",
-      "adapter_status": "reference-only",
+      "scope": "Optional local PyArrow CSV-to-Arrow IPC file conversion. One exact CSV input up to 5 MiB, at most 200 columns and 1,000,000 rows; creates a new .arrow file beside the input and never overwrites existing files or uploads data.",
+      "authentication": "Optional local PyArrow package; no service credentials",
+      "license": "Apache Arrow libraries are Apache License 2.0; verify dependency licenses and source-data rights.",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -1408,8 +1408,8 @@
   ],
   "totals": {
     "provider_records": 66,
-    "executable_integrations": 59,
-    "reference_only": 7,
+    "executable_integrations": 60,
+    "reference_only": 6,
     "production_approved": 0
   }
 }
