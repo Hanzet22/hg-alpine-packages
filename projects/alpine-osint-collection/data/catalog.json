@@ -171,7 +171,7 @@
       "id": "macrostrat",
       "name": "Macrostrat",
       "category": "environment",
-      "description": "For public environmental and Earth-science research, use Macrostrat to explore an integrated public database of geological maps, units, and scientific information. The source is accessed over the network through its provider service or documented client; availability, authentication, quotas, and licensing are controlled by that provider.",
+      "description": "Public geoscience API for geological columns, stratigraphic units and geologic lexicon metadata. AOC supports bounded interval, age and lithology filters plus allowlisted definition catalogues; coordinate/location filters are not exposed. Data are available under CC-BY 4.0.",
       "url": "https://macrostrat.org/",
       "scope": "public-environment-data",
       "upstream_section": "Nature",
@@ -180,7 +180,8 @@
         "network": true,
         "authentication": "public-or-provider-key",
         "execution": "remote-provider",
-        "integration_status": "catalog-reference-only"
+        "integration_status": "implemented",
+        "adapter": "python/aoc/sector_runtime.py"
       }
     },
     {
