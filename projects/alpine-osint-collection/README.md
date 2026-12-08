@@ -240,3 +240,18 @@ NASA EONET v3: `eonet:open`, `eonet:closed`, `eonet:all`, `eonet:category:wildfi
 
 
 USGS Water Data OGC API catalogue: use `usgs-water:collections`, `usgs-water:collections:daily`, or `usgs-water:collection:daily` to discover public water-data collection metadata. This adapter intentionally does not query monitoring-site records or observations.
+
+
+## Environmental event and water-data catalogues
+
+The maps/geolocation/transport runtime exposes two additional read-only public catalogue selectors:
+
+```sh
+osint sector run maps-geolocation-transport 'eonet:open|days=30' --limit 20
+osint sector run maps-geolocation-transport eonet:categories --limit 20
+osint sector run maps-geolocation-transport 'usgs-water:collections:streamflow' --limit 20
+osint sector run maps-geolocation-transport usgs-water:collections --limit 20
+osint sector run maps-geolocation-transport usgs-water:collection: time-series --limit 1
+```
+
+NASA EONET returns curated public natural-event metadata and a bounded sample of source-reported geometries. USGS Water returns OGC API collection metadata only. These selectors do not query monitoring-site observations or infer individual locations. EONET supports `open`, `closed`, `all`, `categories`, `sources`, and `category:CATEGORY_ID`; optional event windows are limited to `days=1..365`. USGS Water supports collection discovery and one validated collection identifier. Both use the shared 1–50 record limit and preserve provider/source provenance.
