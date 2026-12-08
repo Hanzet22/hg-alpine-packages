@@ -31,6 +31,8 @@ See `data/provider-porting.json` for source scope, authentication, licensing not
 
 ## Documentation references
 
+- [Playwright Python API](https://playwright.dev/python/docs/api/class-page) — Constrained browser rendering and static page diagnostics.
+
 - [Python SSL/TLS Documentation](https://docs.python.org/3/library/ssl.html) — Verified TLS client connections and peer certificate metadata.
 
 - [MDN Performance APIs](https://developer.mozilla.org/en-US/docs/Web/API/Performance_API) — Web APIs for measuring browser and worker performance using performance entries, observers, navigation, resource, paint, event, user-timing, and related metrics.
@@ -38,6 +40,8 @@ See `data/provider-porting.json` for source scope, authentication, licensing not
 These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
 
 ## Porting notes
+
+Install Playwright and Chromium, then run `osint sector run browser-analysis 'playwright:https://example.org' --limit 10` for a site you own or are authorized to assess. The adapter pins the host to a validated public IPv4 address, disables JavaScript, blocks external origins, scripts, XHR/fetch, forms/POST, downloads, images, media and WebSockets, and exports only page metrics/security headers. It does not use cookies, sessions or logins.
 
 This module is part of the public sector tree. The browser-analysis sector supports HTTPS response-header inspection for owned/authorized hosts and tls:HOST verified TLS certificate inspection on port 443. TLS mode rejects non-public DNS resolution, uses the system trust store and returns certificate/protocol metadata only; no port scanning or content scraping. Query syntax: `tls:HOST` or `tls:https://HOST`. The TLS mode performs one verified handshake to port 443 only.
 
