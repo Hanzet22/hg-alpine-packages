@@ -1154,6 +1154,18 @@
       "license_note": "Review the EONET disclaimer and attribution/source terms for each event and linked dataset; do not assume one blanket license covers all source material.",
       "safety_rationale": "Environmental and natural-hazard context only; no person, household, device or individual movement data is collected. Coordinates are source-reported and not authoritative emergency guidance.",
       "status": "executable-provider-adapter"
+    },
+    {
+      "id": "doc-maps-usgs-water-1",
+      "sector_id": "maps-geolocation-transport",
+      "source_name": "USGS Water Data OGC API",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections",
+      "documentation_url": "https://api.waterdata.usgs.gov/docs/ogcapi/",
+      "scope": "Public OGC API collection catalogue for USGS water data, including collection IDs, titles, descriptions, keywords, spatial extents and linked schemas.",
+      "access_expectation": "Public HTTPS JSON API; API keys can provide higher rate limits. Runtime retrieves catalogue metadata and caps returned collections at 1-50.",
+      "license_note": "Follow USGS data-use and attribution guidance and any collection-specific source terms.",
+      "safety_rationale": "Catalogue-only integration; does not retrieve monitoring-site records, sensor observations, or individual activity.",
+      "status": "executable-provider-adapter"
     }
   ],
   "sector_coverage": [
@@ -1170,7 +1182,8 @@
         "doc-maps-geo-openaq",
         "doc-maps-openfema",
         "doc-maps-gbif",
-        "doc-maps-eonet-1"
+        "doc-maps-eonet-1",
+        "doc-maps-usgs-water-1"
       ],
       "status": "documented"
     },
