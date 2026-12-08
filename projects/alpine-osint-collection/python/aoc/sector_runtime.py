@@ -434,7 +434,7 @@ def _playwright_audit(target):
         context=None
         try:
             browser=playwright.chromium.launch(headless=True,args=["--host-resolver-rules=MAP "+host+" "+str(ipv4)])
-            context=browser.new_context(java_script_enabled=True,accept_downloads=False,service_workers="block",ignore_https_errors=False)
+            context=browser.new_context(java_script_enabled=False,accept_downloads=False,service_workers="block",ignore_https_errors=False)
             page=context.new_page()
             page.set_default_timeout(5000)
             console_errors=[]
@@ -446,7 +446,7 @@ def _playwright_audit(target):
                 request_state["seen"]+=1
                 req=route.request
                 current=urllib.parse.urlsplit(req.url)
-                allowed=(request_state["seen"]<=50 and req.method in {"GET","HEAD"} and current.scheme=="https" and (current.hostname or "").lower()==host and current.port in (None,443) and req.resource_type not in {"image","media","websocket","eventsource"})
+                allowed=(request_state["seen"]<=50 and req.method in {"GET","HEAD"} and current.scheme=="https" and (current.hostname or "").lower()==host and current.port in (None,443) and req.resource_type not in {"image","media","websocket","eventsource","xhr","fetch","script"})
                 if allowed:
                     route.continue_()
                 else:
@@ -475,7 +475,7 @@ def _playwright_audit(target):
             }""")
             allowed_headers={"content-type","content-security-policy","strict-transport-security","x-content-type-options","x-frame-options","referrer-policy","permissions-policy","cache-control"}
             headers={key:value[:1000] for key,value in response.headers.items() if key.lower() in allowed_headers}
-            return [{"host":host,"status":response.status,"final_url_same_origin":urllib.parse.urlsplit(page.url).hostname==host,"page":metrics,"security_headers":headers,"console_error_count":len(console_errors),"page_error_count":len(page_errors),"requests_seen":request_state["seen"],"requests_blocked":request_state["blocked"],"scope":"ephemeral unauthenticated browser context; same-origin HTTPS GET/HEAD only; external origins, forms/POST, downloads, images, media, WebSockets and service workers blocked; no cookies, storage state or page content exported"}]
+            return [{"host":host,"status":response.status,"final_url_same_origin":urllib.parse.urlsplit(page.url).hostname==host,"page":metrics,"security_headers":headers,"console_error_count":len(console_errors),"page_error_count":len(page_errors),"requests_seen":request_state["seen"],"requests_blocked":request_state["blocked"],"scope":"ephemeral unauthenticated browser context; same-origin HTTPS GET/HEAD only with JavaScript disabled; external origins, scripts, XHR/fetch, forms/POST, downloads, images, media, WebSockets and service workers blocked; no cookies, storage state or page content exported"}]
         except RuntimeError:
             raise
         except Exception as exc:
