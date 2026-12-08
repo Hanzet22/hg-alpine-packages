@@ -123,6 +123,23 @@ def _nvd_search(query,n):
         rows.append({"cve_id":cve.get("id"),"published":cve.get("published"),"last_modified":cve.get("lastModified"),"vulnerability_status":cve.get("vulnStatus"),"description":description[:1800] if isinstance(description,str) else None,"cvss":metrics,"weaknesses":sorted(set(weaknesses))})
     return "NIST National Vulnerability Database API 2.0",url,rows
 
+def _spdx_search(query,n):
+    term=query.strip()
+    if not term: raise RuntimeError("use spdx:LICENSE_ID_OR_NAME")
+    url="https://spdx.org/licenses/licenses.json"
+    payload=_json(url)
+    licenses=payload.get("licenses",[]) if isinstance(payload,dict) else []
+    needle=term.casefold()
+    matches=[]
+    for item in licenses:
+        if not isinstance(item,dict): continue
+        license_id=str(item.get("licenseId",""))
+        name=str(item.get("name",""))
+        if needle not in license_id.casefold() and needle not in name.casefold(): continue
+        matches.append({key:item[key] for key in ("licenseId","name","isDeprecatedLicenseId","isOsiApproved","reference","detailsUrl","seeAlso") if key in item})
+    matches.sort(key=lambda row:(row.get("licenseId","").casefold()!=needle,row.get("licenseId","").casefold()))
+    return "SPDX License List JSON",url,{"license_list_version":payload.get("licenseListVersion"),"total_licenses":len(licenses),"match_count":len(matches),"results":matches[:_limit(n)],"note":"license identifiers and summary metadata only; this does not determine legal compatibility or replace review of the full license text"}
+ 
 def _census_search(query,n):
     fields=query.split("|")
     if len(fields) not in (3,4): raise RuntimeError("use census:DATASET|VARIABLES|FOR[,IN]")
@@ -899,6 +916,7 @@ def _remote(cap,q,n):
         rows=_json(u).get("vulnerabilities",[])
         return "CISA KEV public catalog",u,[x for x in rows if q.casefold() in json.dumps(x).casefold()][:n]
     if cap=="osv":
+        if q.strip().lower().startswith("spdx:"): return _spdx_search(q.strip()[len("spdx:"):],n)
         if q.strip().lower().startswith(("nvd:","cve:")): return _nvd_search(q.strip(),n)
         body=json.dumps({"package":{"name":q,"ecosystem":"PyPI"}}).encode()
         u="https://api.osv.dev/v1/query"
