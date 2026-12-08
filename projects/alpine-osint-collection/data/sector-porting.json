@@ -802,7 +802,9 @@
       "reference_ids": [
         "spdx-spec"
       ],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "apache-tika-metadata"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-files-1"
@@ -813,7 +815,7 @@
         "apache-tika",
         "exiftool-metadata"
       ],
-      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "file",
       "runtime_state": "implemented-unvalidated"
     },
@@ -1051,10 +1053,14 @@
       "reference_ids": [
         "open-contracting-data"
       ],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "open-contracting-data",
+        "find-tender-uk"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
-        "doc-tender-shipment-1"
+        "doc-tender-shipment-1",
+        "doc-tender-find-tender"
       ],
       "documentation_state": "documented",
       "provider_ids": [
@@ -1181,17 +1187,20 @@
         "world-bank-api",
         "data-gov-api"
       ],
-      "existing_adapters": [],
+      "existing_adapters": [
+        "duckdb-analytics"
+      ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
-        "doc-data-analysis-1"
+        "doc-data-analysis-1",
+        "doc-data-analysis-duckdb"
       ],
       "documentation_state": "documented",
       "provider_ids": [
         "apache-arrow",
         "duckdb-analytics"
       ],
-      "provider_source_state": "local-or-shared-runtime-implemented-unvalidated",
+      "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "csv",
       "runtime_state": "implemented-unvalidated"
     },
