@@ -32,6 +32,8 @@ See `data/provider-porting.json` for source scope, authentication, licensing not
 
 ## Documentation references
 
+- [n8n API documentation](https://docs.n8n.io/connect/n8n-api/) — Public REST API and authentication reference. The AOC adapter uses read-only endpoints on loopback only.
+
 - [MDN WebExtensions webRequest API](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/webRequest) — WebExtension API for observing, filtering, modifying, redirecting, cancelling, and response-filtering HTTP and WebSocket requests with required permissions.
 
 These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
@@ -39,5 +41,7 @@ These references describe APIs, standards, formats, libraries, or policies. They
 ## Porting notes
 
 This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
+
+Read-only n8n selectors: `n8n:workflows`, `n8n:executions`, and `n8n:executions:success` (or `error`, `waiting`, `running`, `canceled`, `crashed`, `new`). Set `N8N_API_KEY` and optionally `AOC_N8N_URL` (default `http://127.0.0.1:5678`). The API key is sent only to localhost/loopback. The adapter does not mutate or execute workflows and never retrieves workflow nodes, credentials or execution payloads.
 
 The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.
