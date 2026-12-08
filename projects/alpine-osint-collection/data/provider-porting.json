@@ -248,10 +248,10 @@
       "kind": "biodiversity-data",
       "base_url": "https://api.gbif.org/v1",
       "docs": "https://techdocs.gbif.org/en/openapi/",
-      "scope": "Public biodiversity occurrence and taxonomy data; honor generalized coordinates and sensitive-species data restrictions.",
-      "authentication": "Most read endpoints public; downloads may require account",
-      "license": "Per-dataset license and attribution; preserve citations",
-      "adapter_status": "reference-only",
+      "scope": "Read-only GBIF Taxon API v2 scientific-name search and taxonomic matching only. Occurrence records, coordinates and sensitive-species locations are not requested.",
+      "authentication": "Public read API; no key required for bounded taxon searches",
+      "license": "GBIF data are supplied under publisher-specific licenses; check each checklist dataset and attribution requirements",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -1408,8 +1408,8 @@
   ],
   "totals": {
     "provider_records": 66,
-    "executable_integrations": 49,
-    "reference_only": 17,
+    "executable_integrations": 50,
+    "reference_only": 16,
     "production_approved": 0
   }
 }
