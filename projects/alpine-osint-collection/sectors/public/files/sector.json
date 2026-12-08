@@ -30,9 +30,10 @@
     ],
     "existing_adapters": [
       "local-file-hash",
-      "zip-central-directory-inspector"
+      "zip-central-directory-inspector",
+      "apache-tika-metadata"
     ],
-    "adapter_porting": "Local file SHA-256/MIME metadata and bounded ZIP central-directory inspection are implemented without extraction",
+    "adapter_porting": "Local SHA-256/MIME hashing, bounded ZIP central-directory inspection and optional loopback-only Apache Tika metadata parsing are implemented",
     "source_reference_ids": [
       "spdx-spec",
       "exiftool-metadata",
@@ -46,5 +47,5 @@
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "The files sector computes SHA-256 and MIME metadata for user-supplied files up to 5 MiB. The archive: selector inspects ZIP central-directory names, sizes, compression, encryption flags and path-traversal names without extracting or executing entries."
+  "implementation_note": "The files sector computes SHA-256 and MIME metadata for user-supplied files up to 5 MiB. archive: inspects ZIP central-directory metadata without extraction. tika: invokes an optional Apache Tika server bound to localhost/loopback only and returns a technical metadata allowlist; author/creator identity, GPS, comments and embedded content are excluded."
 }
