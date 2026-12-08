@@ -66,6 +66,7 @@ osint sector run automation 'n8n:workflows' --limit 20
 osint sector run os-emulators 'qemu:inventory' --limit 20
 osint sector run virtual-machines 'libvirt:inventory' --limit 20
 osint sector run text-analysis 'google-nlp:This is an example sentence.' --limit 5
+osint sector run browser-analysis 'playwright:https://example.org' --limit 10
 osint sector run datasets 'census:2023/acs/acs5|NAME,B01003_001E|state:*' --limit 10
 osint sector run maps-geolocation-transport 'fema:state:TX' --limit 10
 osint sector run datasets 'noaa:datasets' --limit 10
@@ -213,3 +214,6 @@ Local virtualization inventory: `qemu:inventory` reports QEMU binary versions an
 
 
 Google Cloud Natural Language: set `GOOGLE_CLOUD_LANGUAGE_API_KEY` to enable `google-nlp:TEXT`. The adapter sends up to 10,000 UTF-8 bytes to Google Cloud and returns sentiment scores only. It does not return sentence text or entities; do not submit personal/sensitive data or use it to score private individuals.
+
+
+Playwright browser audit: install the optional Playwright Python package and Chromium, then use `playwright:https://PUBLIC_HOST` only for an owned/authorized site. The ephemeral context disables JavaScript, blocks scripts/XHR/fetch, cross-origin traffic, form submissions, POST, downloads, images, media and WebSockets; only page metrics and security headers are returned. No cookies, sessions, credentials or page content are exported.
