@@ -168,6 +168,27 @@ def _fema_search(query,n):
     rows=payload.get("DisasterDeclarationsSummaries",[]) if isinstance(payload,dict) else []
     return "OpenFEMA Disaster Declarations API",url,{"metadata":payload.get("metadata",{}) if isinstance(payload,dict) else {},"disasters":rows[:n],"count":len(rows),"note":"public disaster declaration summaries only; survivor and household records are not queried"}
 
+def _gbif_taxon(query,n):
+    if query.lower().startswith("search:"):
+        term=query.split(":",1)[1].strip()
+        if not term: raise RuntimeError("use gbif:search:SCIENTIFIC_OR_COMMON_NAME")
+        url=_url("https://api.gbif.org/v2/taxon/search",{"q":term,"limit":_limit(n)})
+        payload=_json(url,headers={"Accept":"application/json"})
+        results=payload.get("results",[]) if isinstance(payload,dict) else []
+        fields=("key","scientificName","canonicalName","authorship","rank","status","parentKey","kingdom","phylum","class","order","family","genus","species","vernacularName","datasetKey","datasetTitle")
+        rows=[{k:item[k] for k in fields if k in item} for item in results[:n] if isinstance(item,dict)]
+        return "GBIF Taxon API v2",url,{"count":payload.get("count"),"results":rows,"note":"taxonomy metadata only; occurrence coordinates and sensitive-species locations are not requested"}
+    if query.lower().startswith("match:"):
+        name=query.split(":",1)[1].strip()
+        if not name: raise RuntimeError("use gbif:match:SCIENTIFIC_NAME")
+        url=_url("https://api.gbif.org/v2/taxon/match",{"scientificName":name})
+        payload=_json(url,headers={"Accept":"application/json"})
+        usage=payload.get("usage",payload) if isinstance(payload,dict) else {}
+        fields=("key","scientificName","canonicalName","authorship","rank","status","parentKey","kingdom","phylum","class","order","family","genus","species","vernacularName","datasetKey","datasetTitle")
+        row={k:usage[k] for k in fields if k in usage} if isinstance(usage,dict) else {}
+        return "GBIF Taxon API v2",url,{"match":row,"confidence":payload.get("confidence"),"note":"taxonomy match only; no occurrence records or location coordinates are requested"}
+    raise RuntimeError("use gbif:search:QUERY or gbif:match:SCIENTIFIC_NAME")
+
 def _remote(cap,q,n):
     if cap=="uspto-trademark":
         key=os.getenv("USPTO_ODP_API_KEY")
@@ -422,6 +443,7 @@ def _remote(cap,q,n):
         if q.strip().lower().startswith(("nvd:","cve:")): return _nvd_search(q.strip(),n)
         u=_url("https://api.github.com/search/repositories",{"q":q,"per_page":_limit(n),"sort":"updated"})
         return "GitHub REST API",u,_json(u,headers={"Accept":"application/vnd.github+json"}).get("items",[])
+    if cap=="crossref" and q.strip().lower().startswith("gbif:"): return _gbif_taxon(q.strip()[len("gbif:"):],n)
     if cap=="crossref" and q.strip().lower().startswith("census:"): return _census_search(q.strip()[len("census:"):],n)
     if cap=="crossref" and q.strip().lower().startswith("worldbank:"):
         fields=q.strip()[len("worldbank:"):].split(",")
@@ -479,6 +501,7 @@ def _remote(cap,q,n):
     if cap=="archive-video":
         u=_url("https://archive.org/advancedsearch.php",{"q":q+" AND mediatype:movies","fl[]":["identifier","title","date","mediatype"],"rows":_limit(n),"output":"json"})
         return "Internet Archive moving-image metadata",u,_json(u).get("response",{}).get("docs",[])
+    if cap=="ckan" and q.strip().lower().startswith("gbif:"): return _gbif_taxon(q.strip()[len("gbif:"):],n)
     if cap=="ckan" and q.strip().lower().startswith("census:"): return _census_search(q.strip()[len("census:"):],n)
     if cap=="ckan" and q.strip().lower().startswith("fema:"): return _fema_search(q.strip()[len("fema:"):],n)
     if cap=="ckan" and q.strip().lower().startswith("noaa:"):
@@ -636,6 +659,7 @@ def _remote(cap,q,n):
                 rows.append(item)
                 if len(rows)>=_limit(n): break
         return "Open Contracting Partnership Data Registry",registry+"/publications.json",rows
+    if cap=="osm" and q.strip().lower().startswith("gbif:"): return _gbif_taxon(q.strip()[len("gbif:"):],n)
     if cap=="osm" and q.strip().lower().startswith("fema:"): return _fema_search(q.strip()[len("fema:"):],n)
     if cap=="osm" and q.strip().lower().startswith("usgs:"):
         parts=q.strip().split(":",1)[1].split(",")
