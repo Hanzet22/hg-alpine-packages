@@ -562,10 +562,10 @@
       "kind": "text-linguistic-and-sentiment-analysis",
       "base_url": "https://language.googleapis.com/v1",
       "docs": "https://cloud.google.com/natural-language/docs",
-      "scope": "Analyze text supplied by the user or otherwise authorized for sentiment, entities and syntax; do not infer sensitive traits or score private individuals.",
-      "authentication": "Google Cloud project and credentials required; billing and quotas apply",
-      "license": "Google Cloud service terms, data processing and retention terms apply",
-      "adapter_status": "reference-only",
+      "scope": "Opt-in Google Cloud Natural Language sentiment-only analysis of user-supplied text up to 10,000 UTF-8 bytes. Returns document/sentence scores only; sentence text, entity extraction, private-person scoring and sensitive-trait inference are excluded.",
+      "authentication": "GOOGLE_CLOUD_LANGUAGE_API_KEY sent via X-Goog-Api-Key header; billing and project quotas apply",
+      "license": "Google Cloud API terms, pricing and data processing terms apply; user must be authorized to submit text.",
+      "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
     },
     {
@@ -1408,8 +1408,8 @@
   ],
   "totals": {
     "provider_records": 66,
-    "executable_integrations": 62,
-    "reference_only": 4,
+    "executable_integrations": 63,
+    "reference_only": 3,
     "production_approved": 0
   }
 }
