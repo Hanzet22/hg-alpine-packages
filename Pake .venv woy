@@ -1,0 +1,32 @@
+  python-catalog:
+    runs-on: ubuntu-latest
+    container:
+      image: alpine:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Python & build dependencies
+        run: |
+          apk add --no-cache python3 py3-pip
+
+      - name: Cache pip packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-alpine-pip-${{ hashFiles('**/requirements*.txt', '**/pyproject.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-alpine-pip-
+
+      - name: Setup .venv and install dependencies
+        run: |
+          python3 -m venv .venv
+          . .venv/bin/activate
+          pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Run catalog validation / tests
+        run: |
+          . .venv/bin/activate
+          # Sesuaikan perintah di bawah ini dengan skrip validasi katalog milikmu
+          pytest || python3 scripts/validate_catalog.py
