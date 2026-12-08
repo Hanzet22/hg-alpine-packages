@@ -33,6 +33,8 @@ See `data/provider-porting.json` for source scope, authentication, licensing not
 
 ## Documentation references
 
+- [Apache Arrow Python IPC](https://arrow.apache.org/docs/python/ipc.html) — Local Arrow IPC file conversion and interchange.
+
 - [Apache Tika Server — official documentation](https://tika.apache.org/docs/4.2.x/using-tika/server/index.html) — Local HTTP parsing and metadata endpoints. Tika has no built-in authentication; keep it on loopback and expose it only to trusted local callers.
 
 - [W3C Model for Tabular Data and Metadata on the Web](https://www.w3.org/TR/tabular-data-model/) — Model and processing guidance for annotated tabular data, including tables, rows, columns, cells, metadata, validation, conversion, and CSV practices.
@@ -40,6 +42,8 @@ See `data/provider-porting.json` for source scope, authentication, licensing not
 These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
 
 ## Porting notes
+
+Install PyArrow and run `osint sector run files 'arrow:/path/input.csv|/path/input.arrow' --limit 10`. The output must be a new `.arrow` file in the same directory as the source; existing files and symlink targets are rejected.
 
 This module is part of the public sector tree. The files sector computes SHA-256 and MIME metadata for user-supplied files up to 5 MiB. The archive: selector inspects ZIP central-directory names, sizes, compression, encryption flags and path-traversal names without extracting or executing entries. Use `archive:/path/to/file.zip` for ZIP metadata inspection. Output is bounded by `--limit` and the 10,000-entry metadata ceiling. For optional Apache Tika metadata parsing, use `tika:/path/to/file.pdf`; install and run a local Tika server bound to `127.0.0.1:9998` (or set `AOC_TIKA_URL` to another loopback HTTP URL). The request is limited to 5 MiB and only technical metadata fields are returned. Tika is unauthenticated by default, so never bind it to a public or shared network interface.
 
