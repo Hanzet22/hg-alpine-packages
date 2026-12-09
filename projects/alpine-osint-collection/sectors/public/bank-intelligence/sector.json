@@ -44,7 +44,11 @@
     "source_discovery": "reviewed-official-sources"
   },
   "documentation_reference_ids": [
-    "doc-bank-intelligence-1"
+    "doc-bank-intelligence-1",
+    "doc-bank-fdic-bankfind",
+    "doc-bank-eba-pillar3",
+    "doc-bank-ecb-supervised-list",
+    "doc-bank-bis-sdmx"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use official public institution-level bank metadata, public branch directory data, and published regulatory financial disclosures or aggregate indicators only. No private account lookup, account validation, customer or employee profiling, private payment data, or personal financial data.",
