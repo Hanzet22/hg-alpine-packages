@@ -1135,7 +1135,9 @@
       "next_stage": "multi-registry-provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
         "doc-company-intelligence-1",
-        "doc-company-intelligence-companies-house"
+        "doc-company-intelligence-companies-house",
+        "doc-company-intelligence-sec-submissions",
+        "doc-company-intelligence-gleif"
       ],
       "documentation_state": "documented",
       "provider_ids": [
