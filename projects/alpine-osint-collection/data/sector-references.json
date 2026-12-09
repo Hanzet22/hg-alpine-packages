@@ -203,6 +203,16 @@
       "authentication": "Public, no API key; documented 60 requests per minute per user.",
       "license": "GLEIF LEI Data Terms of Use apply; verify terms and attribution before redistribution.",
       "adapter": "python/aoc/providers/gleif.py"
+    },
+    {
+      "id": "companies-house-api",
+      "name": "UK Companies House Public Data API",
+      "url": "https://api.company-information.service.gov.uk/search/companies",
+      "docs": "https://developer-specs.company-information.service.gov.uk/companies-house-public-data-api/reference",
+      "scope": "Bounded UK company-name search, company profile metadata and minimized filing-history metadata; no people-search or private contact data.",
+      "authentication": "API key via HTTP Basic authentication; environment variable COMPANIES_HOUSE_API_KEY",
+      "license": "Crown copyright and Companies House data terms; verify Open Government Licence scope and exclusions.",
+      "adapter": "python/aoc/providers/companies_house.py"
     }
   ],
   "sectors": [
@@ -541,9 +551,11 @@
       "state": "reference-only",
       "reference_ids": [
         "open-contracting-data",
-        "gleif-global-lei-index"
+        "gleif-global-lei-index",
+        "companies-house-api"
       ],
-      "note": "References are discovery metadata only; no adapter is implied."
+      "note": "References are discovery metadata only; no adapter is implied.",
+      "status": "documented"
     },
     {
       "sector_id": "advertising-intelligence",
