@@ -1,4 +1,6 @@
 import json
+import io
+import zipfile
 import sys
 import urllib.parse
 import urllib.request
@@ -828,3 +830,100 @@ def test_bank_intelligence_sector_routes_to_fdic_adapter(monkeypatch):
     assert provider == "FDIC BankFind Suite API"
     assert source.endswith("limit=1")
     assert records["records"][0]["CERT"] == 123
+
+
+def _ecb_test_workbook():
+    workbook = b'''<?xml version="1.0" encoding="UTF-8"?>
+    <workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+      xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+      <sheets><sheet name="Part A" sheetId="1" r:id="rId1"/></sheets></workbook>'''
+    rels = b'''<?xml version="1.0" encoding="UTF-8"?>
+    <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+      <Relationship Id="rId1" Target="worksheets/sheet1.xml"
+       Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet"/>
+    </Relationships>'''
+    sheet = b'''<?xml version="1.0" encoding="UTF-8"?>
+    <worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+      <sheetData>
+        <row r="1"><c r="A1" t="inlineStr"><is><t>Name</t></is></c><c r="B1" t="inlineStr"><is><t>Country</t></is></c><c r="C1" t="inlineStr"><is><t>LEI</t></is></c></row>
+        <row r="2"><c r="A2" t="inlineStr"><is><t>Example Bank</t></is></c><c r="B2" t="inlineStr"><is><t>DE</t></is></c><c r="C2" t="inlineStr"><is><t>549300EXAMPLE00000000</t></is></c></row>
+      </sheetData></worksheet>'''
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        archive.writestr("xl/workbook.xml", workbook)
+        archive.writestr("xl/_rels/workbook.xml.rels", rels)
+        archive.writestr("xl/worksheets/sheet1.xml", sheet)
+    return buffer.getvalue()
+
+
+def test_bis_sdmx_data_query_uses_v2_endpoint_and_parses_aggregate_observations(monkeypatch):
+    from aoc.providers import bis_sdmx
+
+    captured = {}
+    xml = b'''<StructureSpecificData><DataSet><Series FREQ="Q" REF_AREA="US">
+      <Obs TIME_PERIOD="2025-Q4" OBS_VALUE="1.25"/>
+    </Series></DataSet></StructureSpecificData>'''
+    monkeypatch.setattr(bis_sdmx, "_fetch", lambda url: captured.setdefault("url", url) or xml)
+    # setdefault returns the URL, so use a response fixture for the actual body.
+    monkeypatch.setattr(bis_sdmx, "_fetch", lambda url: (captured.update(url=url), xml)[1])
+    provider, result = bis_sdmx.run("data:WS_LBS_D_PUB:*", 4)
+    assert provider == "BIS Statistics SDMX API"
+    assert "/data/dataflow/BIS/WS_LBS_D_PUB/+/*" in captured["url"]
+    assert "lastNObservations=4" in captured["url"]
+    assert result["records"][0]["TIME_PERIOD"] == "2025-Q4"
+    assert result["records"][0]["OBS_VALUE"] == "1.25"
+    assert result["scope"].startswith("Published aggregate")
+
+
+def test_bis_sdmx_rejects_unapproved_flow_and_unsafe_key(monkeypatch):
+    from aoc.providers import bis_sdmx
+
+    monkeypatch.setattr(bis_sdmx, "_fetch", lambda *_: pytest.fail("invalid query must not call network"))
+    with pytest.raises(bis_sdmx.ProviderError, match="supported BIS dataflows"):
+        bis_sdmx.run("data:UNKNOWN_FLOW:*", 5)
+    with pytest.raises(bis_sdmx.ProviderError, match="SDMX key"):
+        bis_sdmx.run("data:WS_LBS_D_PUB:../private", 5)
+
+
+def test_ecb_supervised_xlsx_parser_extracts_institution_name_country_and_lei():
+    from aoc.providers import ecb_supervised
+
+    records = ecb_supervised._parse_xlsx(_ecb_test_workbook())
+    assert len(records) == 1
+    assert records[0]["Name"] == "Example Bank"
+    assert records[0]["Country"] == "DE"
+    assert records[0]["LEI"] == "549300EXAMPLE00000000"
+    assert records[0]["_sheet"] == "Part A"
+
+
+def test_ecb_supervised_search_uses_current_official_xlsx_and_cutoff(monkeypatch):
+    from aoc.providers import ecb_supervised
+
+    def fake_fetch(url, accept):
+        if url == ecb_supervised.LANDING:
+            return b'<p>23 October 2026</p><p>Cut-off date 1 September 2026</p><a href="/ecb/pub/pdf/ssm.listofsupervisedentities202610.en.xlsx">XLSX</a>'
+        return _ecb_test_workbook()
+
+    monkeypatch.setattr(ecb_supervised, "_fetch", fake_fetch)
+    provider, source, result = ecb_supervised.run("ecb:search:Example", 5)
+    assert provider == "ECB List of Supervised Entities (official XLSX)"
+    assert source.endswith(".xlsx")
+    assert result["cut_off_date"] == "1 September 2026"
+    assert result["match_count"] == 1
+    assert result["records"][0]["Name"] == "Example Bank"
+
+
+def test_bank_intelligence_runtime_routes_ecb_and_bis_adapters(monkeypatch):
+    from aoc import sector_runtime
+    from aoc.providers import bis_sdmx, ecb_supervised
+
+    monkeypatch.setattr(ecb_supervised, "run", lambda query, limit: (
+        "ECB List of Supervised Entities", "https://example.invalid/list.xlsx", {"records": [{"Name": "Example"}]}
+    ))
+    monkeypatch.setattr(bis_sdmx, "run", lambda query, limit: (
+        "BIS Statistics SDMX API", {"records": [{"OBS_VALUE": "1"}]}
+    ))
+    assert sector_runtime._remote("fdic", "ecb:list", 1)[0] == "ECB List of Supervised Entities"
+    bis_result = sector_runtime._remote("fdic", "bis:data:WS_LBS_D_PUB:*", 1)
+    assert bis_result[0] == "BIS Statistics SDMX API"
+    assert bis_result[2]["records"][0]["OBS_VALUE"] == "1"
