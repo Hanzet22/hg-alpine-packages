@@ -11,11 +11,11 @@
     "ported_modules": 50,
     "provider_adapters_existing": 87,
     "documented_sectors": 50,
-    "documentation_references": 125,
-    "provider_source_records": 96,
+    "documentation_references": 126,
+    "provider_source_records": 97,
     "sectors_with_provider_records": 43,
     "existing_adapters": 149,
-    "reference_only_providers": 8,
+    "reference_only_providers": 9,
     "production_approved_providers": 0
   },
   "status_legend": {
@@ -1235,7 +1235,8 @@
         "uspto-trademark-search-portal",
         "cipo-trademark-goods-services-manual-api",
         "jpo-trademark-information-apis",
-        "iponz-trademark-search-api"
+        "iponz-trademark-search-api",
+        "ipos-trademark-applications-datagovsg"
       ],
       "existing_adapters": [
         "wipo-jurisdiction-directory",
@@ -1257,7 +1258,8 @@
         "doc-brand-trademark-uspto-manual-search",
         "doc-brand-trademark-cipo-gsm",
         "doc-brand-trademark-jpo-api",
-        "doc-brand-trademark-iponz-api"
+        "doc-brand-trademark-iponz-api",
+        "doc-brand-trademark-ipos-open-data"
       ],
       "documentation_state": "documented",
       "provider_ids": [
@@ -1272,7 +1274,8 @@
         "uspto-trademark-search-portal",
         "cipo-trademark-goods-services-manual-api",
         "jpo-trademark-information-apis",
-        "iponz-trademark-search-api"
+        "iponz-trademark-search-api",
+        "ipos-trademark-applications-datagovsg"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "brand-trademark",

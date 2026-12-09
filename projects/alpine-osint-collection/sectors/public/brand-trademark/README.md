@@ -122,3 +122,17 @@ The official IPONZ v5 API exposes a genuine national trade mark register search 
 **Implementation status: reference-only.** The public operation page and data dictionary establish the search capability, but the downloadable WSDL/schema and exact SOAPAction/request envelope have not yet been inspected in this environment. AOC deliberately does not guess the SOAP contract or ship a speculative adapter. The 2,000 figure is the maximum result count per request, not a published rate quota. No unrestricted register-data redistribution license is inferred.
 
 Official sources: [IPONZ API overview and WSDL/schema links](https://portal.api.business.govt.nz/api/iponz), [Trade Mark Search data dictionary](https://portal.api.business.govt.nz/content/IPONZ%20API%20-%20Trade%20Mark%20Search%20data%20dictionary.pdf), [IPONZ API access and pricing overview](https://www.iponz.govt.nz/about-iponz/iponz-api/), [MBIE API access agreement and sandbox guidance](https://portal.api.business.govt.nz/getting-started).
+
+## Singapore national application dataset: IPOS / data.gov.sg (reference-only)
+
+The Singapore Government's data.gov.sg portal publishes the IPOS Trade Mark Applications dataset:
+
+- Dataset ID: d_6145acb2130bf781165258e76a584383
+- Official datastore endpoint: https://data.gov.sg/api/action/datastore_search
+- Observed size at discovery: approximately 885,694 rows, 39 columns; data from January 1939 and daily updates.
+- The markData_json column contains mark-level fields including wordsInMark.
+- The dataset page states use is free for personal and commercial purposes under the Singapore Open Data Licence. An optional data.gov.sg API key provides higher rate limits and priority support.
+
+**Implementation status: reference-only.** This is a published application dataset, not yet established as a complete live-register search API. Query/filter semantics for targeting markData_json have not been validated, and no rate quota is assumed. The source also contains applicant/proprietor and agent contact/address columns; AOC must exclude those columns and any person-level enrichment from a future adapter. The 3.7 GB bulk CSV is not pulled into AOC.
+
+Official sources: [IPOS Trade Mark Applications dataset](https://developers.data.gov.sg/datasets/d_6145acb2130bf781165258e76a584383/view), [data.gov.sg datastore API sample](https://data.gov.sg/api/action/datastore_search?resource_id=d_6145acb2130bf781165258e76a584383&limit=1).

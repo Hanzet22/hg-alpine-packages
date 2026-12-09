@@ -1502,6 +1502,18 @@
       "license_note": "IPONZ says API use is free for registered IPONZ users, but access is subscription-gated. Verify MBIE API access agreement, terms and register-data reuse rights; no redistribution rights are assumed.",
       "safety_rationale": "Read-only trademark mark-level and organization-level register search. The AOC integration scope excludes application submission, renewal payments, correspondence actions and private-person enrichment.",
       "status": "documentation-only"
+    },
+    {
+      "id": "doc-brand-trademark-ipos-open-data",
+      "sector_id": "brand-trademark",
+      "source_name": "IPOS Trade Mark Applications — data.gov.sg",
+      "url": "https://developers.data.gov.sg/datasets/d_6145acb2130bf781165258e76a584383/view",
+      "documentation_url": "https://data.gov.sg/api/action/datastore_search?resource_id=d_6145acb2130bf781165258e76a584383",
+      "scope": "Official Singapore Government open dataset of IPOS trade mark applications from January 1939, daily updated; markData_json contains wordsInMark. Dataset showed approximately 885,694 rows and 39 columns at discovery. It is not confirmed as a complete live-register search API.",
+      "access_expectation": "Public CKAN datastore API. Optional data.gov.sg API key offers higher rate limits and priority support; current quota and safe query semantics need validation.",
+      "license_note": "Dataset page states Singapore Open Data Licence and free personal/commercial use. Preserve attribution; do not ingest applicant/proprietor and agent personal contact/address columns into AOC.",
+      "safety_rationale": "Restrict any future adapter to mark-level application data and necessary status/class fields; exclude personal names, addresses, agents, transfer counterparties and correspondence data.",
+      "status": "documentation-only"
     }
   ],
   "sector_coverage": [
@@ -1840,7 +1852,8 @@
         "doc-brand-trademark-uspto-manual-search",
         "doc-brand-trademark-cipo-gsm",
         "doc-brand-trademark-jpo-api",
-        "doc-brand-trademark-iponz-api"
+        "doc-brand-trademark-iponz-api",
+        "doc-brand-trademark-ipos-open-data"
       ],
       "status": "documented"
     },

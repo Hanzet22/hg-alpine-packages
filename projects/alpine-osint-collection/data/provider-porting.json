@@ -1502,6 +1502,22 @@
       "license": "IPONZ API use is free for registered IPONZ users, but subscription/access approval is required. No blanket redistribution or reuse license for register data is inferred; check MBIE API terms, data-specific notices and IPONZ register-data conditions.",
       "adapter_status": "reference-only",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "ipos-trademark-applications-datagovsg",
+      "name": "IPOS Trade Mark Applications — data.gov.sg",
+      "sector_ids": [
+        "brand-trademark",
+        "datasets"
+      ],
+      "kind": "official-national-trademark-application-open-dataset",
+      "base_url": "https://data.gov.sg/api/action/datastore_search",
+      "docs": "https://developers.data.gov.sg/datasets/d_6145acb2130bf781165258e76a584383/view",
+      "scope": "Official Singapore Government open dataset published by IPOS: trade mark application records from January 1939, daily updated, approximately 885,694 rows at discovery. The markData_json field contains wordsInMark and related mark representation fields. This is an applications dataset, not independently verified as a complete live register or legal-clearance search API. The API is a CKAN datastore read interface; mark-specific query/filter semantics are not yet validated.",
+      "authentication": "Public datastore API; optional data.gov.sg API key offers higher rate limits and priority support. Verify current quotas before automation.",
+      "license": "Dataset page states free personal/commercial use under the Singapore Open Data Licence. Preserve attribution and review the licence and sensitive-data handling requirements. Exclude applicant/proprietor and agent address/contact columns from AOC ingestion.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1557,7 +1573,8 @@
         "wikidata-query-service",
         "euipo-trademark-search-api",
         "ip-australia-trademark-search-api",
-        "iponz-trademark-search-api"
+        "iponz-trademark-search-api",
+        "ipos-trademark-applications-datagovsg"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
@@ -1877,10 +1894,10 @@
     }
   ],
   "totals": {
-    "provider_records": 96,
+    "provider_records": 97,
     "executable_integrations": 88,
-    "reference_only": 8,
+    "reference_only": 9,
     "production_approved": 0,
-    "provider_source_records": 96
+    "provider_source_records": 97
   }
 }

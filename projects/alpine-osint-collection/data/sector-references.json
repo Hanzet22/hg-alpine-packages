@@ -364,6 +364,16 @@
       "authentication": "Approved MBIE API subscription; RealMe login and signed MBIE API Access Agreement may be required. Separate sandbox and production subscription keys; optional OAuth2 bearer token.",
       "license": "IPONZ states API use is free for registered IPONZ users, but access is subscription-gated. No blanket register-data redistribution license is inferred; verify MBIE API terms and data conditions.",
       "status": "reference-only"
+    },
+    {
+      "id": "ipos-trademark-applications-datagovsg",
+      "name": "IPOS Trade Mark Applications — Singapore Government Open Data",
+      "url": "https://developers.data.gov.sg/datasets/d_6145acb2130bf781165258e76a584383/view",
+      "docs": "https://data.gov.sg/api/action/datastore_search?resource_id=d_6145acb2130bf781165258e76a584383",
+      "scope": "IPOS-published trade mark application dataset from January 1939, daily updated. Contains markData_json with wordsInMark; about 885,694 rows at discovery. Applications dataset only, not confirmed as a complete live-register search service.",
+      "authentication": "Public CKAN datastore endpoint; optional data.gov.sg API key for higher rate limits and priority support. Current quota not established.",
+      "license": "Singapore Open Data Licence; page states free personal and commercial use. Preserve attribution. Exclude applicant/proprietor and agent personal contact/address fields from AOC processing.",
+      "status": "reference-only"
     }
   ],
   "sectors": [
