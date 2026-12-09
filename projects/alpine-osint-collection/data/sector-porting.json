@@ -11,11 +11,11 @@
     "ported_modules": 50,
     "provider_adapters_existing": 87,
     "documented_sectors": 50,
-    "documentation_references": 127,
-    "provider_source_records": 98,
+    "documentation_references": 128,
+    "provider_source_records": 99,
     "sectors_with_provider_records": 43,
     "existing_adapters": 149,
-    "reference_only_providers": 10,
+    "reference_only_providers": 11,
     "production_approved_providers": 0
   },
   "status_legend": {
@@ -1237,7 +1237,8 @@
         "jpo-trademark-information-apis",
         "iponz-trademark-search-api",
         "ipos-trademark-applications-datagovsg",
-        "kiprisplus-trademark-application-quicknews"
+        "kiprisplus-trademark-application-quicknews",
+        "thailand-dip-trademark-data-exchange"
       ],
       "existing_adapters": [
         "wipo-jurisdiction-directory",
@@ -1261,7 +1262,8 @@
         "doc-brand-trademark-jpo-api",
         "doc-brand-trademark-iponz-api",
         "doc-brand-trademark-ipos-open-data",
-        "doc-brand-trademark-kiprisplus"
+        "doc-brand-trademark-kiprisplus",
+        "doc-brand-trademark-thailand-dip-api"
       ],
       "documentation_state": "documented",
       "provider_ids": [
@@ -1278,7 +1280,8 @@
         "jpo-trademark-information-apis",
         "iponz-trademark-search-api",
         "ipos-trademark-applications-datagovsg",
-        "kiprisplus-trademark-application-quicknews"
+        "kiprisplus-trademark-application-quicknews",
+        "thailand-dip-trademark-data-exchange"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "brand-trademark",

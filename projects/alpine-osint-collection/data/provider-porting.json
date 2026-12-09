@@ -1533,6 +1533,21 @@
       "license": "data.go.kr lists unrestricted permission scope for this API listing; the source data and any KIPRIS Plus service-specific terms still apply. Confirm key ownership and usage terms before hosted/shared deployment.",
       "adapter_status": "reference-only",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "thailand-dip-trademark-data-exchange",
+      "name": "Thailand DIP Trademark Data Exchange API",
+      "sector_ids": [
+        "brand-trademark"
+      ],
+      "kind": "official-national-trademark-application-data-api",
+      "base_url": "https://5e75935f18324e16965db774841393d6.apig.ap-southeast-2.huaweicloudapis.com/api/Search/tmdata",
+      "docs": "https://catalog.ipthailand.go.th/th/dataset/dip_04060101",
+      "scope": "Official Thai Department of Intellectual Property trademark application dataset/API. The DIP dataset catalog describes all trademark registration applications filed with DIP, with mark/application/registration data, Nice classes, status and images, updated daily. The official e-Exchange manual lists a POST tmdata API and a body-field dictionary including application number, request number, filing date, registration number, WORH_NAME and category. The exact word-mark query contract and response schema require further confirmation.",
+      "authentication": "Register through the DIP e-Exchange portal and obtain the user's API token. The official manual shows a token workflow; no token or sample secret is stored in AOC. Confirm token header format and approval conditions in the current portal.",
+      "license": "Catalog classifies records as public and states no access restriction, but the dataset licence is listed as other/not specified. Obtain/confirm written reuse and redistribution terms with DIP before persistent storage or redistribution.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1590,7 +1605,8 @@
         "ip-australia-trademark-search-api",
         "iponz-trademark-search-api",
         "ipos-trademark-applications-datagovsg",
-        "kiprisplus-trademark-application-quicknews"
+        "kiprisplus-trademark-application-quicknews",
+        "thailand-dip-trademark-data-exchange"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
@@ -1910,10 +1926,10 @@
     }
   ],
   "totals": {
-    "provider_records": 98,
+    "provider_records": 99,
     "executable_integrations": 88,
-    "reference_only": 10,
+    "reference_only": 11,
     "production_approved": 0,
-    "provider_source_records": 98
+    "provider_source_records": 99
   }
 }

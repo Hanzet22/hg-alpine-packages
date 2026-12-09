@@ -1526,6 +1526,18 @@
       "license_note": "data.go.kr lists unrestricted permission scope for the API listing. Underlying data and KIPRIS Plus service terms apply; verify current conditions before reuse or hosting.",
       "safety_rationale": "Limit to mark/application metadata; do not use applicant/agent fields for personal profiling or contact harvesting. Respect per-member key requirements and API quota.",
       "status": "documentation-only"
+    },
+    {
+      "id": "doc-brand-trademark-thailand-dip-api",
+      "sector_id": "brand-trademark",
+      "source_name": "Thailand DIP Trademark Data Exchange API",
+      "url": "https://catalog.ipthailand.go.th/th/dataset/dip_04060101",
+      "documentation_url": "https://api.ipthailand.go.th/data-exchange/file/DIP-EDW_%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%87%E0%B8%B2%E0%B8%99%20API%20Specification.pdf",
+      "scope": "Thai DIP catalog describes a database of all trademark registration applications filed with the department; application, registration, class, status and image data are included and updated daily. Official e-Exchange manual lists a POST tmdata API and request-body field inventory.",
+      "access_expectation": "Registration through DIP e-Exchange portal and user API token required. Verify exact request contract, token header and current approval workflow before implementation.",
+      "license_note": "Dataset is classified public with no access restriction, but the licence is listed as other/not specified. Obtain explicit reuse/redistribution conditions from DIP; do not infer open licence from public classification.",
+      "safety_rationale": "Future adapter must return only mark/application-level fields and exclude applicant/agent personal names, addresses, phone and fax. Never copy example tokens or credentials from manuals.",
+      "status": "documentation-only"
     }
   ],
   "sector_coverage": [
@@ -1866,7 +1878,8 @@
         "doc-brand-trademark-jpo-api",
         "doc-brand-trademark-iponz-api",
         "doc-brand-trademark-ipos-open-data",
-        "doc-brand-trademark-kiprisplus"
+        "doc-brand-trademark-kiprisplus",
+        "doc-brand-trademark-thailand-dip-api"
       ],
       "status": "documented"
     },

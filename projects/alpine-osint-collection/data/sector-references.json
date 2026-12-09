@@ -384,6 +384,16 @@
       "authentication": "API key; 1,000 free calls per month. Development access auto-approved; operational access requires review. KIPRIS Plus keys are per-member and must not be shared.",
       "license": "data.go.kr lists unrestricted permission scope for the API listing. Check underlying dataset terms and KIPRIS Plus member/API terms; no rights beyond the stated API scope are assumed.",
       "status": "reference-only"
+    },
+    {
+      "id": "thailand-dip-trademark-data-exchange",
+      "name": "Thailand Department of Intellectual Property Trademark Data Exchange API",
+      "url": "https://catalog.ipthailand.go.th/th/dataset/dip_04060101",
+      "docs": "https://api.ipthailand.go.th/data-exchange/file/DIP-EDW_%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%87%E0%B8%B2%E0%B8%99%20API%20Specification.pdf",
+      "scope": "Official Thai DIP dataset describing all trademark registration applications filed with the department, updated daily. e-Exchange manual lists a POST tmdata API and fields including application number, filing date, registration number, WORH_NAME and category. Exact word-mark search contract remains unverified.",
+      "authentication": "Register with DIP e-Exchange and obtain an API token; do not share or hardcode credentials.",
+      "license": "Dataset classified as public with no access restriction, but licence field is 'other' and no explicit redistribution terms were established. Confirm with DIP before reuse.",
+      "status": "reference-only"
     }
   ],
   "sectors": [

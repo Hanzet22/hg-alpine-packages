@@ -151,3 +151,15 @@ The Korean Ministry of Intellectual Property's KIPRIS Plus listing on the nation
 **Implementation status: reference-only.** The official listing verifies the API and mark-name fields, but the linked service-specific request URL, exact parameter names and response schema have not yet been independently verified. No speculative endpoint or adapter is added. data.go.kr lists unrestricted permission scope for the API listing; underlying data and KIPRIS Plus service terms still apply.
 
 Official references: [data.go.kr API listing](https://www.data.go.kr/data/15065447/openapi.do), [KIPRIS Plus English portal](https://plus.kipris.or.kr/eng/main.do), [KIPRIS Plus API specification hub](https://plus.kipris.or.kr/portal/main/contents.do?menuNo=210165).
+
+## Thailand: Department of Intellectual Property Trademark Data Exchange (reference-only)
+
+The Thai DIP's official catalog describes a dataset containing all trademark registration applications filed with the department. It includes application/registration metadata, classes, mark representations and status, and is updated daily.
+
+- Official dataset catalog: https://catalog.ipthailand.go.th/th/dataset/dip_04060101
+- Official e-Exchange portal: https://exchange.ipthailand.go.th/
+- Official API specification: https://api.ipthailand.go.th/data-exchange/file/DIP-EDW_%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%87%E0%B8%B2%E0%B8%99%20API%20Specification.pdf
+- The manual lists a POST trademark data endpoint (tmdata) and body-field inventory including application number, request number, filing date, registration number, WORH_NAME and category.
+- Access requires e-Exchange registration and an API token.
+
+**Implementation status: reference-only.** The exact word-mark query semantics, complete request/response schema and token header still need confirmation. The catalog marks the data public and unrestricted for access, but its licence is listed as “other”; redistribution terms are not established. The source includes applicant/agent details and contact fields. Any future AOC adapter must exclude those personal fields and must never embed example tokens from the manual.
