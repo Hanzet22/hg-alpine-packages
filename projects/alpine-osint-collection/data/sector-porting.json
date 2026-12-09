@@ -9,12 +9,12 @@
     "public_modules": 43,
     "restricted_modules": 7,
     "ported_modules": 50,
-    "provider_adapters_existing": 78,
+    "provider_adapters_existing": 79,
     "documented_sectors": 50,
     "documentation_references": 104,
-    "provider_source_records": 79,
+    "provider_source_records": 80,
     "sectors_with_provider_records": 43,
-    "existing_adapters": 137,
+    "existing_adapters": 138,
     "reference_only_providers": 1,
     "production_approved_providers": 0
   },
@@ -565,7 +565,8 @@
         "bank-of-canada-valet",
         "met-norway-frost",
         "nasa-power-daily-api",
-        "ons-beta-statistics-api"
+        "ons-beta-statistics-api",
+        "open-meteo-air-quality"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
@@ -577,7 +578,8 @@
         "doc-science-bank-of-canada",
         "doc-science-met-norway-frost",
         "doc-science-nasa-power",
-        "doc-science-ons-beta"
+        "doc-science-ons-beta",
+        "doc-science-open-meteo-air-quality"
       ],
       "documentation_state": "documented",
       "provider_ids": [
@@ -596,7 +598,8 @@
         "bank-of-canada-valet",
         "met-norway-frost",
         "nasa-power-daily-api",
-        "ons-beta-statistics-api"
+        "ons-beta-statistics-api",
+        "open-meteo-air-quality"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "crossref",
