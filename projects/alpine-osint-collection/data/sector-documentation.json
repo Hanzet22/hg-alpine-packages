@@ -1262,6 +1262,30 @@
       "license_note": "Open-Meteo API data are CC BY 4.0; attribute Open-Meteo and CAMS data providers and inspect dataset-specific notices.",
       "safety_rationale": "One coarse coordinate pair and a bounded forecast only; no precise location history, person tracking or personal data are queried.",
       "status": "executable-provider-adapter"
+    },
+    {
+      "id": "doc-archives-loc-api",
+      "sector_id": "archives",
+      "source_name": "Library of Congress JSON/YAML API",
+      "url": "https://www.loc.gov/apis/json-and-yaml/",
+      "documentation_url": "https://www.loc.gov/apis/json-and-yaml/working-within-limits/",
+      "scope": "Public JSON metadata search for digitized collection items and archive records; no private-person search or media-rights inference.",
+      "access_expectation": "No API key; rate limit 20 requests/minute; maximum 25 results per AOC request; respect HTTP 429 and CAPTCHA responses.",
+      "license_note": "API access does not grant reuse rights to digitized objects. Check each item's rights statement and attribution.",
+      "safety_rationale": "Read-only archival catalog metadata with strict page-size limits and no identity-resolution features.",
+      "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-tvmaze-public-api",
+      "sector_id": "tv-radio",
+      "source_name": "TVmaze Public API",
+      "url": "https://www.tvmaze.com/api",
+      "documentation_url": "https://www.tvmaze.com/api",
+      "scope": "Public television program metadata search; metadata only, no stream, video, or image download.",
+      "access_expectation": "No API key; at least 20 calls per 10 seconds per IP; AOC limits results to 10 and should back off on HTTP 429.",
+      "license_note": "CC BY-SA; attribution and ShareAlike obligations apply.",
+      "safety_rationale": "Public media-catalog metadata only; no individual profiling or media access.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
