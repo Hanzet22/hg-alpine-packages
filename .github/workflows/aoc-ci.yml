@@ -66,6 +66,7 @@ jobs:
           import os
           import re
           import subprocess
+          import time
           import urllib.error
           import urllib.parse
           import urllib.request
@@ -121,21 +122,36 @@ jobs:
           user = "Review this commit diff.\n\n" + diff
           if endpoint.rstrip("/").endswith("/chat/completions"):
               body = {"model": model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-                      "temperature": 0.1, "max_tokens": 32768, "stream": False}
+                      "temperature": 0.1, "max_tokens": 16384, "stream": False}
           else:
               body = {"model": model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-                      "temperature": 0.1, "max_tokens": 32768}
+                      "temperature": 0.1, "max_tokens": 16384}
           request = urllib.request.Request(endpoint, data=json.dumps(body).encode(),
               headers={"Authorization": "Bearer " + key, "Content-Type": "application/json", "Accept": "application/json"},
               method="POST")
-          try:
-              with urllib.request.urlopen(request, timeout=90) as response:
-                  payload = json.loads(response.read(2 * 1024 * 1024).decode("utf-8"))
-          except urllib.error.HTTPError as error:
-              detail = error.read(1200).decode("utf-8", "replace")
-              raise SystemExit(f"Cohere analysis request failed (HTTP {error.code}): {detail[:500]}")
-          except (urllib.error.URLError, TimeoutError) as error:
-              raise SystemExit(f"Cohere analysis request failed: {error}")
+          payload = None
+          for attempt in range(3):
+              try:
+                  with urllib.request.urlopen(request, timeout=120) as response:
+                      payload = json.loads(response.read(2 * 1024 * 1024).decode("utf-8"))
+                  break
+              except urllib.error.HTTPError as error:
+                  detail = error.read(1200).decode("utf-8", "replace")
+                  if error.code in (429, 500, 502, 503, 504) and attempt < 2:
+                      delay = 2 ** (attempt + 1)
+                      print(f"Cohere transient HTTP {error.code}; retrying in {delay}s.")
+                      time.sleep(delay)
+                      continue
+                  raise SystemExit(f"Cohere analysis request failed (HTTP {error.code}): {detail[:500]}")
+              except (urllib.error.URLError, TimeoutError) as error:
+                  if attempt < 2:
+                      delay = 2 ** (attempt + 1)
+                      print(f"Cohere transport error; retrying in {delay}s: {error}")
+                      time.sleep(delay)
+                      continue
+                  raise SystemExit(f"Cohere analysis request failed after retries: {error}")
+          if payload is None:
+              raise SystemExit("Cohere analysis request did not return a response after retries.")
           text = payload.get("text") or payload.get("output_text") or payload.get("response")
           if not text:
               choices = payload.get("choices", [])
