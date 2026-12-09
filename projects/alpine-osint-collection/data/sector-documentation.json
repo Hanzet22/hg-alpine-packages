@@ -1310,6 +1310,18 @@
       "license_note": "GLEIF LEI Data Terms of Use apply; preserve source attribution and check terms before redistribution.",
       "safety_rationale": "Organization-level legal-entity reference data only. Name results are candidates, LEI coverage is not universal, and no identity proof, beneficial ownership graph, creditworthiness assessment or private-person profiling is provided.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-company-intelligence-companies-house",
+      "sector_id": "company-intelligence",
+      "source_name": "UK Companies House Public Data API",
+      "url": "https://api.company-information.service.gov.uk/search/companies",
+      "documentation_url": "https://developer-specs.company-information.service.gov.uk/companies-house-public-data-api/reference",
+      "scope": "UK company search, organization profile metadata and minimized filing-history metadata. AOC deliberately excludes registered-office addresses, officer/PSC details, personal contact data and people-search endpoints.",
+      "access_expectation": "API key required via HTTP Basic authentication; store COMPANIES_HOUSE_API_KEY in the environment, never in source. Official default rate limit is 600 requests per five-minute window; AOC makes one bounded request per invocation and caps pages at 50.",
+      "license_note": "Crown copyright and Companies House data terms apply. Confirm whether Open Government Licence v3.0 applies to each dataset and observe exclusions before redistribution.",
+      "safety_rationale": "Organization-level company-register data only. Search results are candidates, not identity proof. Personal data, officer lists, PSC records, registered addresses and free-text filing descriptions are omitted by design.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -1615,7 +1627,8 @@
       "reference_ids": [
         "doc-company-intelligence-1",
         "doc-company-intelligence-sec-submissions",
-        "doc-company-intelligence-gleif"
+        "doc-company-intelligence-gleif",
+        "doc-company-intelligence-companies-house"
       ],
       "status": "documented"
     },
