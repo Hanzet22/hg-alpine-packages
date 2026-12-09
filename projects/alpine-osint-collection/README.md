@@ -8,7 +8,7 @@ Alpine OSINT Collection (AOC) is a functional OSINT research suite for Alpine Li
 
 ## Ported catalog
 
-Catalog baseline **0.7.0** contains **164 entries** across six categories, including the retained upstream-derived set and a new curated public-data extension:
+Catalog baseline **0.7.0** contains **167 entries** across six categories, including the retained upstream-derived set and a new curated public-data extension:
 
 | Category | Entries |
 | --- | ---: |
@@ -20,13 +20,13 @@ Catalog baseline **0.7.0** contains **164 entries** across six categories, inclu
 | Public-data visualization and web capture | 9 |
 | **Total** | **161** |
 
-The original 144 retained IDs remain unchanged; the NWS API and the curated public-data extension are supplemental. Every record has been rewritten and classified by access mode, network requirement, authentication expectation, execution location, and current AOC integration status. The registry distinguishes provider-hosted web services and APIs from upstream CLI/libraries, browser extensions, desktop software, and local file-processing utilities. The catalog covers authorized web assets, public archives, user-provided media, environmental data, open research datasets, and visualization. The new curated extension adds earthquake event data, forest and protected-area datasets, country-level statistics, scholarly metadata, research repositories, and general-purpose map data. Provider services remain online sources; their APIs, credentials, quotas, terms, and availability are controlled by each provider.
+The original 144 retained IDs remain unchanged; the NWS API and the curated public-data extension are supplemental. Every record has been rewritten and classified by access mode, network requirement, authentication expectation, execution location, and current AOC integration status. The registry distinguishes provider-hosted web services and APIs from upstream CLI/libraries, browser extensions, desktop software, and local file-processing utilities. The catalog covers authorized web assets, public archives, user-provided media, environmental data, open research datasets, archival catalog search, television metadata, and visualization. The new curated extension adds earthquake event data, forest and protected-area datasets, country-level statistics, scholarly metadata, research repositories, and general-purpose map data. Provider services remain online sources; their APIs, credentials, quotas, terms, and availability are controlled by each provider.
 
 ## Full-sector porting
 
 All **50 upstream top-level sectors** now have dedicated repository modules under `sectors/`. The public modules are in `sectors/public/`; seven high-risk taxonomy modules are retained in `sectors/restricted/` and excluded from Production by default. Every module has a `sector.json` contract and a sector-specific README, with shared ingestion and provider-manifest schemas under `sectors/_shared/`.
 
-The porting index is `data/sector-porting.json`. Official API, standard, format, library, and policy documentation for every top-level sector is indexed in `data/sector-documentation.json` (documentation references are not dataset licenses or executable adapters). The provider registry `data/provider-porting.json` now maps 79 source records across 43 public sectors: 78 executable adapter integrations and one reference-only source. The single reference-only record is defensive privacy education, not an executable adapter; no provider is Production-approved. It distinguishes module-level porting from source/provider imports, executable adapters, and Production approval. Sector-specific source references remain in `data/sector-references.json`; shared metadata standards and ingestion references are in `data/ingestion-standards.json`.
+The porting index is `data/sector-porting.json`. Official API, standard, format, library, and policy documentation for every top-level sector is indexed in `data/sector-documentation.json` (documentation references are not dataset licenses or executable adapters). The provider registry `data/provider-porting.json` now maps 82 source records across 43 public sectors: 81 executable adapter integrations and one reference-only source. The single reference-only record is defensive privacy education, not an executable adapter; no provider is Production-approved. It distinguishes module-level porting from source/provider imports, executable adapters, and Production approval. Sector-specific source references remain in `data/sector-references.json`; shared metadata standards and ingestion references are in `data/ingestion-standards.json`.
 
 The shared ingestion model uses W3C DCAT 3 for cross-catalog metadata, PROV-O for provenance, OpenAPI for API descriptions, DCAT-US for compatible government catalogs, and SPDX identifiers for license metadata where applicable. Domain-specific provider payloads remain intact rather than being flattened into one universal schema.
 
@@ -301,3 +301,9 @@ osint sector run science 'oecd:OECD.SDD.TPS,DSD_PDB@DF_PDB,1.0|AUS+BEL..A|start=
 ```
 
 The selector requires an explicit SDMX dataflow and non-empty dimension selections; it rejects the unfiltered `all` selector. Time windows are limited to four calendar years and response bodies use the shared 5 MiB cap. OECD currently limits Data Explorer API downloads to 60 requests per hour, so cache results and avoid repeated requests. API use is subject to OECD Terms and Conditions and dataset-specific notices; preserve dataset attribution. The API returns SDMX-JSON and may change structure when dataflow versions change.
+
+
+### Additional non-science sector adapters
+
+- Archives: `osint sector run archives 'loc:historic maps' --limit 10` uses the Library of Congress JSON API. Public metadata only; item-level media rights remain separate.
+- TV/Radio: `osint sector run tv-radio 'tvmaze:planet earth' --limit 10` uses TVmaze's public TV metadata API. Metadata only; no stream or media download.
