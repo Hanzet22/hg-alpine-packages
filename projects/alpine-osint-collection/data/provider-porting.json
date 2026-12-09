@@ -1177,6 +1177,38 @@
       "license": "OECD Terms and Conditions apply; preserve dataset attribution and inspect dataset-specific reuse notices.",
       "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "bank-of-canada-valet",
+      "name": "Bank of Canada Valet API",
+      "sector_ids": [
+        "datasets",
+        "science"
+      ],
+      "kind": "public-economic-and-financial-statistics",
+      "base_url": "https://www.bankofcanada.ca/valet",
+      "docs": "https://www.bankofcanada.ca/valet/static/swagger/api-en.yml",
+      "scope": "Read-only public economic and financial time-series observations. Requires 1-5 explicit series identifiers and either a maximum five-year date window or a recent-observation cap of 1-1000; no account, investor, or person-level lookup is exposed.",
+      "authentication": "Public API; no registration or API key required",
+      "license": "Bank of Canada Terms of Use require source attribution, accuracy diligence, and prohibit circumventing request limits; preserve attribution.",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "met-norway-frost",
+      "name": "MET Norway Frost API",
+      "sector_ids": [
+        "science",
+        "datasets"
+      ],
+      "kind": "historical-weather-climate-observations",
+      "base_url": "https://frost.met.no/observations/v0.jsonld",
+      "docs": "https://frost.met.no/reference",
+      "scope": "Read-only historical weather and climate station observations. Requires user-supplied client ID, one explicit public weather station, 1-5 elements and a timezone-aware interval no wider than 31 days; private-data OAuth flows are not exposed.",
+      "authentication": "User-supplied AOC_FROST_CLIENT_ID; registration required by MET Norway; client secret is not used.",
+      "license": "Norwegian Licence for Open Government Data (NLOD) 2.0 and CC BY 4.0 as applicable; follow MET Norway terms and attribution.",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1549,8 +1581,8 @@
     }
   ],
   "totals": {
-    "provider_records": 75,
-    "executable_integrations": 74,
+    "provider_records": 77,
+    "executable_integrations": 76,
     "reference_only": 1,
     "production_approved": 0
   }
