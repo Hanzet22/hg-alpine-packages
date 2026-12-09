@@ -30,9 +30,10 @@
       "local-storage-or-export"
     ],
     "existing_adapters": [
-      "sec-edgar"
+      "sec-edgar",
+      "gleif-api"
     ],
-    "adapter_porting": "SEC EDGAR issuer search, exact ticker resolution, and CIK-based company submissions history are implemented",
+    "adapter_porting": "SEC EDGAR issuer name/ticker and CIK submissions lookups plus GLEIF LEI legal-entity name search and exact LEI resolution are implemented as bounded public organization-data adapters.",
     "source_reference_ids": [
       "open-contracting-data"
     ],
@@ -40,9 +41,10 @@
   },
   "documentation_reference_ids": [
     "doc-company-intelligence-1",
-    "doc-company-intelligence-sec-submissions"
+    "doc-company-intelligence-sec-submissions",
+    "doc-company-intelligence-gleif"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "The sector supports issuer name/ticker search, ticker:SYMBOL resolution and cik:CIK lookup through SEC EDGAR. CIK lookup returns company-level metadata and a bounded recent filing index; it does not retrieve filing documents or profile private individuals."
+  "implementation_note": "SEC EDGAR supports issuer name/ticker search and CIK-based recent filing metadata. GLEIF supports bounded registered legal-name search and exact 20-character LEI resolution, with legal-entity registration metadata only. Name matches are candidates, LEI coverage is not universal, and neither provider establishes beneficial ownership or creditworthiness."
 }
