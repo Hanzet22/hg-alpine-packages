@@ -1122,7 +1122,7 @@ def _remote(cap,q,n):
         parts=[part.strip() for part in spec.split("|")]
         series=parts[0].split(",") if parts else []
         if not 1<=len(series)<=5 or any(not re.fullmatch(r"[A-Za-z0-9_.-]{1,40}",item.strip()) for item in series):
-            raise RuntimeError("use boc:SERIES_ID[,SERIES_ID]|since=YYYY-MM-DD|until=YYYY-MM-DD or |recent=1..1000")
+            raise RuntimeError("Bank of Canada requires 1-5 explicit series identifiers; use boc:SERIES_ID[,SERIES_ID]|since=YYYY-MM-DD|until=YYYY-MM-DD or |recent=1..1000")
         options={}
         for item in parts[1:]:
             name,sep,value=item.partition("=")
