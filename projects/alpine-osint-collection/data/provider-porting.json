@@ -1580,12 +1580,12 @@
       "base_url": "https://api-gateway.inpi.fr/services/apidiffusion/api/marques/search",
       "docs": "https://www.inpi.fr/sites/default/files/Inpi_doc_tech_API_PI_v1.0_0.pdf",
       "scope": "Official INPI API PI Marques POST search. Supports word-mark search through NGram_mark contains and Mark_Exp prefix indexes. AOC constructs a restricted literal expression and exposes FR, EU and WO collections. Coverage: FR marks from 1976 (active/inactive), EU marks in force from 1996, WO marks in force from 1891; weekly update per INPI documentation.",
-      "authentication": "DATA INPI account, activation of API PI access for Marques, and technical API account credentials. Authentication uses XSRF cookie, login, access token and refresh/session token. AOC reads INPI_API_USERNAME and INPI_API_PASSWORD locally; credentials are never stored in the repository.",
+      "authentication": "DATA INPI account, activation of API PI access for Marques, technical API credentials and the caller's public egress IP. Authentication uses XSRF cookie, login, access token and refresh/session token. AOC reads INPI_API_USERNAME, INPI_API_PASSWORD and INPI_X_FORWARDED_FOR locally; the last is validated as a globally routable IP and sent in the X-Forwarded-For header, required by INPI for quota management. Credentials are never stored in the repository.",
       "license": "INPI API access is described as free after account/content activation. Check current access conditions and data reuse terms; no blanket redistribution right is inferred.",
       "adapter": "python/aoc/providers/inpi_trademark.py",
       "adapter_status": "adapter-implemented-unvalidated",
       "production_status": "not-assessed",
-      "query_validation": "Official INPI API PI v1.0 confirms POST /services/apidiffusion/api/marques/search, NGram_mark contains, Mark_Exp prefix, collections FR/EU/WO, position 0-500 and size 1-200. Live authentication and response mapping remain unvalidated."
+      "query_validation": "Official INPI API PI v1.0 confirms POST /services/apidiffusion/api/marques/search, NGram_mark contains, Mark_Exp prefix, collections FR/EU/WO, position 0-500 and size 1-200. Live authentication and response mapping remain unvalidated. The official guide also requires X-Forwarded-For for user quota management; the adapter validates and sends a caller-configured public egress IP."
     },
     {
       "id": "swiss-ipi-trademark-search-api",

@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import ipaddress
 import urllib.error
 import urllib.request
 from http.cookiejar import CookieJar
@@ -105,6 +106,15 @@ def search(query: str, limit: int = 20):
     password = os.getenv("INPI_API_PASSWORD", "")
     if not username or not password:
         raise ProviderError("set INPI_API_USERNAME and INPI_API_PASSWORD after activating INPI API PI access for the Marques collection")
+    forwarded_for = os.getenv("INPI_X_FORWARDED_FOR", "").strip()
+    if not forwarded_for:
+        raise ProviderError("set INPI_X_FORWARDED_FOR to the public egress IP required by INPI for quota management")
+    try:
+        forwarded_ip = ipaddress.ip_address(forwarded_for)
+    except ValueError:
+        raise ProviderError("INPI_X_FORWARDED_FOR must be a valid public IP address") from None
+    if not forwarded_ip.is_global:
+        raise ProviderError("INPI_X_FORWARDED_FOR must be a globally routable public IP address")
 
     opener, jar = _build_session()
     _request(opener, AUTH_URL, method="GET")
@@ -144,6 +154,7 @@ def search(query: str, limit: int = 20):
     payload = _decode_json(_request(
         opener, SEARCH_URL, data=json.dumps(body).encode("utf-8"),
         headers={"X-XSRF-TOKEN": xsrf, "Cookie": cookie_header,
+                 "X-Forwarded-For": forwarded_for,
                  "Content-Type": "application/json", "Accept": "application/json"},
         method="POST",
     ), "trademark search")

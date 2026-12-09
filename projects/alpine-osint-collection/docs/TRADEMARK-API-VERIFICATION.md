@@ -62,14 +62,14 @@ Authentication:
 2. Request API PI access for Marques.
 3. Activate the technical API account.
 4. Obtain XSRF cookie, log in, then use access and refresh/session cookies.
-5. Configure INPI_API_USERNAME and INPI_API_PASSWORD locally. No credentials are committed.
+5. Configure INPI_API_USERNAME, INPI_API_PASSWORD and INPI_X_FORWARDED_FOR locally. INPI documents X-Forwarded-For as indispensable for user quota management; AOC validates it as a globally routable IP and does not invent or spoof an address.
 6. TLS verification remains enabled. The upstream example uses curl -k; AOC does not disable certificate verification.
 
 Runtime selectors:
     osint sector run brand-trademark 'inpi:search:chidat' --limit 10
     osint sector run brand-trademark 'inpi:prefix:archidat' --limit 10
 
-Status: adapter code and mock tests are included; live authentication and response mapping remain unvalidated until an authorized technical account is configured.
+Status: adapter code and mock tests are included, including public-IP header validation. Live authentication and response mapping remain unvalidated until an authorized technical account is configured.
 
 ## IPOS — Singapore
 

@@ -1143,6 +1143,7 @@ def test_inpi_wordmark_query_builder_uses_documented_fields_and_rejects_query_in
 def test_inpi_search_uses_official_csrf_session_and_wordmark_only_fields(monkeypatch):
     monkeypatch.setenv("INPI_API_USERNAME", "test-user")
     monkeypatch.setenv("INPI_API_PASSWORD", "test-password")
+    monkeypatch.setenv("INPI_X_FORWARDED_FOR", "8.8.8.8")
     captured = []
 
     class FakeCookie:
@@ -1189,6 +1190,7 @@ def test_inpi_search_uses_official_csrf_session_and_wordmark_only_fields(monkeyp
     assert login == {"username": "test-user", "password": "test-password", "rememberMe": True}
     search_call = captured[2]
     assert search_call["headers"]["X-XSRF-TOKEN"] == "csrf-token"
+    assert search_call["headers"]["X-Forwarded-For"] == "8.8.8.8"
     cookie = dict(part.strip().split("=", 1) for part in search_call["headers"]["Cookie"].split(";"))
     assert cookie == {"XSRF-TOKEN": "csrf-token", "access_token": "access-token", "session_token": "refresh-token"}
     body = json.loads(search_call["data"].decode("utf-8"))
@@ -1221,3 +1223,15 @@ def test_runtime_routes_inpi_prefix_to_official_adapter(monkeypatch):
     assert provider == "INPI test"
     assert url == "https://example.test"
     assert result == {"query": "inpi:search:Example", "limit": 7}
+
+
+def test_inpi_requires_a_public_forwarded_for_ip_before_network(monkeypatch):
+    monkeypatch.setenv("INPI_API_USERNAME", "test-user")
+    monkeypatch.setenv("INPI_API_PASSWORD", "test-password")
+    monkeypatch.delenv("INPI_X_FORWARDED_FOR", raising=False)
+    monkeypatch.setattr(inpi_trademark, "_build_session", lambda: pytest.fail("must not start a session"))
+    with pytest.raises(inpi_trademark.ProviderError, match="INPI_X_FORWARDED_FOR"):
+        inpi_trademark.search("inpi:search:Example", 5)
+    monkeypatch.setenv("INPI_X_FORWARDED_FOR", "192.168.1.20")
+    with pytest.raises(inpi_trademark.ProviderError, match="globally routable"):
+        inpi_trademark.search("inpi:search:Example", 5)
