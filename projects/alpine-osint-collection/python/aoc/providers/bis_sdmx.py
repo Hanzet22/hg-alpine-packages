@@ -81,6 +81,15 @@ def _parse_data(raw: bytes, flow: str, limit: int) -> dict:
         if _local(series.tag).lower() != "series":
             continue
         dimensions = {str(k): str(v) for k, v in series.attrib.items()}
+        # Generic SDMX 2.1 messages encode series dimensions as child Value nodes.
+        for child in series:
+            if _local(child.tag).lower() == "serieskey":
+                for value in child:
+                    if _local(value.tag).lower() == "value":
+                        dimension_id = value.attrib.get("id")
+                        dimension_value = value.attrib.get("value")
+                        if dimension_id and dimension_value is not None:
+                            dimensions[dimension_id] = dimension_value
         for obs in series.iter():
             if _local(obs.tag).lower() != "obs":
                 continue
