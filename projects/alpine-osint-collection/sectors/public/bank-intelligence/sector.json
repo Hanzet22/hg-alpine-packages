@@ -30,10 +30,12 @@
       "local-storage-or-export"
     ],
     "existing_adapters": [
+      "bis-sdmx",
+      "ecb-supervised-entities",
       "fdic-bankfind",
       "gleif-api"
     ],
-    "adapter_porting": "FDIC BankFind institution, quarterly financial, history, branch, deposit and failure datasets are executable; GLEIF provides shared legal-entity identifiers. Additional regulator sources remain reference-only.",
+    "adapter_porting": "FDIC BankFind, ECB supervised-entities XLSX, BIS SDMX aggregate banking statistics, and shared GLEIF legal-entity identity adapters are executable; EBA Pillar 3 Data Hub remains an official public portal reference pending a stable documented machine interface.",
     "source_reference_ids": [
       "fdic-bankfind-api",
       "gleif-global-lei-index",
@@ -52,5 +54,5 @@
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use official public institution-level bank metadata, public branch directory data, and published regulatory financial disclosures or aggregate indicators only. No private account lookup, account validation, customer or employee profiling, private payment data, or personal financial data.",
-  "implementation_note": "FDIC BankFind adapter is executable for bounded institution search/profile, quarterly financials, structure history, branch locations, Summary of Deposits and failure records. GLEIF adapter is shared with Company Intelligence. EBA/ECB/BIS entries are documentation/reference sources only, not live adapters. Provider terms and production approval remain unvalidated."
+  "implementation_note": "Executable adapters: FDIC BankFind institution/profile, quarterly financials, structure history, branch locations, Summary of Deposits and failures; ECB current supervised-entities XLSX list; BIS SDMX locational and consolidated aggregate banking statistics; shared GLEIF LEI identity. EBA Pillar 3 Data Hub is publicly accessible through EDAP but is not represented as a stable executable API adapter. Provider terms and production approval remain unvalidated."
 }
