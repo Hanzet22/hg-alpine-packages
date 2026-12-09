@@ -279,7 +279,7 @@ def test_oecd_rejects_unfiltered_or_unbounded_queries_before_network(monkeypatch
     with pytest.raises(RuntimeError, match="no wider than four calendar years"):
         sector_runtime._remote("crossref", "oecd:OECD.SDD.TPS,DF,1|AUS.BEL|start=2020|end=2025", 5)
     with pytest.raises(RuntimeError, match="require four-digit"):
-        sector_runtime._remote("crossref", "oecd:OECD.SDD.TPS,DF,1|AUS.BEL|start=2020", 5)
+        sector_runtime._remote("crossref", "oecd:OECD.SDD.TPS,DF,1|AUS.BEL|start=20x0|end=2024", 5)
     with pytest.raises(RuntimeError, match="explicit identifier codes"):
         sector_runtime._remote("crossref", "oecd:OECD.SDD.TPS,DF,1|AUS.*|start=2021|end=2024", 5)
 
