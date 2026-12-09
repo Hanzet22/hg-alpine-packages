@@ -1250,6 +1250,18 @@
       "license_note": "ONS content is generally published under the Open Government Licence v3.0 except where otherwise stated; check dataset-specific notices.",
       "safety_rationale": "Only dataset discovery and metadata fields are exposed. Contact details and person-level observation records are explicitly omitted.",
       "status": "executable-provider-adapter"
+    },
+    {
+      "id": "doc-science-open-meteo-air-quality",
+      "sector_id": "science",
+      "source_name": "Open-Meteo Air Quality API (CAMS)",
+      "url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+      "documentation_url": "https://open-meteo.com/en/docs/air-quality-api",
+      "scope": "Hourly public air-quality forecasts for coarse point coordinates and explicitly selected pollutant variables.",
+      "access_expectation": "Public HTTPS API with no API key for non-commercial use; up to five forecast days and five pollutant variables. Commercial usage requires the appropriate plan.",
+      "license_note": "Open-Meteo API data are CC BY 4.0; attribute Open-Meteo and CAMS data providers and inspect dataset-specific notices.",
+      "safety_rationale": "One coarse coordinate pair and a bounded forecast only; no precise location history, person tracking or personal data are queried.",
+      "status": "executable-provider-adapter"
     }
   ],
   "sector_coverage": [
