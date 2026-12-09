@@ -450,7 +450,7 @@ def test_library_of_congress_archive_search_is_bounded_and_attributed(monkeypatc
     def fake_json(url, **kwargs):
         return {"pagination": {"total": 1}, "results": [{"id": "https://www.loc.gov/item/x/", "title": "Public archive item", "rights": "No known restrictions", "email": "private@example.invalid"}]}
     monkeypatch.setattr(sector_runtime, "_json", fake_json)
-    provider, url, result = sector_runtime._remote("wayback-cdx", "loc:historic maps", 80)
+    provider, url, result = sector_runtime._remote("wayback-cdx", "loc:historic maps", 50)
     query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
     assert provider == "Library of Congress loc.gov JSON API"
     assert query["fo"] == ["json"] and query["c"] == ["25"] and query["sp"] == ["1"]
