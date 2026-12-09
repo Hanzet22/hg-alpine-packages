@@ -1442,6 +1442,18 @@
       "license_note": "EUIPO API terms apply. Do not assume the entire TMview database is exposed by the announced API.",
       "safety_rationale": "Official regional and national office trademark data lookup.",
       "status": "reference-only"
+    },
+    {
+      "id": "doc-brand-trademark-ip-australia-api",
+      "sector_id": "brand-trademark",
+      "source_name": "IP Australia Trade Mark Search API",
+      "url": "https://descriptions.api.gov.au/ipaustralia/trademark-search/iptms.html",
+      "documentation_url": "https://portal.api.ipaustralia.gov.au/s/",
+      "scope": "Official national trademark quick-search API with OAuth 2.0, separate test/production hosts and JSON responses. The public description documents POST /search/quick and a WORD search filter; response schema, pagination and rate limits remain portal-only.",
+      "access_expectation": "Register an IP Australia developer account/application and request API access. Configure environment-specific client credentials; do not reuse sample credentials from public documentation.",
+      "license_note": "IP Australia API terms and any dataset-specific reuse conditions apply; access does not imply redistribution rights.",
+      "safety_rationale": "Read-only public trademark word-mark lookup; no people-search or personal profiling capability is added.",
+      "status": "implemented-unvalidated"
     }
   ],
   "sector_coverage": [

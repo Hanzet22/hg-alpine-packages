@@ -1425,6 +1425,22 @@
       "license": "EUIPO API terms and account quota apply; announcement reports 600 searches and 2,000 trademark detail requests per account per day.",
       "adapter_status": "reference-only",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "ip-australia-trademark-search-api",
+      "name": "IP Australia Trade Mark Search API",
+      "sector_ids": [
+        "brand-trademark"
+      ],
+      "kind": "official-national-trademark-register-search",
+      "base_url": "https://production.api.ipaustralia.gov.au/public/australian-trade-mark-search-api/v1/search/quick",
+      "docs": "https://descriptions.api.gov.au/ipaustralia/trademark-search/iptms.html",
+      "scope": "Read-only Australian word-mark quick search using the official IP Australia API. Uses POST /search/quick and the documented WORD quick-search type. The public description does not document pagination, response schema, or rate limits; the adapter preserves the bounded upstream JSON response and is not production-validated.",
+      "authentication": "Register an IP Australia developer application and request API access. OAuth 2.0 client-credentials token from the environment-specific External Token API; configure IPAUSTRALIA_CLIENT_ID and IPAUSTRALIA_CLIENT_SECRET. Test and production hosts/credentials are separate.",
+      "license": "IP Australia API access terms and any data reuse conditions apply. API access is not a blanket data redistribution license.",
+      "adapter": "python/aoc/providers/ip_australia_trademark.py",
+      "adapter_status": "adapter-implemented-unvalidated",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1798,10 +1814,10 @@
     }
   ],
   "totals": {
-    "provider_records": 91,
-    "executable_integrations": 87,
+    "provider_records": 92,
+    "executable_integrations": 88,
     "reference_only": 4,
     "production_approved": 0,
-    "provider_source_records": 91
+    "provider_source_records": 92
   }
 }

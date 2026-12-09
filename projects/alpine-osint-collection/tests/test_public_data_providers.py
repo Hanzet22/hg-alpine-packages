@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "python"))
-from aoc.providers import companies_house, euipo_trademark, gleif, usgs_earthquake, world_bank
+from aoc.providers import companies_house, euipo_trademark, ip_australia_trademark, gleif, usgs_earthquake, world_bank
 
 
 class FakeResponse:
@@ -1047,3 +1047,86 @@ def test_runtime_routes_euipo_prefix_to_official_adapter(monkeypatch):
     assert provider == "EUIPO test"
     assert url == "https://example.test"
     assert result == {"query": "euipo:search:Example", "limit": 7}
+
+
+
+def test_ip_australia_trademark_search_uses_oauth_and_official_quick_search(monkeypatch):
+    monkeypatch.setenv("IPAUSTRALIA_CLIENT_ID", "test-client")
+    monkeypatch.setenv("IPAUSTRALIA_CLIENT_SECRET", "test-secret")
+    captured = []
+
+    class Response:
+        def __init__(self, payload):
+            self.payload = json.dumps(payload).encode("utf-8")
+        def __enter__(self): return self
+        def __exit__(self, *_args): return False
+        def read(self, *_args): return self.payload
+
+    def fake(request, timeout):
+        captured.append(request)
+        if len(captured) == 1:
+            return Response({"access_token": "test-token", "expires_in": 3600, "token_type": "Bearer"})
+        return Response({"tradeMarkNumbers": ["1234567", "1234568"]})
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake)
+    provider, endpoint, result = ip_australia_trademark.search("ipau:search:Example Mark", 10)
+    assert provider == "IP Australia Trade Mark Search API"
+    assert endpoint == "https://production.api.ipaustralia.gov.au/public/australian-trade-mark-search-api/v1/search/quick"
+    token_form = urllib.parse.parse_qs(captured[0].data.decode("utf-8"))
+    assert token_form == {
+        "grant_type": ["client_credentials"],
+        "client_id": ["test-client"],
+        "client_secret": ["test-secret"],
+    }
+    assert captured[1].get_header("Authorization") == "Bearer test-token"
+    body = json.loads(captured[1].data.decode("utf-8"))
+    assert body["query"] == "Example Mark"
+    assert body["sort"] == {"field": "NUMBER", "direction": "ASCENDING"}
+    assert body["filters"]["quickSearchType"] == ["WORD"]
+    assert result["upstream_response"]["tradeMarkNumbers"] == ["1234567", "1234568"]
+    assert result["pagination"] == "not-documented"
+
+
+def test_ip_australia_sandbox_uses_test_hosts(monkeypatch):
+    monkeypatch.setenv("IPAUSTRALIA_CLIENT_ID", "test-client")
+    monkeypatch.setenv("IPAUSTRALIA_CLIENT_SECRET", "test-secret")
+    urls = []
+
+    class Response:
+        def __init__(self, payload): self.payload = json.dumps(payload).encode()
+        def __enter__(self): return self
+        def __exit__(self, *_args): return False
+        def read(self, *_args): return self.payload
+
+    def fake(request, timeout):
+        urls.append(request.full_url)
+        return Response({"access_token": "sandbox-token"} if len(urls) == 1 else {"tradeMarkNumbers": []})
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake)
+    provider, endpoint, result = ip_australia_trademark.search("ipau:sandbox:search:Example", 5)
+    assert urls[0] == "https://test.api.ipaustralia.gov.au/public/external-token-api/v1/access_token"
+    assert endpoint.startswith("https://test.api.ipaustralia.gov.au/public/australian-trade-mark-search-api/v1/")
+    assert result["environment"] == "sandbox"
+
+
+def test_ip_australia_rejects_invalid_queries_and_missing_credentials(monkeypatch):
+    monkeypatch.delenv("IPAUSTRALIA_CLIENT_ID", raising=False)
+    monkeypatch.delenv("IPAUSTRALIA_CLIENT_SECRET", raising=False)
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *_a, **_k: pytest.fail("must not call network"))
+    with pytest.raises(ip_australia_trademark.ProviderError, match="1-200"):
+        ip_australia_trademark.search("ipau:search:", 5)
+    with pytest.raises(ip_australia_trademark.ProviderError, match="printable"):
+        ip_australia_trademark.search("ipau:search:bad\\nterm", 5)
+    with pytest.raises(ip_australia_trademark.ProviderError, match="IPAUSTRALIA_CLIENT_ID"):
+        ip_australia_trademark.search("ipau:search:Example", 5)
+
+
+def test_runtime_routes_ip_australia_prefix_to_official_adapter(monkeypatch):
+    from aoc import sector_runtime
+    monkeypatch.setattr(ip_australia_trademark, "search", lambda query, limit: (
+        "IP Australia test", "https://example.test", {"query": query, "limit": limit}
+    ))
+    provider, url, result = sector_runtime._remote("brand-trademark", "ipau:search:Example", 7)
+    assert provider == "IP Australia test"
+    assert url == "https://example.test"
+    assert result == {"query": "ipau:search:Example", "limit": 7}

@@ -314,6 +314,16 @@
       "authentication": "EUIPO account and API subscription; accepted terms required.",
       "license": "EUIPO API terms and per-subscription quotas apply; announcement is not a substitute for endpoint/schema documentation.",
       "status": "reference-only"
+    },
+    {
+      "id": "ip-australia-trademark-search-api",
+      "name": "IP Australia Trade Mark Search API",
+      "url": "https://descriptions.api.gov.au/ipaustralia/trademark-search/iptms.html",
+      "docs": "https://portal.api.ipaustralia.gov.au/s/",
+      "scope": "Official Australian national trademark search API. Quick search supports a query and word-mark type filter; complete response schema, pagination and rate limits require developer-portal access.",
+      "authentication": "Registered IP Australia developer application and OAuth 2.0 client-credentials access; test and production credentials are separate.",
+      "license": "IP Australia API access and data terms apply; no general redistribution permission inferred.",
+      "status": "implemented-unvalidated"
     }
   ],
   "sectors": [

@@ -72,3 +72,19 @@ The `euipo:search:WORDMARK` selector uses the official EUIPO Trademark Search AP
 - The sandbox and production authentication servers and API hosts are separate.
 
 The TMview API announced on 9 December 2026 is recorded as a separate follow-up target. Its account quota and coverage are not assumed to apply to eSearch Plus. AOC will not claim a TMview connector until its own product contract, API schema and access terms are verified.
+
+
+
+## Executable national connector: IP Australia Trade Mark Search
+
+AOC includes a bounded, read-only adapter for IP Australia's official Australian Trade Mark Search API. It uses only the documented quick-search endpoint and does not call the detail endpoint.
+
+- Production selector: \`ipau:search:WORDMARK\`
+- Test/sandbox selector: \`ipau:sandbox:search:WORDMARK\`
+- Credentials: \`IPAUSTRALIA_CLIENT_ID\` and \`IPAUSTRALIA_CLIENT_SECRET\`
+- Authentication: OAuth 2.0 client-credentials flow through IP Australia's External Token API; register an application and request API access through the official developer portal.
+- Search: \`POST /search/quick\`, word-mark filter, number-ascending sort.
+- The public API description does not publish pagination, response schema, or rate-limit details. The adapter therefore does not invent pagination or claim a validated record mapping; it returns the bounded upstream JSON response and remains \`adapter-implemented-unvalidated\`.
+- Test and production hosts and credentials are separate. Do not use sample credentials shown in documentation.
+
+Official references: [IP Australia Trade Mark Search API](https://descriptions.api.gov.au/ipaustralia/trademark-search/iptms.html), [IP Australia API portal](https://portal.api.ipaustralia.gov.au/s/), [IP Australia API access overview](https://www.ipaustralia.gov.au/tools-and-research/professional-resources/apis).
