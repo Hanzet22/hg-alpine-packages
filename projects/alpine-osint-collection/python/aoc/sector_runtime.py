@@ -1493,6 +1493,14 @@ def _remote(cap,q,n):
         rows=list(_json(u,headers=headers).values())
         return "SEC EDGAR issuer metadata",u,[x for x in rows if query.casefold() in (str(x.get("title",""))+" "+str(x.get("ticker",""))).casefold()][:n]
     if cap=="fdic":
+        if q.strip().lower().startswith("ecb:"):
+            from aoc.providers import ecb_supervised
+            provider, source_url, records = ecb_supervised.run(q, n)
+            return provider, source_url, records
+        if q.strip().lower().startswith("bis:"):
+            from aoc.providers import bis_sdmx
+            provider, records = bis_sdmx.run(q.strip()[4:], n)
+            return provider, "https://stats.bis.org/api-doc/v2/", records
         from aoc.providers import fdic_bankfind
         source_url, records = fdic_bankfind.run(q, n)
         return "FDIC BankFind Suite API", source_url, records
