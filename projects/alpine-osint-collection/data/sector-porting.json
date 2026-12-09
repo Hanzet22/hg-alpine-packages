@@ -9,13 +9,13 @@
     "public_modules": 43,
     "restricted_modules": 7,
     "ported_modules": 50,
-    "provider_adapters_existing": 85,
+    "provider_adapters_existing": 86,
     "documented_sectors": 50,
-    "documentation_references": 117,
-    "provider_source_records": 89,
+    "documentation_references": 120,
+    "provider_source_records": 91,
     "sectors_with_provider_records": 43,
-    "existing_adapters": 147,
-    "reference_only_providers": 3,
+    "existing_adapters": 148,
+    "reference_only_providers": 4,
     "production_approved_providers": 0
   },
   "status_legend": {
