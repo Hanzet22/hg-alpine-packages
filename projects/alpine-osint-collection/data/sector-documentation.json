@@ -1190,6 +1190,18 @@
       "license_note": "Macrostrat API data are available under CC-BY 4.0; retain attribution and record-level source references.",
       "safety_rationale": "Geological reference data for research and education; excludes location-based lookup selectors and all person-related data.",
       "status": "executable-provider-adapter"
+    },
+    {
+      "id": "doc-science-oecd",
+      "sector_id": "science",
+      "source_name": "OECD Data Explorer SDMX API",
+      "url": "https://sdmx.oecd.org/public/rest/data",
+      "documentation_url": "https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html",
+      "scope": "Read-only public aggregate OECD statistics using explicit dataflow and dimension identifiers, with a maximum four-calendar-year time range; no unfiltered dataset dumps or individual-level data.",
+      "access_expectation": "Public HTTPS SDMX API; no API key required. OECD currently limits Data Explorer downloads to 60 requests per hour; use explicit filters, cache results and avoid repeated requests.",
+      "license_note": "OECD API use is subject to OECD Terms and Conditions and dataset-specific notices; preserve source and dataset attribution.",
+      "safety_rationale": "Aggregate public statistical data only. The adapter requires explicit dimension identifiers and bounded periods and does not expose person-level datasets or unfiltered downloads.",
+      "status": "executable-provider-adapter"
     }
   ],
   "sector_coverage": [
@@ -1339,7 +1351,8 @@
         "doc-science-govinfo",
         "doc-science-who-afro",
         "doc-science-eurostat",
-        "doc-science-macrostrat"
+        "doc-science-macrostrat",
+        "doc-science-oecd"
       ],
       "status": "documented"
     },
