@@ -34,7 +34,7 @@ def test_catalog_schema_and_provenance():
 
 def test_full_safe_port_has_broad_catalog_coverage():
     data = load_catalog()
-    assert len(data["entries"]) == 167
+    assert len(data["entries"]) == 168
     assert {item["id"] for item in data["categories"]} >= {
         "authorized-assets", "archives", "media", "public-data",
         "environment", "visualization",
@@ -177,14 +177,14 @@ def test_supplemental_public_data_sources_are_present():
         "opengeos-geospatial-data-catalogs",
     } <= ids
     assert data["supplemental_sources"]["references"]
-    assert data["supplemental_sources"]["entry_count"] == 25
+    assert data["supplemental_sources"]["entry_count"] == 26
     assert {"usgs-earthquake-catalog", "global-forest-watch", "protected-planet", "world-bank-open-data", "undata", "openalex", "crossref-api", "zenodo", "natural-earth", "openstreetmap"} <= ids
 
 
 def test_rewrite_preserves_exact_entry_set_and_online_capabilities():
     data = load_catalog()
-    assert len(data["entries"]) == 167
-    assert len({entry["id"] for entry in data["entries"]}) == 167
+    assert len(data["entries"]) == 168
+    assert len({entry["id"] for entry in data["entries"]}) == 168
     assert any(entry["access"]["network"] for entry in data["entries"])
     assert any(not entry["access"]["network"] for entry in data["entries"])
     assert data["rewrite_metadata"]["rewritten_entry_count"] == 144

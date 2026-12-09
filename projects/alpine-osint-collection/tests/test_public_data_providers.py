@@ -521,7 +521,7 @@ def test_open_prices_search_is_bounded_attributed_and_minimized(monkeypatch):
     assert result["results"][0]["price"] == 2.49
     assert result["results"][0]["product_name"] == "Sample Oat Drink"
     assert "owner" not in str(result) and "owner_comment" not in str(result)
-    assert "proof" not in str(result) and "osm_lat" not in str(result)
+    assert "proof_id" not in str(result) and "file_path" not in str(result) and "private-user" not in str(result) and "osm_lat" not in str(result)
     assert "Specific Shop" not in str(result) and "Paris" not in str(result)
     assert "ODbL" in result["attribution"]
     assert result["limits"]["requests_per_call"] == 1

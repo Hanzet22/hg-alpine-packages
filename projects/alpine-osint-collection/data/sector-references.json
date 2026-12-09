@@ -183,6 +183,16 @@
       "authentication": "public read API; rate limits apply",
       "license": "ODbL database; image licenses may differ",
       "status": "reference-only"
+    },
+    {
+      "id": "open-prices-api",
+      "name": "Open Prices API",
+      "url": "https://prices.openfoodfacts.org/api/docs",
+      "docs": "https://openfoodfacts.github.io/open-prices/guides/API/",
+      "scope": "public product-price records; AOC output omits contributor, proof, store and precise-location fields",
+      "authentication": "public read/list endpoint; protected operations may require Bearer token",
+      "license": "ODbL attribution and share-alike; contributed images may have separate terms",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sectors": [
@@ -564,11 +574,12 @@
       "sector_id": "commerce",
       "sector_name": "Amazon and E-commerce",
       "review_class": "public-commerce-data",
-      "state": "reference-only",
+      "state": "adapter-implemented-unvalidated",
       "reference_ids": [
-        "open-food-facts-api"
+        "open-food-facts-api",
+        "open-prices-api"
       ],
-      "note": "References are discovery metadata only; no adapter is implied."
+      "note": "Open Food Facts product metadata and Open Prices bounded public price retrieval are wired; neither adapter is Production-approved."
     },
     {
       "sector_id": "movies",
