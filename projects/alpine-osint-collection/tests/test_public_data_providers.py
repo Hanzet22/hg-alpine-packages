@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "python"))
-from aoc.providers import usgs_earthquake, world_bank
+from aoc.providers import gleif, usgs_earthquake, world_bank
 
 
 class FakeResponse:
@@ -540,3 +540,60 @@ def test_open_prices_rejects_invalid_or_unbounded_filters_before_network(monkeyp
         sector_runtime._remote("food", "prices:Tea|owner=someone", 5)
     with pytest.raises(RuntimeError, match="1-100"):
         sector_runtime._remote("food", "prices:" + "x" * 101, 5)
+
+
+
+def test_gleif_search_is_bounded_and_minimizes_entity_fields(monkeypatch):
+    captured = {}
+    def fake(request, timeout):
+        captured["url"] = request.full_url
+        return FakeResponse({"meta": {"pagination": {"total": 1, "lastPage": 1}},
+            "data": [{"id": "5493001KJTIIGC8Y1R12", "attributes": {
+                "lei": "5493001KJTIIGC8Y1R12",
+                "entity": {"legalName": {"name": "Example Holdings Ltd"}, "status": "ACTIVE",
+                           "legalJurisdiction": "GB", "category": "GENERAL",
+                           "legalAddress": {"country": "GB", "addressLines": ["Private street"]}},
+                "registration": {"status": "ISSUED", "initialRegistrationDate": "2020-01-01",
+                                 "lastUpdateDate": "2026-01-01", "nextRenewalDate": "2027-01-01"},
+                "bic": "SHOULD_NOT_BE_RETURNED"}}]})
+    monkeypatch.setattr(gleif.urllib.request, "urlopen", fake)
+    result = gleif.search_entities("Example Holdings", country="gb", limit=7, page=1)
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(captured["url"]).query)
+    assert query["filter[entity.legalName]"] == ["Example Holdings"]
+    assert query["filter[entity.legalAddress.country]"] == ["GB"]
+    assert query["page[size]"] == ["7"]
+    assert result["results"][0]["legal_name"] == "Example Holdings Ltd"
+    assert "legal_address_country" in result["results"][0]
+    assert "addressLines" not in json.dumps(result)
+    assert "bic" not in json.dumps(result)
+
+
+def test_gleif_rejects_invalid_search_and_lei_before_network(monkeypatch):
+    monkeypatch.setattr(gleif.urllib.request, "urlopen", lambda *_a, **_k: pytest.fail("invalid input must not call network"))
+    with pytest.raises(gleif.ProviderError, match="1-160"):
+        gleif.search_entities(" ")
+    with pytest.raises(gleif.ProviderError, match="two-letter"):
+        gleif.search_entities("Example", country="GBR")
+    with pytest.raises(gleif.ProviderError, match="20 alphanumeric"):
+        gleif.get_entity("not-an-lei")
+
+
+def test_gleif_exact_lei_lookup(monkeypatch):
+    monkeypatch.setattr(gleif, "_request", lambda _url: {"data": {"id": "5493001KJTIIGC8Y1R12",
+        "attributes": {"lei": "5493001KJTIIGC8Y1R12", "entity": {"legalName": {"name": "Example Ltd"}},
+                      "registration": {"status": "ISSUED"}}}})
+    result = gleif.get_entity("5493001KJTIIGC8Y1R12")
+    assert result["result"]["legal_name"] == "Example Ltd"
+    assert result["result"]["registration_status"] == "ISSUED"
+
+
+def test_cli_exposes_gleif_provider_commands(monkeypatch):
+    from aoc import cli
+    for argv in (
+        ["osint", "provider", "gleif", "search", "--help"],
+        ["osint", "provider", "gleif", "entity", "--help"],
+    ):
+        monkeypatch.setattr(sys, "argv", argv)
+        with pytest.raises(SystemExit) as error:
+            cli.main()
+        assert error.value.code == 0
