@@ -1030,6 +1030,51 @@ def _remote(cap,q,n):
                 parameter_data[parameter]={key:values[key] for key in keys}
         header=payload.get("header",{})
         return "NASA POWER Daily Point API",url,{"header":header,"parameters":parameter_data,"geometry":payload.get("geometry"),"period":{"start":options["start"],"end":options["end"],"days":(end-start).days+1},"attribution":"NASA POWER; cite NASA POWER and the selected data community. Avoid repeated high-frequency requests and do not download the entire global grid.","limits":{"parameters":5,"period_days":31,"coordinate_decimal_places":2,"response_bytes":MAX_BYTES}}
+    if cap=="crossref" and q.strip().lower().startswith("open-meteo-air:"):
+        spec=q.strip()[len("open-meteo-air:"):]
+        parts=[part.strip() for part in spec.split("|")]
+        coords=parts[0].split(",") if parts else []
+        if len(coords)!=2:
+            raise RuntimeError("use open-meteo-air:LATITUDE,LONGITUDE|variables=pm2_5,pm10|days=1..5")
+        try:
+            latitude=float(coords[0]); longitude=float(coords[1])
+        except ValueError:
+            raise RuntimeError("Open-Meteo Air Quality coordinates must be numeric") from None
+        if not math.isfinite(latitude) or not math.isfinite(longitude) or not -90<=latitude<=90 or not -180<=longitude<=180:
+            raise RuntimeError("Open-Meteo Air Quality coordinates must be within latitude -90..90 and longitude -180..180")
+        if any(len(x.split(".")[-1])>2 for x in coords):
+            raise RuntimeError("Open-Meteo Air Quality coordinates are limited to two decimal places")
+        options={}
+        for item in parts[1:]:
+            key,sep,value=item.partition("="); key=key.strip().lower(); value=value.strip()
+            if not sep or key not in {"variables","days"} or key in options or not value:
+                raise RuntimeError("Open-Meteo Air Quality options are variables=... and days=1..5")
+            options[key]=value
+        if "variables" not in options:
+            raise RuntimeError("Open-Meteo Air Quality requires explicit pollutant variables")
+        allowed={"pm10","pm2_5","carbon_monoxide","carbon_dioxide","nitrogen_dioxide","sulphur_dioxide","ozone","dust"}
+        variables=[x.strip().lower() for x in options["variables"].split(",") if x.strip()]
+        if not 1<=len(variables)<=5 or len(set(variables))!=len(variables) or any(x not in allowed for x in variables):
+            raise RuntimeError("Open-Meteo Air Quality supports 1-5 unique pollutant variables from its documented allowlist")
+        days=options.get("days","3")
+        if not re.fullmatch(r"[1-5]",days):
+            raise RuntimeError("Open-Meteo Air Quality forecast days must be between 1 and 5")
+        params={"latitude":coords[0],"longitude":coords[1],"hourly":",".join(variables),"forecast_days":days,"timezone":"UTC"}
+        url=_url("https://air-quality-api.open-meteo.com/v1/air-quality",params)
+        payload=_json(url,headers={"Accept":"application/json"})
+        if not isinstance(payload,dict) or not isinstance(payload.get("hourly"),dict) or not isinstance(payload["hourly"].get("time"),list):
+            raise RuntimeError("Open-Meteo Air Quality returned an unexpected hourly forecast response")
+        hourly=payload["hourly"]
+        times=hourly.get("time",[])[:int(days)*24]
+        values={"time":times}
+        for variable in variables:
+            series=hourly.get(variable)
+            if not isinstance(series,list):
+                raise RuntimeError("Open-Meteo Air Quality response omitted a requested pollutant series")
+            values[variable]=series[:len(times)]
+        units=payload.get("hourly_units",{})
+        safe={"latitude":payload.get("latitude"),"longitude":payload.get("longitude"),"elevation":payload.get("elevation"),"timezone":payload.get("timezone"),"utc_offset_seconds":payload.get("utc_offset_seconds"),"hourly":values,"hourly_units":{key:units[key] for key in variables if isinstance(units,dict) and key in units}}
+        return "Open-Meteo Air Quality API (CAMS)",url,{"response":safe,"forecast_days":int(days),"variables":variables,"attribution":"Air-quality forecasts by Open-Meteo, based on CAMS atmospheric-composition forecasts. Attribute both Open-Meteo and the CAMS data providers; data are provided as-is.","license":"Open-Meteo API data CC BY 4.0; verify CAMS dataset-specific notices.","limits":{"coordinates_decimal_places":2,"variables":5,"forecast_days":5,"response_bytes":MAX_BYTES}}
     if cap=="crossref" and q.strip().lower().startswith("ons:"):
         spec=q.strip()[len("ons:"):]
         if spec.lower().startswith("datasets"):
