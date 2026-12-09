@@ -2609,6 +2609,40 @@
         "integration_status": "implemented",
         "adapter": "python/aoc/sector_runtime.py"
       }
+    },
+    {
+      "id": "bank-of-canada-valet",
+      "name": "Bank of Canada Valet API",
+      "category": "public-data",
+      "description": "Read-only public economic and financial time-series observations. Requires 1-5 explicit series identifiers and either a maximum five-year date window or recent-observation cap; provider attribution and request-use terms apply.",
+      "url": "https://www.bankofcanada.ca/valet/static/swagger/api-en.yml",
+      "scope": "public-datasets",
+      "upstream_section": "Supplemental official statistical and economic data portals",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-no-key",
+        "execution": "remote-provider",
+        "integration_status": "implemented",
+        "adapter": "python/aoc/sector_runtime.py"
+      }
+    },
+    {
+      "id": "met-norway-frost",
+      "name": "MET Norway Frost API",
+      "category": "environment",
+      "description": "Read-only historical weather and climate station observations with user-supplied client ID, one explicit station, up to five elements and a maximum 31-day time interval. Private-data OAuth access is not exposed.",
+      "url": "https://frost.met.no/reference",
+      "scope": "public-datasets",
+      "upstream_section": "Supplemental official environmental and meteorological data portals",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "user-supplied-client-id",
+        "execution": "remote-provider",
+        "integration_status": "implemented",
+        "adapter": "python/aoc/sector_runtime.py"
+      }
     }
   ],
   "supplemental_sources": {
@@ -2643,9 +2677,11 @@
       "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started/api",
       "https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html",
       "https://www.oecd.org/en/data/insights/data-explainers/2024/11/Api-best-practices-and-recommendations.html",
-      "https://www.oecd.org/en/data/insights/data-explainers/2024/09/OECD-DE-FAQ.html"
+      "https://www.oecd.org/en/data/insights/data-explainers/2024/09/OECD-DE-FAQ.html",
+      "https://www.bankofcanada.ca/valet/static/swagger/api-en.yml",
+      "https://frost.met.no/reference"
     ],
-    "entry_count": 20,
+    "entry_count": 22,
     "directory_references": [
       {
         "name": "Cyber Detective OSINT tools collection",
