@@ -1395,6 +1395,36 @@
       "license": "WIPO website terms and linked office terms apply",
       "adapter_status": "reference-only",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "euipo-trademark-search-api",
+      "name": "EUIPO Trademark Search API (eSearch Plus)",
+      "sector_ids": [
+        "brand-trademark"
+      ],
+      "kind": "official-regional-trademark-register-search",
+      "base_url": "https://api.euipo.europa.eu/trademark-search/trademarks",
+      "docs": "https://dev.euipo.europa.eu/product/trademark-search_110/api/trademark-search",
+      "scope": "Read-only word-mark search against the EUIPO database through OAuth 2.0. This adapter is not the separate TMview API and does not claim all 81 TMview countries.",
+      "authentication": "EUIPO account, registered API app, EUIPO_CLIENT_ID and EUIPO_CLIENT_SECRET, OAuth client-credentials token, X-IBM-Client-Id header, and approved Trademark Search subscription. Sandbox and production credentials/hosts are separate.",
+      "license": "EUIPO API terms, subscription plan and daily quota apply; start in sandbox. Production approval may require integration tests and subscriber documentation.",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "euipo-tmview-api",
+      "name": "EUIPO TMview API",
+      "sector_ids": [
+        "brand-trademark"
+      ],
+      "kind": "official-multi-office-trademark-search-api",
+      "base_url": "https://dev.euipo.europa.eu/",
+      "docs": "https://www.euipo.europa.eu/it/news/tmview-api-opens-new-possibilities-to-access-eu-trade-mark-data",
+      "scope": "Separate TMview API announced 2026-12-09. EUIPO states the API exposes more than 13 million EU national and regional trade marks; TMview overall connects more than 144 million marks from 81 countries. Do not infer the full 144-million/81-country collection is all exposed through this API until product documentation confirms it.",
+      "authentication": "EUIPO account, API subscription and acceptance of terms; exact product contract and scopes require verification.",
+      "license": "EUIPO API terms and account quota apply; announcement reports 600 searches and 2,000 trademark detail requests per account per day.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1447,7 +1477,8 @@
       "sector_id": "brand-trademark",
       "provider_ids": [
         "uspto-trademark-decisions",
-        "wikidata-query-service"
+        "wikidata-query-service",
+        "euipo-trademark-search-api"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
