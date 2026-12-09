@@ -31,20 +31,23 @@
     ],
     "existing_adapters": [
       "sec-edgar",
-      "gleif-api"
+      "gleif-api",
+      "companies-house-api"
     ],
-    "adapter_porting": "SEC EDGAR issuer name/ticker and CIK submissions lookups plus GLEIF LEI legal-entity name search and exact LEI resolution are implemented as bounded public organization-data adapters.",
+    "adapter_porting": "SEC EDGAR issuer name/ticker and CIK submissions lookups plus GLEIF LEI legal-entity name search and exact LEI resolution are implemented as bounded public organization-data adapters. Companies House adds UK company-name search, exact company profile resolution and bounded filing-history metadata; people, officer, PSC, address and contact fields are omitted.",
     "source_reference_ids": [
-      "open-contracting-data"
+      "open-contracting-data",
+      "companies-house-api"
     ],
     "source_discovery": "references-attached"
   },
   "documentation_reference_ids": [
     "doc-company-intelligence-1",
     "doc-company-intelligence-sec-submissions",
-    "doc-company-intelligence-gleif"
+    "doc-company-intelligence-gleif",
+    "doc-company-intelligence-companies-house"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "SEC EDGAR supports issuer name/ticker search and CIK-based recent filing metadata. GLEIF supports bounded registered legal-name search and exact 20-character LEI resolution, with legal-entity registration metadata only. Name matches are candidates, LEI coverage is not universal, and neither provider establishes beneficial ownership or creditworthiness."
+  "implementation_note": "SEC EDGAR supports issuer name/ticker search and CIK-based recent filing metadata. GLEIF supports bounded registered legal-name search and exact 20-character LEI resolution, with legal-entity registration metadata only. Name matches are candidates, LEI coverage is not universal, and neither provider establishes beneficial ownership or creditworthiness. Companies House adds UK company registry search, exact company profile lookup and minimized filing-history metadata using a user-supplied API key. The adapter excludes registered addresses, officers, persons with significant control and free-text filing descriptions."
 }
