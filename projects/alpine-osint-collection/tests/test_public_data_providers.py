@@ -799,7 +799,7 @@ def test_fdic_bankfind_failures_date_range_is_validated_and_encoded(monkeypatch)
     monkeypatch.setattr(fdic_bankfind.urllib.request, "urlopen", fake)
     _, result = fdic_bankfind.run("failures:all|from=2023-01-01|to=2024-01-01|state=CA", 4)
     params = urllib.parse.parse_qs(urllib.parse.urlsplit(captured["url"]).query)
-    assert params["filters"] == ["PSTALP:CA AND FAILDATE:[20230101 TO 20240101]"]
+    assert params["filters"] == ["PSTALP:CA AND FAILDATE:[2023-01-01 TO 2024-01-01]"]
     assert result["records"] == []
 
 
