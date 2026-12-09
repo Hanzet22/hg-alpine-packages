@@ -2761,6 +2761,22 @@
         "integration_status": "implemented",
         "adapter": "provider:gleif"
       }
+    },
+    {
+      "id": "uk-companies-house-public-data-api",
+      "name": "UK Companies House Public Data API",
+      "category": "public-data",
+      "description": "Official UK company registry search, organization profile and minimized filing-history metadata via bounded read-only requests. Excludes registered addresses, officer/PSC data and personal information.",
+      "url": "https://developer-specs.company-information.service.gov.uk/companies-house-public-data-api/reference",
+      "scope": "public-datasets",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "API key via HTTP Basic; COMPANIES_HOUSE_API_KEY environment variable",
+        "execution": "remote-provider",
+        "integration_status": "implemented",
+        "adapter": "provider:companies-house"
+      }
     }
   ],
   "supplemental_sources": {
