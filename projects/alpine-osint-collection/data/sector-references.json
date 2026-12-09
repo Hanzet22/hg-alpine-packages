@@ -193,6 +193,16 @@
       "authentication": "public read/list endpoint; protected operations may require Bearer token",
       "license": "ODbL attribution and share-alike; contributed images may have separate terms",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "gleif-global-lei-index",
+      "name": "GLEIF Global LEI Index API",
+      "url": "https://api.gleif.org/api/v1/lei-records",
+      "docs": "https://www.gleif.org/en/lei-data/gleif-api",
+      "scope": "Bounded public legal-entity name search and exact LEI resolution; minimized organization-level registration metadata only.",
+      "authentication": "Public, no API key; documented 60 requests per minute per user.",
+      "license": "GLEIF LEI Data Terms of Use apply; verify terms and attribution before redistribution.",
+      "adapter": "python/aoc/providers/gleif.py"
     }
   ],
   "sectors": [
@@ -530,7 +540,8 @@
       "review_class": "public-organization-data",
       "state": "reference-only",
       "reference_ids": [
-        "open-contracting-data"
+        "open-contracting-data",
+        "gleif-global-lei-index"
       ],
       "note": "References are discovery metadata only; no adapter is implied."
     },
