@@ -121,10 +121,10 @@ jobs:
           user = "Review this commit diff.\n\n" + diff
           if endpoint.rstrip("/").endswith("/chat/completions"):
               body = {"model": model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-                      "temperature": 0.1, "max_tokens": 1800, "stream": False}
+                      "temperature": 0.1, "max_tokens": 8192, "stream": False}
           else:
               body = {"model": model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-                      "temperature": 0.1, "max_tokens": 1800}
+                      "temperature": 0.1, "max_tokens": 8192}
           request = urllib.request.Request(endpoint, data=json.dumps(body).encode(),
               headers={"Authorization": "Bearer " + key, "Content-Type": "application/json", "Accept": "application/json"},
               method="POST")
