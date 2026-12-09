@@ -640,6 +640,20 @@ def _remote(cap,q,n):
         data=_json(u,json.dumps(payload).encode("utf-8"),{"Content-Type":"application/json","X-API-KEY":key})
         rows=data.get("tradeMarkDecisionsDataBag",data.get("results",[]))
         return "USPTO Trademark Decisions and Proceedings API",u,rows[:n] if isinstance(rows,list) else data
+    if cap=="radio-browser" and q.strip().lower().startswith("tvmaze:"):
+        term=q.strip()[len("tvmaze:"):].strip()
+        if not term or len(term)>120 or any(ord(ch)<32 for ch in term):
+            raise RuntimeError("use tvmaze:SHOW_NAME with 1-120 printable characters")
+        url=_url("https://api.tvmaze.com/search/shows",{"q":term})
+        payload=_json(url,headers={"Accept":"application/json","User-Agent":UA})
+        if not isinstance(payload,list):
+            raise RuntimeError("TVmaze returned an unexpected show-search response")
+        allowed=("id","url","name","type","language","genres","status","runtime","averageRuntime","premiered","ended","officialSite","schedule","rating","weight","network","webChannel","externals","summary")
+        rows=[]
+        for result in payload[:min(_limit(n),10)]:
+            show=result.get("show") if isinstance(result,dict) else None
+            if isinstance(show,dict): rows.append({key:show[key] for key in allowed if key in show})
+        return "TVmaze public TV metadata API",url,{"results":rows,"attribution":"TVmaze data is licensed under CC BY-SA; provide attribution and comply with ShareAlike. Metadata only; no media files are downloaded.","limits":{"requests_per_10_seconds":20,"results":10}}
     if cap=="radio-browser":
         field,value=(q.split(":",1) if ":" in q else ("name",q))
         field=field.strip().lower()
@@ -981,6 +995,18 @@ def _remote(cap,q,n):
         if not isinstance(payload,dict) or payload.get("class")!="dataset" or not isinstance(payload.get("id"),list):
             raise RuntimeError("Eurostat returned an unexpected JSON-stat dataset response")
         return "Eurostat Statistics API (JSON-stat 2.0)",url,{"dataset":payload}
+    if cap=="wayback-cdx" and q.strip().lower().startswith("loc:"):
+        term=q.strip()[len("loc:"):].strip()
+        if not term or len(term)>160 or any(ord(ch)<32 for ch in term):
+            raise RuntimeError("use loc:SEARCH_TERMS with 1-160 printable characters")
+        params={"q":term,"fo":"json","at":"results","c":str(min(_limit(n),25)),"sp":"1"}
+        url=_url("https://www.loc.gov/search/",params)
+        payload=_json(url,headers={"Accept":"application/json","User-Agent":UA})
+        if not isinstance(payload,dict) or not isinstance(payload.get("results"),list):
+            raise RuntimeError("Library of Congress returned an unexpected search response")
+        allowed=("id","title","date","description","format","language","subject","contributor","created","publish_date","online_format","rights","aka")
+        rows=[{key:item[key] for key in allowed if key in item} for item in payload["results"][:min(_limit(n),25)] if isinstance(item,dict)]
+        return "Library of Congress loc.gov JSON API",url,{"total":payload.get("pagination",{}).get("total"),"results":rows,"attribution":"Library of Congress; review each item’s rights statement before reuse. API metadata access does not grant rights to digitized media.","limits":{"requests_per_minute":20,"page_size":25,"pages":1}}
     if cap=="crossref" and q.strip().lower().startswith("nasa-power:"):
         spec=q.strip()[len("nasa-power:"):]
         parts=[part.strip() for part in spec.split("|")]
