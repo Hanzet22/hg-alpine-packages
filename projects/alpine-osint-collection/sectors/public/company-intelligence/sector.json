@@ -37,7 +37,9 @@
     "adapter_porting": "SEC EDGAR issuer name/ticker and CIK submissions lookups plus GLEIF LEI legal-entity name search and exact LEI resolution are implemented as bounded public organization-data adapters. Companies House adds UK company-name search, exact company profile resolution and bounded filing-history metadata; people, officer, PSC, address and contact fields are omitted. SEC Company Facts now supports one standardized us-gaap concept lookup by CIK with a 50-observation cap per unit.",
     "source_reference_ids": [
       "open-contracting-data",
-      "companies-house-api"
+      "companies-house-api",
+      "sec-edgar-public-api",
+      "gleif-global-lei-index"
     ],
     "source_discovery": "references-attached"
   },
