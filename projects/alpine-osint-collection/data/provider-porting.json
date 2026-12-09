@@ -1161,6 +1161,22 @@
       "license": "CC-BY 4.0; preserve Macrostrat attribution and source references in records.",
       "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "oecd-statistics-api",
+      "name": "OECD Data Explorer SDMX API",
+      "sector_ids": [
+        "datasets",
+        "science"
+      ],
+      "kind": "aggregate-statistical-data",
+      "base_url": "https://sdmx.oecd.org/public/rest/data",
+      "docs": "https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html",
+      "scope": "Read-only public OECD aggregate statistical datasets using explicit dataflow dimensions and a maximum four-calendar-year period. Unfiltered dataset dumps and individual-level data are not exposed.",
+      "authentication": "Public API; no key required",
+      "license": "OECD Terms and Conditions apply; preserve dataset attribution and inspect dataset-specific reuse notices.",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1533,8 +1549,8 @@
     }
   ],
   "totals": {
-    "provider_records": 72,
-    "executable_integrations": 71,
+    "provider_records": 75,
+    "executable_integrations": 74,
     "reference_only": 1,
     "production_approved": 0
   }
