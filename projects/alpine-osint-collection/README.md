@@ -316,3 +316,6 @@ The remaining expansion wave includes Company Intelligence, Banking, Brand/Trade
 
 
 Company Intelligence expansion: GLEIF public LEI registry lookup is now included alongside SEC EDGAR. It provides bounded legal-entity name search and exact LEI resolution; it does not imply exhaustive company coverage or beneficial-ownership discovery. See `projects/alpine-osint-collection/sectors/public/company-intelligence/README.md`.
+
+
+Company Intelligence now includes bounded official Companies House UK company search, company-profile and filing-history metadata alongside SEC EDGAR and GLEIF. The adapter requires `COMPANIES_HOUSE_API_KEY`, omits address and people-related fields, and remains unvalidated for production pending provider-specific runtime and terms review.
