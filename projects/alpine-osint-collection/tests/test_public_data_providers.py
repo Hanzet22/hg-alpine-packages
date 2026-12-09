@@ -927,3 +927,47 @@ def test_bank_intelligence_runtime_routes_ecb_and_bis_adapters(monkeypatch):
     bis_result = sector_runtime._remote("fdic", "bis:data:WS_LBS_D_PUB:*", 1)
     assert bis_result[0] == "BIS Statistics SDMX API"
     assert bis_result[2]["records"][0]["OBS_VALUE"] == "1"
+
+
+def test_wipo_brand_directory_has_all_194_member_jurisdictions():
+    from aoc.providers import wipo_trademark
+    provider, source, result = wipo_trademark.search("wipo:coverage", 50)
+    assert provider == "WIPO Member State jurisdiction discovery index"
+    assert source == "https://www.wipo.int/en/web/about-wipo/member-states"
+    assert result["total_jurisdictions"] == 194
+    assert result["coverage"]["live_national_registry_connectors"] == 0
+    assert len(result["records"]) == 50
+    assert result["records"][0]["registry_access_status"] == "not-assessed"
+
+
+def test_wipo_brand_search_is_manual_and_never_queries_network(monkeypatch):
+    from aoc.providers import wipo_trademark
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *_a, **_k: pytest.fail("WIPO GBD must not be queried automatically"))
+    provider, source, result = wipo_trademark.search("wipo:search:Example Brand", 10)
+    assert provider == "WIPO-first manual trademark search launcher"
+    assert source == "https://branddb.wipo.int/en/"
+    assert result["search_term_to_enter_manually"] == "Example Brand"
+    assert result["automated_query_performed"] is False
+    assert result["access_mode"] == "manual-browser-only"
+
+
+def test_wipo_country_lookup_is_exact_and_reports_unassessed_registry():
+    from aoc.providers import wipo_trademark
+    _provider, _source, result = wipo_trademark.search("country:Indonesia", 10)
+    assert result["country"]["name"] == "Indonesia"
+    assert result["country"]["registry_access_status"] == "not-assessed"
+
+
+def test_wipo_country_lookup_rejects_unknown_country():
+    from aoc.providers import wipo_trademark
+    with pytest.raises(wipo_trademark.ProviderError, match="country not found"):
+        wipo_trademark.search("country:Atlantis", 10)
+
+
+def test_brand_trademark_runtime_routes_to_wipo_by_default(monkeypatch):
+    from aoc import sector_runtime
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *_a, **_k: pytest.fail("WIPO search must stay manual"))
+    provider, source, result = sector_runtime._remote("brand-trademark", "wipo:search:Example", 5)
+    assert provider == "WIPO-first manual trademark search launcher"
+    assert source == "https://branddb.wipo.int/en/"
+    assert result["automated_query_performed"] is False

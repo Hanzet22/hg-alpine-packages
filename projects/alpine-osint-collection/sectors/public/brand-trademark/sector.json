@@ -5,7 +5,7 @@
   "taxonomy_source": "https://github.com/cipher387/osint_stuff_tool_collection",
   "review_class": "public-organization-data",
   "taxonomy_default_state": "review-required",
-  "porting_state": "ported-scaffold",
+  "porting_state": "functional-runtime-wired",
   "distribution": {
     "class": "public",
     "production_default": true,
@@ -29,17 +29,21 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "existing_adapters": [
+      "wipo-jurisdiction-directory",
+      "uspto-trademark-decisions",
+      "wikidata-query-service"
+    ],
+    "adapter_porting": "WIPO browser launcher and local 194-member jurisdiction index implemented; national registry APIs require separate official-source and terms validation",
     "source_reference_ids": [
       "spdx-spec"
     ],
-    "source_discovery": "references-attached"
+    "source_discovery": "wipo-first-194-member-jurisdiction-index"
   },
   "documentation_reference_ids": [
     "doc-brand-trademark-1"
   ],
   "documentation_state": "documented",
-  "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
+  "capability_boundary": "Public trademark and brand records at organization/mark level only. No private-person profiling or contact harvesting. Respect territorial rights, provider terms, coverage dates and national-office access conditions.",
+  "implementation_note": "WIPO Global Brand Database is the primary manual-search entry point. Its automated-query and bulk-download restrictions are enforced: AOC does not scrape or submit automated searches. The local index covers all 194 WIPO Member States for office discovery, not as a claim of 194 connected national registers. Country-specific registry access and APIs remain separately assessed."
 }

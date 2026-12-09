@@ -19,7 +19,7 @@ CAP={
 "sock-puppets":"aggregate","language-translation":"translation","noosint":"privacy","visualization":"vega",
 "web-capture":"wayback-cdx","automation":"workflow","browser-analysis":"web","files":"file","device-identifiers":"redact",
 "nft":"coingecko","trends-news":"gdelt","apps-programs":"github","real-estate":"housing",
-"company-intelligence":"sec","advertising-intelligence":"meta-ads","bank-intelligence":"fdic","brand-trademark":"uspto-trademark",
+"company-intelligence":"sec","advertising-intelligence":"meta-ads","bank-intelligence":"fdic","brand-trademark":"brand-trademark",
 "tender-shipment":"openc","commerce":"food","movies":"tmdb-movie","streaming":"tmdb-watch","tv-radio":"radio-browser",
 "data-analysis":"csv","os-emulators":"github","virtual-machines":"github","toolkits":"osv","maintainer-projects":"github"
 }
@@ -632,7 +632,12 @@ def _local_json(url,headers=None,data=None,method=None):
     except (ValueError,UnicodeDecodeError): raise RuntimeError("local service returned invalid JSON") from None
 
 def _remote(cap,q,n):
-    if cap=="uspto-trademark":
+    if cap=="brand-trademark" and not q.strip().lower().startswith("uspto:decision:"):
+        from .providers import wipo_trademark
+        return wipo_trademark.search(q, n)
+    if cap=="brand-trademark" and q.strip().lower().startswith("uspto:decision:"):
+        q=q.strip()[len("uspto:decision:"):].strip()
+        if not q: raise RuntimeError("use uspto:decision:SEARCH_TERMS")
         key=os.getenv("USPTO_ODP_API_KEY")
         if not key: raise RuntimeError("set USPTO_ODP_API_KEY for the official USPTO Trademark Decisions and Proceedings API")
         u="https://api.uspto.gov/api/v1/trademark/decision-proceeding/search"

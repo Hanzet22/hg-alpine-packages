@@ -1,0 +1,1604 @@
+{
+  "schema_version": 1,
+  "source": "https://www.wipo.int/en/web/about-wipo/member-states",
+  "office_directory": "https://www.wipo.int/en/web/country-profiles/directory-ip-offices",
+  "count": 194,
+  "purpose": "WIPO Member State discovery index for national/regional IP-office research. It is not a claim of complete trademark-register coverage or API connectivity.",
+  "coverage_semantics": {
+    "indexed_jurisdictions": 194,
+    "live_national_registry_connectors": 0,
+    "status": "jurisdiction-discovery-index",
+    "explanation": "All 194 WIPO Member States are indexed for office discovery. Registry access, data coverage, freshness, language, search interface and terms must be verified with each office."
+  },
+  "jurisdiction_records": [
+    {
+      "name": "Afghanistan",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Albania",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Algeria",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Andorra",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Angola",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Antigua and Barbuda",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Argentina",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Armenia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Australia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Austria",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Azerbaijan",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Bahamas",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Bahrain",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Bangladesh",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Barbados",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Belarus",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Belgium",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Belize",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Benin",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Bhutan",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Bolivia (Plurinational State of)",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Bosnia and Herzegovina",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Botswana",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Brazil",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Brunei Darussalam",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Bulgaria",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Burkina Faso",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Burundi",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Cabo Verde",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Cambodia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Cameroon",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Canada",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Central African Republic",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Chad",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Chile",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "China",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Colombia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Comoros",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Congo",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Cook Islands",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Costa Rica",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Côte d'Ivoire",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Croatia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Cuba",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Cyprus",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Czech Republic",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Democratic People's Republic of Korea",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Democratic Republic of the Congo",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Denmark",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Djibouti",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Dominica",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Dominican Republic",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Ecuador",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Egypt",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "El Salvador",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Equatorial Guinea",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Eritrea",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Estonia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Eswatini",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Ethiopia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Fiji",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Finland",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "France",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Gabon",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Gambia (the)",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Georgia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Germany",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Ghana",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Greece",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Grenada",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Guatemala",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Guinea",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Guinea-Bissau",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Guyana",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Haiti",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Holy See",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Honduras",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Hungary",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Iceland",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "India",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Indonesia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Iran (Islamic Republic of)",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Iraq",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Ireland",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Israel",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Italy",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Jamaica",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Japan",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Jordan",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Kazakhstan",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Kenya",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Kiribati",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Kuwait",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Kyrgyzstan",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Lao People's Democratic Republic",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Latvia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Lebanon",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Lesotho",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Liberia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Libya",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Liechtenstein",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Lithuania",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Luxembourg",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Madagascar",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Malawi",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Malaysia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Maldives",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Mali",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Malta",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Marshall Islands",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Mauritania",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Mauritius",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Mexico",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Micronesia (Federated States of)",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Monaco",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Mongolia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Montenegro",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Morocco",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Mozambique",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Myanmar",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Namibia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Nauru",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Nepal",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Netherlands (Kingdom of the)",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "New Zealand",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Nicaragua",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Niger",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Nigeria",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Niue",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "North Macedonia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Norway",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Oman",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Pakistan",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Panama",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Papua New Guinea",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Paraguay",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Peru",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Philippines",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Poland",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Portugal",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Qatar",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Republic of Korea",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Republic of Moldova",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Romania",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Russian Federation",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Rwanda",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Saint Kitts and Nevis",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Saint Lucia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Saint Vincent and the Grenadines",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Samoa",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "San Marino",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Sao Tome and Principe",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Saudi Arabia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Senegal",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Serbia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Seychelles",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Sierra Leone",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Singapore",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Slovakia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Slovenia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Solomon Islands",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Somalia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "South Africa",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Spain",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Sri Lanka",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Sudan",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Suriname",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Sweden",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Switzerland",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Syrian Arab Republic",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Tajikistan",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Thailand",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Timor-Leste",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Togo",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Tonga",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Trinidad and Tobago",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Tunisia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Türkiye",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Turkmenistan",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Tuvalu",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Uganda",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Ukraine",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "United Arab Emirates",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "United Kingdom",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "United Republic of Tanzania",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "United States of America",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Uruguay",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Uzbekistan",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Vanuatu",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Venezuela (Bolivarian Republic of)",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Viet Nam",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Yemen",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Zambia",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    },
+    {
+      "name": "Zimbabwe",
+      "wipo_member_state": true,
+      "office_discovery": "WIPO Directory of Intellectual Property Offices",
+      "registry_access_status": "not-assessed",
+      "automated_search": false,
+      "coverage_note": "Locate the responsible official office through WIPO; verify its trademark register and terms directly."
+    }
+  ],
+  "regional_systems": [
+    {
+      "name": "Madrid System",
+      "url": "https://www.wipo.int/en/web/madrid-system",
+      "search_url": "https://www.wipo.int/en/web/emadrid/find-and-monitor",
+      "status": "official-search-portal"
+    },
+    {
+      "name": "EUIPO",
+      "url": "https://www.euipo.europa.eu/",
+      "search_url": "https://euipo.europa.eu/eSearch/",
+      "status": "official-search-portal"
+    },
+    {
+      "name": "ARIPO",
+      "url": "https://www.aripo.org/",
+      "search_url": "https://www.aripo.org/",
+      "status": "official-office-portal"
+    },
+    {
+      "name": "OAPI",
+      "url": "https://oapi.int/",
+      "search_url": "https://oapi.int/",
+      "status": "official-office-portal"
+    },
+    {
+      "name": "BOIP",
+      "url": "https://www.boip.int/",
+      "search_url": "https://www.boip.int/en",
+      "status": "official-search-portal"
+    }
+  ],
+  "policy": {
+    "global_brand_database": "Manual browser use only. WIPO FAQ prohibits automated querying and automatic/bulk downloading; do not scrape, automate searches or redistribute GBD records.",
+    "freshness": "Madrid collection is updated daily; national collection freshness depends on source-office updates.",
+    "legal": "A missing result is not proof that a mark is available or legally clear."
+  }
+}

@@ -2,38 +2,59 @@
 
 - **Sector ID:** `brand-trademark`
 - **Review class:** `public-organization-data`
-- **Porting state:** `ported-scaffold`
+- **Porting state:** `functional-runtime-wired`
 - **Distribution:** `public`
-- **Upstream taxonomy:** [Cyber Detective OSINT tools collection](https://github.com/cipher387/osint_stuff_tool_collection)
+- **Primary source:** WIPO Global Brand Database (manual browser workflow)
 
-## Scope
+## Coverage target
 
-Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.
+The jurisdiction discovery index includes **all 194 WIPO Member States**. This is a country/office discovery layer, not a claim that 194 national trademark registers are connected, searchable by API, or fully represented in WIPO's Global Brand Database.
 
-## Upstream subsectors
+For each jurisdiction, the index directs researchers to WIPO's official Directory of Intellectual Property Offices. The national or regional office remains authoritative for territorial rights, local records, filing status and coverage.
 
-- No explicit upstream subsector labels; scope is defined by the sector name and ingestion contract.
+## WIPO-first workflow
 
-## Ingestion contract
+1. Start with [WIPO Global Brand Database](https://branddb.wipo.int/en/) for Madrid international marks and participating national/regional collections.
+2. Check [WIPO GBD Data Coverage](https://branddb.wipo.int/en/coverage) for the exact office collection, record count and coverage period.
+3. Use [Madrid Find and Monitor](https://www.wipo.int/en/web/emadrid/find-and-monitor) for international registrations and designated-member status.
+4. Verify important results in the relevant [national/regional IP office](https://www.wipo.int/en/web/country-profiles/directory-ip-offices).
 
-- Supported modes: `public-api`, `public-download`, `user-provided-data`
-- Pipeline: source discovery → provenance and license capture → bounded acquisition → normalization → minimization/redaction → local export.
-- Canonical record: [shared record contract](../../_shared/RECORD.schema.json)
-- Provider manifest: [provider manifest contract](../../_shared/PROVIDER-MANIFEST.schema.json)
-- Existing AOC adapters: none assigned to this sector yet
+**WIPO restriction:** WIPO's FAQ prohibits automated querying and automatic/bulk downloading of the Global Brand Database. AOC does not scrape the GBD, automate search submissions, or bulk-download its records. WIPO integration is a compliant browser launcher plus official coverage/office discovery. National-office APIs are added only after official interface and terms verification.
 
-## Source references
+## CLI
 
-- `spdx-spec`
+```bash
+# WIPO-first manual search launcher; enter the term yourself in the official portal
+osint sector run brand-trademark "wipo:search:ACME" --limit 10
 
-## Documentation references
+# List the 194 WIPO member jurisdictions (maximum 50 rows per response)
+osint sector run brand-trademark "wipo:coverage" --limit 50
 
-- [USPTO Trademark Status and Document Retrieval (TSDR) API](https://developer.uspto.gov/api-catalog/tsdr-data-api) — Trademark status and document retrieval through TSDR.
+# Locate a jurisdiction's official IP-office directory entry
+osint sector run brand-trademark "country:Indonesia" --limit 10
 
-These references describe APIs, standards, formats, libraries, or policies. They do not grant data reuse rights or authorize execution; check provider terms and each dataset's license independently.
+# Optional USPTO public administrative decisions/proceedings API (API key required)
+osint sector run brand-trademark "uspto:decision:likelihood of confusion" --limit 20
+```
 
-## Porting notes
+The USPTO endpoint covers trademark decisions and proceedings; it is not a general trademark application search. Set `USPTO_ODP_API_KEY` to use it.
 
-This module is part of the public sector tree. Individual providers still require scope, license, authentication, and implementation review before becoming executable adapters.
+## Regional systems
 
-The sector module is a porting unit, not proof that every upstream link or provider has been implemented. See [Full Sector Porting](../../../../docs/FULL-SECTOR-PORTING.md) for the shared architecture and current coverage.
+The directory also records official discovery portals for the Madrid System, EUIPO, ARIPO, OAPI and BOIP. Regional systems complement national registers; they do not replace territorial verification.
+
+## Data handling
+
+- Preserve source, jurisdiction, collection date, application/registration number, status, Nice class and coverage period when supplied by an official source.
+- Absence from a database is not proof that a mark is available.
+- Do not present automated similarity results as legal clearance.
+- Preserve source terms, attribution and access limits; do not redistribute data where prohibited.
+- Use organization/mark-level records only; no private-person profiling or contact harvesting.
+
+## Official references
+
+- [WIPO Global Brand Database](https://www.wipo.int/en/web/global-brand-database/index)
+- [WIPO Global Brand Database FAQ](https://www.wipo.int/en/web/global-brand-database/faqs_branddb)
+- [WIPO Member States](https://www.wipo.int/en/web/about-wipo/member-states)
+- [WIPO Directory of IP Offices](https://www.wipo.int/en/web/country-profiles/directory-ip-offices)
+- [USPTO Trademark Decisions and Proceedings API](https://data.uspto.gov/apis/trademark-decisions/search)
