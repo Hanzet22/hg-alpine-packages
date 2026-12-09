@@ -136,17 +136,36 @@ jobs:
               raise SystemExit(f"Cohere analysis request failed (HTTP {error.code}): {detail[:500]}")
           except (urllib.error.URLError, TimeoutError) as error:
               raise SystemExit(f"Cohere analysis request failed: {error}")
-          text = payload.get("text")
+          text = payload.get("text") or payload.get("output_text") or payload.get("response")
           if not text:
               choices = payload.get("choices", [])
-              if choices:
+              if choices and isinstance(choices[0], dict):
                   text = choices[0].get("message", {}).get("content")
-              if not text:
-                  content = payload.get("message", {}).get("content", [])
-                  if isinstance(content, list):
-                      text = "\n".join(item.get("text", "") for item in content if isinstance(item, dict))
+          if not text:
+              message = payload.get("message", {})
+              if isinstance(message, dict):
+                  content = message.get("content", [])
+                  if isinstance(content, str):
+                      text = content
+                  elif isinstance(content, dict):
+                      text = content.get("text") or content.get("content")
+                  elif isinstance(content, list):
+                      chunks = []
+                      for item in content:
+                          if isinstance(item, str):
+                              chunks.append(item)
+                          elif isinstance(item, dict):
+                              candidate = item.get("text") or item.get("content") or item.get("output_text")
+                              if isinstance(candidate, str):
+                                  chunks.append(candidate)
+                      text = "\n".join(chunks)
+                  if not text and message.get("tool_calls"):
+                      text = "Model returned tool-call metadata without a textual review: " + json.dumps(message["tool_calls"])[:3000]
           if not isinstance(text, str) or not text.strip():
-              raise SystemExit("Cohere endpoint returned no readable analysis text.")
+              message = payload.get("message", {})
+              message_keys = sorted(message.keys()) if isinstance(message, dict) else []
+              raise SystemExit("Cohere endpoint returned no readable analysis text; response keys="
+                               + ",".join(sorted(payload.keys())) + "; message keys=" + ",".join(message_keys))
           report = "## Cohere AI Code Analysis\n\n**Model:** " + model + "\n\n" + text.strip() + ("\n\n_Diff was truncated before analysis._" if truncated else "") + "\n"
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
               summary.write(report)
