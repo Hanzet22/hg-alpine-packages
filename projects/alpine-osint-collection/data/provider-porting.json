@@ -488,7 +488,7 @@
       "kind": "regulated-bank-institution-and-aggregate-financial-data",
       "base_url": "https://api.fdic.gov/banks",
       "docs": "https://api.fdic.gov/banks/docs/",
-      "scope": "Public U.S. FDIC-insured institution, branch and aggregate financial data; institution-level only, no customer, account-holder or employee profiling.",
+      "scope": "Public U.S. FDIC-insured institution profiles, quarterly aggregate Call Report financials, structure history, current branch locations, annual Summary of Deposits and bank failure/assistance records. Institution and branch-level public records only; no customer, account-holder, employee, payment or personal financial data.",
       "authentication": "Current public queries do not require a unique API key; verify current service guidance",
       "license": "FDIC public data and linked institution-site notices apply; verify individual dataset conditions",
       "adapter_status": "implemented-existing",
