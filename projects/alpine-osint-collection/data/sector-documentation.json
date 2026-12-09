@@ -1357,7 +1357,7 @@
       "access_expectation": "Public web access; list is updated periodically and reflects a stated cut-off date.",
       "license_note": "Review ECB copyright and reuse notices before redistribution.",
       "safety_rationale": "Public institutional regulatory status only.",
-      "status": "documentation-only"
+      "status": "adapter-implemented-unvalidated"
     },
     {
       "id": "doc-bank-bis-sdmx",
@@ -1369,7 +1369,7 @@
       "access_expectation": "Public SDMX API; dataset coverage and release frequency vary by dataflow.",
       "license_note": "Review BIS terms and dataset metadata before redistribution.",
       "safety_rationale": "Aggregate statistical data only; no customer, account, or individual banking lookup.",
-      "status": "documentation-only"
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
