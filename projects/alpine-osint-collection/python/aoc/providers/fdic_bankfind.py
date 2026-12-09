@@ -78,7 +78,7 @@ def _date(value: str, label: str) -> str:
         parsed = dt.date.fromisoformat(value)
     except ValueError:
         raise ProviderError(f"{label} must be a valid YYYY-MM-DD date") from None
-    return parsed.strftime("%Y%m%d")
+    return parsed.isoformat()
 
 
 def _options(parts: list[str], allowed: set[str]) -> dict[str, str]:
