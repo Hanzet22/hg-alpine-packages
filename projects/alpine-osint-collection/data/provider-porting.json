@@ -1548,6 +1548,21 @@
       "license": "Catalog classifies records as public and states no access restriction, but the dataset licence is listed as other/not specified. Obtain/confirm written reuse and redistribution terms with DIP before persistent storage or redistribution.",
       "adapter_status": "reference-only",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "myipo-iponline-trademark-search",
+      "name": "MyIPO IP ONLINE Trademark Search",
+      "sector_ids": [
+        "brand-trademark"
+      ],
+      "kind": "official-national-trademark-search-portal",
+      "base_url": "https://iponline2u.myipo.gov.my/TM.html",
+      "docs": "https://www.myipo.gov.my/search-trademark/",
+      "scope": "Official Malaysian IP Online portal for searching and filing intellectual property including trademarks. MyIPO directs users to register for an IP Online account; the public pages describe browser-based search, not a documented public search API. A separate MyIPO Search Trademark page advertises text/image searching across multiple national and international brand sources; exact coverage and whether it is a distinct aggregated search should be checked in the browser.",
+      "authentication": "IP Online user registration is required for the account-based search workflow. No public API credentials or machine-readable API contract verified.",
+      "license": "No public API or dataset reuse licence established. Use official portal terms and MyIPO instructions; do not scrape or automate browser queries.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1606,7 +1621,8 @@
         "iponz-trademark-search-api",
         "ipos-trademark-applications-datagovsg",
         "kiprisplus-trademark-application-quicknews",
-        "thailand-dip-trademark-data-exchange"
+        "thailand-dip-trademark-data-exchange",
+        "myipo-iponline-trademark-search"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
@@ -1926,10 +1942,10 @@
     }
   ],
   "totals": {
-    "provider_records": 99,
+    "provider_records": 100,
     "executable_integrations": 88,
-    "reference_only": 11,
+    "reference_only": 12,
     "production_approved": 0,
-    "provider_source_records": 99
+    "provider_source_records": 100
   }
 }

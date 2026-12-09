@@ -1538,6 +1538,18 @@
       "license_note": "Dataset is classified public with no access restriction, but the licence is listed as other/not specified. Obtain explicit reuse/redistribution conditions from DIP; do not infer open licence from public classification.",
       "safety_rationale": "Future adapter must return only mark/application-level fields and exclude applicant/agent personal names, addresses, phone and fax. Never copy example tokens or credentials from manuals.",
       "status": "documentation-only"
+    },
+    {
+      "id": "doc-brand-trademark-myipo-portal",
+      "sector_id": "brand-trademark",
+      "source_name": "MyIPO IP ONLINE and Search Trademark",
+      "url": "https://www.myipo.gov.my/search-trademark/",
+      "documentation_url": "https://iponline2u.myipo.gov.my/TM.html",
+      "scope": "Official Malaysian IP Online browser workflow for trademark search and filings. MyIPO's Search Trademark page describes text/image search across multiple national and international brand sources. No documented public API was verified.",
+      "access_expectation": "IP Online registration is required for account-based search. The public search page and account portal are manual browser workflows.",
+      "license_note": "No public API or dataset redistribution licence established; follow MyIPO terms and do not automate hidden browser endpoints.",
+      "safety_rationale": "Manual trademark/mark-level search only; no private-person enrichment or applicant contact harvesting.",
+      "status": "documentation-only"
     }
   ],
   "sector_coverage": [
@@ -1879,7 +1891,8 @@
         "doc-brand-trademark-iponz-api",
         "doc-brand-trademark-ipos-open-data",
         "doc-brand-trademark-kiprisplus",
-        "doc-brand-trademark-thailand-dip-api"
+        "doc-brand-trademark-thailand-dip-api",
+        "doc-brand-trademark-myipo-portal"
       ],
       "status": "documented"
     },

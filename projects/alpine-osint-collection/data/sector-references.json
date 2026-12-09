@@ -394,6 +394,16 @@
       "authentication": "Register with DIP e-Exchange and obtain an API token; do not share or hardcode credentials.",
       "license": "Dataset classified as public with no access restriction, but licence field is 'other' and no explicit redistribution terms were established. Confirm with DIP before reuse.",
       "status": "reference-only"
+    },
+    {
+      "id": "myipo-iponline-trademark-search",
+      "name": "MyIPO IP ONLINE Trademark Search",
+      "url": "https://iponline2u.myipo.gov.my/TM.html",
+      "docs": "https://www.myipo.gov.my/search-trademark/",
+      "scope": "Official Malaysian IP Online browser portal for searching and filing trademarks. MyIPO also lists a Search Trademark page that describes text/image searching across national and international sources; exact coverage should be confirmed in the portal. No public search API was verified.",
+      "authentication": "IP Online user registration for the account-based portal; no public API credentials identified.",
+      "license": "No API/data reuse licence established. Follow MyIPO portal terms; no automated scraping or browser search integration is implemented.",
+      "status": "reference-only"
     }
   ],
   "sectors": [

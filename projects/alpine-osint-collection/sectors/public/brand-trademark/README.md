@@ -163,3 +163,14 @@ The Thai DIP's official catalog describes a dataset containing all trademark reg
 - Access requires e-Exchange registration and an API token.
 
 **Implementation status: reference-only.** The exact word-mark query semantics, complete request/response schema and token header still need confirmation. The catalog marks the data public and unrestricted for access, but its licence is listed as “other”; redistribution terms are not established. The source includes applicant/agent details and contact fields. Any future AOC adapter must exclude those personal fields and must never embed example tokens from the manual.
+
+## Malaysia: MyIPO IP ONLINE (manual portal reference)
+
+MyIPO's official portal directs users to register for IP ONLINE to search and file patents, trademarks, industrial designs and geographical indications. MyIPO also publishes a Search Trademark page describing text/image search across national and international brand sources.
+
+- [MyIPO Search Trademark](https://www.myipo.gov.my/search-trademark/)
+- [IP ONLINE trademark page](https://iponline2u.myipo.gov.my/TM.html)
+- Access: account registration for the IP ONLINE workflow.
+- Scope: browser-based trademark search; MyIPO's separate search page mentions national and international brand sources, so confirm the collection and source coverage in the portal before treating results as Malaysian-register-only.
+
+**Implementation status: reference-only.** No documented public trademark-search API, developer credentials or reuse licence were verified. AOC does not automate browser requests or scrape hidden endpoints.
