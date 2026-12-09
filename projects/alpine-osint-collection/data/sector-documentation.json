@@ -1370,6 +1370,42 @@
       "license_note": "Review BIS terms and dataset metadata before redistribution.",
       "safety_rationale": "Aggregate statistical data only; no customer, account, or individual banking lookup.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-brand-trademark-wipo-1",
+      "sector_id": "brand-trademark",
+      "source_name": "WIPO Global Brand Database and FAQ",
+      "url": "https://www.wipo.int/en/web/global-brand-database/index",
+      "documentation_url": "https://www.wipo.int/en/web/global-brand-database/faqs_branddb",
+      "scope": "Manual trademark search across Madrid international marks and participating national/regional office collections; includes coverage and update limitations.",
+      "access_expectation": "Public browser portal. WIPO FAQ prohibits automated querying and automatic/bulk downloads. Madrid collection is updated daily; national collection freshness depends on source-office updates.",
+      "license_note": "Do not scrape, automate searches, bulk-download or redistribute GBD data. Follow WIPO and source-office terms.",
+      "safety_rationale": "Organization/mark-level public records only; no private-person profiling or contact harvesting.",
+      "status": "reference-only"
+    },
+    {
+      "id": "doc-brand-trademark-wipo-2",
+      "sector_id": "brand-trademark",
+      "source_name": "WIPO Member States",
+      "url": "https://www.wipo.int/en/web/about-wipo/member-states",
+      "documentation_url": "https://www.wipo.int/en/web/country-profiles/index",
+      "scope": "Official source for the 194-member jurisdiction discovery index and country IP profile entry points.",
+      "access_expectation": "Public WIPO member-state and country-profile pages; national registry access must be verified separately.",
+      "license_note": "WIPO website terms apply; linked national office data retains source-specific terms.",
+      "safety_rationale": "Jurisdiction and office discovery only; does not assert live register coverage or legal clearance.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-brand-trademark-wipo-3",
+      "sector_id": "brand-trademark",
+      "source_name": "WIPO Directory of Intellectual Property Offices",
+      "url": "https://www.wipo.int/en/web/country-profiles/directory-ip-offices",
+      "documentation_url": "https://www.wipo.int/en/web/country-profiles/directory-ip-offices",
+      "scope": "Official directory of national and regional intellectual property offices for territorial trademark-register discovery.",
+      "access_expectation": "Public directory; confirm the current trademark register, search access, coverage dates and terms with each office.",
+      "license_note": "WIPO website terms and individual office terms apply.",
+      "safety_rationale": "Official public office discovery for trademark/brand research; no personal-data enrichment.",
+      "status": "documentation-only"
     }
   ],
   "sector_coverage": [

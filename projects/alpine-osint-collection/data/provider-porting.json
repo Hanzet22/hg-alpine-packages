@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "Alpine OSINT Collection",
-  "purpose": "Provider-level source and executable-adapter registry for public, aggregate, scholarly, environmental, government and authorized project metadata. Provider integration is distinct from Production approval.",
+  "purpose": "Provider-level source and executable-adapter registry for public, aggregate, scholarly, environmental, government and authorized project metadata. Provider integration is distinct from Production approval. WIPO Global Brand Database is a manual browser source only because WIPO prohibits automated querying and bulk downloading; a separate local WIPO Member State index supports office discovery.",
   "source_method": "Existing adapters plus executable sector-runtime integrations researched against official provider documentation through Exa, Firecrawl, Geekflare and QuanticData; runtime validation remains deferred. Open Prices adds bounded read-only commerce price retrieval; runtime validation and Production approval remain separate states.",
   "status_legend": {
     "implemented-existing": "Executable adapter exists in the sector runtime or provider module; runtime validation and Production approval are not implied.",
@@ -1364,6 +1364,36 @@
       "license": "Review BIS terms and dataset metadata before redistribution.",
       "adapter": "python/aoc/providers/bis_sdmx.py",
       "adapter_status": "adapter-implemented-unvalidated",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "wipo-global-brand-database",
+      "name": "WIPO Global Brand Database",
+      "sector_ids": [
+        "brand-trademark"
+      ],
+      "kind": "international-and-participating-office-trademark-search-portal",
+      "base_url": "https://branddb.wipo.int/en/",
+      "docs": "https://www.wipo.int/en/web/global-brand-database/faqs_branddb",
+      "scope": "International Madrid trademark collection and participating national/regional office collections; coverage and update periods vary by office. Manual browser search only.",
+      "authentication": "Public browser service; account optional for saved searches and features",
+      "license": "WIPO FAQ/terms prohibit automated querying and automatic/bulk downloading; do not scrape or redistribute database records. Follow source-office terms.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "wipo-ip-office-directory",
+      "name": "WIPO Directory of Intellectual Property Offices",
+      "sector_ids": [
+        "brand-trademark"
+      ],
+      "kind": "official-national-and-regional-ip-office-directory",
+      "base_url": "https://www.wipo.int/en/web/country-profiles/directory-ip-offices",
+      "docs": "https://www.wipo.int/en/web/country-profiles/directory-ip-offices",
+      "scope": "Official discovery of national and regional IP offices; directory listing does not imply a live trademark register API.",
+      "authentication": "Public browser directory",
+      "license": "WIPO website terms and linked office terms apply",
+      "adapter_status": "reference-only",
       "production_status": "not-assessed"
     }
   ],

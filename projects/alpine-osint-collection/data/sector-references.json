@@ -264,6 +264,26 @@
       "authentication": "Public API.",
       "license": "Review BIS terms and dataset metadata before redistribution.",
       "status": "reference-only"
+    },
+    {
+      "id": "wipo-global-brand-database",
+      "name": "WIPO Global Brand Database",
+      "url": "https://www.wipo.int/en/web/global-brand-database/index",
+      "docs": "https://www.wipo.int/en/web/global-brand-database/faqs_branddb",
+      "scope": "International Madrid trademarks and participating national/regional trademark collections; use only through the official browser interface.",
+      "authentication": "Public browser service; account optional for saved searches",
+      "license": "WIPO FAQ states automated querying and automatic/bulk downloading are prohibited; no scraping or automated searches.",
+      "status": "reference-only"
+    },
+    {
+      "id": "wipo-ip-office-directory",
+      "name": "WIPO Directory of Intellectual Property Offices",
+      "url": "https://www.wipo.int/en/web/country-profiles/directory-ip-offices",
+      "docs": "https://www.wipo.int/en/web/country-profiles/index",
+      "scope": "Official discovery of national and regional IP offices and country IP profiles.",
+      "authentication": "Public browser directory",
+      "license": "WIPO website terms and linked national-office terms apply",
+      "status": "reference-only"
     }
   ],
   "sectors": [

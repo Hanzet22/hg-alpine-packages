@@ -11,11 +11,11 @@
     "ported_modules": 50,
     "provider_adapters_existing": 85,
     "documented_sectors": 50,
-    "documentation_references": 114,
-    "provider_source_records": 86,
+    "documentation_references": 117,
+    "provider_source_records": 89,
     "sectors_with_provider_records": 43,
-    "existing_adapters": 145,
-    "reference_only_providers": 1,
+    "existing_adapters": 147,
+    "reference_only_providers": 3,
     "production_approved_providers": 0
   },
   "status_legend": {
@@ -1225,23 +1225,31 @@
       "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
       "reference_ids": [
+        "wipo-global-brand-database",
+        "wipo-ip-office-directory",
         "spdx-spec"
       ],
       "existing_adapters": [
-        "wikidata-query-service",
-        "uspto-trademark-decisions"
+        "wipo-jurisdiction-directory",
+        "uspto-trademark-decisions",
+        "wikidata-query-service"
       ],
-      "next_stage": "provider-depth-and-runtime-validation",
+      "next_stage": "national-registry-provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
-        "doc-brand-trademark-1"
+        "doc-brand-trademark-1",
+        "doc-brand-trademark-wipo-1",
+        "doc-brand-trademark-wipo-2",
+        "doc-brand-trademark-wipo-3"
       ],
       "documentation_state": "documented",
       "provider_ids": [
+        "wipo-global-brand-database",
+        "wipo-ip-office-directory",
         "uspto-trademark-decisions",
         "wikidata-query-service"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
-      "runtime_capability": "uspto-trademark",
+      "runtime_capability": "brand-trademark",
       "runtime_state": "implemented-unvalidated"
     },
     {
