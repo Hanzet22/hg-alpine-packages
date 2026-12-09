@@ -352,3 +352,60 @@ def test_frost_rejects_unbounded_queries_and_missing_credentials_before_network(
         sector_runtime._remote("crossref", "frost:SN18700|elements=air_temperature|from=2024-01-01T00:00:00Z|to=2024-04-01T00:00:00Z", 5)
     with pytest.raises(RuntimeError, match="AOC_FROST_CLIENT_ID"):
         sector_runtime._remote("crossref", "frost:SN18700|elements=air_temperature|from=2024-01-01T00:00:00Z|to=2024-01-02T00:00:00Z", 5)
+
+
+def test_nasa_power_daily_point_requires_coarse_coordinates_and_bounded_filters(monkeypatch):
+    from aoc import sector_runtime
+    captured = {}
+    def fake_json(url, **kwargs):
+        captured["url"] = url
+        return {"header": {"title": "NASA POWER"}, "properties": {"parameter": {"T2M": {"20240101": 21.0, "20240102": 22.0}}}, "geometry": {"type": "Point"}}
+    monkeypatch.setattr(sector_runtime, "_json", fake_json)
+    provider, url, result = sector_runtime._remote(
+        "crossref",
+        "nasa-power:-6.2,106.8|parameters=T2M,PRECTOTCORR|start=20240101|end=20240131|community=SB",
+        10,
+    )
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+    assert provider == "NASA POWER Daily Point API"
+    assert query["parameters"] == ["T2M,PRECTOTCORR"]
+    assert query["time-standard"] == ["UTC"]
+    assert query["community"] == ["SB"]
+    assert result["period"]["days"] == 31
+    assert "NASA POWER" in result["attribution"]
+
+
+def test_nasa_power_rejects_unbounded_or_precise_selectors_before_network(monkeypatch):
+    from aoc import sector_runtime
+    monkeypatch.setattr(sector_runtime, "_json", lambda *_a, **_k: pytest.fail("invalid NASA POWER selector must not call network"))
+    with pytest.raises(RuntimeError, match="requires explicit parameters"):
+        sector_runtime._remote("crossref", "nasa-power:-6.2,106.8|start=20240101|end=20240102", 5)
+    with pytest.raises(RuntimeError, match="no wider than 31 days"):
+        sector_runtime._remote("crossref", "nasa-power:-6.2,106.8|parameters=T2M|start=20240101|end=20240301", 5)
+    with pytest.raises(RuntimeError, match="two decimal places"):
+        sector_runtime._remote("crossref", "nasa-power:-6.2001,106.8|parameters=T2M|start=20240101|end=20240102", 5)
+
+
+def test_ons_dataset_catalog_filters_personal_contact_fields(monkeypatch):
+    from aoc import sector_runtime
+    captured = {}
+    def fake_json(url, **kwargs):
+        captured["url"] = url
+        return {"total_count": 1, "offset": 0, "items": [{"id": "cpih01", "title": "Consumer Prices Index", "license": "Open Government Licence v3.0", "contacts": [{"email": "private@example.invalid"}]}]}
+    monkeypatch.setattr(sector_runtime, "_json", fake_json)
+    provider, url, result = sector_runtime._remote("crossref", "ons:datasets|type=static|offset=0", 5)
+    assert provider == "Office for National Statistics Beta API"
+    assert "type=static" in url
+    assert result["items"] == [{"id": "cpih01", "title": "Consumer Prices Index", "license": "Open Government Licence v3.0"}]
+    assert "contacts" not in str(result)
+
+
+def test_ons_rejects_invalid_dataset_selectors_before_network(monkeypatch):
+    from aoc import sector_runtime
+    monkeypatch.setattr(sector_runtime, "_json", lambda *_a, **_k: pytest.fail("invalid ONS selector must not call network"))
+    with pytest.raises(RuntimeError, match="type must be"):
+        sector_runtime._remote("crossref", "ons:datasets|type=people", 5)
+    with pytest.raises(RuntimeError, match="dataset ID"):
+        sector_runtime._remote("crossref", "ons:dataset:../private", 5)
+    with pytest.raises(RuntimeError, match="offset must be"):
+        sector_runtime._remote("crossref", "ons:datasets|offset=10001", 5)
