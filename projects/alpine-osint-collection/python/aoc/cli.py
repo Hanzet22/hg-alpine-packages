@@ -280,6 +280,19 @@ def main() -> int:
     gleif_entity = gleif_sub.add_parser("entity", help="Resolve one exact 20-character LEI")
     gleif_entity.add_argument("lei", help="20-character Legal Entity Identifier")
 
+    companies_house = provider_sub.add_parser("companies-house", help="UK Companies House public company registry API")
+    companies_house_sub = companies_house.add_subparsers(dest="provider_command", required=True)
+    ch_search = companies_house_sub.add_parser("search", help="Search UK registered companies by name")
+    ch_search.add_argument("query", help="Company name or search term")
+    ch_search.add_argument("--limit", type=int, default=20, help="Results per page (1-50)")
+    ch_search.add_argument("--start-index", type=int, default=0, help="Zero-based result offset (0-10000)")
+    ch_company = companies_house_sub.add_parser("company", help="Resolve one exact company number")
+    ch_company.add_argument("company_number", help="UK Companies House company number")
+    ch_filings = companies_house_sub.add_parser("filings", help="Fetch bounded company filing-history metadata")
+    ch_filings.add_argument("company_number", help="UK Companies House company number")
+    ch_filings.add_argument("--limit", type=int, default=20, help="Results per page (1-50)")
+    ch_filings.add_argument("--start-index", type=int, default=0, help="Zero-based result offset (0-10000)")
+
     world_bank = provider_sub.add_parser("world-bank", help="World Bank public country indicators API v2")
     world_bank_sub = world_bank.add_subparsers(dest="provider_command", required=True)
     indicator = world_bank_sub.add_parser("indicator", help="Fetch one indicator for one ISO-3 country code")
@@ -376,6 +389,14 @@ def main() -> int:
                 return gleif.print_result(gleif.search_entities, args.name, country=args.country, limit=args.limit, page=args.page)
             if args.provider_command == "entity":
                 return gleif.print_result(gleif.get_entity, args.lei)
+        if args.provider_name == "companies-house":
+            from aoc.providers import companies_house
+            if args.provider_command == "search":
+                return companies_house.print_result(companies_house.search_companies, args.query, limit=args.limit, start_index=args.start_index)
+            if args.provider_command == "company":
+                return companies_house.print_result(companies_house.get_company, args.company_number)
+            if args.provider_command == "filings":
+                return companies_house.print_result(companies_house.get_filing_history, args.company_number, limit=args.limit, start_index=args.start_index)
         if args.provider_name == "world-bank" and args.provider_command == "indicator":
             from aoc.providers import world_bank
             return world_bank.print_result(
