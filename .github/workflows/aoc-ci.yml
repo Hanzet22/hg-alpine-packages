@@ -79,7 +79,9 @@ jobs:
               raise SystemExit("COHERE_ENDPOINT must be a valid HTTPS endpoint.")
           if parsed.path in ("", "/"):
               endpoint = endpoint.rstrip("/") + "/v2/chat"
-          model = os.environ.get("COHERE_MODEL_NAME", "").strip() or "north-mini-code-1.0"\n          if model.lower() in {"mini-north-code", "north-mini-code", "north mini code"}:\n              model = "north-mini-code-1.0"
+          model = os.environ.get("COHERE_MODEL_NAME", "").strip() or "north-mini-code-1.0"
+          if model.lower() in {"mini-north-code", "north-mini-code", "north mini code"}:
+              model = "north-mini-code-1.0"
 
           base = os.environ.get("PR_BASE_SHA") or os.environ.get("PUSH_BEFORE_SHA") or ""
           if base and not re.fullmatch(r"0+", base):
