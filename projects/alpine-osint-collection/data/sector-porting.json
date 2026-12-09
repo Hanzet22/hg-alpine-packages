@@ -1127,7 +1127,8 @@
         "open-contracting-data"
       ],
       "existing_adapters": [
-        "sec-edgar"
+        "sec-edgar",
+        "gleif-api"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
@@ -1135,7 +1136,8 @@
       ],
       "documentation_state": "documented",
       "provider_ids": [
-        "sec-edgar"
+        "sec-edgar",
+        "gleif-api"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "sec",
