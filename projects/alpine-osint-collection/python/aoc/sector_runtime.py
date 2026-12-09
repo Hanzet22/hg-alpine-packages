@@ -1430,6 +1430,38 @@ def _remote(cap,q,n):
     if cap=="sec":
         query=q.strip()
         headers={"User-Agent":os.getenv("AOC_SEC_USER_AGENT",UA),"Accept-Encoding":"gzip, deflate"}
+        if query.lower().startswith("facts:"):
+            parts=query.split(":")
+            if len(parts)!=3:
+                raise RuntimeError("use facts:CIK:US_GAAP_CONCEPT, for example facts:0000320193:Revenues")
+            cik_value,concept=parts[1].strip(),parts[2].strip()
+            if not re.fullmatch(r"[0-9]{1,10}",cik_value):
+                raise RuntimeError("SEC facts lookup requires a numeric CIK of up to 10 digits")
+            if not re.fullmatch(r"[A-Za-z][A-Za-z0-9]{0,99}",concept):
+                raise RuntimeError("SEC facts concept must be one us-gaap concept identifier")
+            cik=cik_value.zfill(10)
+            u="https://data.sec.gov/api/xbrl/companyfacts/CIK"+cik+".json"
+            payload=_json(u,headers=headers)
+            company_facts=payload.get("facts",{}).get("us-gaap",{})
+            fact=company_facts.get(concept)
+            if not isinstance(fact,dict):
+                raise RuntimeError("SEC us-gaap concept was not found for this filer")
+            units=fact.get("units",{})
+            if not isinstance(units,dict) or not units:
+                raise RuntimeError("SEC concept has no reported unit observations")
+            observations={}
+            for unit in sorted(units)[:3]:
+                values=units.get(unit,[])
+                if not isinstance(values,list):
+                    continue
+                observations[unit]=[
+                    {key:item[key] for key in ("fy","fp","form","filed","end","val","frame") if key in item}
+                    for item in values[-n:] if isinstance(item,dict)
+                ]
+            return "SEC EDGAR Company Facts API",u,{"company_name":payload.get("entityName"),
+                "cik":cik,"taxonomy":"us-gaap","concept":concept,"label":fact.get("label"),
+                "description":fact.get("description"),"units":observations,
+                "note":"Standardized company-reported XBRL facts only. Values retain their reported periods and units; this is not an investment recommendation, audited interpretation, or substitute for reading the underlying filing."}
         if query.lower().startswith(("cik:","ticker:")):
             selector,value=query.split(":",1)
             value=value.strip()
