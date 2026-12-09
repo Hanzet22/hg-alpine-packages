@@ -207,6 +207,8 @@ def test_new_provider_adapters_are_registered():
     assert entries["noaa-ncei-climate-data"]["access"]["adapter"] == "noaa-cdo.datasets+stations+data"
     assert entries["nws-api"]["access"]["adapter"] == "nws.forecast+hourly+active-alerts"
     assert entries["open-meteo-historical-weather"]["access"]["adapter"] == "python/aoc/providers/open_meteo.py"
+    assert entries["nasa-power-daily-api"]["access"]["adapter"] == "python/aoc/sector_runtime.py"
+    assert entries["ons-beta-statistics-api"]["access"]["adapter"] == "python/aoc/sector_runtime.py"
 
 
 def test_upstream_directory_references_are_safety_scoped():
