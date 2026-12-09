@@ -334,6 +334,26 @@
       "authentication": "Browser access; follow current USPTO portal requirements.",
       "license": "USPTO website Terms of Use and bulk-data product terms apply. No automated search or scraping integration is implemented.",
       "status": "reference-only"
+    },
+    {
+      "id": "cipo-trademark-goods-services-manual-api",
+      "name": "CIPO TM Goods and Services Manual API",
+      "url": "https://api.ised-isde.canada.ca/en/docs?api=cipo-gsm",
+      "docs": "https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/cipo-trademarks-goods-and-services-manual-application-programming-interface-terms-and-conditions-use",
+      "scope": "Official API for pre-approved goods/services terminology and Nice classes only; not a trademark application or registration search API.",
+      "authentication": "API key and subscription to the Public Plan; documented limits 25,000 hits/day and 20 hits/minute.",
+      "license": "CIPO API Terms of Service and separate data license terms apply.",
+      "status": "reference-only"
+    },
+    {
+      "id": "jpo-trademark-information-apis",
+      "name": "Japan Patent Office Trademark Information Retrieval APIs",
+      "url": "https://ip-data.jpo.go.jp/",
+      "docs": "https://ip-data.jpo.go.jp/files/Handbook_v1.3_e.pdf",
+      "scope": "Official JPO trademark status, registration information and documents retrieved by known application number or applicant code. No free-text word-mark search endpoint is documented.",
+      "authentication": "JPO registration and issued ID/password; bearer access token with refresh flow.",
+      "license": "JPO API terms and per-endpoint daily limits apply; official handbook recommends no more than 10 domestic API requests per minute.",
+      "status": "reference-only"
     }
   ],
   "sectors": [

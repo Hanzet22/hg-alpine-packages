@@ -1466,6 +1466,30 @@
       "license_note": "USPTO website Terms of Use and any separate API/bulk-data terms apply. No undocumented backend calls, automated portal searches or scraping.",
       "safety_rationale": "Public trademark and organization-level records only; automation boundary is explicitly enforced.",
       "status": "reference-only"
+    },
+    {
+      "id": "doc-brand-trademark-cipo-gsm",
+      "sector_id": "brand-trademark",
+      "source_name": "CIPO TM Goods and Services Manual API",
+      "url": "https://api.ised-isde.canada.ca/en/docs?api=cipo-gsm",
+      "documentation_url": "https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/cipo-trademarks-goods-and-services-manual-application-programming-interface-terms-and-conditions-use",
+      "scope": "Official Canadian API for pre-approved goods/services terms and Nice-class lookup; it is not a trademark application/registration search API. Public plan limits are 25,000 requests/day and 20/minute.",
+      "access_expectation": "API key and Public Plan subscription required; public users must subscribe through the CIPO API portal.",
+      "license_note": "CIPO API Terms of Service and separate data license agreement apply; do not infer redistribution rights.",
+      "safety_rationale": "Classification vocabulary only; no applicant or private-person lookup.",
+      "status": "reference-only"
+    },
+    {
+      "id": "doc-brand-trademark-jpo-api",
+      "sector_id": "brand-trademark",
+      "source_name": "Japan Patent Office Trademark Information Retrieval APIs",
+      "url": "https://ip-data.jpo.go.jp/",
+      "documentation_url": "https://ip-data.jpo.go.jp/files/Handbook_v1.3_e.pdf",
+      "scope": "Official JPO trademark APIs retrieve status, registration information, applicant codes and documents by known application number or applicant code. The handbook does not document free-text word-mark register search.",
+      "access_expectation": "Registration and JPO-issued credentials required. Bearer token expires after one hour and can be refreshed within the documented refresh-token window. Per-endpoint daily quotas and request pacing apply.",
+      "license_note": "JPO API terms, registration conditions and endpoint-specific quotas apply.",
+      "safety_rationale": "Known-record lookup only; no person-search or contact-enrichment integration.",
+      "status": "reference-only"
     }
   ],
   "sector_coverage": [

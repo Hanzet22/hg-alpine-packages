@@ -97,3 +97,13 @@ The USPTO Trademark Search portal is a browser research interface. This project 
 - [USPTO Trademark Search portal](https://tmsearch.uspto.gov/)
 - [USPTO website Terms of Use](https://www.uspto.gov/terms-use-uspto-websites)
 - [USPTO Trademark bulk data and TSDR API](https://www.uspto.gov/trademarks/apply/check-status-view-documents/trademark-bulk-data)
+
+
+## Additional national-office API discovery (reference-only)
+
+Two official services are documented but are not full word-mark register search APIs:
+
+- **Canada — CIPO TM Goods and Services Manual API:** searches pre-approved goods/services terminology and Nice classes for drafting applications. It does not search trademark applications or registrations. Public plan requires subscription and documents 25,000 requests/day and 20/minute. AOC records it as reference-only rather than a trademark-register connector. [Official API docs](https://api.ised-isde.canada.ca/en/docs?api=cipo-gsm) · [Terms of Use](https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/cipo-trademarks-goods-and-services-manual-application-programming-interface-terms-and-conditions-use).
+- **Japan — JPO Patent Information Retrieval APIs:** trademark endpoints retrieve status, registration details, documents and related data by known application number or applicant code. The official handbook lists daily limits per endpoint and requires registration, JPO-issued ID/password and bearer access tokens. It does not document a free-text word-mark search endpoint, so AOC keeps it reference-only until a permitted discovery/search interface is established. [Official JPO API site](https://ip-data.jpo.go.jp/) · [English handbook](https://ip-data.jpo.go.jp/files/Handbook_v1.3_e.pdf).
+
+Neither service is counted as an executable trademark word-mark search integration.

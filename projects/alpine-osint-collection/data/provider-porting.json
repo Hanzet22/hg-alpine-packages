@@ -1456,6 +1456,36 @@
       "license": "USPTO website Terms of Use state that online databases are not intended for bulk downloads through website interfaces and unusually high accesses, including automated accesses, may be denied. Use separately published bulk-data products and official APIs under their terms.",
       "adapter_status": "reference-only",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "cipo-trademark-goods-services-manual-api",
+      "name": "CIPO TM Goods and Services Manual API",
+      "sector_ids": [
+        "brand-trademark"
+      ],
+      "kind": "official-trademark-goods-services-classification-api",
+      "base_url": "https://apigateway-passerelledapi.ised-isde.canada.ca/cipo-gsm/v1",
+      "docs": "https://api.ised-isde.canada.ca/en/docs?api=cipo-gsm",
+      "scope": "Official Canadian API for searching pre-approved goods/services terminology and Nice classes for trademark application drafting. It does not search trademark applications or registrations and is not a register-search connector.",
+      "authentication": "API key and subscription to the Public Plan; documented public quota 25,000 hits/day and 20 hits/minute.",
+      "license": "CIPO API Terms of Service and data license terms apply; license questions are directed to CIPO. No redistribution rights inferred.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "jpo-trademark-information-apis",
+      "name": "Japan Patent Office Trademark Information Retrieval APIs",
+      "sector_ids": [
+        "brand-trademark"
+      ],
+      "kind": "official-national-trademark-record-retrieval-api",
+      "base_url": "https://ip-data.jpo.go.jp/",
+      "docs": "https://ip-data.jpo.go.jp/files/Handbook_v1.3_e.pdf",
+      "scope": "Official JPO APIs retrieve trademark status and registration information, applicant names/codes, reference numbers and documents using known application numbers or applicant codes. No free-text word-mark register search endpoint is documented in the handbook; this is not a word-mark search connector.",
+      "authentication": "Registration and acceptance of JPO terms required; JPO-issued ID/password obtains a bearer access token. Access token lifetime is 1 hour; refresh token lifetime is 8 hours.",
+      "license": "JPO API terms and endpoint-specific daily quotas apply. The handbook requires request pacing at 10 calls/minute or fewer for domestic APIs; individual trademark endpoints have daily caps.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1829,10 +1859,10 @@
     }
   ],
   "totals": {
-    "provider_records": 93,
+    "provider_records": 95,
     "executable_integrations": 88,
-    "reference_only": 5,
+    "reference_only": 7,
     "production_approved": 0,
-    "provider_source_records": 93
+    "provider_source_records": 95
   }
 }

@@ -319,8 +319,3 @@ Company Intelligence expansion: GLEIF public LEI registry lookup is now included
 
 
 Company Intelligence now includes bounded official Companies House UK company search, company-profile and filing-history metadata alongside SEC EDGAR and GLEIF. SEC Company Facts now also supports bounded standardized `us-gaap` concept lookups by CIK, retaining reported units and period metadata. The adapter requires `COMPANIES_HOUSE_API_KEY`, omits address and people-related fields, and remains unvalidated for production pending provider-specific runtime and terms review.
-
-
-### Trademark-search automation boundaries
-
-AOC only integrates trademark search APIs with an official documented contract and permitted programmatic access. The USPTO Trademark Search website remains a manual browser workflow in this project: its published Terms of Use state that the website databases are not intended for bulk downloads and that unusually high access may be denied whether generated manually or automatically. The existing USPTO Decisions API remains limited to its published proceedings/decisions dataset and is not a general word-mark search endpoint.

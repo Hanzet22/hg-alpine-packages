@@ -281,7 +281,7 @@ def test_sector_reference_index_covers_all_taxonomy_sectors():
 
     assert len(sector_ids) == 50
     assert set(indexed) == sector_ids
-    assert len(references) == 33
+    assert len(references) == 35
     assert {"sec-edgar-public-api", "gleif-global-lei-index", "companies-house-api", "fdic-bankfind-api", "eba-pillar-3-data-hub", "ecb-supervised-banks-list", "bis-sdmx-api"} <= set(references)
     assert all(item["url"].startswith("https://") and item["docs"].startswith("https://") for item in references.values())
     assert all(item["scope"] and item["authentication"] and item["license"] for item in references.values())
