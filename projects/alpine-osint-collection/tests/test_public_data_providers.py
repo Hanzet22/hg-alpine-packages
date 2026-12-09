@@ -443,3 +443,44 @@ def test_open_meteo_air_quality_rejects_unbounded_selectors_before_network(monke
         sector_runtime._remote("crossref", "open-meteo-air:-6.2,106.8|variables=pm2_5,pm10,ozone,dust,carbon_monoxide,carbon_dioxide", 5)
     with pytest.raises(RuntimeError, match="between 1 and 5"):
         sector_runtime._remote("crossref", "open-meteo-air:-6.2,106.8|variables=pm2_5|days=7", 5)
+
+
+def test_library_of_congress_archive_search_is_bounded_and_attributed(monkeypatch):
+    from aoc import sector_runtime
+    def fake_json(url, **kwargs):
+        return {"pagination": {"total": 1}, "results": [{"id": "https://www.loc.gov/item/x/", "title": "Public archive item", "rights": "No known restrictions", "email": "private@example.invalid"}]}
+    monkeypatch.setattr(sector_runtime, "_json", fake_json)
+    provider, url, result = sector_runtime._remote("wayback-cdx", "loc:historic maps", 80)
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+    assert provider == "Library of Congress loc.gov JSON API"
+    assert query["fo"] == ["json"] and query["c"] == ["25"] and query["sp"] == ["1"]
+    assert result["results"][0]["title"] == "Public archive item"
+    assert "email" not in str(result)
+    assert result["limits"]["requests_per_minute"] == 20
+
+
+def test_library_of_congress_rejects_oversized_queries_before_network(monkeypatch):
+    from aoc import sector_runtime
+    monkeypatch.setattr(sector_runtime, "_json", lambda *_a, **_k: pytest.fail("invalid LOC query must not call network"))
+    with pytest.raises(RuntimeError, match="1-160"):
+        sector_runtime._remote("wayback-cdx", "loc:" + "x" * 161, 5)
+
+
+def test_tvmaze_public_metadata_search_is_bounded_and_attributed(monkeypatch):
+    from aoc import sector_runtime
+    def fake_json(url, **kwargs):
+        assert "search/shows" in url
+        return [{"score": 9.2, "show": {"id": 123, "name": "Sample Show", "genres": ["Drama"], "summary": "Public synopsis", "image": {"original": "https://example.invalid/image.jpg"}}}]
+    monkeypatch.setattr(sector_runtime, "_json", fake_json)
+    provider, url, result = sector_runtime._remote("radio-browser", "tvmaze:sample show", 50)
+    assert provider == "TVmaze public TV metadata API"
+    assert len(result["results"]) == 1 and result["results"][0]["name"] == "Sample Show"
+    assert "image" not in str(result)
+    assert "CC BY-SA" in result["attribution"]
+
+
+def test_tvmaze_rejects_oversized_query_before_network(monkeypatch):
+    from aoc import sector_runtime
+    monkeypatch.setattr(sector_runtime, "_json", lambda *_a, **_k: pytest.fail("invalid TVmaze query must not call network"))
+    with pytest.raises(RuntimeError, match="1-120"):
+        sector_runtime._remote("radio-browser", "tvmaze:" + "x" * 121, 5)
