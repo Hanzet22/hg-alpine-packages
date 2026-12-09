@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "python"))
-from aoc.providers import companies_house, gleif, usgs_earthquake, world_bank
+from aoc.providers import companies_house, euipo_trademark, gleif, usgs_earthquake, world_bank
 
 
 class FakeResponse:
@@ -971,3 +971,79 @@ def test_brand_trademark_runtime_routes_to_wipo_by_default(monkeypatch):
     assert provider == "WIPO-first manual trademark search launcher"
     assert source == "https://branddb.wipo.int/en/"
     assert result["automated_query_performed"] is False
+
+
+
+def test_euipo_trademark_search_uses_official_oauth_and_bounded_search(monkeypatch):
+    monkeypatch.setenv("EUIPO_CLIENT_ID", "test-client")
+    monkeypatch.setenv("EUIPO_CLIENT_SECRET", "test-secret")
+    captured = []
+
+    class Response:
+        def __init__(self, payload):
+            self.payload = json.dumps(payload).encode("utf-8")
+        def __enter__(self): return self
+        def __exit__(self, *_args): return False
+        def read(self, *_args): return self.payload
+
+    def fake(request, timeout):
+        captured.append(request)
+        if len(captured) == 1:
+            return Response({"access_token": "test-token"})
+        return Response({"trademarks": [{"applicationNumber": "018000001"}],
+                         "totalElements": 1, "totalPages": 1, "page": 0, "size": 10})
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake)
+    provider, endpoint, result = euipo_trademark.search("euipo:search:Example Mark", 10)
+    assert provider == "EUIPO Trademark Search API (eSearch Plus)"
+    assert endpoint == "https://api.euipo.europa.eu/trademark-search/trademarks"
+    token_form = urllib.parse.parse_qs(captured[0].data.decode("utf-8"))
+    assert token_form == {"client_id": ["test-client"], "client_secret": ["test-secret"],
+                          "grant_type": ["client_credentials"], "scope": ["uid"]}
+    assert captured[1].get_header("Authorization") == "Bearer test-token"
+    assert captured[1].get_header("X-ibm-client-id") == "test-client"
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(captured[1].full_url).query)
+    assert query["query"] == ['wordMarkSpecification.verbalElement=="Example Mark"']
+    assert query["page"] == ["0"] and query["size"] == ["10"]
+    assert result["results"][0]["applicationNumber"] == "018000001"
+    assert "not the separate TMview API" in result["coverage_note"]
+
+
+def test_euipo_sandbox_uses_separate_auth_and_api_hosts(monkeypatch):
+    monkeypatch.setenv("EUIPO_CLIENT_ID", "test-client")
+    monkeypatch.setenv("EUIPO_CLIENT_SECRET", "test-secret")
+    urls = []
+    class Response:
+        def __init__(self, payload): self.payload = json.dumps(payload).encode()
+        def __enter__(self): return self
+        def __exit__(self, *_args): return False
+        def read(self, *_args): return self.payload
+    def fake(request, timeout):
+        urls.append(request.full_url)
+        return Response({"access_token": "sandbox-token"} if len(urls) == 1 else {"trademarks": []})
+    monkeypatch.setattr(urllib.request, "urlopen", fake)
+    provider, endpoint, result = euipo_trademark.search("euipo:sandbox:search:Example", 5)
+    assert urls[0].startswith("https://auth-sandbox.euipo.europa.eu/")
+    assert endpoint == "https://api-sandbox.euipo.europa.eu/trademark-search/trademarks"
+    assert result["environment"] == "sandbox"
+
+
+def test_euipo_rejects_invalid_queries_and_missing_credentials_before_network(monkeypatch):
+    monkeypatch.delenv("EUIPO_CLIENT_ID", raising=False)
+    monkeypatch.delenv("EUIPO_CLIENT_SECRET", raising=False)
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *_a, **_k: pytest.fail("must not call network"))
+    with pytest.raises(euipo_trademark.ProviderError, match="limit must be 1-50"):
+        euipo_trademark.search("euipo:search:Example", 0)
+    with pytest.raises(euipo_trademark.ProviderError, match="reserved RSQL"):
+        euipo_trademark.search("euipo:search:Example;status==REGISTERED", 5)
+    with pytest.raises(euipo_trademark.ProviderError, match="EUIPO_CLIENT_ID"):
+        euipo_trademark.search("euipo:search:Example", 5)
+
+
+def test_runtime_routes_euipo_prefix_to_official_adapter(monkeypatch):
+    from aoc import sector_runtime
+    monkeypatch.setattr(euipo_trademark, "search", lambda query, limit: ("EUIPO test", "https://example.test", {"query": query, "limit": limit}))
+    provider, url, result = sector_runtime._remote("brand-trademark", "euipo:search:Example", 7)
+    assert provider == "EUIPO test"
+    assert url == "https://example.test"
+    assert result == {"query": "euipo:search:Example", "limit": 7}
