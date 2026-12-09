@@ -5,7 +5,7 @@
   "taxonomy_source": "https://github.com/cipher387/osint_stuff_tool_collection",
   "review_class": "public-organization-data",
   "taxonomy_default_state": "review-required",
-  "porting_state": "ported-scaffold",
+  "porting_state": "functional-runtime-wired",
   "distribution": {
     "class": "public",
     "production_default": true,
