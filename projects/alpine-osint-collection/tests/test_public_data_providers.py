@@ -239,3 +239,46 @@ def test_macrostrat_rejects_coordinates_unbounded_age_and_unknown_routes_before_
         sector_runtime._remote("crossref", "macrostrat:columns|age=9999", 5)
     with pytest.raises(RuntimeError, match="definitions are limited"):
         sector_runtime._remote("crossref", "macrostrat:defs:private-records", 5)
+
+
+
+def test_oecd_sdmx_query_uses_explicit_dimensions_and_bounded_period(monkeypatch):
+    from aoc import sector_runtime
+    captured = {}
+
+    def fake_json(url, **kwargs):
+        captured["url"] = url
+        captured["headers"] = kwargs.get("headers")
+        return {"data": {"dataSets": [], "structure": {"dimensions": {}}}}
+
+    monkeypatch.setattr(sector_runtime, "_json", fake_json)
+    provider, url, result = sector_runtime._remote(
+        "crossref",
+        "oecd:OECD.SDD.TPS,DSD_PDB@DF_PDB,1.0|AUS+BEL..A|start=2021|end=2024",
+        5,
+    )
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+    assert provider == "OECD Data Explorer SDMX API"
+    assert "/data/OECD.SDD.TPS,DSD_PDB@DF_PDB,1.0/AUS%2BBEL..A" in url or "/data/OECD.SDD.TPS,DSD_PDB@DF_PDB,1.0/AUS+BEL..A" in url
+    assert query == {
+        "startPeriod": ["2021"], "endPeriod": ["2024"],
+        "dimensionAtObservation": ["AllDimensions"], "format": ["jsondata"],
+    }
+    assert "sdmx.data+json" in captured["headers"]["Accept"]
+    assert result["period"] == {"start": "2021", "end": "2024"}
+
+
+def test_oecd_rejects_unfiltered_or_unbounded_queries_before_network(monkeypatch):
+    from aoc import sector_runtime
+    monkeypatch.setattr(
+        sector_runtime, "_json",
+        lambda *_a, **_k: pytest.fail("invalid OECD selector must not call network"),
+    )
+    with pytest.raises(RuntimeError, match="unfiltered 'all'"):
+        sector_runtime._remote("crossref", "oecd:OECD.SDD.TPS,DF,1|all|start=2021|end=2024", 5)
+    with pytest.raises(RuntimeError, match="no wider than four calendar years"):
+        sector_runtime._remote("crossref", "oecd:OECD.SDD.TPS,DF,1|AUS.BEL|start=2020|end=2025", 5)
+    with pytest.raises(RuntimeError, match="require four-digit"):
+        sector_runtime._remote("crossref", "oecd:OECD.SDD.TPS,DF,1|AUS.BEL|start=2020", 5)
+    with pytest.raises(RuntimeError, match="explicit identifier codes"):
+        sector_runtime._remote("crossref", "oecd:OECD.SDD.TPS,DF,1|AUS.*|start=2021|end=2024", 5)
