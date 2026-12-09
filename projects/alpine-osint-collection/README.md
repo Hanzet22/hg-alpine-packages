@@ -8,7 +8,7 @@ Alpine OSINT Collection (AOC) is a functional OSINT research suite for Alpine Li
 
 ## Ported catalog
 
-Catalog baseline **0.7.0** contains **160 entries** across six categories, including the retained upstream-derived set and a new curated public-data extension:
+Catalog baseline **0.7.0** contains **161 entries** across six categories, including the retained upstream-derived set and a new curated public-data extension:
 
 | Category | Entries |
 | --- | ---: |
@@ -18,7 +18,7 @@ Catalog baseline **0.7.0** contains **160 entries** across six categories, inclu
 | Open public datasets and research | 32 |
 | Environmental and scientific information | 62 |
 | Public-data visualization and web capture | 9 |
-| **Total** | **160** |
+| **Total** | **161** |
 
 The original 144 retained IDs remain unchanged; the NWS API and fourteen additional curated public-data entries are supplemental. Every record has been rewritten and classified by access mode, network requirement, authentication expectation, execution location, and current AOC integration status. The registry distinguishes provider-hosted web services and APIs from upstream CLI/libraries, browser extensions, desktop software, and local file-processing utilities. The catalog covers authorized web assets, public archives, user-provided media, environmental data, open research datasets, and visualization. The new curated extension adds earthquake event data, forest and protected-area datasets, country-level statistics, scholarly metadata, research repositories, and general-purpose map data. Provider services remain online sources; their APIs, credentials, quotas, terms, and availability are controlled by each provider.
 
@@ -26,7 +26,7 @@ The original 144 retained IDs remain unchanged; the NWS API and fourteen additio
 
 All **50 upstream top-level sectors** now have dedicated repository modules under `sectors/`. The public modules are in `sectors/public/`; seven high-risk taxonomy modules are retained in `sectors/restricted/` and excluded from Production by default. Every module has a `sector.json` contract and a sector-specific README, with shared ingestion and provider-manifest schemas under `sectors/_shared/`.
 
-The porting index is `data/sector-porting.json`. Official API, standard, format, library, and policy documentation for every top-level sector is indexed in `data/sector-documentation.json` (documentation references are not dataset licenses or executable adapters). The provider registry `data/provider-porting.json` now maps 75 source records across 43 public sectors: 74 executable adapter integrations and one reference-only source. The single reference-only record is defensive privacy education, not an executable adapter; no provider is Production-approved. It distinguishes module-level porting from source/provider imports, executable adapters, and Production approval. Sector-specific source references remain in `data/sector-references.json`; shared metadata standards and ingestion references are in `data/ingestion-standards.json`.
+The porting index is `data/sector-porting.json`. Official API, standard, format, library, and policy documentation for every top-level sector is indexed in `data/sector-documentation.json` (documentation references are not dataset licenses or executable adapters). The provider registry `data/provider-porting.json` now maps 76 source records across 43 public sectors: 75 executable adapter integrations and one reference-only source. The single reference-only record is defensive privacy education, not an executable adapter; no provider is Production-approved. It distinguishes module-level porting from source/provider imports, executable adapters, and Production approval. Sector-specific source references remain in `data/sector-references.json`; shared metadata standards and ingestion references are in `data/ingestion-standards.json`.
 
 The shared ingestion model uses W3C DCAT 3 for cross-catalog metadata, PROV-O for provenance, OpenAPI for API descriptions, DCAT-US for compatible government catalogs, and SPDX identifiers for license metadata where applicable. Domain-specific provider payloads remain intact rather than being flattened into one universal schema.
 
@@ -178,7 +178,7 @@ osint provider openaq locations --coordinates 3.75,101.25 --radius 10000 --limit
 osint provider openaq measurements 3917 --datetime-from 2026-01-01 --datetime-to 2026-01-31 --limit 1000
 ```
 
-Search uses deterministic relevance scoring over names, identifiers, categories, descriptions, and access metadata. Results sort by score and then name for stable output. JSON, CSV and readable TXT output can be written to stdout or a local file. Export supports the full catalog or one category. The source registry contains 75 records: 74 executable adapter integrations and one reference-only defensive privacy resource. WHO AFRO and USAspending are included as implemented, unvalidated adapters. The original provider modules remain available. The sector runtime additionally integrates SEC issuer metadata, CISA KEV, OSV, GitHub repositories, OpenAlex, Open Contracting, Data.gov CKAN, CoinGecko, Wayback CDX, GDELT, Openverse, FDIC, Open Food Facts, Google Fact Check, Bluesky, DeepL, Matrix public-room directory, email syntax parsing, Wikidata, OpenStreetMap Overpass, MusicBrainz, YouTube Data API, TMDB, Meta Ad Library and HUD USER Fair Market Rent. OpenAQ requests use the user's own `OPENAQ_API_KEY`; credentials are never stored in the catalog or printed. `osint catalog` remains local metadata search/export; `osint sector run` performs the selected public-source collection or local analysis. NOAA CDO still requires a user-supplied token; NWS is public and covers the United States. Implemented adapters are not Production-approved until separately reviewed; provider-specific quotas, terms and attribution remain applicable.
+Search uses deterministic relevance scoring over names, identifiers, categories, descriptions, and access metadata. Results sort by score and then name for stable output. JSON, CSV and readable TXT output can be written to stdout or a local file. Export supports the full catalog or one category. The source registry contains 76 records: 75 executable adapter integrations and one reference-only defensive privacy resource. WHO AFRO and USAspending are included as implemented, unvalidated adapters. The original provider modules remain available. The sector runtime additionally integrates SEC issuer metadata, CISA KEV, OSV, GitHub repositories, OpenAlex, Open Contracting, Data.gov CKAN, CoinGecko, Wayback CDX, GDELT, Openverse, FDIC, Open Food Facts, Google Fact Check, Bluesky, DeepL, Matrix public-room directory, email syntax parsing, Wikidata, OpenStreetMap Overpass, MusicBrainz, YouTube Data API, TMDB, Meta Ad Library and HUD USER Fair Market Rent. OpenAQ requests use the user's own `OPENAQ_API_KEY`; credentials are never stored in the catalog or printed. `osint catalog` remains local metadata search/export; `osint sector run` performs the selected public-source collection or local analysis. NOAA CDO still requires a user-supplied token; NWS is public and covers the United States. Implemented adapters are not Production-approved until separately reviewed; provider-specific quotas, terms and attribution remain applicable.
 
 ## Additional directory references and safety
 
@@ -235,7 +235,7 @@ Playwright browser audit: install the optional Playwright Python package and Chr
 Local Chrome DevTools Protocol: `cdp:inventory` or `cdp:protocol` queries only `AOC_CDP_URL` (default `http://127.0.0.1:9222`) for browser version/protocol metadata. It never enumerates tabs, opens debugger WebSockets, or reads page content/cookies/storage. Keep the unauthenticated endpoint bound to loopback.
 
 
-The current provider registry contains 75 source records: 74 executable adapter integrations and one reference-only defensive privacy education source (EFF Surveillance Self-Defense). None is Production-approved. The sector index maps every provider record to its sector and separates implemented adapters from reference-only references. Local Tika, n8n and CDP endpoints are loopback-only; DuckDB and PyArrow operate on local files; Playwright performs constrained static diagnostics only; QEMU/libvirt inventory is read-only.
+The current provider registry contains 76 source records: 75 executable adapter integrations and one reference-only defensive privacy education source (EFF Surveillance Self-Defense). None is Production-approved. The sector index maps every provider record to its sector and separates implemented adapters from reference-only references. Local Tika, n8n and CDP endpoints are loopback-only; DuckDB and PyArrow operate on local files; Playwright performs constrained static diagnostics only; QEMU/libvirt inventory is read-only.
 
 
 NASA EONET v3: `eonet:open`, `eonet:closed`, `eonet:all`, `eonet:category:wildfires`, `eonet:open|days=30`, `eonet:categories`, and `eonet:sources` query curated public natural-event metadata. Event geometry is source-reported and may be approximate or stale; this is not an emergency alert or authoritative boundary service.
@@ -268,6 +268,17 @@ osint sector run science macrostrat:defs:lithologies --limit 10
 The adapter limits column filters to age, interval, lithology and environment; it does not expose latitude/longitude lookup. Macrostrat data are CC-BY 4.0 and source references should be retained.
 
 
+
+## Bank of Canada economic and financial series
+
+The Bank of Canada Valet API is available for public economic and financial time-series observations:
+
+```sh
+osint sector run science 'boc:FXUSDCAD|since=2024-01-01|until=2024-12-31' --limit 100
+osint sector run science 'boc:FXUSDCAD,FXEURCAD|recent=30' --limit 30
+```
+
+The adapter requires 1-5 explicit series identifiers and either both ISO dates within a maximum five-year window or a recent-observation count from 1 to 1,000. Responses are capped by the shared 5 MiB limit and output record limit. No account, investor or person-level lookup is exposed. The Bank recommends caching, gradual request rates and back-off; its Terms of Use require attribution and prohibit circumventing request limits.
 
 ## OECD aggregate statistics
 
