@@ -621,7 +621,7 @@
       "sector_id": "bank-intelligence",
       "sector_name": "Bank Information Search",
       "review_class": "financial-and-privacy-review",
-      "state": "functional-runtime-wired",
+      "state": "reviewed-official-sources",
       "reference_ids": [
         "fdic-bankfind-api",
         "gleif-global-lei-index",
@@ -629,7 +629,7 @@
         "ecb-supervised-banks-list",
         "bis-sdmx-api"
       ],
-      "note": "FDIC BankFind is implemented for public institution-level datasets; GLEIF is a shared entity-identifier adapter. EBA, ECB and BIS are reference-only sources; validate licensing and dataset terms before use."
+      "note": "FDIC BankFind, ECB supervised-entities XLSX, and BIS SDMX aggregate-statistics adapters are implemented but unvalidated for production; GLEIF is a shared legal-entity identifier adapter. EBA Pillar 3 remains a public portal reference pending a stable documented programmatic interface. Verify licensing and dataset terms before redistribution."
     },
     {
       "sector_id": "brand-trademark",
