@@ -2745,6 +2745,22 @@
         "integration_status": "implemented",
         "adapter": "sector-runtime:commerce/prices"
       }
+    },
+    {
+      "id": "gleif-global-lei-index",
+      "name": "GLEIF Global Legal Entity Identifier Index API",
+      "category": "public-data",
+      "description": "Public legal-entity name search and exact LEI resolution with bounded pages. Returns minimized registered company metadata and registration status; name matches are candidates, LEI coverage is not universal, and ownership graph or private-person data are not exposed.",
+      "url": "https://www.gleif.org/en/lei-data/gleif-api",
+      "scope": "public-datasets",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-no-key",
+        "execution": "remote-provider",
+        "integration_status": "implemented",
+        "adapter": "provider:gleif"
+      }
     }
   ],
   "supplemental_sources": {
