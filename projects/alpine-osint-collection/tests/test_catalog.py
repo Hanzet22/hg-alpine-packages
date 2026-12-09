@@ -281,12 +281,12 @@ def test_sector_reference_index_covers_all_taxonomy_sectors():
 
     assert len(sector_ids) == 50
     assert set(indexed) == sector_ids
-    assert len(references) == 22
-    assert {"sec-edgar-public-api", "gleif-global-lei-index", "companies-house-api"} <= set(references)
+    assert len(references) == 26
+    assert {"sec-edgar-public-api", "gleif-global-lei-index", "companies-house-api", "fdic-bankfind-api", "eba-pillar-3-data-hub", "ecb-supervised-banks-list", "bis-sdmx-api"} <= set(references)
     assert all(item["url"].startswith("https://") and item["docs"].startswith("https://") for item in references.values())
     assert all(item["scope"] and item["authentication"] and item["license"] for item in references.values())
     assert all(set(item["reference_ids"]) <= set(references) for item in indexed.values())
-    assert all(item["state"] in {"reference-only", "no-reviewed-reference", "disabled"} for item in indexed.values())
+    assert all(item["state"] in {"reference-only", "no-reviewed-reference", "reviewed-official-sources", "disabled"} for item in indexed.values())
 
     disabled = {item["sector_id"] for item in index["sectors"] if item["state"] == "disabled"}
     policy_disabled = {item["id"] for item in taxonomy["sectors"] if item["default_state"] == "disabled"}
