@@ -724,3 +724,107 @@ def test_sec_company_facts_rejects_custom_taxonomy_and_invalid_cik(monkeypatch):
         sector_runtime._remote("sec", "facts:ABC:Revenues", 5)
     with pytest.raises(RuntimeError, match="concept"):
         sector_runtime._remote("sec", "facts:320193:Revenue-Other", 5)
+
+
+def test_fdic_bankfind_institution_search_uses_official_endpoint_and_minimizes_fields(monkeypatch):
+    from aoc.providers import fdic_bankfind
+
+    captured = {}
+    def fake(request, timeout):
+        captured["url"] = request.full_url
+        return FakeResponse({"meta": {"total": 1}, "data": [{"data": {
+            "NAME": "Example Bank", "CERT": 123, "ACTIVE": 1, "ASSET": 1000,
+            "ADDRESS": "DO NOT RETURN", "OFFICER": "DO NOT RETURN"
+        }}]})
+    monkeypatch.setattr(fdic_bankfind.urllib.request, "urlopen", fake)
+    source, result = fdic_bankfind.run("institutions:Example Bank|state=CA|active=true", 5)
+    params = urllib.parse.parse_qs(urllib.parse.urlsplit(captured["url"]).query)
+    assert urllib.parse.urlsplit(captured["url"]).path == "/banks/institutions"
+    assert params["search"] == ["NAME:Example Bank"]
+    assert params["filters"] == ["STALP:CA AND ACTIVE:1"]
+    assert params["limit"] == ["5"]
+    assert result["total_count"] == 1
+    assert result["records"][0] == {"NAME": "Example Bank", "CERT": 123, "ACTIVE": 1, "ASSET": 1000}
+    assert "ADDRESS" not in json.dumps(result)
+    assert "OFFICER" not in json.dumps(result)
+    assert source.startswith("https://api.fdic.gov/banks/institutions?")
+
+
+def test_fdic_bankfind_financials_are_bounded_and_allowlisted(monkeypatch):
+    from aoc.providers import fdic_bankfind
+
+    captured = {}
+    def fake(request, timeout):
+        captured["url"] = request.full_url
+        return FakeResponse({"meta": {"total": 171}, "data": [{"data": {
+            "CERT": 628, "NAME": "Example Bank", "REPDTE": "20260930",
+            "ASSET": 100000, "DEP": 70000, "ROA": 1.2, "ROE": 9.5,
+            "CUSTOMER_NAME": "DO NOT RETURN"
+        }}]})
+    monkeypatch.setattr(fdic_bankfind.urllib.request, "urlopen", fake)
+    source, result = fdic_bankfind.run("financials:628", 3)
+    params = urllib.parse.parse_qs(urllib.parse.urlsplit(captured["url"]).query)
+    assert urllib.parse.urlsplit(captured["url"]).path == "/banks/financials"
+    assert params["filters"] == ["CERT:628"]
+    assert params["limit"] == ["3"]
+    assert result["total_count"] == 171
+    assert result["records"][0]["REPDTE"] == "20260930"
+    assert "CUSTOMER_NAME" not in json.dumps(result)
+    assert "private transactions" in result["scope"]
+
+
+def test_fdic_bankfind_branch_lookup_omits_street_address(monkeypatch):
+    from aoc.providers import fdic_bankfind
+
+    def fake(request, timeout):
+        return FakeResponse({"data": [{"data": {
+            "CERT": 628, "NAME": "Example Bank", "OFFNAME": "Main Office",
+            "OFFNUM": 0, "CITY": "Columbus", "STALP": "OH", "ZIP": "43240",
+            "LATITUDE": 40.1, "LONGITUDE": -83.0, "ADDRESS": "PRIVATE STREET"
+        }}]})
+    monkeypatch.setattr(fdic_bankfind.urllib.request, "urlopen", fake)
+    _, result = fdic_bankfind.run("locations:628|state=OH", 2)
+    assert result["records"][0]["CITY"] == "Columbus"
+    assert result["records"][0]["LATITUDE"] == 40.1
+    assert "ADDRESS" not in json.dumps(result)
+
+
+def test_fdic_bankfind_failures_date_range_is_validated_and_encoded(monkeypatch):
+    from aoc.providers import fdic_bankfind
+
+    captured = {}
+    def fake(request, timeout):
+        captured["url"] = request.full_url
+        return FakeResponse({"data": []})
+    monkeypatch.setattr(fdic_bankfind.urllib.request, "urlopen", fake)
+    _, result = fdic_bankfind.run("failures:all|from=2023-01-01|to=2024-01-01|state=CA", 4)
+    params = urllib.parse.parse_qs(urllib.parse.urlsplit(captured["url"]).query)
+    assert params["filters"] == ["PSTALP:CA AND FAILDATE:[20230101 TO 20240101]"]
+    assert result["records"] == []
+
+
+def test_fdic_bankfind_rejects_invalid_queries_before_network(monkeypatch):
+    from aoc.providers import fdic_bankfind
+
+    monkeypatch.setattr(fdic_bankfind.urllib.request, "urlopen", lambda *_a, **_k: pytest.fail("invalid input must not call network"))
+    with pytest.raises(fdic_bankfind.ProviderError, match="certificate"):
+        fdic_bankfind.run("financials:0", 5)
+    with pytest.raises(fdic_bankfind.ProviderError, match="date filtering"):
+        fdic_bankfind.run("financials:628|from=2024-01-01", 5)
+    with pytest.raises(fdic_bankfind.ProviderError, match="earlier"):
+        fdic_bankfind.run("failures:all|from=2025-01-01|to=2024-01-01", 5)
+    with pytest.raises(fdic_bankfind.ProviderError, match="query subject"):
+        fdic_bankfind.run('institutions:Bank" OR ACTIVE:1', 5)
+
+
+def test_bank_intelligence_sector_routes_to_fdic_adapter(monkeypatch):
+    from aoc import sector_runtime
+    from aoc.providers import fdic_bankfind
+
+    monkeypatch.setattr(fdic_bankfind, "run", lambda query, limit: (
+        "https://api.fdic.gov/banks/institutions?limit=1", {"records": [{"CERT": 123}]}
+    ))
+    provider, source, records = sector_runtime._remote("fdic", "institutions:Example Bank", 1)
+    assert provider == "FDIC BankFind Suite API"
+    assert source.endswith("limit=1")
+    assert records["records"][0]["CERT"] == 123
