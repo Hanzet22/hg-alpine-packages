@@ -1820,7 +1820,14 @@
         "doc-brand-trademark-1",
         "doc-brand-trademark-wipo-api-catalog",
         "doc-brand-trademark-euipo-api",
-        "doc-brand-trademark-euipo-tmview"
+        "doc-brand-trademark-euipo-tmview",
+        "doc-brand-trademark-wipo-1",
+        "doc-brand-trademark-wipo-2",
+        "doc-brand-trademark-wipo-3",
+        "doc-brand-trademark-ip-australia-api",
+        "doc-brand-trademark-uspto-manual-search",
+        "doc-brand-trademark-cipo-gsm",
+        "doc-brand-trademark-jpo-api"
       ],
       "status": "documented"
     },

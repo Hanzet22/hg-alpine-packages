@@ -1539,7 +1539,8 @@
       "provider_ids": [
         "uspto-trademark-decisions",
         "wikidata-query-service",
-        "euipo-trademark-search-api"
+        "euipo-trademark-search-api",
+        "ip-australia-trademark-search-api"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },

@@ -725,16 +725,20 @@
       "sector_id": "brand-trademark",
       "sector_name": "Brand and Trademark Information",
       "review_class": "public-organization-data",
-      "state": "reference-only",
+      "state": "implemented-unvalidated",
       "reference_ids": [
         "spdx-spec",
         "wipo-global-brand-database",
         "wipo-ip-office-directory",
         "wipo-ip-api-catalog",
         "euipo-trademark-search-api",
-        "euipo-tmview-api-announcement"
+        "euipo-tmview-api-announcement",
+        "ip-australia-trademark-search-api",
+        "uspto-trademark-search-portal",
+        "cipo-trademark-goods-services-manual-api",
+        "jpo-trademark-information-apis"
       ],
-      "note": "WIPO manual browser workflow and office directory remain separate from implemented EUIPO eSearch Plus API; TMview API is a separate reference-only target."
+      "note": "WIPO Global Brand Database remains manual-only; EUIPO eSearch Plus and IP Australia have separate official search adapters marked implemented-unvalidated. TMview API, USPTO browser search, CIPO goods/services vocabulary and JPO known-application-number APIs remain reference-only and are not general national word-mark search connectors."
     },
     {
       "sector_id": "tender-shipment",
