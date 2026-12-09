@@ -1322,6 +1322,54 @@
       "license_note": "Crown copyright and Companies House data terms apply. Confirm whether Open Government Licence v3.0 applies to each dataset and observe exclusions before redistribution.",
       "safety_rationale": "Organization-level company-register data only. Search results are candidates, not identity proof. Personal data, officer lists, PSC records, registered addresses and free-text filing descriptions are omitted by design.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-bank-fdic-bankfind",
+      "sector_id": "bank-intelligence",
+      "source_name": "FDIC BankFind Suite API",
+      "url": "https://api.fdic.gov/banks/docs/",
+      "documentation_url": "https://api.fdic.gov/banks/docs/",
+      "scope": "Official API for public FDIC-insured institution records, quarterly financials, history, branches, Summary of Deposits and failure/assistance records.",
+      "access_expectation": "Public read API; current queries do not require a unique API key. Requests are bounded by the AOC adapter.",
+      "license_note": "Verify FDIC public data terms and dataset-specific notices before redistribution.",
+      "safety_rationale": "Institution-level and aggregate regulatory data only; no customer accounts, private transactions, employee profiling or personal financial data.",
+      "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-bank-eba-pillar3",
+      "sector_id": "bank-intelligence",
+      "source_name": "European Banking Authority Pillar 3 Data Hub",
+      "url": "https://www.eba.europa.eu/risk-and-data-analysis/pillar-3-data-hub",
+      "documentation_url": "https://www.eba.europa.eu/risk-and-data-analysis/pillar-3-data-hub",
+      "scope": "Public prudential Pillar 3 disclosures for covered EEA institutions, including regulatory capital and risk disclosures.",
+      "access_expectation": "Public portal; data downloads and publication coverage depend on institution and disclosure period.",
+      "license_note": "Review EBA portal terms and the reuse conditions for each disclosure.",
+      "safety_rationale": "Public institution-level regulatory disclosures only; no depositor or customer records.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-bank-ecb-supervised-list",
+      "sector_id": "bank-intelligence",
+      "source_name": "ECB List of Supervised Banks",
+      "url": "https://www.bankingsupervision.europa.eu/framework/supervised-banks/html/index.en.html",
+      "documentation_url": "https://www.bankingsupervision.europa.eu/framework/supervised-banks/html/index.en.html",
+      "scope": "Official list of significant and less significant institutions under European banking supervision.",
+      "access_expectation": "Public web access; list is updated periodically and reflects a stated cut-off date.",
+      "license_note": "Review ECB copyright and reuse notices before redistribution.",
+      "safety_rationale": "Public institutional regulatory status only.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-bank-bis-sdmx",
+      "sector_id": "bank-intelligence",
+      "source_name": "BIS Statistics SDMX API",
+      "url": "https://stats.bis.org/api-doc/v2/",
+      "documentation_url": "https://stats.bis.org/api-doc/v2/",
+      "scope": "Programmatic access to aggregate international banking and financial statistics, including locational and consolidated banking statistics.",
+      "access_expectation": "Public SDMX API; dataset coverage and release frequency vary by dataflow.",
+      "license_note": "Review BIS terms and dataset metadata before redistribution.",
+      "safety_rationale": "Aggregate statistical data only; no customer, account, or individual banking lookup.",
+      "status": "documentation-only"
     }
   ],
   "sector_coverage": [
