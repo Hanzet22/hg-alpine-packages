@@ -281,7 +281,7 @@ def test_sector_reference_index_covers_all_taxonomy_sectors():
 
     assert len(sector_ids) == 50
     assert set(indexed) == sector_ids
-    assert len(references) == 19
+    assert len(references) == 20
     assert all(item["url"].startswith("https://") and item["docs"].startswith("https://") for item in references.values())
     assert all(item["scope"] and item["authentication"] and item["license"] for item in references.values())
     assert all(set(item["reference_ids"]) <= set(references) for item in indexed.values())
