@@ -270,6 +270,16 @@ def main() -> int:
                             help="Comma-separated daily variables")
     historical.add_argument("--timezone", default="UTC", help="IANA timezone (default: UTC)")
 
+    gleif = provider_sub.add_parser("gleif", help="GLEIF public Legal Entity Identifier registry API")
+    gleif_sub = gleif.add_subparsers(dest="provider_command", required=True)
+    gleif_search = gleif_sub.add_parser("search", help="Search public legal entities by registered name")
+    gleif_search.add_argument("name", help="Registered legal entity name")
+    gleif_search.add_argument("--country", help="Optional two-letter legal-address country code")
+    gleif_search.add_argument("--limit", type=int, default=20, help="Results per page (1-50)")
+    gleif_search.add_argument("--page", type=int, default=1, help="One-based page (1-100)")
+    gleif_entity = gleif_sub.add_parser("entity", help="Resolve one exact 20-character LEI")
+    gleif_entity.add_argument("lei", help="20-character Legal Entity Identifier")
+
     world_bank = provider_sub.add_parser("world-bank", help="World Bank public country indicators API v2")
     world_bank_sub = world_bank.add_subparsers(dest="provider_command", required=True)
     indicator = world_bank_sub.add_parser("indicator", help="Fetch one indicator for one ISO-3 country code")
@@ -360,6 +370,12 @@ def main() -> int:
                 daily=args.daily,
                 timezone=args.timezone,
             )
+        if args.provider_name == "gleif":
+            from aoc.providers import gleif
+            if args.provider_command == "search":
+                return gleif.print_result(gleif.search_entities, args.name, country=args.country, limit=args.limit, page=args.page)
+            if args.provider_command == "entity":
+                return gleif.print_result(gleif.get_entity, args.lei)
         if args.provider_name == "world-bank" and args.provider_command == "indicator":
             from aoc.providers import world_bank
             return world_bank.print_result(
