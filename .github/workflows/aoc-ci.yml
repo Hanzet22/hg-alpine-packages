@@ -121,7 +121,7 @@ jobs:
           user = "Review this commit diff.\n\n" + diff
           if endpoint.rstrip("/").endswith("/chat/completions"):
               body = {"model": model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-                      "temperature": 0.1, "max_tokens": 1800}
+                      "temperature": 0.1, "max_tokens": 1800, "stream": False}
           else:
               body = {"model": model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
                       "temperature": 0.1, "max_tokens": 1800}
@@ -164,8 +164,13 @@ jobs:
           if not isinstance(text, str) or not text.strip():
               message = payload.get("message", {})
               message_keys = sorted(message.keys()) if isinstance(message, dict) else []
-              raise SystemExit("Cohere endpoint returned no readable analysis text; response keys="
-                               + ",".join(sorted(payload.keys())) + "; message keys=" + ",".join(message_keys))
+              content = message.get("content") if isinstance(message, dict) else None
+              content_shape = type(content).__name__
+              content_preview = repr(content)[:600]
+              raise SystemExit("Cohere endpoint returned no readable analysis text; finish_reason="
+                               + str(payload.get("finish_reason")) + "; response keys="
+                               + ",".join(sorted(payload.keys())) + "; message keys=" + ",".join(message_keys)
+                               + "; content type=" + content_shape + "; content preview=" + content_preview)
           report = "## Cohere AI Code Analysis\n\n**Model:** " + model + "\n\n" + text.strip() + ("\n\n_Diff was truncated before analysis._" if truncated else "") + "\n"
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
               summary.write(report)
