@@ -1226,6 +1226,30 @@
       "license_note": "MET Norway data are distributed under NLOD 2.0 and CC BY 4.0 as applicable; follow API terms and retain attribution.",
       "safety_rationale": "Weather-station observations only; station, element and time selectors are explicit and bounded, and no personal or private data routes are exposed.",
       "status": "executable-provider-adapter"
+    },
+    {
+      "id": "doc-science-nasa-power",
+      "sector_id": "science",
+      "source_name": "NASA POWER Daily Point API",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point",
+      "documentation_url": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+      "scope": "Daily solar and meteorological time series for one explicitly selected coarse coordinate pair, up to five parameters and a maximum 31-day period.",
+      "access_expectation": "Public HTTPS API; no API key. Daily JSON format; NASA warns against excessive synchronous requests and global-grid harvesting.",
+      "license_note": "Retain NASA POWER attribution and follow data-community and NASA data-use guidance.",
+      "safety_rationale": "One coarse point only; coordinates are limited to two decimal places, parameters and time range are explicit, and regional/global bulk harvesting is not implemented.",
+      "status": "executable-provider-adapter"
+    },
+    {
+      "id": "doc-science-ons-beta",
+      "sector_id": "science",
+      "source_name": "Office for National Statistics Beta API",
+      "url": "https://api.beta.ons.gov.uk/v1",
+      "documentation_url": "https://developer.ons.gov.uk/",
+      "scope": "Read-only published dataset catalogue and dataset-level metadata; adapter excludes contact fields and observation-level records.",
+      "access_expectation": "Public HTTPS API; no API key. Beta API may change. Catalogue requests are limited to 50 items and offset to 0-10000.",
+      "license_note": "ONS content is generally published under the Open Government Licence v3.0 except where otherwise stated; check dataset-specific notices.",
+      "safety_rationale": "Only dataset discovery and metadata fields are exposed. Contact details and person-level observation records are explicitly omitted.",
+      "status": "executable-provider-adapter"
     }
   ],
   "sector_coverage": [
@@ -1378,7 +1402,9 @@
         "doc-science-macrostrat",
         "doc-science-oecd",
         "doc-science-bank-of-canada",
-        "doc-science-met-norway-frost"
+        "doc-science-met-norway-frost",
+        "doc-science-nasa-power",
+        "doc-science-ons-beta"
       ],
       "status": "documented"
     },
