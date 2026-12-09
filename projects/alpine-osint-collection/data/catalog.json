@@ -2694,6 +2694,40 @@
         "integration_status": "implemented",
         "adapter": "python/aoc/sector_runtime.py"
       }
+    },
+    {
+      "id": "loc-gov-json-api",
+      "name": "Library of Congress loc.gov JSON API",
+      "category": "archives",
+      "description": "Search public Library of Congress collection metadata with a maximum of 25 results per request. Item-level rights must be checked before reusing digitized media.",
+      "url": "https://www.loc.gov/apis/json-and-yaml/",
+      "scope": "public-web-content",
+      "upstream_section": "Archives",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-no-key",
+        "execution": "remote-provider",
+        "integration_status": "implemented",
+        "adapter": "wayback-cdx.loc:SEARCH_TERMS"
+      }
+    },
+    {
+      "id": "tvmaze-public-api",
+      "name": "TVmaze Public TV Metadata API",
+      "category": "media",
+      "description": "Read-only search of public television show metadata, capped at 10 results. No video, stream, or image files are downloaded.",
+      "url": "https://www.tvmaze.com/api",
+      "scope": "public-web-content",
+      "upstream_section": "TV/Radio",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-no-key",
+        "execution": "remote-provider",
+        "integration_status": "implemented",
+        "adapter": "radio-browser.tvmaze:SHOW_NAME"
+      }
     }
   ],
   "supplemental_sources": {
@@ -2764,7 +2798,7 @@
   "rewrite_metadata": {
     "reviewed_on": "2026-12-08",
     "rewritten_entry_count": 144,
-    "added_entries": 6,
+    "added_entries": 8,
     "removed_entries": 0,
     "method": "Per-entry description rewrite plus explicit access and integration metadata; provider/API requirements are identified only where supported by source documentation. Two bounded read-only public-data adapters were added for USGS earthquake events and World Bank country indicators. A bounded read-only Open-Meteo historical weather adapter was added with attribution metadata and a 31-day request window. Five supplemental entries were subsequently added, including the NASA POWER and ONS bounded public-data adapters; the original 144 upstream entries remain rewritten and no upstream entries were removed. One additional bounded Open-Meteo Air Quality adapter was added for hourly pollutant forecasts, with coarse coordinates, a five-day cap and CAMS attribution.",
     "research_sources": [
