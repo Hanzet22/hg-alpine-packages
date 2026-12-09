@@ -1257,6 +1257,36 @@
       "license": "Open-Meteo API data CC BY 4.0; attribute Open-Meteo and CAMS providers and check dataset-specific notices.",
       "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "loc-gov-json-api",
+      "name": "Library of Congress loc.gov JSON API",
+      "sector_ids": [
+        "archives"
+      ],
+      "kind": "public-archive-catalog-metadata",
+      "base_url": "https://www.loc.gov/search/",
+      "docs": "https://www.loc.gov/apis/json-and-yaml/",
+      "scope": "Read-only search of public Library of Congress collection metadata for books, photographs, maps, manuscripts, recordings and digitized archival items. Results are capped at 25 per request; item rights must be reviewed before reuse.",
+      "authentication": "Public API; no API key; rate limit 20 requests per minute and HTTP 429/CAPTCHA backoff applies.",
+      "license": "API access does not grant media reuse rights; review item-level rights statements and attribution before reuse.",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "tvmaze-public-api",
+      "name": "TVmaze Public TV Metadata API",
+      "sector_ids": [
+        "tv-radio"
+      ],
+      "kind": "public-television-catalog-metadata",
+      "base_url": "https://api.tvmaze.com/search/shows",
+      "docs": "https://www.tvmaze.com/api",
+      "scope": "Read-only public television show metadata search; results are limited to 10 and exclude image/media downloads.",
+      "authentication": "Public API; no key; at least 20 calls per 10 seconds per IP; handle HTTP 429 with backoff.",
+      "license": "CC BY-SA; attribute TVmaze and comply with ShareAlike terms.",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1629,10 +1659,10 @@
     }
   ],
   "totals": {
-    "provider_records": 80,
-    "executable_integrations": 79,
+    "provider_records": 82,
+    "executable_integrations": 81,
     "reference_only": 1,
     "production_approved": 0,
-    "provider_source_records": 80
+    "provider_source_records": 82
   }
 }
