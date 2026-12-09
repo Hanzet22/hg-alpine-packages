@@ -9,12 +9,12 @@
     "public_modules": 43,
     "restricted_modules": 7,
     "ported_modules": 50,
-    "provider_adapters_existing": 83,
+    "provider_adapters_existing": 85,
     "documented_sectors": 50,
     "documentation_references": 114,
-    "provider_source_records": 84,
+    "provider_source_records": 86,
     "sectors_with_provider_records": 43,
-    "existing_adapters": 143,
+    "existing_adapters": 145,
     "reference_only_providers": 1,
     "production_approved_providers": 0
   },
@@ -1191,10 +1191,12 @@
         "bis-sdmx-api"
       ],
       "existing_adapters": [
+        "bis-sdmx",
+        "ecb-supervised-entities",
         "fdic-bankfind",
         "gleif-api"
       ],
-      "next_stage": "provider-depth-and-runtime-validation",
+      "next_stage": "runtime-adapters-implemented-unvalidated",
       "documentation_reference_ids": [
         "doc-bank-intelligence-1",
         "doc-bank-fdic-bankfind",
@@ -1204,6 +1206,8 @@
       ],
       "documentation_state": "documented",
       "provider_ids": [
+        "bis-sdmx",
+        "ecb-supervised-entities",
         "fdic-bankfind",
         "gleif-api"
       ],
