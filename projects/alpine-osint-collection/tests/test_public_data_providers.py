@@ -409,3 +409,37 @@ def test_ons_rejects_invalid_dataset_selectors_before_network(monkeypatch):
         sector_runtime._remote("crossref", "ons:dataset:../private", 5)
     with pytest.raises(RuntimeError, match="offset must be"):
         sector_runtime._remote("crossref", "ons:datasets|offset=10001", 5)
+
+
+def test_open_meteo_air_quality_is_bounded_and_attributed(monkeypatch):
+    from aoc import sector_runtime
+    captured = {}
+    def fake_json(url, **kwargs):
+        captured["url"] = url
+        return {
+            "latitude": -6.2, "longitude": 106.8, "timezone": "UTC",
+            "hourly": {"time": ["2026-12-01T00:00", "2026-12-01T01:00"], "pm2_5": [12.0, 13.0], "pm10": [20.0, 21.0]},
+            "hourly_units": {"pm2_5": "μg/m³", "pm10": "μg/m³"},
+        }
+    monkeypatch.setattr(sector_runtime, "_json", fake_json)
+    provider, url, result = sector_runtime._remote(
+        "crossref", "open-meteo-air:-6.2,106.8|variables=pm2_5,pm10|days=2", 10
+    )
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+    assert provider == "Open-Meteo Air Quality API (CAMS)"
+    assert query["hourly"] == ["pm2_5,pm10"]
+    assert query["forecast_days"] == ["2"]
+    assert result["response"]["hourly"]["pm2_5"] == [12.0, 13.0]
+    assert "CAMS" in result["attribution"]
+    assert result["limits"]["coordinates_decimal_places"] == 2
+
+
+def test_open_meteo_air_quality_rejects_unbounded_selectors_before_network(monkeypatch):
+    from aoc import sector_runtime
+    monkeypatch.setattr(sector_runtime, "_json", lambda *_a, **_k: pytest.fail("invalid selector must not call network"))
+    with pytest.raises(RuntimeError, match="two decimal places"):
+        sector_runtime._remote("crossref", "open-meteo-air:-6.2001,106.8|variables=pm2_5", 5)
+    with pytest.raises(RuntimeError, match="1-5 unique"):
+        sector_runtime._remote("crossref", "open-meteo-air:-6.2,106.8|variables=pm2_5,pm10,ozone,dust,carbon_monoxide,carbon_dioxide", 5)
+    with pytest.raises(RuntimeError, match="between 1 and 5"):
+        sector_runtime._remote("crossref", "open-meteo-air:-6.2,106.8|variables=pm2_5|days=7", 5)
