@@ -1196,7 +1196,11 @@
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
-        "doc-bank-intelligence-1"
+        "doc-bank-intelligence-1",
+        "doc-bank-fdic-bankfind",
+        "doc-bank-eba-pillar3",
+        "doc-bank-ecb-supervised-list",
+        "doc-bank-bis-sdmx"
       ],
       "documentation_state": "documented",
       "provider_ids": [
