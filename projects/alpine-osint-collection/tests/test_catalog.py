@@ -34,7 +34,7 @@ def test_catalog_schema_and_provenance():
 
 def test_full_safe_port_has_broad_catalog_coverage():
     data = load_catalog()
-    assert len(data["entries"]) == 165
+    assert len(data["entries"]) == 167
     assert {item["id"] for item in data["categories"]} >= {
         "authorized-assets", "archives", "media", "public-data",
         "environment", "visualization",
@@ -183,12 +183,12 @@ def test_supplemental_public_data_sources_are_present():
 
 def test_rewrite_preserves_exact_entry_set_and_online_capabilities():
     data = load_catalog()
-    assert len(data["entries"]) == 164
-    assert len({entry["id"] for entry in data["entries"]}) == 165
+    assert len(data["entries"]) == 167
+    assert len({entry["id"] for entry in data["entries"]}) == 167
     assert any(entry["access"]["network"] for entry in data["entries"])
     assert any(not entry["access"]["network"] for entry in data["entries"])
     assert data["rewrite_metadata"]["rewritten_entry_count"] == 144
-    assert data["rewrite_metadata"]["added_entries"] == 5
+    assert data["rewrite_metadata"]["added_entries"] == 8
     assert data["rewrite_metadata"]["removed_entries"] == 0
 
 
@@ -210,6 +210,8 @@ def test_new_provider_adapters_are_registered():
     assert entries["nasa-power-daily-api"]["access"]["adapter"] == "python/aoc/sector_runtime.py"
     assert entries["ons-beta-statistics-api"]["access"]["adapter"] == "python/aoc/sector_runtime.py"
     assert entries["open-meteo-air-quality"]["access"]["adapter"] == "python/aoc/sector_runtime.py"
+    assert entries["loc-gov-json-api"]["access"]["adapter"] == "wayback-cdx.loc:SEARCH_TERMS"
+    assert entries["tvmaze-public-api"]["access"]["adapter"] == "radio-browser.tvmaze:SHOW_NAME"
 
 
 def test_upstream_directory_references_are_safety_scoped():
