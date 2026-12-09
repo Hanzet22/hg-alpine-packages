@@ -123,6 +123,22 @@
       "production_status": "not-assessed"
     },
     {
+      "id": "gleif-api",
+      "name": "GLEIF Global LEI Index API",
+      "sector_ids": [
+        "company-intelligence",
+        "bank-intelligence"
+      ],
+      "kind": "legal-entity-registry",
+      "base_url": "https://api.gleif.org/api/v1",
+      "docs": "https://www.gleif.org/en/lei-data/gleif-api",
+      "scope": "Public legal-entity identifiers, registered legal names, jurisdiction, legal-address country and LEI registration status. AOC does not expose personal contact data or ownership graph enumeration.",
+      "authentication": "Public; no API key; 60 requests per minute per user",
+      "license": "GLEIF LEI Data Terms of Use apply; no charge for use; retain source and verify record freshness",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
+    },
+    {
       "id": "census-api",
       "name": "U.S. Census Bureau API",
       "sector_ids": [
