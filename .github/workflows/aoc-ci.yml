@@ -125,7 +125,8 @@ jobs:
                       "temperature": 0.1, "max_tokens": 16384, "stream": False}
           else:
               body = {"model": model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-                      "temperature": 0.1, "max_tokens": 16384}
+                      "temperature": 0.1, "max_tokens": 16384,
+                      "thinking": {"token_budget": 8192}}
           request = urllib.request.Request(endpoint, data=json.dumps(body).encode(),
               headers={"Authorization": "Bearer " + key, "Content-Type": "application/json", "Accept": "application/json"},
               method="POST")
