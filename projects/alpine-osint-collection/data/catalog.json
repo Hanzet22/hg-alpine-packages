@@ -2643,6 +2643,40 @@
         "integration_status": "implemented",
         "adapter": "python/aoc/sector_runtime.py"
       }
+    },
+    {
+      "id": "nasa-power-daily-api",
+      "name": "NASA POWER Daily Point API",
+      "category": "environment",
+      "description": "Read-only daily solar and meteorological point data using one coarse coordinate pair, 1-5 explicit parameters and a maximum 31-day period. Regional/global bulk harvesting is not exposed.",
+      "url": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+      "scope": "public-datasets",
+      "upstream_section": "Supplemental official environmental and climate data portals",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-no-key",
+        "execution": "remote-provider",
+        "integration_status": "implemented",
+        "adapter": "python/aoc/sector_runtime.py"
+      }
+    },
+    {
+      "id": "ons-beta-statistics-api",
+      "name": "Office for National Statistics Beta API",
+      "category": "public-data",
+      "description": "Read-only published dataset catalogue and dataset-level metadata. The adapter omits contact details and observation-level personal data; the upstream API is beta.",
+      "url": "https://developer.ons.gov.uk/",
+      "scope": "public-datasets",
+      "upstream_section": "Supplemental official statistical data portals",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-no-key",
+        "execution": "remote-provider",
+        "integration_status": "implemented",
+        "adapter": "python/aoc/sector_runtime.py"
+      }
     }
   ],
   "supplemental_sources": {
@@ -2679,9 +2713,11 @@
       "https://www.oecd.org/en/data/insights/data-explainers/2024/11/Api-best-practices-and-recommendations.html",
       "https://www.oecd.org/en/data/insights/data-explainers/2024/09/OECD-DE-FAQ.html",
       "https://www.bankofcanada.ca/valet/static/swagger/api-en.yml",
-      "https://frost.met.no/reference"
+      "https://frost.met.no/reference",
+      "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+      "https://developer.ons.gov.uk/"
     ],
-    "entry_count": 22,
+    "entry_count": 24,
     "directory_references": [
       {
         "name": "Cyber Detective OSINT tools collection",
