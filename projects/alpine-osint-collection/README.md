@@ -8,7 +8,7 @@ Alpine OSINT Collection (AOC) is a functional OSINT research suite for Alpine Li
 
 ## Ported catalog
 
-Catalog baseline **0.7.0** contains **161 entries** across six categories, including the retained upstream-derived set and a new curated public-data extension:
+Catalog baseline **0.7.0** contains **164 entries** across six categories, including the retained upstream-derived set and a new curated public-data extension:
 
 | Category | Entries |
 | --- | ---: |
@@ -20,13 +20,13 @@ Catalog baseline **0.7.0** contains **161 entries** across six categories, inclu
 | Public-data visualization and web capture | 9 |
 | **Total** | **161** |
 
-The original 144 retained IDs remain unchanged; the NWS API and fourteen additional curated public-data entries are supplemental. Every record has been rewritten and classified by access mode, network requirement, authentication expectation, execution location, and current AOC integration status. The registry distinguishes provider-hosted web services and APIs from upstream CLI/libraries, browser extensions, desktop software, and local file-processing utilities. The catalog covers authorized web assets, public archives, user-provided media, environmental data, open research datasets, and visualization. The new curated extension adds earthquake event data, forest and protected-area datasets, country-level statistics, scholarly metadata, research repositories, and general-purpose map data. Provider services remain online sources; their APIs, credentials, quotas, terms, and availability are controlled by each provider.
+The original 144 retained IDs remain unchanged; the NWS API and the curated public-data extension are supplemental. Every record has been rewritten and classified by access mode, network requirement, authentication expectation, execution location, and current AOC integration status. The registry distinguishes provider-hosted web services and APIs from upstream CLI/libraries, browser extensions, desktop software, and local file-processing utilities. The catalog covers authorized web assets, public archives, user-provided media, environmental data, open research datasets, and visualization. The new curated extension adds earthquake event data, forest and protected-area datasets, country-level statistics, scholarly metadata, research repositories, and general-purpose map data. Provider services remain online sources; their APIs, credentials, quotas, terms, and availability are controlled by each provider.
 
 ## Full-sector porting
 
 All **50 upstream top-level sectors** now have dedicated repository modules under `sectors/`. The public modules are in `sectors/public/`; seven high-risk taxonomy modules are retained in `sectors/restricted/` and excluded from Production by default. Every module has a `sector.json` contract and a sector-specific README, with shared ingestion and provider-manifest schemas under `sectors/_shared/`.
 
-The porting index is `data/sector-porting.json`. Official API, standard, format, library, and policy documentation for every top-level sector is indexed in `data/sector-documentation.json` (documentation references are not dataset licenses or executable adapters). The provider registry `data/provider-porting.json` now maps 77 source records across 43 public sectors: 76 executable adapter integrations and one reference-only source. The single reference-only record is defensive privacy education, not an executable adapter; no provider is Production-approved. It distinguishes module-level porting from source/provider imports, executable adapters, and Production approval. Sector-specific source references remain in `data/sector-references.json`; shared metadata standards and ingestion references are in `data/ingestion-standards.json`.
+The porting index is `data/sector-porting.json`. Official API, standard, format, library, and policy documentation for every top-level sector is indexed in `data/sector-documentation.json` (documentation references are not dataset licenses or executable adapters). The provider registry `data/provider-porting.json` now maps 79 source records across 43 public sectors: 78 executable adapter integrations and one reference-only source. The single reference-only record is defensive privacy education, not an executable adapter; no provider is Production-approved. It distinguishes module-level porting from source/provider imports, executable adapters, and Production approval. Sector-specific source references remain in `data/sector-references.json`; shared metadata standards and ingestion references are in `data/ingestion-standards.json`.
 
 The shared ingestion model uses W3C DCAT 3 for cross-catalog metadata, PROV-O for provenance, OpenAPI for API descriptions, DCAT-US for compatible government catalogs, and SPDX identifiers for license metadata where applicable. Domain-specific provider payloads remain intact rather than being flattened into one universal schema.
 
@@ -269,7 +269,7 @@ The adapter limits column filters to age, interval, lithology and environment; i
 
 
 
-## MET Norway Frost historical weather observations
+## NASA POWER daily solar and meteorological data\n\nUse `osint sector run science 'nasa-power:-6.2,106.8|parameters=T2M,PRECTOTCORR|start=20240101|end=20240131|community=SB' --limit 31` for one coarse coordinate pair. The adapter requires 1-5 explicit parameter IDs, coordinates rounded to at most two decimal places and a maximum 31-day daily interval. It does not expose regional/global bulk harvesting. Follow NASA POWER attribution and avoid excessive repeated requests.\n\n## ONS public dataset catalogue\n\nUse `osint sector run science 'ons:datasets|type=static|offset=0' --limit 20` to list public datasets or `osint sector run science ons:dataset:cpih01 --limit 1` for dataset metadata. The adapter deliberately omits contact details and observation-level personal data. The ONS API is beta and may change; check dataset-specific Open Government Licence notices.\n\n## MET Norway Frost historical weather observations
 
 Frost provides public historical weather and climate station observations. Set the user-owned client ID in `AOC_FROST_CLIENT_ID`; the client secret is not used:
 
