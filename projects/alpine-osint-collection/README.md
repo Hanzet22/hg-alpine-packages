@@ -8,25 +8,25 @@ Alpine OSINT Collection (AOC) is a functional OSINT research suite for Alpine Li
 
 ## Ported catalog
 
-Catalog baseline **0.7.0** contains **159 entries** across six categories, including the retained upstream-derived set and a new curated public-data extension:
+Catalog baseline **0.7.0** contains **160 entries** across six categories, including the retained upstream-derived set and a new curated public-data extension:
 
 | Category | Entries |
 | --- | ---: |
 | Authorized domain and web assets | 2 |
 | Public web archives | 34 |
 | User-provided media and content analysis | 21 |
-| Open public datasets and research | 31 |
+| Open public datasets and research | 32 |
 | Environmental and scientific information | 62 |
 | Public-data visualization and web capture | 9 |
-| **Total** | **159** |
+| **Total** | **160** |
 
-The original 144 retained IDs remain unchanged; the NWS API and thirteen additional curated public-data entries are supplemental. Every record has been rewritten and classified by access mode, network requirement, authentication expectation, execution location, and current AOC integration status. The registry distinguishes provider-hosted web services and APIs from upstream CLI/libraries, browser extensions, desktop software, and local file-processing utilities. The catalog covers authorized web assets, public archives, user-provided media, environmental data, open research datasets, and visualization. The new curated extension adds earthquake event data, forest and protected-area datasets, country-level statistics, scholarly metadata, research repositories, and general-purpose map data. Provider services remain online sources; their APIs, credentials, quotas, terms, and availability are controlled by each provider.
+The original 144 retained IDs remain unchanged; the NWS API and fourteen additional curated public-data entries are supplemental. Every record has been rewritten and classified by access mode, network requirement, authentication expectation, execution location, and current AOC integration status. The registry distinguishes provider-hosted web services and APIs from upstream CLI/libraries, browser extensions, desktop software, and local file-processing utilities. The catalog covers authorized web assets, public archives, user-provided media, environmental data, open research datasets, and visualization. The new curated extension adds earthquake event data, forest and protected-area datasets, country-level statistics, scholarly metadata, research repositories, and general-purpose map data. Provider services remain online sources; their APIs, credentials, quotas, terms, and availability are controlled by each provider.
 
 ## Full-sector porting
 
 All **50 upstream top-level sectors** now have dedicated repository modules under `sectors/`. The public modules are in `sectors/public/`; seven high-risk taxonomy modules are retained in `sectors/restricted/` and excluded from Production by default. Every module has a `sector.json` contract and a sector-specific README, with shared ingestion and provider-manifest schemas under `sectors/_shared/`.
 
-The porting index is `data/sector-porting.json`. Official API, standard, format, library, and policy documentation for every top-level sector is indexed in `data/sector-documentation.json` (documentation references are not dataset licenses or executable adapters). The provider registry `data/provider-porting.json` now maps 74 source records across 43 public sectors: 73 executable adapter integrations and one reference-only source. The single reference-only record is defensive privacy education, not an executable adapter; no provider is Production-approved. It distinguishes module-level porting from source/provider imports, executable adapters, and Production approval. Sector-specific source references remain in `data/sector-references.json`; shared metadata standards and ingestion references are in `data/ingestion-standards.json`.
+The porting index is `data/sector-porting.json`. Official API, standard, format, library, and policy documentation for every top-level sector is indexed in `data/sector-documentation.json` (documentation references are not dataset licenses or executable adapters). The provider registry `data/provider-porting.json` now maps 73 source records across 43 public sectors: 72 executable adapter integrations and one reference-only source. The single reference-only record is defensive privacy education, not an executable adapter; no provider is Production-approved. It distinguishes module-level porting from source/provider imports, executable adapters, and Production approval. Sector-specific source references remain in `data/sector-references.json`; shared metadata standards and ingestion references are in `data/ingestion-standards.json`.
 
 The shared ingestion model uses W3C DCAT 3 for cross-catalog metadata, PROV-O for provenance, OpenAPI for API descriptions, DCAT-US for compatible government catalogs, and SPDX identifiers for license metadata where applicable. Domain-specific provider payloads remain intact rather than being flattened into one universal schema.
 
@@ -116,7 +116,7 @@ osint sector run advertising-intelligence "public health campaign" --limit 10
 osint sector run visualization ./public-dataset.csv
 ```
 
-The runtime includes WHO AFRO Regional Data Hub aggregate public-health indicators, USAspending.gov federal award metadata, Eurostat aggregate statistics, Macrostrat geological references, GDELT, Common Crawl CDX index search, Transitland public GTFS/GTFS-Realtime/GBFS feed-catalog discovery, Crossref bibliographic search and DOI lookup, OpenAlex scholarly search, Data.gov and Humanitarian Data Exchange CKAN catalog search, OCP Data Registry publication discovery and bounded OCDS release retrieval, Bluesky public search, Matrix public-room directory, GitHub repository search, Openverse, Internet Archive, CISA KEV, OSV, SEC issuer metadata, FDIC, Open Food Facts, CoinGecko, Wikidata, OpenStreetMap Overpass and local file/text/CSV processing. The deeper sector collectors now include USPTO Trademark Decisions and Proceedings (not a general trademark application search), TMDB country-specific watch-provider availability with required JustWatch attribution, Radio Browser station metadata, RDAP plus DNS-over-HTTPS for one public domain/IP, and U.S. Census ACS county-level housing estimates alongside HUD Fair Market Rent. Optional translation requires a user-supplied DeepL key; optional claim review requires a Google Fact Check API key.
+The runtime includes WHO AFRO Regional Data Hub aggregate public-health indicators, USAspending.gov federal award metadata, Eurostat aggregate statistics, OECD SDMX aggregate statistics, Macrostrat geological references, GDELT, Common Crawl CDX index search, Transitland public GTFS/GTFS-Realtime/GBFS feed-catalog discovery, Crossref bibliographic search and DOI lookup, OpenAlex scholarly search, Data.gov and Humanitarian Data Exchange CKAN catalog search, OCP Data Registry publication discovery and bounded OCDS release retrieval, Bluesky public search, Matrix public-room directory, GitHub repository search, Openverse, Internet Archive, CISA KEV, OSV, SEC issuer metadata, FDIC, Open Food Facts, CoinGecko, Wikidata, OpenStreetMap Overpass and local file/text/CSV processing. The deeper sector collectors now include USPTO Trademark Decisions and Proceedings (not a general trademark application search), TMDB country-specific watch-provider availability with required JustWatch attribution, Radio Browser station metadata, RDAP plus DNS-over-HTTPS for one public domain/IP, and U.S. Census ACS county-level housing estimates alongside HUD Fair Market Rent. Optional translation requires a user-supplied DeepL key; optional claim review requires a Google Fact Check API key.
 
 Restricted sectors are executable local privacy/defensive utilities: synthetic-sample-only password-strength estimation, identifier/device redaction, supplied-alias duplicate detection, offline phone-format checks, owned-file secret hygiene, and aggregate content-fingerprint analysis. The password estimator requires `sample:` and must never receive a real password. These utilities do not perform private-person lookup, credential-source access, cracking, breach-database searches, subscriber lookup, account attribution, or device tracking.
 
@@ -235,7 +235,7 @@ Playwright browser audit: install the optional Playwright Python package and Chr
 Local Chrome DevTools Protocol: `cdp:inventory` or `cdp:protocol` queries only `AOC_CDP_URL` (default `http://127.0.0.1:9222`) for browser version/protocol metadata. It never enumerates tabs, opens debugger WebSockets, or reads page content/cookies/storage. Keep the unauthenticated endpoint bound to loopback.
 
 
-The current provider registry contains 70 source records: 69 executable adapter integrations and one reference-only defensive privacy education source (EFF Surveillance Self-Defense). None is Production-approved. The sector index maps every provider record to its sector and separates implemented adapters from reference-only references. Local Tika, n8n and CDP endpoints are loopback-only; DuckDB and PyArrow operate on local files; Playwright performs constrained static diagnostics only; QEMU/libvirt inventory is read-only.
+The current provider registry contains 73 source records: 72 executable adapter integrations and one reference-only defensive privacy education source (EFF Surveillance Self-Defense). None is Production-approved. The sector index maps every provider record to its sector and separates implemented adapters from reference-only references. Local Tika, n8n and CDP endpoints are loopback-only; DuckDB and PyArrow operate on local files; Playwright performs constrained static diagnostics only; QEMU/libvirt inventory is read-only.
 
 
 NASA EONET v3: `eonet:open`, `eonet:closed`, `eonet:all`, `eonet:category:wildfires`, `eonet:open|days=30`, `eonet:categories`, and `eonet:sources` query curated public natural-event metadata. Event geometry is source-reported and may be approximate or stale; this is not an emergency alert or authoritative boundary service.
@@ -266,3 +266,16 @@ osint sector run science macrostrat:defs:lithologies --limit 10
 ```
 
 The adapter limits column filters to age, interval, lithology and environment; it does not expose latitude/longitude lookup. Macrostrat data are CC-BY 4.0 and source references should be retained.
+
+
+
+## OECD aggregate statistics
+
+The OECD Data Explorer SDMX API is available through the bounded science adapter:
+
+```sh
+# Copy agency, dataflow, version and dimension identifiers from the OECD Data Explorer API query builder.
+osint sector run science 'oecd:OECD.SDD.TPS,DSD_PDB@DF_PDB,1.0|AUS+BEL..A|start=2021|end=2024' --limit 10
+```
+
+The selector requires an explicit SDMX dataflow and non-empty dimension selections; it rejects the unfiltered `all` selector. Time windows are limited to four calendar years and response bodies use the shared 5 MiB cap. OECD currently limits Data Explorer API downloads to 60 requests per hour, so cache results and avoid repeated requests. API use is subject to OECD Terms and Conditions and dataset-specific notices; preserve dataset attribution. The API returns SDMX-JSON and may change structure when dataflow versions change.
