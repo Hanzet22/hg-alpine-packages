@@ -1518,6 +1518,21 @@
       "license": "Dataset page states free personal/commercial use under the Singapore Open Data Licence. Preserve attribution and review the licence and sensitive-data handling requirements. Exclude applicant/proprietor and agent address/contact columns from AOC ingestion.",
       "adapter_status": "reference-only",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "kiprisplus-trademark-application-quicknews",
+      "name": "KIPRIS Plus Trademark Application Quick News REST API",
+      "sector_ids": [
+        "brand-trademark"
+      ],
+      "kind": "official-national-trademark-application-search-api",
+      "base_url": "https://plus.kipris.or.kr/",
+      "docs": "https://www.data.go.kr/data/15065447/openapi.do",
+      "scope": "Official Korean IP office/KIPRIS Plus REST API for Korean national trademark applications that have passed formal examination without disqualifying defects. Official data.go.kr description confirms general and field-specific XML search and fields including application number/date, Korean and English mark name, mark type/classification and specimen. It is a quick-news/application subset, not a complete live trademark register. Exact upstream service URL and request parameter schema have not yet been verified from the linked technical specification.",
+      "authentication": "data.go.kr/KIPRIS Plus API key required; 1,000 free calls per month. Development access auto-approved; operational access requires review approval. KIPRIS Plus terms describe per-member authentication keys; do not share a single key across unrelated users.",
+      "license": "data.go.kr lists unrestricted permission scope for this API listing; the source data and any KIPRIS Plus service-specific terms still apply. Confirm key ownership and usage terms before hosted/shared deployment.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1574,7 +1589,8 @@
         "euipo-trademark-search-api",
         "ip-australia-trademark-search-api",
         "iponz-trademark-search-api",
-        "ipos-trademark-applications-datagovsg"
+        "ipos-trademark-applications-datagovsg",
+        "kiprisplus-trademark-application-quicknews"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
@@ -1894,10 +1910,10 @@
     }
   ],
   "totals": {
-    "provider_records": 97,
+    "provider_records": 98,
     "executable_integrations": 88,
-    "reference_only": 9,
+    "reference_only": 10,
     "production_approved": 0,
-    "provider_source_records": 97
+    "provider_source_records": 98
   }
 }

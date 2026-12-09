@@ -374,6 +374,16 @@
       "authentication": "Public CKAN datastore endpoint; optional data.gov.sg API key for higher rate limits and priority support. Current quota not established.",
       "license": "Singapore Open Data Licence; page states free personal and commercial use. Preserve attribution. Exclude applicant/proprietor and agent personal contact/address fields from AOC processing.",
       "status": "reference-only"
+    },
+    {
+      "id": "kiprisplus-trademark-application-quicknews",
+      "name": "KIPRIS Plus Trademark Application Quick News REST API",
+      "url": "https://www.data.go.kr/data/15065447/openapi.do",
+      "docs": "https://plus.kipris.or.kr/eng/main.do",
+      "scope": "Official Korean trademark application quick-news API. General and field-specific XML search; metadata includes application number/date, Korean/English mark name, mark type, classification and specimen. Applies to national trademark applications passing formal examination; not a complete live register.",
+      "authentication": "API key; 1,000 free calls per month. Development access auto-approved; operational access requires review. KIPRIS Plus keys are per-member and must not be shared.",
+      "license": "data.go.kr lists unrestricted permission scope for the API listing. Check underlying dataset terms and KIPRIS Plus member/API terms; no rights beyond the stated API scope are assumed.",
+      "status": "reference-only"
     }
   ],
   "sectors": [

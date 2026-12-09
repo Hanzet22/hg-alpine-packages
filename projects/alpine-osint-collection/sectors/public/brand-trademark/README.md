@@ -136,3 +136,18 @@ The Singapore Government's data.gov.sg portal publishes the IPOS Trade Mark Appl
 **Implementation status: reference-only.** This is a published application dataset, not yet established as a complete live-register search API. Query/filter semantics for targeting markData_json have not been validated, and no rate quota is assumed. The source also contains applicant/proprietor and agent contact/address columns; AOC must exclude those columns and any person-level enrichment from a future adapter. The 3.7 GB bulk CSV is not pulled into AOC.
 
 Official sources: [IPOS Trade Mark Applications dataset](https://developers.data.gov.sg/datasets/d_6145acb2130bf781165258e76a584383/view), [data.gov.sg datastore API sample](https://data.gov.sg/api/action/datastore_search?resource_id=d_6145acb2130bf781165258e76a584383&limit=1).
+
+## Korea: KIPRIS Plus trademark application quick-news API (reference-only)
+
+The Korean Ministry of Intellectual Property's KIPRIS Plus listing on the national data.go.kr portal documents a REST/XML API for Korean trademark applications that have passed formal examination without disqualifying defects.
+
+- Official API listing: https://www.data.go.kr/data/15065447/openapi.do
+- Official KIPRIS Plus portal: https://plus.kipris.or.kr/eng/main.do
+- Search: general and field-specific search; the listing identifies application number/date, Korean and English trademark name, mark type, classification version and specimen.
+- Access: API key required. The official listing states 1,000 free calls per month; development access is auto-approved and operational access requires review approval.
+- Scope: application quick-news feed/search, not a complete live national register. Do not claim coverage of all Korean registered marks.
+- Terms: KIPRIS Plus membership terms describe per-member authentication keys. Do not share one member's key across unrelated users or expose a shared-key hosted proxy.
+
+**Implementation status: reference-only.** The official listing verifies the API and mark-name fields, but the linked service-specific request URL, exact parameter names and response schema have not yet been independently verified. No speculative endpoint or adapter is added. data.go.kr lists unrestricted permission scope for the API listing; underlying data and KIPRIS Plus service terms still apply.
+
+Official references: [data.go.kr API listing](https://www.data.go.kr/data/15065447/openapi.do), [KIPRIS Plus English portal](https://plus.kipris.or.kr/eng/main.do), [KIPRIS Plus API specification hub](https://plus.kipris.or.kr/portal/main/contents.do?menuNo=210165).

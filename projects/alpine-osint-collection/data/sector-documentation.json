@@ -1514,6 +1514,18 @@
       "license_note": "Dataset page states Singapore Open Data Licence and free personal/commercial use. Preserve attribution; do not ingest applicant/proprietor and agent personal contact/address columns into AOC.",
       "safety_rationale": "Restrict any future adapter to mark-level application data and necessary status/class fields; exclude personal names, addresses, agents, transfer counterparties and correspondence data.",
       "status": "documentation-only"
+    },
+    {
+      "id": "doc-brand-trademark-kiprisplus",
+      "sector_id": "brand-trademark",
+      "source_name": "KIPRIS Plus Trademark Application Quick News REST API",
+      "url": "https://www.data.go.kr/data/15065447/openapi.do",
+      "documentation_url": "https://plus.kipris.or.kr/eng/main.do",
+      "scope": "Official Korean national trademark application quick-news API with general and field-specific XML search. Exposes application number/date, Korean and English mark name, mark type/classification and specimen. Covers applications that pass formal examination; not the complete live register.",
+      "access_expectation": "API key required; official data.go.kr listing states 1,000 free calls per month, development-stage auto-approval and operation-stage review approval. KIPRIS Plus terms indicate per-member keys; never share one key across unrelated users.",
+      "license_note": "data.go.kr lists unrestricted permission scope for the API listing. Underlying data and KIPRIS Plus service terms apply; verify current conditions before reuse or hosting.",
+      "safety_rationale": "Limit to mark/application metadata; do not use applicant/agent fields for personal profiling or contact harvesting. Respect per-member key requirements and API quota.",
+      "status": "documentation-only"
     }
   ],
   "sector_coverage": [
@@ -1853,7 +1865,8 @@
         "doc-brand-trademark-cipo-gsm",
         "doc-brand-trademark-jpo-api",
         "doc-brand-trademark-iponz-api",
-        "doc-brand-trademark-ipos-open-data"
+        "doc-brand-trademark-ipos-open-data",
+        "doc-brand-trademark-kiprisplus"
       ],
       "status": "documented"
     },
