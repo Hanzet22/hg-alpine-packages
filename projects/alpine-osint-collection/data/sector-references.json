@@ -621,7 +621,7 @@
       "sector_id": "bank-intelligence",
       "sector_name": "Bank Information Search",
       "review_class": "financial-and-privacy-review",
-      "state": "reviewed-official-sources",
+      "state": "functional-runtime-wired",
       "reference_ids": [
         "fdic-bankfind-api",
         "gleif-global-lei-index",
