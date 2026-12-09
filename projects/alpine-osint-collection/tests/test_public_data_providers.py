@@ -254,12 +254,12 @@ def test_oecd_sdmx_query_uses_explicit_dimensions_and_bounded_period(monkeypatch
     monkeypatch.setattr(sector_runtime, "_json", fake_json)
     provider, url, result = sector_runtime._remote(
         "crossref",
-        "oecd:OECD.SDD.TPS,DSD_PDB@DF_PDB,1.0|AUS+BEL..A|start=2021|end=2024",
+        "oecd:OECD.SDD.TPS,DSD_PDB@DF_PDB,1.0|AUS+BEL.CAN.A|start=2021|end=2024",
         5,
     )
     query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
     assert provider == "OECD Data Explorer SDMX API"
-    assert "/data/OECD.SDD.TPS,DSD_PDB@DF_PDB,1.0/AUS%2BBEL..A" in url or "/data/OECD.SDD.TPS,DSD_PDB@DF_PDB,1.0/AUS+BEL..A" in url
+    assert "/data/OECD.SDD.TPS,DSD_PDB@DF_PDB,1.0/AUS%2BBEL.CAN.A" in url or "/data/OECD.SDD.TPS,DSD_PDB@DF_PDB,1.0/AUS+BEL.CAN.A" in url
     assert query == {
         "startPeriod": ["2021"], "endPeriod": ["2024"],
         "dimensionAtObservation": ["AllDimensions"], "format": ["jsondata"],
