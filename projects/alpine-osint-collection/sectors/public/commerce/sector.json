@@ -5,7 +5,7 @@
   "taxonomy_source": "https://github.com/cipher387/osint_stuff_tool_collection",
   "review_class": "public-commerce-data",
   "taxonomy_default_state": "review-required",
-  "porting_state": "ported-scaffold",
+  "porting_state": "functional-runtime-wired",
   "distribution": {
     "class": "public",
     "production_default": true,
@@ -29,17 +29,22 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
+    "existing_adapters": [
+      "open-food-facts",
+      "open-prices"
+    ],
+    "adapter_porting": "two bounded read-only public product-data adapters are wired; additional commerce sources remain planned",
     "source_reference_ids": [
-      "open-food-facts-api"
+      "open-food-facts-api",
+      "open-prices-api"
     ],
     "source_discovery": "references-attached"
   },
   "documentation_reference_ids": [
-    "doc-commerce-1"
+    "doc-commerce-1",
+    "doc-commerce-open-prices"
   ],
   "documentation_state": "documented",
   "capability_boundary": "Use public, aggregate, organization-level, or user-provided data with documented permissions. Preserve attribution, license, provenance, and access constraints; do not expose private-person identity or sensitive personal information.",
-  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
+  "implementation_note": "Two executable commerce adapters are wired: Open Food Facts product metadata and Open Prices public price records. The latter is one-page, read-only, capped at 50 results, and minimizes contributor, proof and precise location data. Runtime validation and Production approval are separate."
 }

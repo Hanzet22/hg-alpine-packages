@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "Alpine OSINT Collection",
   "purpose": "Provider-level source and executable-adapter registry for public, aggregate, scholarly, environmental, government and authorized project metadata. Provider integration is distinct from Production approval.",
-  "source_method": "Existing adapters plus executable sector-runtime integrations researched against official provider documentation through Exa, Firecrawl, Geekflare and QuanticData; runtime validation remains deferred.",
+  "source_method": "Existing adapters plus executable sector-runtime integrations researched against official provider documentation through Exa, Firecrawl, Geekflare and QuanticData; runtime validation remains deferred. Open Prices adds bounded read-only commerce price retrieval; runtime validation and Production approval remain separate states.",
   "status_legend": {
     "implemented-existing": "Executable adapter exists in the sector runtime or provider module; runtime validation and Production approval are not implied.",
     "reference-only": "Provider/API documentation mapped; no executable adapter implementation is claimed.",
@@ -1287,6 +1287,21 @@
       "license": "CC BY-SA; attribute TVmaze and comply with ShareAlike terms.",
       "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "open-prices",
+      "name": "Open Prices API",
+      "sector_ids": [
+        "commerce"
+      ],
+      "kind": "crowdsourced-product-price-records",
+      "base_url": "https://prices.openfoodfacts.org/api/v1/prices",
+      "docs": "https://openfoodfacts.github.io/open-prices/guides/API/",
+      "scope": "Read-only public product-price records. The AOC adapter returns minimized product, price, currency and date fields only; owner identifiers/comments, proof records, store identifiers, addresses and coordinates are excluded.",
+      "authentication": "The public read/list endpoint is used without credentials; other endpoints may require an account-generated Bearer token. AOC does not use write endpoints.",
+      "license": "Open Prices database is subject to ODbL attribution and share-alike requirements; product images and contributed content may have separate terms.",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1659,10 +1674,10 @@
     }
   ],
   "totals": {
-    "provider_records": 82,
-    "executable_integrations": 81,
+    "provider_records": 83,
+    "executable_integrations": 82,
     "reference_only": 1,
     "production_approved": 0,
-    "provider_source_records": 82
+    "provider_source_records": 83
   }
 }

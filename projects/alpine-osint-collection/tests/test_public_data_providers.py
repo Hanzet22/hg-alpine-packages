@@ -484,3 +484,59 @@ def test_tvmaze_rejects_oversized_query_before_network(monkeypatch):
     monkeypatch.setattr(sector_runtime, "_json", lambda *_a, **_k: pytest.fail("invalid TVmaze query must not call network"))
     with pytest.raises(RuntimeError, match="1-120"):
         sector_runtime._remote("radio-browser", "tvmaze:" + "x" * 121, 5)
+
+
+
+def test_open_prices_search_is_bounded_attributed_and_minimized(monkeypatch):
+    from aoc import sector_runtime
+    def fake_json(url, **kwargs):
+        captured["url"] = url
+        return {
+            "page": 1, "pages": 3, "size": 10, "total": 25,
+            "items": [{
+                "type": "PRODUCT", "product_code": "0123456789012",
+                "product_name": "Sample Oat Drink", "price": 2.49,
+                "currency": "EUR", "date": "2026-12-01",
+                "price_is_discounted": False, "owner": "private-user",
+                "owner_comment": "private note", "proof_id": 123,
+                "product": {"code": "0123456789012", "product_name": "Sample Oat Drink",
+                            "categories_tags": ["en:beverages"], "labels_tags": ["en:organic"]},
+                "location": {"osm_name": "Specific Shop", "osm_lat": 48.1, "osm_lon": 2.3,
+                             "osm_address_city": "Paris", "osm_address_country": "France"},
+                "proof": {"owner": "private-user", "file_path": "/private/proof.jpg"},
+            }]
+        }
+    captured = {}
+    monkeypatch.setattr(sector_runtime, "_json", fake_json)
+    provider, url, result = sector_runtime._remote(
+        "food", "prices:Sample Oat Drink|currency=EUR|since=2026-11-01|until=2026-12-01", 10
+    )
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+    assert provider == "Open Prices public read API"
+    assert urllib.parse.urlsplit(url).netloc == "prices.openfoodfacts.org"
+    assert query["product_name"] == ["Sample Oat Drink"]
+    assert query["size"] == ["10"] and query["page"] == ["1"]
+    assert query["currency"] == ["EUR"]
+    assert query["date__gte"] == ["2026-11-01"] and query["date__lte"] == ["2026-12-01"]
+    assert result["results"][0]["price"] == 2.49
+    assert result["results"][0]["product_name"] == "Sample Oat Drink"
+    assert "owner" not in str(result) and "owner_comment" not in str(result)
+    assert "proof" not in str(result) and "osm_lat" not in str(result)
+    assert "Specific Shop" not in str(result) and "Paris" not in str(result)
+    assert "ODbL" in result["attribution"]
+    assert result["limits"]["requests_per_call"] == 1
+
+
+def test_open_prices_rejects_invalid_or_unbounded_filters_before_network(monkeypatch):
+    from aoc import sector_runtime
+    monkeypatch.setattr(sector_runtime, "_json", lambda *_a, **_k: pytest.fail("invalid Open Prices query must not call network"))
+    with pytest.raises(RuntimeError, match="currency"):
+        sector_runtime._remote("food", "prices:Tea|currency=EURO", 5)
+    with pytest.raises(RuntimeError, match="both since and until"):
+        sector_runtime._remote("food", "prices:Tea|since=2026-01-01", 5)
+    with pytest.raises(RuntimeError, match="no wider than 367 days"):
+        sector_runtime._remote("food", "prices:Tea|since=2024-01-01|until=2026-01-01", 5)
+    with pytest.raises(RuntimeError, match="Open Prices options"):
+        sector_runtime._remote("food", "prices:Tea|owner=someone", 5)
+    with pytest.raises(RuntimeError, match="1-100"):
+        sector_runtime._remote("food", "prices:" + "x" * 101, 5)

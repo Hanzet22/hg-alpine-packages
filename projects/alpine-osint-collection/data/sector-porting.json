@@ -9,12 +9,12 @@
     "public_modules": 43,
     "restricted_modules": 7,
     "ported_modules": 50,
-    "provider_adapters_existing": 81,
+    "provider_adapters_existing": 82,
     "documented_sectors": 50,
-    "documentation_references": 107,
-    "provider_source_records": 82,
+    "documentation_references": 108,
+    "provider_source_records": 83,
     "sectors_with_provider_records": 43,
-    "existing_adapters": 140,
+    "existing_adapters": 141,
     "reference_only_providers": 1,
     "production_approved_providers": 0
   },
@@ -1272,7 +1272,8 @@
         "open-food-facts-api"
       ],
       "existing_adapters": [
-        "open-food-facts"
+        "open-food-facts",
+        "open-prices"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
@@ -1280,7 +1281,8 @@
       ],
       "documentation_state": "documented",
       "provider_ids": [
-        "open-food-facts"
+        "open-food-facts",
+        "open-prices"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "food",

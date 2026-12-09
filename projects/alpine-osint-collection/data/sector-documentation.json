@@ -1286,6 +1286,18 @@
       "license_note": "CC BY-SA; attribution and ShareAlike obligations apply.",
       "safety_rationale": "Public media-catalog metadata only; no individual profiling or media access.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-commerce-open-prices",
+      "sector_id": "commerce",
+      "source_name": "Open Prices API",
+      "url": "https://openfoodfacts.github.io/open-prices/guides/API/",
+      "documentation_url": "https://prices.openfoodfacts.org/api/docs",
+      "scope": "Public crowdsourced product-price records for product-level price research and aggregate comparison; the AOC adapter omits contributor, proof, store identifier, address and coordinate fields.",
+      "access_expectation": "Public read/list endpoint is queried without credentials; write and other protected operations may require an Open Food Facts account and Bearer token. AOC uses one bounded read-only GET request and a single page of at most 50 records.",
+      "license_note": "Open Prices database is subject to ODbL attribution and share-alike requirements; review product images and other contributed content separately.",
+      "safety_rationale": "Product-price research only. No customer purchase histories, contributor profiling, owner identifiers, exact store locations or user-submitted proof records are collected.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [

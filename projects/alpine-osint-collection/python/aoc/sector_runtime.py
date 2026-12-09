@@ -1463,6 +1463,49 @@ def _remote(cap,q,n):
     if cap=="fdic":
         u=_url("https://banks.data.fdic.gov/api/institutions",{"filters":"NAME:"+q,"limit":_limit(n),"format":"json"})
         return "FDIC BankFind API",u,_json(u).get("data",[])
+    if cap=="food" and q.strip().lower().startswith("prices:"):
+        spec=q.strip()[len("prices:"):].strip()
+        parts=[part.strip() for part in spec.split("|")]
+        name=parts[0] if parts else ""
+        if not name or len(name)>100 or any(ord(ch)<32 for ch in name):
+            raise RuntimeError("product name must contain 1-100 printable characters; use prices:PRODUCT_NAME[|currency=USD|since=YYYY-MM-DD|until=YYYY-MM-DD]")
+        options={}
+        for part in parts[1:]:
+            key,sep,value=part.partition("="); key=key.strip().lower(); value=value.strip()
+            if not sep or key not in {"currency","since","until"} or key in options or not value:
+                raise RuntimeError("Open Prices options: currency=ISO-4217, since=YYYY-MM-DD, until=YYYY-MM-DD")
+            options[key]=value
+        if "currency" in options and not re.fullmatch(r"[A-Z]{3}",options["currency"]):
+            raise RuntimeError("Open Prices currency must be a three-letter uppercase currency code")
+        if ("since" in options) != ("until" in options):
+            raise RuntimeError("Open Prices date filtering requires both since and until")
+        if "since" in options:
+            try:
+                start=dt.date.fromisoformat(options["since"]); end=dt.date.fromisoformat(options["until"])
+            except ValueError:
+                raise RuntimeError("Open Prices dates must use valid YYYY-MM-DD calendar dates") from None
+            if end<start or (end-start).days>366:
+                raise RuntimeError("Open Prices date range must be ordered and no wider than 367 days")
+        params={"product_name":name,"size":str(min(_limit(n),50)),"page":"1"}
+        if "currency" in options: params["currency"]=options["currency"]
+        if "since" in options:
+            params["date__gte"]=options["since"]; params["date__lte"]=options["until"]
+        u=_url("https://prices.openfoodfacts.org/api/v1/prices",params)
+        payload=_json(u,headers={"Accept":"application/json"})
+        if not isinstance(payload,dict) or not isinstance(payload.get("items"),list):
+            raise RuntimeError("Open Prices returned an unexpected paginated response")
+        allowed=("type","product_code","product_name","category_tag","labels_tags","origins_tags","price","price_without_discount","price_is_discounted","discount_type","currency","date","updated")
+        rows=[]
+        for item in payload["items"][:min(_limit(n),50)]:
+            if not isinstance(item,dict): continue
+            product=item.get("product",{}) if isinstance(item.get("product"),dict) else {}
+            row={key:item[key] for key in allowed if key in item}
+            if "product_name" not in row and product.get("product_name"): row["product_name"]=product["product_name"]
+            if "product_code" not in row and product.get("code"): row["product_code"]=product["code"]
+            if "category_tag" not in row and product.get("categories_tags"): row["category_tag"]=product["categories_tags"][:10]
+            if "labels_tags" not in row and product.get("labels_tags"): row["labels_tags"]=product["labels_tags"][:10]
+            rows.append(row)
+        return "Open Prices public read API",u,{"pagination":{key:payload.get(key) for key in ("page","pages","size","total") if key in payload},"results":rows,"attribution":"Open Prices / Open Food Facts; database reuse is subject to ODbL attribution and share-alike requirements. Product images and contributed content may have separate terms.","limits":{"requests_per_call":1,"page_size":50,"max_records":50,"date_window_days":367,"response_bytes":MAX_BYTES},"privacy":"Only minimized product, price, currency and date fields are returned. Owner identifiers/comments, proof records, store identifiers, addresses and coordinates are excluded."}
     if cap=="food":
         u=_url("https://world.openfoodfacts.org/cgi/search.pl",{"search_terms":q,"search_simple":1,"action":"process","json":1,"page_size":_limit(n)})
         return "Open Food Facts API",u,_json(u).get("products",[])
