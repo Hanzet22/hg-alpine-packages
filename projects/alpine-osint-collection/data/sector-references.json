@@ -213,6 +213,16 @@
       "authentication": "API key via HTTP Basic authentication; environment variable COMPANIES_HOUSE_API_KEY",
       "license": "Crown copyright and Companies House data terms; verify Open Government Licence scope and exclusions.",
       "adapter": "python/aoc/providers/companies_house.py"
+    },
+    {
+      "id": "sec-edgar-public-api",
+      "name": "SEC EDGAR Company Submissions and Company Facts APIs",
+      "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+      "docs": "https://www.sec.gov/edgar/sec-api-documentation",
+      "scope": "Public issuer submissions, recent filing metadata and standardized us-gaap XBRL company facts. AOC limits facts lookup to one concept and bounded observations.",
+      "authentication": "No API key; descriptive User-Agent required; observe SEC fair-access guidance (maximum 10 requests per second).",
+      "license": "SEC public data terms and fair-access policy apply; check filing-specific rights and attribution.",
+      "adapter": "python/aoc/sector_runtime.py"
     }
   ],
   "sectors": [
@@ -552,7 +562,8 @@
       "reference_ids": [
         "open-contracting-data",
         "gleif-global-lei-index",
-        "companies-house-api"
+        "companies-house-api",
+        "sec-edgar-public-api"
       ],
       "note": "References are discovery metadata only; no adapter is implied.",
       "status": "documented"
