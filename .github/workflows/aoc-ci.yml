@@ -55,8 +55,8 @@ jobs:
       - name: Analyze changed code with configured Cohere model
         env:
           COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
-          COHERE_ENDPOINT: ${{ secrets.COHERE_ENDPOINT }}
-          COHERE_MODEL_NAME: ${{ secrets.COHERE_MODEL_NAME }}
+          COHERE_ENDPOINT: ${{ secrets.COHERE_ENDPOINT || vars.COHERE_ENDPOINT }}
+          COHERE_MODEL_NAME: ${{ secrets.COHERE_MODEL_NAME || vars.COHERE_MODEL_NAME }}
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PUSH_BEFORE_SHA: ${{ github.event.before }}
           EVENT_NAME: ${{ github.event_name }}
@@ -79,7 +79,7 @@ jobs:
               raise SystemExit("COHERE_ENDPOINT must be a valid HTTPS endpoint.")
           if parsed.path in ("", "/"):
               endpoint = endpoint.rstrip("/") + "/v2/chat"
-          model = os.environ.get("COHERE_MODEL_NAME", "").strip() or "mini-north-code"
+          model = os.environ.get("COHERE_MODEL_NAME", "").strip() or "north-mini-code-1.0"\n          if model.lower() in {"mini-north-code", "north-mini-code", "north mini code"}:\n              model = "north-mini-code-1.0"
 
           base = os.environ.get("PR_BASE_SHA") or os.environ.get("PUSH_BEFORE_SHA") or ""
           if base and not re.fullmatch(r"0+", base):
