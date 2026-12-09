@@ -632,6 +632,9 @@ def _local_json(url,headers=None,data=None,method=None):
     except (ValueError,UnicodeDecodeError): raise RuntimeError("local service returned invalid JSON") from None
 
 def _remote(cap,q,n):
+    if cap=="brand-trademark" and q.strip().lower().startswith("euipo:"):
+        from .providers import euipo_trademark
+        return euipo_trademark.search(q, n)
     if cap=="brand-trademark" and not q.strip().lower().startswith("uspto:decision:"):
         from .providers import wipo_trademark
         return wipo_trademark.search(q, n)
