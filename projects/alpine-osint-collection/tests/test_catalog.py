@@ -34,7 +34,7 @@ def test_catalog_schema_and_provenance():
 
 def test_full_safe_port_has_broad_catalog_coverage():
     data = load_catalog()
-    assert len(data["entries"]) == 169
+    assert len(data["entries"]) == 170
     assert {item["id"] for item in data["categories"]} >= {
         "authorized-assets", "archives", "media", "public-data",
         "environment", "visualization",
@@ -183,8 +183,8 @@ def test_supplemental_public_data_sources_are_present():
 
 def test_rewrite_preserves_exact_entry_set_and_online_capabilities():
     data = load_catalog()
-    assert len(data["entries"]) == 169
-    assert len({entry["id"] for entry in data["entries"]}) == 169
+    assert len(data["entries"]) == 170
+    assert len({entry["id"] for entry in data["entries"]}) == 170
     assert any(entry["access"]["network"] for entry in data["entries"])
     assert any(not entry["access"]["network"] for entry in data["entries"])
     assert data["rewrite_metadata"]["rewritten_entry_count"] == 144
@@ -311,4 +311,14 @@ def test_gleif_company_registry_is_cataloged():
     item = entries["gleif-global-lei-index"]
     assert item["access"]["integration_status"] == "implemented"
     assert item["access"]["adapter"] == "provider:gleif"
+    assert item["scope"] == "public-datasets"
+
+
+
+def test_companies_house_company_registry_is_cataloged():
+    data = load_catalog()
+    entries = {item["id"]: item for item in data["entries"]}
+    item = entries["uk-companies-house-public-data-api"]
+    assert item["access"]["integration_status"] == "implemented"
+    assert item["access"]["adapter"] == "provider:companies-house"
     assert item["scope"] == "public-datasets"
