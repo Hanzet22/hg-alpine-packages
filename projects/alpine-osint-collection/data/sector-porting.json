@@ -14,7 +14,7 @@
     "documentation_references": 109,
     "provider_source_records": 84,
     "sectors_with_provider_records": 43,
-    "existing_adapters": 142,
+    "existing_adapters": 143,
     "reference_only_providers": 1,
     "production_approved_providers": 0
   },
@@ -1183,9 +1183,16 @@
       "production_default": true,
       "porting_state": "functional-runtime-wired",
       "subsector_count": 0,
-      "reference_ids": [],
+      "reference_ids": [
+        "fdic-bankfind-api",
+        "gleif-global-lei-index",
+        "eba-pillar-3-data-hub",
+        "ecb-supervised-banks-list",
+        "bis-sdmx-api"
+      ],
       "existing_adapters": [
-        "fdic-bankfind"
+        "fdic-bankfind",
+        "gleif-api"
       ],
       "next_stage": "provider-depth-and-runtime-validation",
       "documentation_reference_ids": [
@@ -1193,7 +1200,8 @@
       ],
       "documentation_state": "documented",
       "provider_ids": [
-        "fdic-bankfind"
+        "fdic-bankfind",
+        "gleif-api"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "fdic",
