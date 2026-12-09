@@ -1019,6 +1019,43 @@ def _remote(cap,q,n):
         if not isinstance(payload,dict):
             raise RuntimeError("OECD returned an unexpected SDMX-JSON response")
         return "OECD Data Explorer SDMX API",url,{"dataflow":flow,"selection":key,"period":{"start":options["start"],"end":options["end"]},"response":payload,"limits":{"dimensions":12,"values_per_dimension":20,"period_years":4,"response_bytes":MAX_BYTES},"attribution":"OECD Data Explorer; check dataset-specific terms and OECD Terms and Conditions"}
+    if cap=="crossref" and q.strip().lower().startswith("boc:"):
+        spec=q.strip()[len("boc:"):]
+        parts=[part.strip() for part in spec.split("|")]
+        series=parts[0].split(",") if parts else []
+        if not 1<=len(series)<=5 or any(not re.fullmatch(r"[A-Za-z0-9_.-]{1,40}",item.strip()) for item in series):
+            raise RuntimeError("use boc:SERIES_ID[,SERIES_ID]|since=YYYY-MM-DD|until=YYYY-MM-DD or |recent=1..1000")
+        options={}
+        for item in parts[1:]:
+            name,sep,value=item.partition("=")
+            name=name.strip().lower(); value=value.strip()
+            if not sep or name not in {"since","until","recent"} or name in options or not value:
+                raise RuntimeError("Bank of Canada options are limited to since=YYYY-MM-DD, until=YYYY-MM-DD, or recent=1..1000")
+            options[name]=value
+        if "recent" in options:
+            if len(options)!=1 or not re.fullmatch(r"(?:[1-9][0-9]{0,2}|1000)",options["recent"]):
+                raise RuntimeError("Bank of Canada recent must be 1-1000 and cannot be combined with dates")
+            params={"recent":options["recent"]}
+        else:
+            if set(options)!={"since","until"} or not all(re.fullmatch(r"20[0-9]{2}-[0-9]{2}-[0-9]{2}",options.get(k,"")) for k in ("since","until")):
+                raise RuntimeError("Bank of Canada queries require both since=YYYY-MM-DD and until=YYYY-MM-DD, or recent=1..1000")
+            try:
+                start=dt.date.fromisoformat(options["since"]); end=dt.date.fromisoformat(options["until"])
+            except ValueError:
+                raise RuntimeError("Bank of Canada dates must be valid ISO calendar dates") from None
+            if end<start or (end-start).days>366*5:
+                raise RuntimeError("Bank of Canada date range must be ordered and no wider than five years")
+            params={"start_date":options["since"],"end_date":options["until"]}
+        names=",".join(item.strip() for item in series)
+        url=_url("https://www.bankofcanada.ca/valet/observations/"+names+"/json",params)
+        payload=_json(url,headers={"Accept":"application/json"})
+        if not isinstance(payload,dict) or not isinstance(payload.get("observations"),list):
+            raise RuntimeError("Bank of Canada Valet returned an unexpected observations response")
+        rows=payload["observations"]
+        payload["observations"]=rows[:_limit(n)]
+        payload["returned_observations"]=min(len(rows),_limit(n))
+        payload["source_observation_count"]=len(rows)
+        return "Bank of Canada Valet API",url,{"response":payload,"attribution":"Bank of Canada; https://www.bankofcanada.ca/terms/","limits":{"series":5,"date_range_years":5,"recent_observations":1000,"response_bytes":MAX_BYTES}}
     if cap=="crossref" and q.strip().lower().startswith("whoafro:"):
         spec=q.strip()[len("whoafro:"):]
         if spec.lower().startswith("indicators:"):
