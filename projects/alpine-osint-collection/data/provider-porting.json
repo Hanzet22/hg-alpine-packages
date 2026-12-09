@@ -1318,6 +1318,21 @@
       "license": "Open Prices database is subject to ODbL attribution and share-alike requirements; product images and contributed content may have separate terms.",
       "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "companies-house-api",
+      "name": "UK Companies House Public Data API",
+      "sector_ids": [
+        "company-intelligence"
+      ],
+      "kind": "national-company-registry",
+      "base_url": "https://api.company-information.service.gov.uk",
+      "docs": "https://developer-specs.company-information.service.gov.uk/companies-house-public-data-api/reference",
+      "scope": "UK registered-company search, organization profile metadata, SIC codes, selected company filing deadlines and minimized filing-history metadata. Registered addresses, officers, persons with significant control, contact data and people-search endpoints are excluded.",
+      "authentication": "API key required via HTTP Basic authentication; configure COMPANIES_HOUSE_API_KEY outside the source tree",
+      "license": "Crown copyright and Companies House data terms apply; verify Open Government Licence applicability and dataset exclusions before redistribution",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1690,10 +1705,10 @@
     }
   ],
   "totals": {
-    "provider_records": 83,
-    "executable_integrations": 82,
+    "provider_records": 84,
+    "executable_integrations": 84,
     "reference_only": 1,
     "production_approved": 0,
-    "provider_source_records": 83
+    "provider_source_records": 84
   }
 }
