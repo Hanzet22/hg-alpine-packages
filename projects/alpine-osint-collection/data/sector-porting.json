@@ -9,12 +9,12 @@
     "public_modules": 43,
     "restricted_modules": 7,
     "ported_modules": 50,
-    "provider_adapters_existing": 88,
+    "provider_adapters_existing": 89,
     "documented_sectors": 50,
-    "documentation_references": 129,
-    "provider_source_records": 100,
+    "documentation_references": 130,
+    "provider_source_records": 101,
     "sectors_with_provider_records": 43,
-    "existing_adapters": 149,
+    "existing_adapters": 150,
     "reference_only_providers": 12,
     "production_approved_providers": 0
   },
@@ -1239,16 +1239,18 @@
         "ipos-trademark-applications-datagovsg",
         "kiprisplus-trademark-application-quicknews",
         "thailand-dip-trademark-data-exchange",
-        "myipo-iponline-trademark-search"
+        "myipo-iponline-trademark-search",
+        "inpi-france-trademark-search-api"
       ],
       "existing_adapters": [
         "wipo-jurisdiction-directory",
         "uspto-trademark-decisions",
         "wikidata-query-service",
         "euipo-trademark-search-api",
-        "ip-australia-trademark-search-api"
+        "ip-australia-trademark-search-api",
+        "inpi-france-trademark-search-api"
       ],
-      "next_stage": "TMview API contract verification, additional national API discovery, and runtime validation",
+      "next_stage": "TMview query-contract verification, KIPRIS word-mark request-field verification, and live validation of the INPI/IPONZ adapters.",
       "documentation_reference_ids": [
         "doc-brand-trademark-1",
         "doc-brand-trademark-wipo-1",
@@ -1265,7 +1267,8 @@
         "doc-brand-trademark-ipos-open-data",
         "doc-brand-trademark-kiprisplus",
         "doc-brand-trademark-thailand-dip-api",
-        "doc-brand-trademark-myipo-portal"
+        "doc-brand-trademark-myipo-portal",
+        "doc-brand-trademark-inpi-api"
       ],
       "documentation_state": "documented",
       "provider_ids": [
@@ -1284,7 +1287,8 @@
         "ipos-trademark-applications-datagovsg",
         "kiprisplus-trademark-application-quicknews",
         "thailand-dip-trademark-data-exchange",
-        "myipo-iponline-trademark-search"
+        "myipo-iponline-trademark-search",
+        "inpi-france-trademark-search-api"
       ],
       "provider_source_state": "runtime-adapter-implemented-unvalidated",
       "runtime_capability": "brand-trademark",

@@ -1435,9 +1435,9 @@
       "id": "doc-brand-trademark-euipo-tmview",
       "sector_id": "brand-trademark",
       "source_name": "EUIPO TMview API announcement",
-      "url": "https://www.euipo.europa.eu/it/news/tmview-api-opens-new-possibilities-to-access-eu-trade-mark-data",
-      "documentation_url": "https://dev.euipo.europa.eu/",
-      "scope": "Official announcement of a separate TMview API and account quotas; detailed API product contract and full coverage need verification.",
+      "url": "https://dev.euipo.europa.eu/product/tmview-search_100",
+      "documentation_url": "https://dev.euipo.europa.eu/product/tmview-search_100/api/tmview-search",
+      "scope": "Official TMview Search API v1.0.0 product. Current product scope is EUIPO and EU national/regional IP offices; it does not establish complete 81-country TMview coverage. Exact query fields require the subscribed product specification.",
       "access_expectation": "EUIPO account, API subscription and acceptance of terms; daily quota announced as 600 searches and 2,000 detail requests per account.",
       "license_note": "EUIPO API terms apply. Do not assume the entire TMview database is exposed by the announced API.",
       "safety_rationale": "Official regional and national office trademark data lookup.",
@@ -1509,11 +1509,11 @@
       "source_name": "IPOS Trade Mark Applications — data.gov.sg",
       "url": "https://developers.data.gov.sg/datasets/d_6145acb2130bf781165258e76a584383/view",
       "documentation_url": "https://data.gov.sg/api/action/datastore_search?resource_id=d_6145acb2130bf781165258e76a584383",
-      "scope": "Official Singapore Government open dataset of IPOS trade mark applications from January 1939, daily updated; markData_json contains wordsInMark. Dataset showed approximately 885,694 rows and 39 columns at discovery. It is not confirmed as a complete live-register search API.",
-      "access_expectation": "Public CKAN datastore API. Optional data.gov.sg API key offers higher rate limits and priority support; current quota and safe query semantics need validation.",
+      "scope": "Official IPOS applications dataset. markData_json contains wordsInMark, but datastore_search q is disabled and filters only support exact top-level fields; nested word-mark search is not documented.",
+      "access_expectation": "Public datastore API. Exact applicationNumber filters validated with allowlisted fields and bounded limit; do not use q.",
       "license_note": "Dataset page states Singapore Open Data Licence and free personal/commercial use. Preserve attribution; do not ingest applicant/proprietor and agent personal contact/address columns into AOC.",
       "safety_rationale": "Restrict any future adapter to mark-level application data and necessary status/class fields; exclude personal names, addresses, agents, transfer counterparties and correspondence data.",
-      "status": "documentation-only"
+      "status": "reference-only"
     },
     {
       "id": "doc-brand-trademark-kiprisplus",
@@ -1521,11 +1521,11 @@
       "source_name": "KIPRIS Plus Trademark Application Quick News REST API",
       "url": "https://www.data.go.kr/data/15065447/openapi.do",
       "documentation_url": "https://plus.kipris.or.kr/eng/main.do",
-      "scope": "Official Korean national trademark application quick-news API with general and field-specific XML search. Exposes application number/date, Korean and English mark name, mark type/classification and specimen. Covers applications that pass formal examination; not the complete live register.",
-      "access_expectation": "API key required; official data.go.kr listing states 1,000 free calls per month, development-stage auto-approval and operation-stage review approval. KIPRIS Plus terms indicate per-member keys; never share one key across unrelated users.",
+      "scope": "Official KIPRIS Plus quick-news service description confirms general and field-specific XML search and Korean/English mark-name output fields, but the public listing does not expose exact word-mark query parameters.",
+      "access_expectation": "Per-user API key and service registration required. Listing reports 1,000 free calls/month; operational access requires review.",
       "license_note": "data.go.kr lists unrestricted permission scope for the API listing. Underlying data and KIPRIS Plus service terms apply; verify current conditions before reuse or hosting.",
       "safety_rationale": "Limit to mark/application metadata; do not use applicant/agent fields for personal profiling or contact harvesting. Respect per-member key requirements and API quota.",
-      "status": "documentation-only"
+      "status": "reference-only"
     },
     {
       "id": "doc-brand-trademark-thailand-dip-api",
@@ -1533,11 +1533,11 @@
       "source_name": "Thailand DIP Trademark Data Exchange API",
       "url": "https://catalog.ipthailand.go.th/th/dataset/dip_04060101",
       "documentation_url": "https://api.ipthailand.go.th/data-exchange/file/DIP-EDW_%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%87%E0%B8%B2%E0%B8%99%20API%20Specification.pdf",
-      "scope": "Thai DIP catalog describes a database of all trademark registration applications filed with the department; application, registration, class, status and image data are included and updated daily. Official e-Exchange manual lists a POST tmdata API and request-body field inventory.",
-      "access_expectation": "Registration through DIP e-Exchange portal and user API token required. Verify exact request contract, token header and current approval workflow before implementation.",
+      "scope": "Official DIP trademark application dataset catalog and generic e-Exchange API onboarding. Published data dictionary includes Mark_Image but no documented textual word-mark field or request schema.",
+      "access_expectation": "Portal registration and token workflow documented; exact trademark search endpoint, request body and word-mark query contract remain unverified.",
       "license_note": "Dataset is classified public with no access restriction, but the licence is listed as other/not specified. Obtain explicit reuse/redistribution conditions from DIP; do not infer open licence from public classification.",
       "safety_rationale": "Future adapter must return only mark/application-level fields and exclude applicant/agent personal names, addresses, phone and fax. Never copy example tokens or credentials from manuals.",
-      "status": "documentation-only"
+      "status": "reference-only"
     },
     {
       "id": "doc-brand-trademark-myipo-portal",
@@ -1550,6 +1550,18 @@
       "license_note": "No public API or dataset redistribution licence established; follow MyIPO terms and do not automate hidden browser endpoints.",
       "safety_rationale": "Manual trademark/mark-level search only; no private-person enrichment or applicant contact harvesting.",
       "status": "documentation-only"
+    },
+    {
+      "id": "doc-brand-trademark-inpi-api",
+      "sector_id": "brand-trademark",
+      "source_name": "INPI API PI Marques — official technical documentation v1.0",
+      "url": "https://www.inpi.fr/sites/default/files/Inpi_doc_tech_API_PI_v1.0_0.pdf",
+      "documentation_url": "https://data.inpi.fr/content/editorial/apis_pi",
+      "scope": "Official French INPI trademark search API with FR, EU and WO collections. Documents word-mark search via NGram_mark contains and Mark_Exp prefix, Boolean operators, wildcard syntax, pagination and JSON/XML output.",
+      "access_expectation": "DATA INPI account and activated technical API account with Marques access required. XSRF bootstrap, login and access/session cookies are documented. Credentials supplied locally only.",
+      "license_note": "INPI describes API access as free after activation; verify current access conditions and data reuse terms before redistribution.",
+      "safety_rationale": "Read-only mark-level search. Adapter requests only application number, mark, class and current status and removes applicant/depositor/representative identity fields.",
+      "status": "implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -1892,7 +1904,8 @@
         "doc-brand-trademark-ipos-open-data",
         "doc-brand-trademark-kiprisplus",
         "doc-brand-trademark-thailand-dip-api",
-        "doc-brand-trademark-myipo-portal"
+        "doc-brand-trademark-myipo-portal",
+        "doc-brand-trademark-inpi-api"
       ],
       "status": "documented"
     },

@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "python"))
-from aoc.providers import companies_house, euipo_trademark, ip_australia_trademark, gleif, usgs_earthquake, world_bank
+from aoc.providers import companies_house, euipo_trademark, inpi_trademark, ip_australia_trademark, gleif, usgs_earthquake, world_bank
 
 
 class FakeResponse:
@@ -1130,3 +1130,94 @@ def test_runtime_routes_ip_australia_prefix_to_official_adapter(monkeypatch):
     assert provider == "IP Australia test"
     assert url == "https://example.test"
     assert result == {"query": "ipau:search:Example", "limit": 7}
+
+
+def test_inpi_wordmark_query_builder_uses_documented_fields_and_rejects_query_injection():
+    assert inpi_trademark._query_expression("Maison des innovateurs", "contains") == "[NGram_mark=Maison des innovateurs]"
+    assert inpi_trademark._query_expression("archidat", "prefix") == "[Mark_Exp=archidat*]"
+    for unsafe in ("name] OU [ApplicantIdentifier=123", "name*", "name;SAUF;owner", "name\nowner", "name OU owner"):
+        with pytest.raises(inpi_trademark.ProviderError):
+            inpi_trademark._query_expression(unsafe, "contains")
+
+
+def test_inpi_search_uses_official_csrf_session_and_wordmark_only_fields(monkeypatch):
+    monkeypatch.setenv("INPI_API_USERNAME", "test-user")
+    monkeypatch.setenv("INPI_API_PASSWORD", "test-password")
+    captured = []
+
+    class FakeCookie:
+        def __init__(self, name, value):
+            self.name = name
+            self.value = value
+
+    class FakeJar:
+        def __init__(self):
+            self.values = {}
+        def __iter__(self):
+            return iter([FakeCookie(k, v) for k, v in self.values.items()])
+
+    jar = FakeJar()
+    monkeypatch.setattr(inpi_trademark, "_build_session", lambda: (object(), jar))
+
+    def fake_request(_opener, url, data=None, headers=None, method=None):
+        captured.append({"url": url, "data": data, "headers": headers or {}, "method": method})
+        if url == inpi_trademark.AUTH_URL:
+            jar.values["XSRF-TOKEN"] = "csrf-token"
+            return b""
+        if url == inpi_trademark.LOGIN_URL:
+            jar.values["access_token"] = "access-token"
+            jar.values["refresh_token"] = "refresh-token"
+            return b"{}"
+        assert url == inpi_trademark.SEARCH_URL
+        return json.dumps({"results": [{
+            "ApplicationNumber": "FR123",
+            "Mark": "EXAMPLE",
+            "ClassNumber": "9",
+            "MarkCurrentStatusCode": "Registered",
+            "DEPOSANT": "must-not-be-returned",
+        }]}).encode("utf-8")
+
+    monkeypatch.setattr(inpi_trademark, "_request", fake_request)
+    provider, endpoint, result = inpi_trademark.search("inpi:search:Example Brand", 5)
+
+    assert provider == "INPI API PI Marques (official FR/EU/WO word-mark search)"
+    assert endpoint == inpi_trademark.SEARCH_URL
+    assert [call["url"] for call in captured] == [
+        inpi_trademark.AUTH_URL, inpi_trademark.LOGIN_URL, inpi_trademark.SEARCH_URL
+    ]
+    login = json.loads(captured[1]["data"].decode("utf-8"))
+    assert login == {"username": "test-user", "password": "test-password", "rememberMe": True}
+    search_call = captured[2]
+    assert search_call["headers"]["X-XSRF-TOKEN"] == "csrf-token"
+    cookie = dict(part.strip().split("=", 1) for part in search_call["headers"]["Cookie"].split(";"))
+    assert cookie == {"XSRF-TOKEN": "csrf-token", "access_token": "access-token", "session_token": "refresh-token"}
+    body = json.loads(search_call["data"].decode("utf-8"))
+    assert body["collections"] == ["FR", "EU", "WO"]
+    assert body["query"] == "[NGram_mark=Example Brand]"
+    assert body["fields"] == "ApplicationNumber,Mark,ClassNumber,MarkCurrentStatusCode"
+    assert body["position"] == 0 and body["size"] == 5
+    assert result["upstream_response"]["results"][0]["Mark"] == "EXAMPLE"
+    assert "DEPOSANT" not in result["upstream_response"]["results"][0]
+
+
+def test_inpi_rejects_invalid_limit_query_and_missing_credentials_before_network(monkeypatch):
+    monkeypatch.delenv("INPI_API_USERNAME", raising=False)
+    monkeypatch.delenv("INPI_API_PASSWORD", raising=False)
+    monkeypatch.setattr(inpi_trademark, "_build_session", lambda: pytest.fail("must not start a session"))
+    with pytest.raises(inpi_trademark.ProviderError, match="limit must be 1-200"):
+        inpi_trademark.search("inpi:search:Example", 201)
+    with pytest.raises(inpi_trademark.ProviderError, match="reserved INPI query syntax"):
+        inpi_trademark.search("inpi:search:Example*")
+    with pytest.raises(inpi_trademark.ProviderError, match="INPI_API_USERNAME"):
+        inpi_trademark.search("inpi:search:Example", 5)
+
+
+def test_runtime_routes_inpi_prefix_to_official_adapter(monkeypatch):
+    from aoc import sector_runtime
+    monkeypatch.setattr(inpi_trademark, "search", lambda query, limit: (
+        "INPI test", "https://example.test", {"query": query, "limit": limit}
+    ))
+    provider, url, result = sector_runtime._remote("brand-trademark", "inpi:search:Example", 7)
+    assert provider == "INPI test"
+    assert url == "https://example.test"
+    assert result == {"query": "inpi:search:Example", "limit": 7}

@@ -18,7 +18,7 @@ Seven restricted identity/credential/contact/deception taxonomy modules remain d
 
 ## Current source mapping
 
-The machine-readable registry is `data/provider-porting.json`. At the current branch checkpoint it records **74 source records** across **43 public sectors**: **73 executable adapter integrations** and **one reference-only source**. No provider is Production-approved. The two newest environmental integrations are NASA EONET v3 and USGS Water Data OGC API; both are exposed as bounded, read-only collection/event catalogue selectors through the maps/geolocation/transport runtime. Their outputs are public natural-event metadata or water-data collection metadata, not person-level location records.
+The machine-readable registry is `data/provider-porting.json`. At the current branch checkpoint it records **101 source records** across **43 public sectors**: **89 executable adapter integrations** and **12 reference-only sources**. No provider is Production-approved. The two newest environmental integrations are NASA EONET v3 and USGS Water Data OGC API; both are exposed as bounded, read-only collection/event catalogue selectors through the maps/geolocation/transport runtime. Their outputs are public natural-event metadata or water-data collection metadata, not person-level location records.
 
 ## Coverage and maturity
 
@@ -47,3 +47,8 @@ osint sector run science macrostrat:defs:lithologies --limit 10
 ```
 
 Column filters are restricted to chronostratigraphic interval, age, lithology and environment. Coordinate/location selectors are intentionally unavailable. Returned records are capped at 1-50 and retain Macrostrat's CC-BY 4.0 attribution and source references.
+
+
+## Trademark API verification
+
+Country-specific API contracts, IPOS query validation, Thailand DIP access limitations and the INPI word-mark adapter are tracked in `docs/TRADEMARK-API-VERIFICATION.md`. Word-mark support is only claimed where the official request contract documents a mark-text search field.
