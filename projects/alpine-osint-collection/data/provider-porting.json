@@ -1441,6 +1441,21 @@
       "adapter": "python/aoc/providers/ip_australia_trademark.py",
       "adapter_status": "adapter-implemented-unvalidated",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "uspto-trademark-search-portal",
+      "name": "USPTO Trademark Search Portal (manual browser workflow)",
+      "sector_ids": [
+        "brand-trademark"
+      ],
+      "kind": "official-national-trademark-search-website",
+      "base_url": "https://tmsearch.uspto.gov/",
+      "docs": "https://www.uspto.gov/terms-use-uspto-websites",
+      "scope": "Manual browser search of the US federal trademark database. No public documented word-mark search API was established in this review; do not automate the undocumented website backend or scrape results. This is separate from the documented TSDR case-status API and the limited Trademark Decisions and Proceedings API.",
+      "authentication": "Public browser portal; follow current USPTO login requirements for any gated feature.",
+      "license": "USPTO website Terms of Use state that online databases are not intended for bulk downloads through website interfaces and unusually high accesses, including automated accesses, may be denied. Use separately published bulk-data products and official APIs under their terms.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1814,10 +1829,10 @@
     }
   ],
   "totals": {
-    "provider_records": 92,
+    "provider_records": 93,
     "executable_integrations": 88,
-    "reference_only": 4,
+    "reference_only": 5,
     "production_approved": 0,
-    "provider_source_records": 92
+    "provider_source_records": 93
   }
 }

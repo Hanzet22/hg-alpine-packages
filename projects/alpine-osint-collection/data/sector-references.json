@@ -324,6 +324,16 @@
       "authentication": "Registered IP Australia developer application and OAuth 2.0 client-credentials access; test and production credentials are separate.",
       "license": "IP Australia API access and data terms apply; no general redistribution permission inferred.",
       "status": "implemented-unvalidated"
+    },
+    {
+      "id": "uspto-trademark-search-portal",
+      "name": "USPTO Trademark Search Portal and Terms of Use",
+      "url": "https://tmsearch.uspto.gov/",
+      "docs": "https://www.uspto.gov/terms-use-uspto-websites",
+      "scope": "Official manual US federal trademark search portal. The USPTO Terms of Use prohibit bulk-download use through website interfaces and reserve the right to deny unusually high access volumes, including automated access.",
+      "authentication": "Browser access; follow current USPTO portal requirements.",
+      "license": "USPTO website Terms of Use and bulk-data product terms apply. No automated search or scraping integration is implemented.",
+      "status": "reference-only"
     }
   ],
   "sectors": [

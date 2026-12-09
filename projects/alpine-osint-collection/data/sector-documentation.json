@@ -1454,6 +1454,18 @@
       "license_note": "IP Australia API terms and any dataset-specific reuse conditions apply; access does not imply redistribution rights.",
       "safety_rationale": "Read-only public trademark word-mark lookup; no people-search or personal profiling capability is added.",
       "status": "implemented-unvalidated"
+    },
+    {
+      "id": "doc-brand-trademark-uspto-manual-search",
+      "sector_id": "brand-trademark",
+      "source_name": "USPTO Trademark Search Portal and Terms of Use",
+      "url": "https://tmsearch.uspto.gov/",
+      "documentation_url": "https://www.uspto.gov/terms-use-uspto-websites",
+      "scope": "Official browser-based word-mark and federal trademark search workflow. The USPTO Terms of Use say website databases are not intended for bulk downloads and unusually high database access, including automated access, may be denied.",
+      "access_expectation": "Manual browser workflow only in AOC. Use official documented APIs for permitted programmatic access; the existing TSDR API requires a case identifier and is not a general search endpoint.",
+      "license_note": "USPTO website Terms of Use and any separate API/bulk-data terms apply. No undocumented backend calls, automated portal searches or scraping.",
+      "safety_rationale": "Public trademark and organization-level records only; automation boundary is explicitly enforced.",
+      "status": "reference-only"
     }
   ],
   "sector_coverage": [

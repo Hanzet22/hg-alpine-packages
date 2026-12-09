@@ -88,3 +88,12 @@ AOC includes a bounded, read-only adapter for IP Australia's official Australian
 - Test and production hosts and credentials are separate. Do not use sample credentials shown in documentation.
 
 Official references: [IP Australia Trade Mark Search API](https://descriptions.api.gov.au/ipaustralia/trademark-search/iptms.html), [IP Australia API portal](https://portal.api.ipaustralia.gov.au/s/), [IP Australia API access overview](https://www.ipaustralia.gov.au/tools-and-research/professional-resources/apis).
+
+
+## USPTO Trademark Search access boundary
+
+The USPTO Trademark Search portal is a browser research interface. This project does not automate its undocumented backend or scrape search results. The USPTO Terms of Use state that its online databases are not intended for bulk downloads through website interfaces and that unusually high access volumes, including automated access, may be blocked. Use official, documented APIs such as TSDR for known case identifiers and the separate Trademark Decisions and Proceedings API for its limited proceedings dataset; neither should be mislabeled as a general word-mark search API.
+
+- [USPTO Trademark Search portal](https://tmsearch.uspto.gov/)
+- [USPTO website Terms of Use](https://www.uspto.gov/terms-use-uspto-websites)
+- [USPTO Trademark bulk data and TSDR API](https://www.uspto.gov/trademarks/apply/check-status-view-documents/trademark-bulk-data)
