@@ -284,6 +284,36 @@
       "authentication": "Public browser directory",
       "license": "WIPO website terms and linked national-office terms apply",
       "status": "reference-only"
+    },
+    {
+      "id": "wipo-ip-api-catalog",
+      "name": "WIPO IP API Catalog User Guide",
+      "url": "https://www.wipo.int/en/web/standards/ip-api-catalog/user-guide",
+      "docs": "https://www.wipo.int/en/web/standards/ip-api-catalog/ip-institution-guide",
+      "scope": "Official discovery catalog for IP-office APIs; supports filtering trademark domains, search/register services, content types, protocols, response formats and subscription types.",
+      "authentication": "Public documentation; individual API access is determined by the institution",
+      "license": "Each listed API and institution terms apply; catalog presence does not imply permission to automate or reuse data.",
+      "status": "reference-only"
+    },
+    {
+      "id": "euipo-trademark-search-api",
+      "name": "EUIPO Trademark Search API (eSearch Plus)",
+      "url": "https://dev.euipo.europa.eu/product/trademark-search_110/api/trademark-search",
+      "docs": "https://dev.euipo.europa.eu/security",
+      "scope": "Official EUIPO trademark database search and trademark details through REST API; distinct from TMview-wide data.",
+      "authentication": "EUIPO account, registered app, OAuth 2.0 client credentials or authorization-code flow as required, approved API subscription and environment-specific credentials.",
+      "license": "EUIPO API terms and subscription plan apply; use sandbox first and comply with production approval requirements.",
+      "status": "implemented-unvalidated"
+    },
+    {
+      "id": "euipo-tmview-api-announcement",
+      "name": "EUIPO TMview API announcement",
+      "url": "https://www.euipo.europa.eu/it/news/tmview-api-opens-new-possibilities-to-access-eu-trade-mark-data",
+      "docs": "https://dev.euipo.europa.eu/",
+      "scope": "Official announcement of a separate TMview API for EU and participating national/regional trademark data; full product contract must be confirmed before adapter implementation.",
+      "authentication": "EUIPO account and API subscription; accepted terms required.",
+      "license": "EUIPO API terms and per-subscription quotas apply; announcement is not a substitute for endpoint/schema documentation.",
+      "status": "reference-only"
     }
   ],
   "sectors": [
@@ -655,11 +685,16 @@
       "sector_id": "brand-trademark",
       "sector_name": "Brand and Trademark Information",
       "review_class": "public-organization-data",
-      "state": "reference-only",
+      "state": "functional-runtime-wired",
       "reference_ids": [
-        "spdx-spec"
+        "spdx-spec",
+        "wipo-global-brand-database",
+        "wipo-ip-office-directory",
+        "wipo-ip-api-catalog",
+        "euipo-trademark-search-api",
+        "euipo-tmview-api-announcement"
       ],
-      "note": "References are discovery metadata only; no adapter is implied."
+      "note": "WIPO manual browser workflow and office directory remain separate from implemented EUIPO eSearch Plus API; TMview API is a separate reference-only target."
     },
     {
       "sector_id": "tender-shipment",
