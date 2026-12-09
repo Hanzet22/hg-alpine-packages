@@ -5,7 +5,7 @@
   "taxonomy_source": "https://github.com/cipher387/osint_stuff_tool_collection",
   "review_class": "financial-and-privacy-review",
   "taxonomy_default_state": "review-required",
-  "porting_state": "ported-scaffold",
+  "porting_state": "functional-runtime-wired",
   "distribution": {
     "class": "public",
     "production_default": true,
@@ -29,15 +29,24 @@
       "redaction-and-minimization",
       "local-storage-or-export"
     ],
-    "existing_adapters": [],
-    "adapter_porting": "existing-adapters-only; additional providers remain to be ported",
-    "source_reference_ids": [],
-    "source_discovery": "not-yet-reviewed"
+    "existing_adapters": [
+      "fdic-bankfind",
+      "gleif-api"
+    ],
+    "adapter_porting": "FDIC BankFind institution, quarterly financial, history, branch, deposit and failure datasets are executable; GLEIF provides shared legal-entity identifiers. Additional regulator sources remain reference-only.",
+    "source_reference_ids": [
+      "fdic-bankfind-api",
+      "gleif-global-lei-index",
+      "eba-pillar-3-data-hub",
+      "ecb-supervised-banks-list",
+      "bis-sdmx-api"
+    ],
+    "source_discovery": "reviewed-official-sources"
   },
   "documentation_reference_ids": [
     "doc-bank-intelligence-1"
   ],
   "documentation_state": "documented",
-  "capability_boundary": "Use official institution-level metadata and aggregate financial indicators only. No private account lookup, account validation, or personal financial profiling.",
-  "implementation_note": "Sector ingestion contract and documentation are ported; this does not claim every upstream tool has a live adapter."
+  "capability_boundary": "Use official public institution-level bank metadata, public branch directory data, and published regulatory financial disclosures or aggregate indicators only. No private account lookup, account validation, customer or employee profiling, private payment data, or personal financial data.",
+  "implementation_note": "FDIC BankFind adapter is executable for bounded institution search/profile, quarterly financials, structure history, branch locations, Summary of Deposits and failure records. GLEIF adapter is shared with Company Intelligence. EBA/ECB/BIS entries are documentation/reference sources only, not live adapters. Provider terms and production approval remain unvalidated."
 }
