@@ -1298,6 +1298,18 @@
       "license_note": "Open Prices database is subject to ODbL attribution and share-alike requirements; review product images and other contributed content separately.",
       "safety_rationale": "Product-price research only. No customer purchase histories, contributor profiling, owner identifiers, exact store locations or user-submitted proof records are collected.",
       "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "doc-company-intelligence-gleif",
+      "sector_id": "company-intelligence",
+      "source_name": "GLEIF Global LEI Index API",
+      "url": "https://api.gleif.org/api/v1/lei-records",
+      "documentation_url": "https://www.gleif.org/en/lei-data/gleif-api",
+      "scope": "Public legal-entity identifiers, registered legal names, jurisdiction, legal-address country and registration status. AOC exposes bounded name search and exact LEI resolution only; no ownership graph traversal or private-person contact data.",
+      "access_expectation": "Public HTTPS JSON:API; no API key or charge. GLEIF documents a 60-request-per-minute per-user rate limit; AOC sends one request per invocation and caps page size at 50.",
+      "license_note": "GLEIF LEI Data Terms of Use apply; preserve source attribution and check terms before redistribution.",
+      "safety_rationale": "Organization-level legal-entity reference data only. Name results are candidates, LEI coverage is not universal, and no identity proof, beneficial ownership graph, creditworthiness assessment or private-person profiling is provided.",
+      "status": "adapter-implemented-unvalidated"
     }
   ],
   "sector_coverage": [
@@ -1602,7 +1614,8 @@
       "sector_id": "company-intelligence",
       "reference_ids": [
         "doc-company-intelligence-1",
-        "doc-company-intelligence-sec-submissions"
+        "doc-company-intelligence-sec-submissions",
+        "doc-company-intelligence-gleif"
       ],
       "status": "documented"
     },
