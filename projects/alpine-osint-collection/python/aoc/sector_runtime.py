@@ -1,7 +1,7 @@
 """Executable OSINT sector runtime. Public-source requests are read-only and bounded;
 restricted sectors expose local privacy/defensive processing only."""
 from __future__ import annotations
-import csv, datetime as dt, gzip, hashlib, html, ipaddress, io, json, math, mimetypes, os, re, shutil, socket, urllib.error, urllib.parse, urllib.request
+import base64, csv, datetime as dt, gzip, hashlib, html, ipaddress, io, json, math, mimetypes, os, re, shutil, socket, urllib.error, urllib.parse, urllib.request
 from collections import Counter
 from email.utils import parseaddr
 from pathlib import Path
@@ -1056,6 +1056,45 @@ def _remote(cap,q,n):
         payload["returned_observations"]=min(len(rows),_limit(n))
         payload["source_observation_count"]=len(rows)
         return "Bank of Canada Valet API",url,{"response":payload,"attribution":"Bank of Canada; https://www.bankofcanada.ca/terms/","limits":{"series":5,"date_range_years":5,"recent_observations":1000,"response_bytes":MAX_BYTES}}
+    if cap=="crossref" and q.strip().lower().startswith("frost:"):
+        spec=q.strip()[len("frost:"):]
+        parts=[part.strip() for part in spec.split("|")]
+        source=parts[0] if parts else ""
+        if not re.fullmatch(r"SN[0-9]{1,6}(?::(?:0|[1-9][0-9]{0,3}|all))?",source,re.I):
+            raise RuntimeError("use frost:SN_STATION_ID|elements=ELEMENT[,ELEMENT]|from=YYYY-MM-DDTHH:MM:SSZ|to=YYYY-MM-DDTHH:MM:SSZ")
+        options={}
+        for item in parts[1:]:
+            name,sep,value=item.partition("=")
+            name=name.strip().lower(); value=value.strip()
+            if not sep or name not in {"elements","from","to"} or name in options or not value:
+                raise RuntimeError("Frost options are limited to elements=..., from=ISO_DATETIME and to=ISO_DATETIME")
+            options[name]=value
+        if set(options)!={"elements","from","to"}:
+            raise RuntimeError("Frost queries require explicit elements, from and to filters")
+        elements=options["elements"].split(",")
+        if not 1<=len(elements)<=5 or any(not re.fullmatch(r"[A-Za-z][A-Za-z0-9_() .-]{1,79}",e.strip()) for e in elements):
+            raise RuntimeError("Frost requires 1-5 explicit element identifiers")
+        try:
+            start=dt.datetime.fromisoformat(options["from"].replace("Z","+00:00"))
+            end=dt.datetime.fromisoformat(options["to"].replace("Z","+00:00"))
+        except ValueError:
+            raise RuntimeError("Frost from/to must be valid ISO-8601 date-times") from None
+        if start.tzinfo is None or end.tzinfo is None or end<=start or (end-start).total_seconds()>31*86400:
+            raise RuntimeError("Frost time range must be timezone-aware, ordered and no wider than 31 days")
+        client_id=os.getenv("AOC_FROST_CLIENT_ID","").strip()
+        if not client_id:
+            raise RuntimeError("Frost requires the user-supplied AOC_FROST_CLIENT_ID environment variable")
+        token=base64.b64encode((client_id+":").encode()).decode()
+        params={"sources":source,"referencetime":options["from"]+"/"+options["to"],"elements":",".join(e.strip() for e in elements),"timeoffsets":"default","levels":"default","qualities":"0,1,2,3,4","format":"jsonld"}
+        url=_url("https://frost.met.no/observations/v0.jsonld",params)
+        payload=_json(url,headers={"Accept":"application/json","Authorization":"Basic "+token})
+        if not isinstance(payload,dict) or not isinstance(payload.get("data"),list):
+            raise RuntimeError("MET Norway Frost returned an unexpected observations response")
+        rows=payload["data"]
+        payload["data"]=rows[:_limit(n)]
+        payload["returned_sources"]=min(len(rows),_limit(n))
+        payload["source_record_count"]=len(rows)
+        return "MET Norway Frost API",url,{"response":payload,"attribution":"Norwegian Meteorological Institute (MET Norway); NLOD 2.0 / CC BY 4.0 as applicable","limits":{"stations":1,"elements":5,"period_days":31,"response_bytes":MAX_BYTES}}
     if cap=="crossref" and q.strip().lower().startswith("whoafro:"):
         spec=q.strip()[len("whoafro:"):]
         if spec.lower().startswith("indicators:"):
