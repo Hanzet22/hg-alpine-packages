@@ -18,7 +18,7 @@ Seven restricted identity/credential/contact/deception taxonomy modules remain d
 
 ## Current source mapping
 
-The machine-readable registry is `data/provider-porting.json`. At the current branch checkpoint it records **101 source records** across **43 public sectors**: **89 executable adapter integrations** and **12 reference-only sources**. No provider is Production-approved. The two newest environmental integrations are NASA EONET v3 and USGS Water Data OGC API; both are exposed as bounded, read-only collection/event catalogue selectors through the maps/geolocation/transport runtime. Their outputs are public natural-event metadata or water-data collection metadata, not person-level location records.
+The machine-readable registry is `data/provider-porting.json`. At the current branch checkpoint it records **102 source records** across **43 public sectors**: **89 executable adapter integrations** and **13 reference-only sources**. No provider is Production-approved. The two newest environmental integrations are NASA EONET v3 and USGS Water Data OGC API; both are exposed as bounded, read-only collection/event catalogue selectors through the maps/geolocation/transport runtime. Their outputs are public natural-event metadata or water-data collection metadata, not person-level location records.
 
 ## Coverage and maturity
 
@@ -52,3 +52,6 @@ Column filters are restricted to chronostratigraphic interval, age, lithology an
 ## Trademark API verification
 
 Country-specific API contracts, IPOS query validation, Thailand DIP access limitations and the INPI word-mark adapter are tracked in `docs/TRADEMARK-API-VERIFICATION.md`. Word-mark support is only claimed where the official request contract documents a mark-text search field.
+
+
+The Swiss IPI Datadelivery API is now a verified national word-mark candidate. Its official trademark XSD exposes WordElement and FeatureCategory=Word; the adapter remains reference-only pending account/terms approval and a live request validation.

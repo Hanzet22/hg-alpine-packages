@@ -1562,6 +1562,18 @@
       "license_note": "INPI describes API access as free after activation; verify current access conditions and data reuse terms before redistribution.",
       "safety_rationale": "Read-only mark-level search. Adapter requests only application number, mark, class and current status and removes applicant/depositor/representative identity fields.",
       "status": "implemented-unvalidated"
+    },
+    {
+      "id": "doc-brand-trademark-swiss-ipi-api",
+      "sector_id": "brand-trademark",
+      "source_name": "Swiss IPI Datadelivery API — TrademarkSearch, XSD and query guide",
+      "url": "https://www.swissreg.ch/public/apidocs/reference/action-trademark-search.html",
+      "documentation_url": "https://schema.ige.ch/xml/datadelivery-trademark-1-0-0.xsd",
+      "scope": "Official Swiss national trademark data-delivery API. XSD defines WordElement and Title text search fields and FeatureCategory=Word; query guide documents XML string matching, wildcard escape and And/Or/Not composition.",
+      "access_expectation": "Trademark data account, signed IPI terms of use and OAuth2 bearer token. Password grant with optional TOTP; credentials are per user and must not be shared.",
+      "license_note": "Free access after account/terms approval. No mailing use; raw data redistribution requires passing on IPI terms and obligations.",
+      "safety_rationale": "Read-only mark-level search. No owner, representative or licensee search is exposed by the AOC selector.",
+      "status": "reference-only"
     }
   ],
   "sector_coverage": [
@@ -1905,7 +1917,8 @@
         "doc-brand-trademark-kiprisplus",
         "doc-brand-trademark-thailand-dip-api",
         "doc-brand-trademark-myipo-portal",
-        "doc-brand-trademark-inpi-api"
+        "doc-brand-trademark-inpi-api",
+        "doc-brand-trademark-swiss-ipi-api"
       ],
       "status": "documented"
     },

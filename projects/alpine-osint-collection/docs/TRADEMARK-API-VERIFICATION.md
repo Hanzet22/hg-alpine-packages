@@ -10,6 +10,7 @@ This checkpoint covers API contracts and one adapter. It does not claim all nati
 | --- | --- | --- | --- |
 | New Zealand — IPONZ v5 | Official POST /trademarksearch contract verified | Yes, Title; type filter includes Word | Reference verified; adapter not yet implemented |
 | France — INPI API PI Marques | Official API PI v1.0 verified | Yes, NGram_mark contains and Mark_Exp prefix | Adapter implemented; live auth unvalidated |
+| Switzerland — IPI Datadelivery | Official API docs and trademark XSD verified | Yes, WordElement and FeatureCategory=Word | Reference-only; account/terms and live request pending |
 | Australia — IP Australia | Official quick-search contract verified | Yes, quickSearchType: WORD | Existing adapter; runtime unvalidated |
 | Singapore — IPOS data.gov.sg | Dataset and datastore contract tested | No word-mark query through this dataset API | Exact application-number filter only |
 | Thailand — DIP | Dataset catalog, data dictionary and e-Exchange guide reviewed | Not verified | Reference-only |
@@ -139,3 +140,65 @@ The official product page lists TMview Search v1.0.0 and limits the current vers
 - KIPRIS: candidate; exact mark-name request parameter not verified.
 - EUIPO TMview: regional candidate; detailed query schema requires subscription.
 - No provider is Production-approved. API access, authentication approval, data rights, response mapping and runtime health are separate gates.
+
+
+## Switzerland — Swiss IPI Datadelivery
+
+Official API action:
+https://www.swissreg.ch/public/apidocs/reference/action-trademark-search.html
+
+Official trademark XSD:
+https://schema.ige.ch/xml/datadelivery-trademark-1-0-0.xsd
+
+Query guide:
+https://www.swissreg.ch/public/apidocs/how-to/building-queries.html
+
+Authentication:
+https://www.swissreg.ch/public/apidocs/reference/authentication.html
+
+Usage limits:
+https://www.swissreg.ch/public/apidocs/reference/limits.html
+
+Terms of use:
+https://www.ige.ch/fileadmin/user_upload/schuetzen/marken/e/Terms_of_Use_for_the_Delivery_of_Data.pdf
+
+Verified contract:
+- Primary endpoint: POST https://www.swissreg.ch/public/api/v1
+- Content type: application/xml; bearer token required.
+- Action type: TrademarkSearch; request element: TrademarkSearchRequest.
+- The official trademark XSD explicitly defines Title and WordElement as string search fields.
+- FeatureCategory is an enumerated field and includes Word.
+- The query guide documents Any text search, field-specific search, wildcard semantics, escape=true, and And/Or/Not query composition.
+- A word-mark-only query can combine WordElement and FeatureCategory=Word inside an And element. User text must be XML-escaped and must never be concatenated as raw XML.
+- The XSD supports SwissTrademark and InternationalRegistration IP types.
+- Page size is supplied in the Page element; result continuation is documented by the API response workflow.
+
+Illustrative request body:
+    <ApiRequest xmlns="urn:ige:schema:xsd:datadeliverycore-1.0.0"
+                xmlns:tmk="urn:ige:schema:xsd:datadeliverytrademark-1.0.0">
+      <Action type="TrademarkSearch">
+        <tmk:TrademarkSearchRequest xmlns="urn:ige:schema:xsd:datadeliverycommon-1.0.0">
+          <Representation details="Minimal"/>
+          <Page size="10"/>
+          <Query>
+            <And>
+              <tmk:WordElement>Wasser*</tmk:WordElement>
+              <tmk:FeatureCategory>Word</tmk:FeatureCategory>
+            </And>
+          </Query>
+        </tmk:TrademarkSearchRequest>
+      </Action>
+    </ApiRequest>
+
+Authentication and terms:
+- Register for a trademark data account and sign/return the IPI terms of use.
+- OAuth2 token endpoint: https://idp.ipi.ch/auth/realms/egov/protocol/openid-connect/token
+- Fixed client ID: datadelivery-api-client.
+- Password grant and refresh-token flow are documented; if MFA is enabled, TOTP is required.
+- Access tokens normally expire after 720 seconds; refresh token validity is 360 seconds; total session lifetime is limited to 600 minutes.
+- API data delivery is free after registration and acceptance of terms.
+- Each user has a 2 GiB response-data quota in a rolling 24-hour window and a maximum of 12 concurrent requests. HTTP 429 includes Retry-After.
+- Bad 4xx/5xx requests and repeated token acquisition can incur concurrency penalties. Reuse tokens and honor Retry-After.
+- The terms prohibit mailing use and sharing account credentials. Raw-data sharing requires passing on the terms and obligations.
+
+Decision: this is a verified national word-mark API, not just a search portal. Keep reference-only until AOC obtains an approved account/terms and validates a live XML request, token refresh, pagination and response parsing. Do not store credentials or TOTP secrets in the repository.

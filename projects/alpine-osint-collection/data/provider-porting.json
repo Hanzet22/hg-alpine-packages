@@ -1586,6 +1586,23 @@
       "adapter_status": "adapter-implemented-unvalidated",
       "production_status": "not-assessed",
       "query_validation": "Official INPI API PI v1.0 confirms POST /services/apidiffusion/api/marques/search, NGram_mark contains, Mark_Exp prefix, collections FR/EU/WO, position 0-500 and size 1-200. Live authentication and response mapping remain unvalidated."
+    },
+    {
+      "id": "swiss-ipi-trademark-search-api",
+      "name": "Swiss IPI Datadelivery TrademarkSearch API",
+      "sector_ids": [
+        "brand-trademark"
+      ],
+      "kind": "official-national-trademark-register-search-api",
+      "base_url": "https://www.swissreg.ch/public/api/v1",
+      "docs": "https://www.swissreg.ch/public/apidocs/reference/action-trademark-search.html",
+      "data_dictionary": "https://schema.ige.ch/xml/datadelivery-trademark-1-0-0.xsd",
+      "scope": "Official Swiss Federal Institute of Intellectual Property trademark data-delivery API. The official trademark XSD defines Title and WordElement as text query fields and FeatureCategory includes Word. Supports the TrademarkSearch action over SwissTrademark and InternationalRegistration records; query grammar supports field-specific and Any text searches, wildcard semantics and Boolean And/Or/Not composition. WordElement plus FeatureCategory=Word is a documented word-mark search path.",
+      "authentication": "Register for a trademark data account and sign/return the IPI data-delivery terms of use. OAuth2 token endpoint https://idp.ipi.ch/auth/realms/egov/protocol/openid-connect/token; client_id datadelivery-api-client; bearer token required. Password grant and refresh-token flow documented; TOTP is required when MFA is enabled. Do not share account credentials.",
+      "license": "API data delivery is free after registration and acceptance of terms. Terms prohibit using the data for mailings and prohibit sharing access credentials; sharing raw data requires passing on the terms and obligations. The IPI may restrict access.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed",
+      "query_validation": "Verified against official TrademarkSearch XSD and query guide: Title and WordElement are defined search elements; FeatureCategory includes Word; string queries support wildcard and escape=true; API request is authenticated XML POST to /public/api/v1. Live request not tested."
     }
   ],
   "sector_coverage": [
@@ -1965,10 +1982,10 @@
     }
   ],
   "totals": {
-    "provider_records": 101,
+    "provider_records": 102,
     "executable_integrations": 89,
-    "reference_only": 12,
+    "reference_only": 13,
     "production_approved": 0,
-    "provider_source_records": 101
+    "provider_source_records": 102
   }
 }
