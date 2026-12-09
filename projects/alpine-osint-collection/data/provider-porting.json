@@ -1408,7 +1408,7 @@
       "scope": "Read-only word-mark search against the EUIPO database through OAuth 2.0. This adapter is not the separate TMview API and does not claim all 81 TMview countries.",
       "authentication": "EUIPO account, registered API app, EUIPO_CLIENT_ID and EUIPO_CLIENT_SECRET, OAuth client-credentials token, X-IBM-Client-Id header, and approved Trademark Search subscription. Sandbox and production credentials/hosts are separate.",
       "license": "EUIPO API terms, subscription plan and daily quota apply; start in sandbox. Production approval may require integration tests and subscriber documentation.",
-      "adapter_status": "implemented-existing",
+      "adapter_status": "adapter-implemented-unvalidated",
       "production_status": "not-assessed"
     },
     {
@@ -1798,10 +1798,10 @@
     }
   ],
   "totals": {
-    "provider_records": 86,
-    "executable_integrations": 86,
-    "reference_only": 1,
+    "provider_records": 91,
+    "executable_integrations": 87,
+    "reference_only": 4,
     "production_approved": 0,
-    "provider_source_records": 86
+    "provider_source_records": 91
   }
 }
