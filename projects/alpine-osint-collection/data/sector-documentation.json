@@ -1490,6 +1490,18 @@
       "license_note": "JPO API terms, registration conditions and endpoint-specific quotas apply.",
       "safety_rationale": "Known-record lookup only; no person-search or contact-enrichment integration.",
       "status": "reference-only"
+    },
+    {
+      "id": "doc-brand-trademark-iponz-api",
+      "sector_id": "brand-trademark",
+      "source_name": "IPONZ v5 API — Trade Mark Search",
+      "url": "https://portal.api.business.govt.nz/api/iponz",
+      "documentation_url": "https://portal.api.business.govt.nz/content/IPONZ%20API%20-%20Trade%20Mark%20Search%20data%20dictionary.pdf",
+      "scope": "Official national register search through POST /trademarksearch. Title supports case-insensitive free-text search up to 255 characters with wildcard and boolean operators. Optional filters include filing/registration date, status, nature, mark type, owner and agent. Up to 2,000 results per request.",
+      "access_expectation": "MBIE API subscription approval required. Use RealMe login, signed MBIE API Access Agreement if requested, environment-specific Ocp-Apim-Subscription-Key, and optional OAuth2 bearer token. Production and sandbox paths differ.",
+      "license_note": "IPONZ says API use is free for registered IPONZ users, but access is subscription-gated. Verify MBIE API access agreement, terms and register-data reuse rights; no redistribution rights are assumed.",
+      "safety_rationale": "Read-only trademark mark-level and organization-level register search. The AOC integration scope excludes application submission, renewal payments, correspondence actions and private-person enrichment.",
+      "status": "documentation-only"
     }
   ],
   "sector_coverage": [
@@ -1827,7 +1839,8 @@
         "doc-brand-trademark-ip-australia-api",
         "doc-brand-trademark-uspto-manual-search",
         "doc-brand-trademark-cipo-gsm",
-        "doc-brand-trademark-jpo-api"
+        "doc-brand-trademark-jpo-api",
+        "doc-brand-trademark-iponz-api"
       ],
       "status": "documented"
     },

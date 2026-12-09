@@ -107,3 +107,18 @@ Two official services are documented but are not full word-mark register search 
 - **Japan — JPO Patent Information Retrieval APIs:** trademark endpoints retrieve status, registration details, documents and related data by known application number or applicant code. The official handbook lists daily limits per endpoint and requires registration, JPO-issued ID/password and bearer access tokens. It does not document a free-text word-mark search endpoint, so AOC keeps it reference-only until a permitted discovery/search interface is established. [Official JPO API site](https://ip-data.jpo.go.jp/) · [English handbook](https://ip-data.jpo.go.jp/files/Handbook_v1.3_e.pdf).
 
 Neither service is counted as an executable trademark word-mark search integration.
+
+## Official national connector candidate: IPONZ New Zealand (reference-only)
+
+The official IPONZ v5 API exposes a genuine national trade mark register search operation, POST /trademarksearch. The official data dictionary documents:
+
+- Title: case-insensitive free-text mark-title search, up to 255 characters; supports *, ?, parentheses, quotation marks, and boolean AND, OR, NOT.
+- Filters: filing date, registration date, status, nature, mark type, owner customer ID and agent customer ID.
+- Results: up to 2,000 matching marks per request.
+- Production endpoint: https://api.business.govt.nz/gateway/intellectual-property-office-nz/v5/trademarksearch
+- Sandbox endpoint: https://api.business.govt.nz/sandbox/intellectual-property-office-nz/v5/trademarksearch
+- Access: approved MBIE API subscription, RealMe login and possibly a signed MBIE API Access Agreement; use environment-specific Ocp-Apim-Subscription-Key; optional OAuth2 bearer token is documented.
+
+**Implementation status: reference-only.** The public operation page and data dictionary establish the search capability, but the downloadable WSDL/schema and exact SOAPAction/request envelope have not yet been inspected in this environment. AOC deliberately does not guess the SOAP contract or ship a speculative adapter. The 2,000 figure is the maximum result count per request, not a published rate quota. No unrestricted register-data redistribution license is inferred.
+
+Official sources: [IPONZ API overview and WSDL/schema links](https://portal.api.business.govt.nz/api/iponz), [Trade Mark Search data dictionary](https://portal.api.business.govt.nz/content/IPONZ%20API%20-%20Trade%20Mark%20Search%20data%20dictionary.pdf), [IPONZ API access and pricing overview](https://www.iponz.govt.nz/about-iponz/iponz-api/), [MBIE API access agreement and sandbox guidance](https://portal.api.business.govt.nz/getting-started).

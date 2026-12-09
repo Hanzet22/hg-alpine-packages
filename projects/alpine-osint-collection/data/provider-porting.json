@@ -1486,6 +1486,22 @@
       "license": "JPO API terms and endpoint-specific daily quotas apply. The handbook requires request pacing at 10 calls/minute or fewer for domestic APIs; individual trademark endpoints have daily caps.",
       "adapter_status": "reference-only",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "iponz-trademark-search-api",
+      "name": "IPONZ v5 Trade Mark Search API",
+      "sector_ids": [
+        "brand-trademark"
+      ],
+      "kind": "official-national-trademark-register-search-api",
+      "base_url": "https://api.business.govt.nz/gateway/intellectual-property-office-nz/v5/trademarksearch",
+      "sandbox_url": "https://api.business.govt.nz/sandbox/intellectual-property-office-nz/v5/trademarksearch",
+      "docs": "https://portal.api.business.govt.nz/api/iponz",
+      "scope": "Official New Zealand national trademark-register search via POST /trademarksearch. Supports Title free-text search (case-insensitive, up to 255 characters; wildcard and boolean operators), filing/registration date, status, nature, mark type, owner/agent customer ID. Up to 2,000 matching marks per request. Search API only; AOC does not use submission, renewal, correspondence, or payment operations.",
+      "authentication": "Approved MBIE API subscription; RealMe login and signed MBIE API Access Agreement may be required. Use Ocp-Apim-Subscription-Key with separate sandbox and production keys; optional OAuth2 bearer token. Subscription approval may require additional information.",
+      "license": "IPONZ API use is free for registered IPONZ users, but subscription/access approval is required. No blanket redistribution or reuse license for register data is inferred; check MBIE API terms, data-specific notices and IPONZ register-data conditions.",
+      "adapter_status": "reference-only",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1540,7 +1556,8 @@
         "uspto-trademark-decisions",
         "wikidata-query-service",
         "euipo-trademark-search-api",
-        "ip-australia-trademark-search-api"
+        "ip-australia-trademark-search-api",
+        "iponz-trademark-search-api"
       ],
       "status": "runtime-adapter-implemented-unvalidated"
     },
@@ -1860,10 +1877,10 @@
     }
   ],
   "totals": {
-    "provider_records": 95,
+    "provider_records": 96,
     "executable_integrations": 88,
-    "reference_only": 7,
+    "reference_only": 8,
     "production_approved": 0,
-    "provider_source_records": 95
+    "provider_source_records": 96
   }
 }

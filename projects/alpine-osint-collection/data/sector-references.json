@@ -354,6 +354,16 @@
       "authentication": "JPO registration and issued ID/password; bearer access token with refresh flow.",
       "license": "JPO API terms and per-endpoint daily limits apply; official handbook recommends no more than 10 domestic API requests per minute.",
       "status": "reference-only"
+    },
+    {
+      "id": "iponz-trademark-search-api",
+      "name": "IPONZ v5 Trade Mark Search API",
+      "url": "https://portal.api.business.govt.nz/api/iponz",
+      "docs": "https://portal.api.business.govt.nz/content/IPONZ%20API%20-%20Trade%20Mark%20Search%20data%20dictionary.pdf",
+      "scope": "Official New Zealand national trademark-register search via POST /trademarksearch. Title supports case-insensitive free-text up to 255 characters, wildcards and boolean operators; filters include dates, status, nature, mark type and owner/agent customer ID. Up to 2,000 matching marks per request.",
+      "authentication": "Approved MBIE API subscription; RealMe login and signed MBIE API Access Agreement may be required. Separate sandbox and production subscription keys; optional OAuth2 bearer token.",
+      "license": "IPONZ states API use is free for registered IPONZ users, but access is subscription-gated. No blanket register-data redistribution license is inferred; verify MBIE API terms and data conditions.",
+      "status": "reference-only"
     }
   ],
   "sectors": [
