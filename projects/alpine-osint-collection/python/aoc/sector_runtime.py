@@ -981,6 +981,44 @@ def _remote(cap,q,n):
         if not isinstance(payload,dict) or payload.get("class")!="dataset" or not isinstance(payload.get("id"),list):
             raise RuntimeError("Eurostat returned an unexpected JSON-stat dataset response")
         return "Eurostat Statistics API (JSON-stat 2.0)",url,{"dataset":payload}
+    if cap=="crossref" and q.strip().lower().startswith("oecd:"):
+        spec=q.strip()[len("oecd:"):]
+        parts=spec.split("|")
+        if len(parts)<4:
+            raise RuntimeError("use oecd:AGENCY,DATASET,VERSION|DIMENSION.KEY|start=YYYY|end=YYYY; copy dimension codes from the OECD Data Explorer API query builder")
+        flow=parts[0].strip()
+        flow_parts=flow.split(",")
+        if len(flow_parts)!=3:
+            raise RuntimeError("OECD dataflow must contain AGENCY,DATASET,VERSION")
+        agency,dataset,version=(part.strip() for part in flow_parts)
+        if not re.fullmatch(r"[A-Za-z0-9_.-]{2,80}",agency) or not re.fullmatch(r"[A-Za-z0-9_@.-]{2,120}",dataset) or not re.fullmatch(r"(?:\+|[0-9]+(?:\.[0-9]+)?)",version):
+            raise RuntimeError("OECD agency, dataset and version identifiers contain unsupported characters")
+        key=parts[1].strip()
+        dimensions=key.split(".")
+        if key.lower()=="all" or not 1<=len(dimensions)<=12 or any(not dimension for dimension in dimensions):
+            raise RuntimeError("OECD data selection must specify 1-12 non-empty dimension selectors; unfiltered 'all' queries are not exposed")
+        for dimension in dimensions:
+            values=dimension.split("+")
+            if len(values)>20 or any(not re.fullmatch(r"[A-Za-z0-9_@-]{1,40}",value) for value in values):
+                raise RuntimeError("OECD dimension selectors must use explicit identifier codes, with at most 20 values per dimension")
+        options={}
+        for item in parts[2:]:
+            name,separator,value=item.partition("=")
+            name=name.strip().lower(); value=value.strip()
+            if not separator or name not in {"start","end"} or name in options or not value:
+                raise RuntimeError("OECD options are limited to one each of start=YYYY and end=YYYY")
+            options[name]=value
+        if set(options)!={"start","end"} or not all(re.fullmatch(r"(?:19|20)[0-9]{2}",options[name]) for name in ("start","end")):
+            raise RuntimeError("OECD queries require four-digit start=YYYY and end=YYYY values")
+        start,end=int(options["start"]),int(options["end"])
+        if end<start or end-start>3:
+            raise RuntimeError("OECD year range must be ordered and no wider than four calendar years")
+        params={"startPeriod":options["start"],"endPeriod":options["end"],"dimensionAtObservation":"AllDimensions","format":"jsondata"}
+        url=_url("https://sdmx.oecd.org/public/rest/data/"+flow+"/"+key,params)
+        payload=_json(url,headers={"Accept":"application/vnd.sdmx.data+json; charset=utf-8; version=1.0"})
+        if not isinstance(payload,dict):
+            raise RuntimeError("OECD returned an unexpected SDMX-JSON response")
+        return "OECD Data Explorer SDMX API",url,{"dataflow":flow,"selection":key,"period":{"start":options["start"],"end":options["end"]},"response":payload,"limits":{"dimensions":12,"values_per_dimension":20,"period_years":4,"response_bytes":MAX_BYTES},"attribution":"OECD Data Explorer; check dataset-specific terms and OECD Terms and Conditions"}
     if cap=="crossref" and q.strip().lower().startswith("whoafro:"):
         spec=q.strip()[len("whoafro:"):]
         if spec.lower().startswith("indicators:"):
