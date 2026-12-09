@@ -22,7 +22,7 @@ class FakeResponse:
     def __exit__(self, *_args):
         return False
 
-    def read(self):
+    def read(self, *_args):
         return self.payload
 
 
