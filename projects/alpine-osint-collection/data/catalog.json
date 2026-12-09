@@ -2592,6 +2592,23 @@
         "integration_status": "implemented",
         "adapter": "python/aoc/sector_runtime.py"
       }
+    },
+    {
+      "id": "oecd-statistics-api",
+      "name": "OECD Data Explorer SDMX API",
+      "category": "public-data",
+      "description": "Read-only retrieval of public OECD aggregate statistical datasets through the SDMX API. Queries require explicit agency, dataset, version and dimension identifiers plus a maximum four-calendar-year period; unfiltered dataset dumps and individual-level data are not exposed. OECD rate limits and Terms and Conditions apply.",
+      "url": "https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html",
+      "scope": "public-datasets",
+      "upstream_section": "Supplemental official statistical data portals",
+      "access": {
+        "mode": "web+api",
+        "network": true,
+        "authentication": "public-no-key",
+        "execution": "remote-provider",
+        "integration_status": "implemented",
+        "adapter": "python/aoc/sector_runtime.py"
+      }
     }
   ],
   "supplemental_sources": {
@@ -2623,9 +2640,12 @@
       "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
       "https://datahelpdesk.worldbank.org/knowledgebase/articles/898581",
       "https://open-meteo.com/en/docs/historical-weather-api",
-      "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started/api"
+      "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started/api",
+      "https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html",
+      "https://www.oecd.org/en/data/insights/data-explainers/2024/11/Api-best-practices-and-recommendations.html",
+      "https://www.oecd.org/en/data/insights/data-explainers/2024/09/OECD-DE-FAQ.html"
     ],
-    "entry_count": 19,
+    "entry_count": 20,
     "directory_references": [
       {
         "name": "Cyber Detective OSINT tools collection",
@@ -2665,7 +2685,8 @@
       "https://www.earthdata.nasa.gov/",
       "https://docs.openaq.org/",
       "https://dataspace.copernicus.eu/",
-      "https://planetarycomputer.microsoft.com/docs/overview/about"
+      "https://planetarycomputer.microsoft.com/docs/overview/about",
+      "https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html"
     ]
   }
 }
