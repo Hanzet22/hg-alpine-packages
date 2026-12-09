@@ -683,3 +683,44 @@ def test_companies_house_cli_help_exposes_registry_commands():
                             capture_output=True, text=True, check=False)
     assert result.returncode == 0
     assert "search" in result.stdout and "company" in result.stdout and "filings" in result.stdout
+
+
+def test_sec_company_facts_lookup_uses_standardized_concept_and_bounds_observations(monkeypatch):
+    from aoc import sector_runtime
+
+    captured = {}
+
+    def fake(url, headers=None):
+        captured["url"] = url
+        return {
+            "entityName": "Example Corporation",
+            "facts": {"us-gaap": {"Revenues": {
+                "label": "Revenue",
+                "description": "Revenue from contracts with customers",
+                "units": {"USD": [
+                    {"fy": 2024, "fp": "FY", "form": "10-K", "filed": "2025-02-01",
+                     "end": "2024-12-31", "val": 100, "frame": "CY2024"},
+                    {"fy": 2025, "fp": "FY", "form": "10-K", "filed": "2026-02-01",
+                     "end": "2025-12-31", "val": 120, "frame": "CY2025"},
+                ]}
+            }}}
+        }
+
+    monkeypatch.setattr(sector_runtime, "_json", fake)
+    provider, url, result = sector_runtime._remote("sec", "facts:320193:Revenues", 1)
+    assert provider == "SEC EDGAR Company Facts API"
+    assert captured["url"] == url
+    assert url.endswith("/CIK0000320193.json")
+    assert result["taxonomy"] == "us-gaap"
+    assert result["units"]["USD"][0]["val"] == 120
+    assert len(result["units"]["USD"]) == 1
+
+
+def test_sec_company_facts_rejects_custom_taxonomy_and_invalid_cik(monkeypatch):
+    from aoc import sector_runtime
+
+    monkeypatch.setattr(sector_runtime, "_json", lambda *_a, **_k: pytest.fail("must not call network"))
+    with pytest.raises(RuntimeError, match="numeric CIK"):
+        sector_runtime._remote("sec", "facts:ABC:Revenues", 5)
+    with pytest.raises(RuntimeError, match="concept"):
+        sector_runtime._remote("sec", "facts:320193:Revenue-Other", 5)
