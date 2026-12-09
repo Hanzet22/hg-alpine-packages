@@ -1406,6 +1406,42 @@
       "license_note": "WIPO website terms and individual office terms apply.",
       "safety_rationale": "Official public office discovery for trademark/brand research; no personal-data enrichment.",
       "status": "documentation-only"
+    },
+    {
+      "id": "doc-brand-trademark-wipo-api-catalog",
+      "sector_id": "brand-trademark",
+      "source_name": "WIPO IP API Catalog User Guide",
+      "url": "https://www.wipo.int/en/web/standards/ip-api-catalog/user-guide",
+      "documentation_url": "https://www.wipo.int/en/web/standards/ip-api-catalog/ip-institution-guide",
+      "scope": "Official catalog for discovering IP-office APIs, including trademark search/register services, response formats, protocols, content types and subscription requirements.",
+      "access_expectation": "Public catalog guide; each institution's API documentation and access plan must be verified separately.",
+      "license_note": "API catalog inclusion does not grant data rights or override office terms.",
+      "safety_rationale": "Discovery of official organization-level IP data services only.",
+      "status": "documentation-only"
+    },
+    {
+      "id": "doc-brand-trademark-euipo-api",
+      "sector_id": "brand-trademark",
+      "source_name": "EUIPO Trademark Search API (eSearch Plus)",
+      "url": "https://dev.euipo.europa.eu/product/trademark-search_110/api/trademark-search",
+      "documentation_url": "https://dev.euipo.europa.eu/security",
+      "scope": "Official REST trademark search and detail API for the EUIPO database, with RSQL filters, OAuth2 and zero-based pagination.",
+      "access_expectation": "EUIPO account, registered app, API subscription and accepted terms required; sandbox first. Production access can require completed integration tests and subscriber documentation.",
+      "license_note": "EUIPO API terms and subscription plan apply; no wider TMview coverage is inferred.",
+      "safety_rationale": "Read-only official trademark record lookup; no private-person profiling.",
+      "status": "implemented-unvalidated"
+    },
+    {
+      "id": "doc-brand-trademark-euipo-tmview",
+      "sector_id": "brand-trademark",
+      "source_name": "EUIPO TMview API announcement",
+      "url": "https://www.euipo.europa.eu/it/news/tmview-api-opens-new-possibilities-to-access-eu-trade-mark-data",
+      "documentation_url": "https://dev.euipo.europa.eu/",
+      "scope": "Official announcement of a separate TMview API and account quotas; detailed API product contract and full coverage need verification.",
+      "access_expectation": "EUIPO account, API subscription and acceptance of terms; daily quota announced as 600 searches and 2,000 detail requests per account.",
+      "license_note": "EUIPO API terms apply. Do not assume the entire TMview database is exposed by the announced API.",
+      "safety_rationale": "Official regional and national office trademark data lookup.",
+      "status": "reference-only"
     }
   ],
   "sector_coverage": [
@@ -1733,7 +1769,10 @@
     {
       "sector_id": "brand-trademark",
       "reference_ids": [
-        "doc-brand-trademark-1"
+        "doc-brand-trademark-1",
+        "doc-brand-trademark-wipo-api-catalog",
+        "doc-brand-trademark-euipo-api",
+        "doc-brand-trademark-euipo-tmview"
       ],
       "status": "documented"
     },
