@@ -58,3 +58,17 @@ The directory also records official discovery portals for the Madrid System, EUI
 - [WIPO Member States](https://www.wipo.int/en/web/about-wipo/member-states)
 - [WIPO Directory of IP Offices](https://www.wipo.int/en/web/country-profiles/directory-ip-offices)
 - [USPTO Trademark Decisions and Proceedings API](https://data.uspto.gov/apis/trademark-decisions/search)
+
+
+## Executable regional connector: EUIPO Trademark Search
+
+The `euipo:search:WORDMARK` selector uses the official EUIPO Trademark Search API (eSearch Plus), which searches the EUIPO database. It is separate from the newly announced TMview API and must not be described as covering all TMview participating offices.
+
+- Production selector: `euipo:search:WORDMARK`
+- Sandbox selector: `euipo:sandbox:search:WORDMARK`
+- Credentials: `EUIPO_CLIENT_ID` and `EUIPO_CLIENT_SECRET`
+- Authentication: OAuth 2.0 client-credentials flow; the API requires an EUIPO account, registered application, approved API subscription and acceptance of terms.
+- Search is read-only, bounded to 1–50 records per request, and uses page zero.
+- The sandbox and production authentication servers and API hosts are separate.
+
+The TMview API announced on 9 December 2026 is recorded as a separate follow-up target. Its account quota and coverage are not assumed to apply to eSearch Plus. AOC will not claim a TMview connector until its own product contract, API schema and access terms are verified.
