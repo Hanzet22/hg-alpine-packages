@@ -981,6 +981,104 @@ def _remote(cap,q,n):
         if not isinstance(payload,dict) or payload.get("class")!="dataset" or not isinstance(payload.get("id"),list):
             raise RuntimeError("Eurostat returned an unexpected JSON-stat dataset response")
         return "Eurostat Statistics API (JSON-stat 2.0)",url,{"dataset":payload}
+    if cap=="crossref" and q.strip().lower().startswith("nasa-power:"):
+        spec=q.strip()[len("nasa-power:"):]
+        parts=[part.strip() for part in spec.split("|")]
+        coords=parts[0].split(",") if parts else []
+        if len(coords)!=2:
+            raise RuntimeError("use nasa-power:LATITUDE,LONGITUDE|parameters=T2M,PRECTOTCORR|start=YYYYMMDD|end=YYYYMMDD[|community=SB]")
+        try:
+            latitude=float(coords[0]); longitude=float(coords[1])
+        except ValueError:
+            raise RuntimeError("NASA POWER latitude and longitude must be numeric") from None
+        if not math.isfinite(latitude) or not math.isfinite(longitude) or not -90<=latitude<=90 or not -180<=longitude<=180:
+            raise RuntimeError("NASA POWER coordinates must be within latitude -90..90 and longitude -180..180")
+        if any(len(x.split(".")[-1])>2 for x in coords):
+            raise RuntimeError("NASA POWER coordinates are limited to two decimal places for coarse public climate data")
+        options={}
+        for item in parts[1:]:
+            key,sep,value=item.partition("="); key=key.strip().lower(); value=value.strip()
+            if not sep or key not in {"parameters","start","end","community"} or key in options or not value:
+                raise RuntimeError("NASA POWER options are parameters=..., start=YYYYMMDD, end=YYYYMMDD and community=AG|RE|SB")
+            options[key]=value
+        if not {"parameters","start","end"}<=set(options):
+            raise RuntimeError("NASA POWER requires explicit parameters, start and end filters")
+        params_list=[x.strip().upper() for x in options["parameters"].split(",") if x.strip()]
+        if not 1<=len(params_list)<=5 or any(not re.fullmatch(r"[A-Z][A-Z0-9_]{1,39}",x) for x in params_list):
+            raise RuntimeError("NASA POWER requires 1-5 explicit parameter identifiers")
+        if not re.fullmatch(r"20[0-9]{6}",options["start"]) or not re.fullmatch(r"20[0-9]{6}",options["end"]):
+            raise RuntimeError("NASA POWER dates must use YYYYMMDD")
+        try:
+            start=dt.datetime.strptime(options["start"],"%Y%m%d").date()
+            end=dt.datetime.strptime(options["end"],"%Y%m%d").date()
+        except ValueError:
+            raise RuntimeError("NASA POWER dates must be valid calendar dates") from None
+        if end<start or (end-start).days>30:
+            raise RuntimeError("NASA POWER daily time range must be ordered and no wider than 31 days")
+        community=options.get("community","SB").upper()
+        if community not in {"AG","RE","SB"}:
+            raise RuntimeError("NASA POWER community must be AG, RE or SB")
+        params={"parameters":",".join(params_list),"community":community,"longitude":str(longitude),"latitude":str(latitude),"start":options["start"],"end":options["end"],"format":"JSON","time-standard":"UTC"}
+        url=_url("https://power.larc.nasa.gov/api/temporal/daily/point",params)
+        payload=_json(url,headers={"Accept":"application/json"})
+        if not isinstance(payload,dict) or not isinstance(payload.get("properties"),dict) or not isinstance(payload["properties"].get("parameter"),dict):
+            raise RuntimeError("NASA POWER returned an unexpected daily point response")
+        parameter_data=payload["properties"]["parameter"]
+        for parameter,values in list(parameter_data.items()):
+            if isinstance(values,dict):
+                keys=sorted(values)[:min(_limit(n),31)]
+                parameter_data[parameter]={key:values[key] for key in keys}
+        header=payload.get("header",{})
+        return "NASA POWER Daily Point API",url,{"header":header,"parameters":parameter_data,"geometry":payload.get("geometry"),"period":{"start":options["start"],"end":options["end"],"days":(end-start).days+1},"attribution":"NASA POWER; cite NASA POWER and the selected data community. Avoid repeated high-frequency requests and do not download the entire global grid.","limits":{"parameters":5,"period_days":31,"coordinate_decimal_places":2,"response_bytes":MAX_BYTES}}
+    if cap=="crossref" and q.strip().lower().startswith("ons:"):
+        spec=q.strip()[len("ons:"):]
+        if spec.lower().startswith("datasets"):
+            parts=spec.split("|")
+            if len(parts)>4:
+                raise RuntimeError("use ons:datasets[|type=static|id=DATASET_ID|offset=0]")
+            options={}
+            for item in parts[1:]:
+                key,sep,value=item.partition("="); key=key.strip().lower(); value=value.strip()
+                if not sep or key not in {"type","id","offset"} or key in options or not value:
+                    raise RuntimeError("ONS dataset catalogue options are limited to type=static|cantabular_table, id=DATASET_ID and offset=0..10000")
+                options[key]=value
+            params={"limit":str(_limit(n)),"sort_order":"DESC","offset":"0"}
+            if "type" in options:
+                if options["type"] not in {"static","cantabular_table"}:
+                    raise RuntimeError("ONS dataset type must be static or cantabular_table")
+                params["type"]=options["type"]
+            if "id" in options:
+                if not re.fullmatch(r"[A-Za-z0-9_-]{1,100}",options["id"]):
+                    raise RuntimeError("ONS dataset ID contains unsupported characters")
+                params["id"]=options["id"]
+            if "offset" in options:
+                if not re.fullmatch(r"(?:0|[1-9][0-9]{0,4})",options["offset"]) or int(options["offset"])>10000:
+                    raise RuntimeError("ONS dataset offset must be between 0 and 10000")
+                params["offset"]=options["offset"]
+            url=_url("https://api.beta.ons.gov.uk/v1/datasets",params)
+            payload=_json(url)
+            if not isinstance(payload,dict) or not isinstance(payload.get("items"),list):
+                raise RuntimeError("ONS returned an unexpected dataset catalogue response")
+            allowed=("id","title","description","keywords","last_updated","license","release_frequency","state","topics","unit_of_measure","type")
+            items=[{key:item[key] for key in allowed if key in item} for item in payload["items"] if isinstance(item,dict)]
+            return "Office for National Statistics Beta API",url,{"total_count":payload.get("total_count"),"offset":payload.get("offset"),"items":items[:_limit(n)],"note":"public dataset catalogue metadata only; contact details and personal records are not returned","api_status":"beta; endpoints may change"}
+        if spec.lower().startswith("dataset:"):
+            dataset=spec.split(":",1)[1].strip()
+            if not re.fullmatch(r"[A-Za-z0-9_-]{1,100}",dataset):
+                raise RuntimeError("ONS dataset ID must contain only letters, digits, underscores or hyphens")
+            url="https://api.beta.ons.gov.uk/v1/datasets/"+urllib.parse.quote(dataset,safe="-_")
+            payload=_json(url)
+            if not isinstance(payload,dict) or not payload.get("id"):
+                raise RuntimeError("ONS returned an unexpected dataset detail response")
+            allowed=("id","title","description","keywords","last_updated","license","release_frequency","state","topics","subtopics","unit_of_measure","type","national_statistic","next_release","survey")
+            result={key:payload[key] for key in allowed if key in payload}
+            links=payload.get("links",{})
+            if isinstance(links,dict):
+                result["links"]={key:links[key] for key in ("editions","latest_edition","latest_version","self") if key in links}
+            result["api_status"]="beta; endpoints may change"
+            result["note"]="public dataset metadata only; contact details and personal records are not returned"
+            return "Office for National Statistics Beta API",url,result
+        raise RuntimeError("use ons:datasets[|type=static|id=DATASET_ID|offset=0] or ons:dataset:DATASET_ID")
     if cap=="crossref" and q.strip().lower().startswith("oecd:"):
         spec=q.strip()[len("oecd:"):]
         parts=spec.split("|")
