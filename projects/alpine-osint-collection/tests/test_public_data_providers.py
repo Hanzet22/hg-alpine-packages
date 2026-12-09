@@ -1116,7 +1116,7 @@ def test_ip_australia_rejects_invalid_queries_and_missing_credentials(monkeypatc
     with pytest.raises(ip_australia_trademark.ProviderError, match="1-200"):
         ip_australia_trademark.search("ipau:search:", 5)
     with pytest.raises(ip_australia_trademark.ProviderError, match="printable"):
-        ip_australia_trademark.search("ipau:search:bad\\nterm", 5)
+        ip_australia_trademark.search("ipau:search:bad" + chr(10) + "term", 5)
     with pytest.raises(ip_australia_trademark.ProviderError, match="IPAUSTRALIA_CLIENT_ID"):
         ip_australia_trademark.search("ipau:search:Example", 5)
 

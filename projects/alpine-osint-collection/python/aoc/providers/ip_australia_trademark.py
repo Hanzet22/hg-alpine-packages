@@ -133,7 +133,7 @@ def search(query: str, limit: int = 20):
             "returned": returned,
             "upstream_response": bounded_response,
             "pagination": "not-documented",
-            "limit_note": "The requested limit is an output guard only; no undocumented upstream pagination parameter is sent.",
+            "limit_note": "The requested limit is not applied upstream because pagination and result-limit parameters are not documented; response size is capped at 5 MiB.",
             "coverage_note": "Australian national trademark quick search only. This is not a multi-country TMview or WIPO Global Brand Database connector.",
             "access_note": "Requires registered IP Australia developer application, API access approval and environment-specific OAuth client credentials.",
             "validation_status": "adapter-implemented-unvalidated; confirm response mapping, quotas and production subscription in the official developer portal.",
