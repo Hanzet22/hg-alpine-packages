@@ -313,3 +313,6 @@ The remaining expansion wave includes Company Intelligence, Banking, Brand/Trade
 
 - Archives: `osint sector run archives 'loc:historic maps' --limit 10` uses the Library of Congress JSON API. Public metadata only; item-level media rights remain separate.
 - TV/Radio: `osint sector run tv-radio 'tvmaze:planet earth' --limit 10` uses TVmaze's public TV metadata API. Metadata only; no stream or media download.
+
+
+Company Intelligence expansion: GLEIF public LEI registry lookup is now included alongside SEC EDGAR. It provides bounded legal-entity name search and exact LEI resolution; it does not imply exhaustive company coverage or beneficial-ownership discovery. See `projects/alpine-osint-collection/sectors/public/company-intelligence/README.md`.
