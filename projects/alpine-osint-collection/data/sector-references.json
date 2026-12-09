@@ -574,12 +574,12 @@
       "sector_id": "commerce",
       "sector_name": "Amazon and E-commerce",
       "review_class": "public-commerce-data",
-      "state": "adapter-implemented-unvalidated",
+      "state": "reference-only",
       "reference_ids": [
         "open-food-facts-api",
         "open-prices-api"
       ],
-      "note": "Open Food Facts product metadata and Open Prices bounded public price retrieval are wired; neither adapter is Production-approved."
+      "note": "Open Food Facts product metadata and Open Prices bounded public price retrieval are wired; the index remains a reference taxonomy, and neither adapter is Production-approved."
     },
     {
       "sector_id": "movies",
