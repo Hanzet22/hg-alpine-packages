@@ -685,7 +685,7 @@
       "sector_id": "brand-trademark",
       "sector_name": "Brand and Trademark Information",
       "review_class": "public-organization-data",
-      "state": "functional-runtime-wired",
+      "state": "reference-only",
       "reference_ids": [
         "spdx-spec",
         "wipo-global-brand-database",
