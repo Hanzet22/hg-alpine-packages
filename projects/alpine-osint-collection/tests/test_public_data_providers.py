@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "python"))
-from aoc.providers import gleif, usgs_earthquake, world_bank
+from aoc.providers import companies_house, gleif, usgs_earthquake, world_bank
 
 
 class FakeResponse:
@@ -597,3 +597,89 @@ def test_cli_exposes_gleif_provider_commands(monkeypatch):
         with pytest.raises(SystemExit) as error:
             cli.main()
         assert error.value.code == 0
+
+
+def test_companies_house_search_uses_basic_auth_and_minimizes_company_data(monkeypatch):
+    captured = {}
+    payload = {"total_results": 1, "items": [{
+        "company_number": "01234567", "title": "Example Holdings Limited",
+        "company_status": "active", "company_type": "ltd",
+        "date_of_creation": "2010-01-02", "jurisdiction": "england-wales",
+        "address": {"address_line_1": "private address"},
+        "officers": [{"name": "private person"}],
+    }]}
+
+    def fake(request, timeout):
+        captured["url"] = request.full_url
+        captured["auth"] = request.get_header("Authorization")
+        return FakeResponse(payload)
+
+    monkeypatch.setenv("COMPANIES_HOUSE_API_KEY", "test-key")
+    monkeypatch.setattr(urllib.request, "urlopen", fake)
+    result = companies_house.search_companies("Example Holdings", limit=10)
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(captured["url"]).query)
+    assert query == {"q": ["Example Holdings"], "items_per_page": ["10"], "start_index": ["0"]}
+    assert captured["auth"].startswith("Basic ")
+    assert result["results"][0]["company_number"] == "01234567"
+    assert "address" not in result["results"][0]
+    assert "officers" not in result["results"][0]
+
+
+def test_companies_house_company_profile_omits_address_and_people(monkeypatch):
+    monkeypatch.setenv("COMPANIES_HOUSE_API_KEY", "test-key")
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *_a, **_k: FakeResponse({
+        "company_number": "01234567", "company_name": "Example Holdings Limited",
+        "company_status": "active", "type": "ltd", "sic_codes": ["62020"],
+        "registered_office_address": {"address_line_1": "private address"},
+        "officers": [{"name": "private person"}],
+        "persons_with_significant_control": [{"name": "private person"}],
+        "accounts": {"next_due": "2027-01-01", "overdue": False},
+    }))
+    result = companies_house.get_company("01234567")["result"]
+    assert result["company_name"] == "Example Holdings Limited"
+    assert result["sic_codes"] == ["62020"]
+    assert result["accounts"]["next_due"] == "2027-01-01"
+    assert "registered_office_address" not in result
+    assert "officers" not in result
+    assert "persons_with_significant_control" not in result
+
+
+def test_companies_house_filing_history_is_bounded_and_minimized(monkeypatch):
+    captured = {}
+    monkeypatch.setenv("COMPANIES_HOUSE_API_KEY", "test-key")
+
+    def fake(request, timeout):
+        captured["url"] = request.full_url
+        return FakeResponse({"total_count": 1, "items": [{
+            "transaction_id": "abc123", "date": "2026-01-01", "type": "AA",
+            "category": "accounts", "description": "contains private person name", "pages": 2,
+        }]})
+
+    monkeypatch.setattr(urllib.request, "urlopen", fake)
+    result = companies_house.get_filing_history("01234567", limit=5, start_index=10)
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(captured["url"]).query)
+    assert query == {"items_per_page": ["5"], "start_index": ["10"]}
+    assert result["results"][0]["transaction_id"] == "abc123"
+    assert "description" not in result["results"][0]
+
+
+def test_companies_house_requires_key_and_rejects_invalid_inputs(monkeypatch):
+    monkeypatch.delenv("COMPANIES_HOUSE_API_KEY", raising=False)
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *_a, **_k: pytest.fail("must not call network"))
+    with pytest.raises(companies_house.ProviderError, match="COMPANIES_HOUSE_API_KEY"):
+        companies_house.search_companies("Example Ltd")
+    monkeypatch.setenv("COMPANIES_HOUSE_API_KEY", "test-key")
+    with pytest.raises(companies_house.ProviderError, match="company number"):
+        companies_house.get_company("../123")
+    with pytest.raises(companies_house.ProviderError, match="1 and 50"):
+        companies_house.search_companies("Example Ltd", limit=51)
+
+
+def test_companies_house_cli_help_exposes_registry_commands():
+    import subprocess
+    import sys
+    cli = Path(__file__).parents[1] / "python" / "aoc" / "cli.py"
+    result = subprocess.run([sys.executable, str(cli), "provider", "companies-house", "--help"],
+                            capture_output=True, text=True, check=False)
+    assert result.returncode == 0
+    assert "search" in result.stdout and "company" in result.stdout and "filings" in result.stdout
