@@ -316,3 +316,39 @@ def test_boc_valet_rejects_unbounded_or_invalid_queries_before_network(monkeypat
         sector_runtime._remote("crossref", "boc:FXUSDCAD,FXEURCAD,FXGBPUSD,FXJPYUSD,FXAUDUSD,FXCHFUSD|recent=10", 5)
     with pytest.raises(RuntimeError, match="recent must be 1-1000"):
         sector_runtime._remote("crossref", "boc:FXUSDCAD|recent=1001", 5)
+
+
+def test_frost_observations_use_explicit_station_elements_and_bounded_dates(monkeypatch):
+    from aoc import sector_runtime
+    captured = {}
+    monkeypatch.setenv("AOC_FROST_CLIENT_ID", "test-client")
+    def fake_json(url, data=None, headers=None):
+        captured["url"] = url
+        captured["headers"] = headers
+        return {"data": [{"sourceId": "SN18700", "observations": []}, {"sourceId": "SN18701", "observations": []}]}
+    monkeypatch.setattr(sector_runtime, "_json", fake_json)
+    provider, url, result = sector_runtime._remote(
+        "crossref",
+        "frost:SN18700|elements=air_temperature|from=2024-01-01T00:00:00Z|to=2024-01-02T00:00:00Z",
+        1,
+    )
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+    assert provider == "MET Norway Frost API"
+    assert query["sources"] == ["SN18700"]
+    assert query["elements"] == ["air_temperature"]
+    assert query["referencetime"] == ["2024-01-01T00:00:00Z/2024-01-02T00:00:00Z"]
+    assert captured["headers"]["Authorization"].startswith("Basic ")
+    assert result["response"]["returned_sources"] == 1
+    assert result["response"]["source_record_count"] == 2
+
+
+def test_frost_rejects_unbounded_queries_and_missing_credentials_before_network(monkeypatch):
+    from aoc import sector_runtime
+    monkeypatch.delenv("AOC_FROST_CLIENT_ID", raising=False)
+    monkeypatch.setattr(sector_runtime, "_json", lambda *_a, **_k: pytest.fail("invalid Frost selector must not call network"))
+    with pytest.raises(RuntimeError, match="require explicit elements"):
+        sector_runtime._remote("crossref", "frost:SN18700|from=2024-01-01T00:00:00Z|to=2024-01-02T00:00:00Z", 5)
+    with pytest.raises(RuntimeError, match="no wider than 31 days"):
+        sector_runtime._remote("crossref", "frost:SN18700|elements=air_temperature|from=2024-01-01T00:00:00Z|to=2024-04-01T00:00:00Z", 5)
+    with pytest.raises(RuntimeError, match="AOC_FROST_CLIENT_ID"):
+        sector_runtime._remote("crossref", "frost:SN18700|elements=air_temperature|from=2024-01-01T00:00:00Z|to=2024-01-02T00:00:00Z", 5)
