@@ -1202,6 +1202,30 @@
       "license_note": "OECD API use is subject to OECD Terms and Conditions and dataset-specific notices; preserve source and dataset attribution.",
       "safety_rationale": "Aggregate public statistical data only. The adapter requires explicit dimension identifiers and bounded periods and does not expose person-level datasets or unfiltered downloads.",
       "status": "executable-provider-adapter"
+    },
+    {
+      "id": "doc-science-bank-of-canada",
+      "sector_id": "science",
+      "source_name": "Bank of Canada Valet API",
+      "url": "https://www.bankofcanada.ca/valet/observations",
+      "documentation_url": "https://www.bankofcanada.ca/valet/static/swagger/api-en.yml",
+      "scope": "Public economic and financial time-series observations using explicit series identifiers; date windows are capped at five years or recent-observation requests at 1,000.",
+      "access_expectation": "Public HTTPS REST API; no registration or API key; bounded requests, caching and back-off are recommended by the Bank.",
+      "license_note": "Bank of Canada Terms of Use require attribution, accuracy diligence, and prohibit circumventing request limits.",
+      "safety_rationale": "Aggregate public economic and financial series only; no account, investor, or person-level lookup is exposed.",
+      "status": "executable-provider-adapter"
+    },
+    {
+      "id": "doc-science-met-norway-frost",
+      "sector_id": "science",
+      "source_name": "MET Norway Frost API",
+      "url": "https://frost.met.no/observations/v0.jsonld",
+      "documentation_url": "https://frost.met.no/reference",
+      "scope": "Historical weather and climate observations for explicitly selected weather stations, elements and bounded date intervals.",
+      "access_expectation": "Public HTTPS API; requires registered user-supplied client ID via AOC_FROST_CLIENT_ID. Client secret/private OAuth access is not used.",
+      "license_note": "MET Norway data are distributed under NLOD 2.0 and CC BY 4.0 as applicable; follow API terms and retain attribution.",
+      "safety_rationale": "Weather-station observations only; station, element and time selectors are explicit and bounded, and no personal or private data routes are exposed.",
+      "status": "executable-provider-adapter"
     }
   ],
   "sector_coverage": [
@@ -1352,7 +1376,9 @@
         "doc-science-who-afro",
         "doc-science-eurostat",
         "doc-science-macrostrat",
-        "doc-science-oecd"
+        "doc-science-oecd",
+        "doc-science-bank-of-canada",
+        "doc-science-met-norway-frost"
       ],
       "status": "documented"
     },
