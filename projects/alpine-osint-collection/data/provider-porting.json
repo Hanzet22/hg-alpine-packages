@@ -1209,6 +1209,38 @@
       "license": "Norwegian Licence for Open Government Data (NLOD) 2.0 and CC BY 4.0 as applicable; follow MET Norway terms and attribution.",
       "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "nasa-power-daily-api",
+      "name": "NASA POWER Daily Point API",
+      "sector_ids": [
+        "science",
+        "datasets"
+      ],
+      "kind": "global-solar-and-meteorological-climate-data",
+      "base_url": "https://power.larc.nasa.gov/api/temporal/daily/point",
+      "docs": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+      "scope": "Read-only daily solar and meteorological point data. Requires one coarse coordinate pair rounded to at most two decimal places, 1-5 explicit parameters and a maximum 31-day interval; regional grid harvesting is not exposed.",
+      "authentication": "Public API; no API key required",
+      "license": "NASA POWER data are publicly available; retain NASA POWER and data-community attribution, follow NASA data-use guidance and avoid excessive repeated requests.",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "ons-beta-statistics-api",
+      "name": "Office for National Statistics Beta API",
+      "sector_ids": [
+        "science",
+        "datasets"
+      ],
+      "kind": "public-aggregate-statistical-dataset-catalog",
+      "base_url": "https://api.beta.ons.gov.uk/v1",
+      "docs": "https://developer.ons.gov.uk/",
+      "scope": "Read-only public ONS dataset catalogue and individual dataset metadata. Only safe metadata fields are returned; contact details and observation-level personal data are not exposed. API is beta and may change.",
+      "authentication": "Public API; no API key required",
+      "license": "ONS content is generally available under the Open Government Licence v3.0 except where otherwise stated; preserve dataset-specific licensing and attribution.",
+      "adapter_status": "implemented-existing",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1581,8 +1613,8 @@
     }
   ],
   "totals": {
-    "provider_records": 77,
-    "executable_integrations": 76,
+    "provider_records": 79,
+    "executable_integrations": 78,
     "reference_only": 1,
     "production_approved": 0
   }
