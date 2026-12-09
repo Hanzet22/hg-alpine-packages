@@ -223,6 +223,47 @@
       "authentication": "No API key; descriptive User-Agent required; observe SEC fair-access guidance (maximum 10 requests per second).",
       "license": "SEC public data terms and fair-access policy apply; check filing-specific rights and attribution.",
       "adapter": "python/aoc/sector_runtime.py"
+    },
+    {
+      "id": "fdic-bankfind-api",
+      "name": "FDIC BankFind Suite API",
+      "url": "https://api.fdic.gov/banks/docs/",
+      "docs": "https://api.fdic.gov/banks/docs/",
+      "scope": "Public U.S. FDIC-insured institution metadata, quarterly aggregate financials, institution history, branch locations, Summary of Deposits and failure/assistance records; no customer-level records.",
+      "authentication": "Public API; current queries do not require a unique key; verify current service guidance.",
+      "license": "Verify FDIC public data terms and linked dataset notices before redistribution.",
+      "adapter": "python/aoc/providers/fdic_bankfind.py",
+      "status": "adapter-implemented-unvalidated"
+    },
+    {
+      "id": "eba-pillar-3-data-hub",
+      "name": "European Banking Authority Pillar 3 Data Hub",
+      "url": "https://www.eba.europa.eu/risk-and-data-analysis/pillar-3-data-hub",
+      "docs": "https://www.eba.europa.eu/risk-and-data-analysis/pillar-3-data-hub",
+      "scope": "Public prudential Pillar 3 disclosures for institutions covered by the EBA hub; institution-level regulatory disclosures, not private customer data.",
+      "authentication": "Public portal; individual downloads and access conditions may vary.",
+      "license": "Review EBA portal terms and each disclosure's reuse conditions.",
+      "status": "reference-only"
+    },
+    {
+      "id": "ecb-supervised-banks-list",
+      "name": "ECB List of Supervised Banks",
+      "url": "https://www.bankingsupervision.europa.eu/framework/supervised-banks/html/index.en.html",
+      "docs": "https://www.bankingsupervision.europa.eu/framework/supervised-banks/html/index.en.html",
+      "scope": "Official list of significant and less significant institutions under European banking supervision; reference list only.",
+      "authentication": "Public web access.",
+      "license": "Review ECB copyright and reuse notices before redistribution.",
+      "status": "reference-only"
+    },
+    {
+      "id": "bis-sdmx-api",
+      "name": "Bank for International Settlements SDMX API",
+      "url": "https://stats.bis.org/api-doc/v2/",
+      "docs": "https://stats.bis.org/api-doc/v2/",
+      "scope": "International aggregate banking and financial statistics, including locational and consolidated banking statistics; not an individual account or bank-customer lookup.",
+      "authentication": "Public API.",
+      "license": "Review BIS terms and dataset metadata before redistribution.",
+      "status": "reference-only"
     }
   ],
   "sectors": [
@@ -580,9 +621,15 @@
       "sector_id": "bank-intelligence",
       "sector_name": "Bank Information Search",
       "review_class": "financial-and-privacy-review",
-      "state": "no-reviewed-reference",
-      "reference_ids": [],
-      "note": "No source was added in this ingestion pass; keep the sector review-required until a safe, relevant source is verified."
+      "state": "reviewed-official-sources",
+      "reference_ids": [
+        "fdic-bankfind-api",
+        "gleif-global-lei-index",
+        "eba-pillar-3-data-hub",
+        "ecb-supervised-banks-list",
+        "bis-sdmx-api"
+      ],
+      "note": "FDIC BankFind is implemented for public institution-level datasets; GLEIF is a shared entity-identifier adapter. EBA, ECB and BIS are reference-only sources; validate licensing and dataset terms before use."
     },
     {
       "sector_id": "brand-trademark",
