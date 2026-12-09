@@ -1493,8 +1493,9 @@ def _remote(cap,q,n):
         rows=list(_json(u,headers=headers).values())
         return "SEC EDGAR issuer metadata",u,[x for x in rows if query.casefold() in (str(x.get("title",""))+" "+str(x.get("ticker",""))).casefold()][:n]
     if cap=="fdic":
-        u=_url("https://banks.data.fdic.gov/api/institutions",{"filters":"NAME:"+q,"limit":_limit(n),"format":"json"})
-        return "FDIC BankFind API",u,_json(u).get("data",[])
+        from aoc.providers import fdic_bankfind
+        source_url, records = fdic_bankfind.run(q, n)
+        return "FDIC BankFind Suite API", source_url, records
     if cap=="food" and q.strip().lower().startswith("prices:"):
         spec=q.strip()[len("prices:"):].strip()
         parts=[part.strip() for part in spec.split("|")]
