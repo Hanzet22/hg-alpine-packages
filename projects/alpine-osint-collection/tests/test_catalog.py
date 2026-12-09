@@ -34,7 +34,7 @@ def test_catalog_schema_and_provenance():
 
 def test_full_safe_port_has_broad_catalog_coverage():
     data = load_catalog()
-    assert len(data["entries"]) == 159
+    assert len(data["entries"]) == 160
     assert {item["id"] for item in data["categories"]} >= {
         "authorized-assets", "archives", "media", "public-data",
         "environment", "visualization",
@@ -177,7 +177,7 @@ def test_supplemental_public_data_sources_are_present():
         "opengeos-geospatial-data-catalogs",
     } <= ids
     assert data["supplemental_sources"]["references"]
-    assert data["supplemental_sources"]["entry_count"] == 19
+    assert data["supplemental_sources"]["entry_count"] == 20
     assert {"usgs-earthquake-catalog", "global-forest-watch", "protected-planet", "world-bank-open-data", "undata", "openalex", "crossref-api", "zenodo", "natural-earth", "openstreetmap"} <= ids
 
 
@@ -288,3 +288,12 @@ def test_sector_reference_index_covers_all_taxonomy_sectors():
     assert all(not indexed[item]["reference_ids"] for item in disabled)
     assert policy["catalog_presence_is_authorization"] is False
     assert "private_person_tracking" in policy["prohibited_capabilities"]
+
+
+
+def test_oecd_statistics_provider_is_registered_and_bounded():
+    entries = {item["id"]: item for item in load_catalog()["entries"]}
+    item = entries["oecd-statistics-api"]
+    assert item["access"]["integration_status"] == "implemented"
+    assert item["access"]["adapter"] == "python/aoc/sector_runtime.py"
+    assert item["scope"] == "public-datasets"
