@@ -282,3 +282,37 @@ def test_oecd_rejects_unfiltered_or_unbounded_queries_before_network(monkeypatch
         sector_runtime._remote("crossref", "oecd:OECD.SDD.TPS,DF,1|AUS.BEL|start=2020", 5)
     with pytest.raises(RuntimeError, match="explicit identifier codes"):
         sector_runtime._remote("crossref", "oecd:OECD.SDD.TPS,DF,1|AUS.*|start=2021|end=2024", 5)
+
+
+def test_boc_valet_observations_are_bounded_and_attributed(monkeypatch):
+    from aoc import sector_runtime
+    captured = {}
+    def fake_json(url, data=None, headers=None):
+        captured["url"] = url
+        captured["headers"] = headers
+        return {"observations": [{"d": "2024-01-01"}, {"d": "2024-01-02"}]}
+    monkeypatch.setattr(sector_runtime, "_json", fake_json)
+    provider, url, result = sector_runtime._remote(
+        "crossref", "boc:FXUSDCAD,FXEURCAD|since=2024-01-01|until=2024-12-31", 1
+    )
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+    assert provider == "Bank of Canada Valet API"
+    assert "/observations/FXUSDCAD,FXEURCAD/json" in url
+    assert query == {"start_date": ["2024-01-01"], "end_date": ["2024-12-31"]}
+    assert captured["headers"]["Accept"] == "application/json"
+    assert result["response"]["returned_observations"] == 1
+    assert result["response"]["source_observation_count"] == 2
+    assert "bankofcanada.ca/terms" in result["attribution"]
+
+
+def test_boc_valet_rejects_unbounded_or_invalid_queries_before_network(monkeypatch):
+    from aoc import sector_runtime
+    monkeypatch.setattr(sector_runtime, "_json", lambda *_a, **_k: pytest.fail("invalid Bank of Canada selector must not call network"))
+    with pytest.raises(RuntimeError, match="require both"):
+        sector_runtime._remote("crossref", "boc:FXUSDCAD|since=2024-01-01", 5)
+    with pytest.raises(RuntimeError, match="no wider than five years"):
+        sector_runtime._remote("crossref", "boc:FXUSDCAD|since=2010-01-01|until=2020-01-01", 5)
+    with pytest.raises(RuntimeError, match="1-5"):
+        sector_runtime._remote("crossref", "boc:FXUSDCAD,FXEURCAD,FXGBPUSD,FXJPYUSD,FXAUDUSD,FXCHFUSD|recent=10", 5)
+    with pytest.raises(RuntimeError, match="recent must be 1-1000"):
+        sector_runtime._remote("crossref", "boc:FXUSDCAD|recent=1001", 5)
