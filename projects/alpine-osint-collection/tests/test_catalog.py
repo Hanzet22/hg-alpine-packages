@@ -188,7 +188,7 @@ def test_rewrite_preserves_exact_entry_set_and_online_capabilities():
     assert any(entry["access"]["network"] for entry in data["entries"])
     assert any(not entry["access"]["network"] for entry in data["entries"])
     assert data["rewrite_metadata"]["rewritten_entry_count"] == 144
-    assert data["rewrite_metadata"]["added_entries"] == 8
+    assert data["rewrite_metadata"]["added_entries"] == 9
     assert data["rewrite_metadata"]["removed_entries"] == 0
 
 
@@ -281,7 +281,7 @@ def test_sector_reference_index_covers_all_taxonomy_sectors():
 
     assert len(sector_ids) == 50
     assert set(indexed) == sector_ids
-    assert len(references) == 18
+    assert len(references) == 19
     assert all(item["url"].startswith("https://") and item["docs"].startswith("https://") for item in references.values())
     assert all(item["scope"] and item["authentication"] and item["license"] for item in references.values())
     assert all(set(item["reference_ids"]) <= set(references) for item in indexed.values())
