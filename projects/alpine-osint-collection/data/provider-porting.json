@@ -1333,6 +1333,38 @@
       "license": "Crown copyright and Companies House data terms apply; verify Open Government Licence applicability and dataset exclusions before redistribution",
       "adapter_status": "implemented-existing",
       "production_status": "not-assessed"
+    },
+    {
+      "id": "ecb-supervised-entities",
+      "name": "ECB List of Supervised Entities (XLSX)",
+      "sector_ids": [
+        "bank-intelligence"
+      ],
+      "kind": "regulated-bank-supervision-register",
+      "base_url": "https://www.bankingsupervision.europa.eu/framework/supervised-banks/html/index.en.html",
+      "docs": "https://www.bankingsupervision.europa.eu/framework/supervised-banks/html/index.en.html",
+      "scope": "Public list of significant and less significant supervised institutions; current official XLSX download is discovered from the landing page and parsed as an institution register. Cut-off dates are retained.",
+      "authentication": "Public landing page and XLSX download; no API key documented.",
+      "license": "Review ECB copyright and reuse notices before redistribution.",
+      "adapter": "python/aoc/providers/ecb_supervised.py",
+      "adapter_status": "adapter-implemented-unvalidated",
+      "production_status": "not-assessed"
+    },
+    {
+      "id": "bis-sdmx",
+      "name": "BIS Statistics SDMX API v2",
+      "sector_ids": [
+        "bank-intelligence"
+      ],
+      "kind": "international-aggregate-banking-statistics",
+      "base_url": "https://stats.bis.org/api/v2",
+      "docs": "https://stats.bis.org/api-doc/v2/",
+      "scope": "Public SDMX 2.1 structural metadata and aggregate locational/consolidated banking statistics from WS_LBS_D_PUB and WS_CBS_PUB. No individual customer, account, or payment records.",
+      "authentication": "Public API; no API key documented.",
+      "license": "Review BIS terms and dataset metadata before redistribution.",
+      "adapter": "python/aoc/providers/bis_sdmx.py",
+      "adapter_status": "adapter-implemented-unvalidated",
+      "production_status": "not-assessed"
     }
   ],
   "sector_coverage": [
@@ -1705,10 +1737,10 @@
     }
   ],
   "totals": {
-    "provider_records": 84,
-    "executable_integrations": 84,
+    "provider_records": 86,
+    "executable_integrations": 86,
     "reference_only": 1,
     "production_approved": 0,
-    "provider_source_records": 84
+    "provider_source_records": 86
   }
 }
